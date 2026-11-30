@@ -10,10 +10,7 @@ export default defineConfig({
     tailwindcss(),
     tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({ server: { entry: "server" } }),
-    nitro({
-      preset: "cloudflare-module",
-      cloudflare: { nodeCompat: true, deployConfig: true },
-    }),
+    nitro(),
     react(),
   ],
 });
