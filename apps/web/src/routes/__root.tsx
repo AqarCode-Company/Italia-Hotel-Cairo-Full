@@ -225,16 +225,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nextProvider i18n={i18n}>
         <HotelSiteProvider>
-          <div className="min-h-screen overflow-x-clip bg-background text-foreground">
-            <HotelDocument />
-            <SiteHeader />
-            <main id="main-content">
-              <Outlet />
-            </main>
-            <SiteFooter />
-            <FloatingNavigation />
+          <>
+            <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+              <HotelDocument />
+              <SiteHeader />
+              <main id="main-content">
+                <Outlet />
+              </main>
+              <SiteFooter />
+              <FloatingNavigation />
+            </div>
             <FloatingActions />
-          </div>
+          </>
         </HotelSiteProvider>
       </I18nextProvider>
     </QueryClientProvider>

@@ -18,7 +18,7 @@ export function FloatingActions() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-32 z-40 md:bottom-6">
+    <div className="pointer-events-none fixed inset-x-4 bottom-24 z-40 md:bottom-8">
       {showScrollToTop && (
         <button
           type="button"
