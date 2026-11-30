@@ -126,5 +126,3 @@ export const excludedFakeClaims = [
 export function getConfirmedAmenities(): Amenity[] {
   return amenities.filter((amenity) => amenity.status === "confirmed");
 }
-
-

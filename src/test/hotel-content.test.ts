@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import en from "@/data/i18n/en.json";
+import { getMessages } from "@/i18n";
 import { excludedFakeClaims } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
@@ -7,15 +7,14 @@ import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { getPublishedAmenities, getPublishedRooms } from "@/lib/published";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildHotelJsonLd,
   buildRoomJsonLd,
-  buildWhatsAppLink,
-  getPublishedAmenities,
-  getPublishedRooms,
-} from "@/lib/hotel-content";
+} from "@/lib/structured-data";
 
 describe("public hotel content", () => {
   it("keeps unconfirmed room types and capacities out of the visitor-facing list", () => {
@@ -59,7 +58,7 @@ describe("public hotel content", () => {
   });
 
   it("uses the requested today-rate language and never invents room prices", () => {
-    expect(en.room.priceOnRequest).toBe("Ask for today's rate");
+    expect(getMessages("en").room.priceOnRequest).toBe("Ask for today's rate");
     expect(rooms.every((room) => room.priceFrom === null)).toBe(true);
   });
 

@@ -14,23 +14,21 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import i18n from "@/data/i18n";
-import ar from "@/data/i18n/ar.json";
+import i18n, { getMessages } from "@/i18n";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider, useHotelSite } from "@/features/hotel-site/site-context";
-import { FloatingNavigation, SiteFooter, SiteHeader } from "@/features/hotel-site/sections";
-import {
-  findPublishedRoom,
-  hotelPaths,
-  seoCopyForPath,
-  type HotelPageKey,
-} from "@/features/hotel-site/page-head";
+import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
+import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
+import { SiteHeader } from "@/features/hotel-site/header/site-header";
+import { findPublishedRoom } from "@/features/hotel-site/page-head";
+import { getPageSeo } from "@/features/hotel-site/seo";
+import { siteRouteForPath } from "@/features/hotel-site/site-routes";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildHotelJsonLd,
   buildRoomJsonLd,
-} from "@/lib/hotel-content";
+} from "@/lib/structured-data";
 
 const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
 
@@ -98,11 +96,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: ar.meta.title },
-      { name: "description", content: ar.meta.description },
+      { title: getMessages("ar").meta.title },
+      { name: "description", content: getMessages("ar").meta.description },
       { name: "author", content: hotel.name },
-      { property: "og:title", content: ar.meta.title },
-      { property: "og:description", content: ar.meta.description },
+      { property: "og:title", content: getMessages("ar").meta.title },
+      { property: "og:description", content: getMessages("ar").meta.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -177,9 +175,8 @@ function HotelDocument() {
     setOrigin(window.location.origin);
   }, []);
 
-  const seo = seoCopyForPath(pathname, locale);
-  const pageEntry = Object.entries(hotelPaths).find(([, path]) => path === pathname);
-  const page = (pageEntry?.[0] ?? "home") as HotelPageKey;
+  const seo = getPageSeo(pathname, locale);
+  const page = siteRouteForPath(pathname)?.id ?? "home";
   const roomSlug = pathname.startsWith("/rooms/") ? pathname.slice("/rooms/".length) : null;
   const room = roomSlug ? findPublishedRoom(roomSlug) : undefined;
 

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getPublishedRooms } from "@/lib/hotel-content";
-import { hotelPaths } from "@/features/hotel-site/page-head";
+import { getPublishedRooms } from "@/lib/published";
+import { siteRoutes } from "@/features/hotel-site/site-routes";
 
 const escapeXml = (value: string) =>
   value.replace(
@@ -18,7 +18,7 @@ const escapeXml = (value: string) =>
 function buildSitemap(origin: string): string {
   const today = new Date().toISOString().slice(0, 10);
   const paths = [
-    ...Object.values(hotelPaths),
+    ...siteRoutes.map((route) => route.path),
     ...getPublishedRooms().map((room) => `/rooms/${room.id}`),
   ];
 

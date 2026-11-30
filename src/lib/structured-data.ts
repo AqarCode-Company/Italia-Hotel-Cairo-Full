@@ -1,20 +1,11 @@
-import { amenities, getConfirmedAmenities } from "@/data/amenities";
-import { faq, getPublishedFaq } from "@/data/faq";
-import { gallery } from "@/data/gallery";
+import { getPublishedFaq } from "@/data/faq";
+import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
-import ar from "@/data/i18n/ar.json";
-import en from "@/data/i18n/en.json";
+import { getMessages } from "@/i18n";
 import { ratings } from "@/data/reviews";
-import { rooms, type Room } from "@/data/rooms";
+import { type Room } from "@/data/rooms";
 import { publicValue, type Locale } from "@/data/types";
-
-export function getPublishedRooms() {
-  return rooms.filter((room) => room.status === "verified");
-}
-
-export function getPublishedAmenities() {
-  return getConfirmedAmenities();
-}
+import { getPublishedAmenities, getPublishedRooms } from "./published";
 
 export function buildHotelJsonLd(locale: Locale): Record<string, unknown> {
   const address: Record<string, string> = {};
@@ -77,11 +68,6 @@ export function buildFaqJsonLd(locale: Locale): Record<string, unknown> {
   };
 }
 
-export function buildWhatsAppLink(phone: string, message: string): string {
-  const normalizedPhone = phone.replace(/\D/g, "");
-  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
-}
-
 /** Structured data for one published room. Never emits a price. */
 export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record<string, unknown> {
   const beds = publicValue(room.beds);
@@ -90,9 +76,7 @@ export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record
   const features = room.features
     .filter((feature) => feature.status === "verified")
     .map((feature) => feature.value[locale]);
-  const photo = room.photoKeys
-    .map((key) => gallery.find((image) => image.key === key))
-    .find((image): image is (typeof gallery)[number] => Boolean(image));
+  const photo = room.photoKeys.map(photoByKey).find((image) => Boolean(image));
   const description = [beds?.[locale], ...features].filter(Boolean).join(". ");
 
   return {
@@ -119,7 +103,7 @@ export function buildBreadcrumbJsonLd(
   pathname: string,
   origin = "",
 ): Record<string, unknown> {
-  const copy = locale === "ar" ? ar : en;
+  const copy = getMessages(locale);
   const segments = pathname.split("/").filter(Boolean);
   const labels: Record<string, string> = {
     rooms: copy.nav.rooms,

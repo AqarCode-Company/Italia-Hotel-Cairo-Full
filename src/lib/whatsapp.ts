@@ -1,6 +1,10 @@
 import { hotel } from "@/data/hotel";
 import { publicValue, type Locale } from "@/data/types";
-import { buildWhatsAppLink } from "@/lib/hotel-content";
+
+export function buildWhatsAppLink(phone: string, message: string): string {
+  const normalizedPhone = phone.replace(/\D/g, "");
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+}
 
 export interface BookingInquiry {
   checkIn?: string;

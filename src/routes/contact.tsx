@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookingSection } from "@/features/hotel-site/sections";
+import { BookingSection } from "@/features/hotel-site/sections/booking";
 import { hotelPageHead } from "@/features/hotel-site/page-head";
 
 interface ContactSearch {
