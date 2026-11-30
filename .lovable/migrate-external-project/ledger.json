@@ -1,0 +1,20 @@
+{
+  "source": "code-archive",
+  "source_name": "Italia Hotel Cairo website archive and bilingual brief",
+  "capabilities": [
+    { "capability": "code", "source": "Uploaded website archive and bilingual brief", "outcome": "Archive contains typed hotel content, bilingual shared layout, and eight page routes; the current preview is still the template, and room-detail pages plus several requested interactions are missing", "status": "pending", "next_action": "Continue the website in the current project and verify the requested visitor flows" },
+    { "capability": "schema", "source": "Archive inspection", "outcome": "No application database or schema detected; booking inquiries open WhatsApp", "status": "not_present", "next_action": "None" },
+    { "capability": "records", "source": "Archive inspection", "outcome": "No external database records; hotel content is included as typed source files", "status": "not_present", "next_action": "None" },
+    { "capability": "auth identities", "source": "Archive inspection", "outcome": "No authentication system detected", "status": "not_present", "next_action": "None" },
+    { "capability": "authorization", "source": "Archive inspection", "outcome": "No roles or access-control logic detected", "status": "not_present", "next_action": "None" },
+    { "capability": "uploaded file bytes", "source": "Archive asset pointers and supplied brief", "outcome": "The archive has six asset pointers but no image bytes; current photo rights are unconfirmed", "status": "pending", "next_action": "Rehost usable room imagery in this project and replace it with hotel-owned photography before launch" },
+    { "capability": "external providers", "source": "Supplied brief and archive", "outcome": "Google Maps, telephone, email, and WhatsApp links are specified; WhatsApp availability for the supplied mobile is unconfirmed", "status": "pending", "next_action": "Recreate the links and have the hotel confirm the WhatsApp number before launch" },
+    { "capability": "public endpoints", "source": "Archive inspection", "outcome": "None detected", "status": "not_present", "next_action": "None" },
+    { "capability": "callbacks", "source": "Archive inspection", "outcome": "None detected", "status": "not_present", "next_action": "None" },
+    { "capability": "webhooks", "source": "Archive inspection", "outcome": "None detected", "status": "not_present", "next_action": "None" },
+    { "capability": "schedules", "source": "Archive inspection", "outcome": "None detected", "status": "not_present", "next_action": "None" },
+    { "capability": "secrets", "source": "Archive inspection", "outcome": "No credentials or provider secrets required", "status": "not_present", "next_action": "None" },
+    { "capability": "cutover", "source": "Project state", "outcome": "No published source website was supplied", "status": "pending", "next_action": "Review the completed preview before publication" },
+    { "capability": "verification", "source": "Current project state", "outcome": "The hotel website is not yet implemented in this preview", "status": "pending", "next_action": "Verify routes, language and theme switching, gallery, booking, and mobile navigation" }
+  ]
+}
