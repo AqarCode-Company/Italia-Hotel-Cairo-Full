@@ -1,24 +1,34 @@
-# Project Progress Check
+# Italia Hotel Cairo — Public Website
 
-continue from last have to check what have
+This Lovable-connected TanStack Start project is the **public-facing hotel website**. It owns guest pages, bilingual hotel content, navigation, and the current contact/booking inquiry flow.
 
-This project was built with [Lovable](https://lovable.dev).
+## Application boundaries
 
-## Build with Lovable
+The intended product has three parts, delivered in stages:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2f39360d-e3f5-48df-aa64-93d7068062b3).
+1. **Public website (this project):** guest-facing pages and public hotel information.
+2. **Management dashboard (future app):** private staff tools for maintaining hotel content and handling operational workflows.
+3. **Supabase backend (future service):** database, authentication, access policies, and server-side data access shared by the public website and dashboard where needed.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Only the public website is implemented in this repository today. Keep its guest routes in TanStack file routes and shared presentation in `src/features/hotel-site`. Bilingual hotel facts belong in `src/data/`; visitor-facing facts must remain gated by verification status. The website currently uses local content and WhatsApp/contact inquiry flows; it does not yet read or write Supabase data.
+
+The dashboard and Supabase integration should be introduced when their workflows and access rules are ready. Keep private management screens and credentials out of public routes and browser code. This project is connected to Lovable: database schema changes and secrets are managed there, and pushed commits sync back to the editor. See [AGENTS.md](AGENTS.md) for the repository-specific rules.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Other available commands:
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+Continue editing in the [Lovable project](https://lovable.dev/projects/2f39360d-e3f5-48df-aa64-93d7068062b3) or work locally and push changes to the connected branch.
