@@ -175,8 +175,8 @@
 @layer base {
   * {
     border-color: var(--color-border);
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
   }
 
   html {
@@ -197,12 +197,33 @@
   }
 }
 
-/* Keep scrolling available while hiding viewport and nested scrollbars. */
+/* Keep the scrollbar visible while removing the legacy arrow buttons. */
 *::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  width: 0.625rem;
+  height: 0.625rem;
   background: transparent !important;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--brand-gold) 55%, transparent);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-gold);
+  background-clip: padding-box;
 }
 
 /* Shared layout and glass surfaces used by the hotel sections. */
