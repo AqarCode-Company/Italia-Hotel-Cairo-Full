@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { hotelPageHead, hotelPaths, type HotelPageKey } from "@/features/hotel-site/page-head";
+
+const pages: HotelPageKey[] = ["home", "rooms", "amenities", "gallery", "location", "reviews", "faq", "contact"];
+
+describe("hotel page metadata", () => {
+  it("gives every dedicated page a unique title and description", () => {
+    const heads = pages.map((page) => hotelPageHead(page));
+    const titles = heads.map((head) => head.meta[0]?.title);
+    const descriptions = heads.map((head) => head.meta[1]?.content);
+
+    expect(new Set(titles).size).toBe(pages.length);
+    expect(new Set(descriptions).size).toBe(pages.length);
+  });
+
+  it("keeps canonical and language alternate URLs on the same dedicated page", () => {
+    for (const page of pages) {
+      const head = hotelPageHead(page);
+      expect(head.links).toEqual([
+        { rel: "canonical", href: hotelPaths[page] },
+        { rel: "alternate", hrefLang: "ar", href: `${hotelPaths[page]}?lang=ar` },
+        { rel: "alternate", hrefLang: "en", href: `${hotelPaths[page]}?lang=en` },
+        { rel: "alternate", hrefLang: "x-default", href: `${hotelPaths[page]}?lang=ar` },
+      ]);
+    }
+  });
+});

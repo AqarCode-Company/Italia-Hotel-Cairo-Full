@@ -1,16 +1,16 @@
-# Prompt Continuation (15)
+# Project Progress Check
 
-continue from last have with prompt need
+continue from last have to check what have
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0bde8f10-c703-45c8-ac81-d381e7871b56).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2f39360d-e3f5-48df-aa64-93d7068062b3).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitLab and your changes sync back into Lovable, ready for your next prompt.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 

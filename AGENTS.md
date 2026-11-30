@@ -31,4 +31,5 @@ use the editor.
 
 ## Project architecture
 
-- Keep visitor pages as TanStack file routes and shared presentation in `src/features/hotel-site`; keep hotel content typed in `src/data/` and filter by verification status so unconfirmed facts stay private.
+- Keep guest pages as TanStack file routes and shared presentation in `src/features/hotel-site`, so direct URLs and shared navigation remain consistent.
+- Keep bilingual hotel facts in `src/data/` and gate visitor-facing output by verification status, so unconfirmed claims never become public facts.
