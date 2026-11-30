@@ -1,8 +1,11 @@
 import { amenities, getConfirmedAmenities } from "@/data/amenities";
 import { faq, getPublishedFaq } from "@/data/faq";
+import { gallery } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
+import ar from "@/data/i18n/ar.json";
+import en from "@/data/i18n/en.json";
 import { ratings } from "@/data/reviews";
-import { rooms } from "@/data/rooms";
+import { rooms, type Room } from "@/data/rooms";
 import { publicValue, type Locale } from "@/data/types";
 
 export function getPublishedRooms() {
@@ -89,4 +92,73 @@ export function getUnconfirmedFaqCount(): number {
 
 export function getOwnerOnlyAmenityCount(): number {
   return amenities.filter((amenity) => amenity.status === "ownerOnly").length;
+}
+
+/** Structured data for one published room. Never emits a price. */
+export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record<string, unknown> {
+  const beds = publicValue(room.beds);
+  const size = publicValue(room.sizeM2);
+  const sleeps = publicValue(room.sleeps);
+  const features = room.features
+    .filter((feature) => feature.status === "verified")
+    .map((feature) => feature.value[locale]);
+  const photo = room.photoKeys
+    .map((key) => gallery.find((image) => image.key === key))
+    .find((image): image is (typeof gallery)[number] => Boolean(image));
+  const description = [beds?.[locale], ...features].filter(Boolean).join(". ");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "HotelRoom",
+    name: room.name[locale],
+    description,
+    url: `${origin}/rooms/${room.id}`,
+    ...(photo ? { image: `${origin}${photo.url}` } : {}),
+    ...(size ? { floorSize: { "@type": "QuantitativeValue", value: size, unitCode: "MTK" } } : {}),
+    ...(sleeps ? { occupancy: { "@type": "QuantitativeValue", value: sleeps } } : {}),
+    amenityFeature: features.map((name) => ({
+      "@type": "LocationFeatureSpecification",
+      name,
+      value: true,
+    })),
+    containedInPlace: { "@type": "Hotel", name: hotel.name },
+  };
+}
+
+/** Breadcrumbs for the current URL, using only published, localized labels. */
+export function buildBreadcrumbJsonLd(
+  locale: Locale,
+  pathname: string,
+  origin = "",
+): Record<string, unknown> {
+  const copy = locale === "ar" ? ar : en;
+  const segments = pathname.split("/").filter(Boolean);
+  const labels: Record<string, string> = {
+    rooms: copy.nav.rooms,
+    amenities: copy.nav.amenities,
+    gallery: copy.nav.gallery,
+    location: copy.nav.location,
+    reviews: copy.nav.reviews,
+    faq: copy.nav.faq,
+    contact: copy.nav.contact,
+  };
+  const itemListElement: Array<Record<string, unknown>> = [
+    { "@type": "ListItem", position: 1, name: copy.nav.home, item: `${origin}/` },
+  ];
+
+  segments.forEach((segment, index) => {
+    const roomFromSlug =
+      index === 1 && segments[0] === "rooms"
+        ? getPublishedRooms().find((item) => item.id === segment)
+        : undefined;
+    const name = roomFromSlug?.name[locale] ?? labels[segment] ?? segment;
+    itemListElement.push({
+      "@type": "ListItem",
+      position: index + 2,
+      name,
+      item: `${origin}/${segments.slice(0, index + 1).join("/")}`,
+    });
+  });
+
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement };
 }

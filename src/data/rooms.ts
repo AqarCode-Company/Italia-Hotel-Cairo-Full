@@ -31,7 +31,7 @@ export const rooms: Room[] = [
     beds: { value: { en: "1 large single bed", ar: "سرير مفرد كبير" }, status: "verified" },
     sizeM2: { value: 16, status: "verified" },
     sleeps: { value: 1, status: "verified" },
-    photoKeys: ["room-1", "room-beds-2"],
+    photoKeys: ["room-1", "room-beds-2", "details-1"],
     features: [
       { value: { en: "Air conditioning", ar: "تكييف" }, status: "verified" },
       { value: { en: "Satellite TV", ar: "تلفزيون ساتلايت" }, status: "verified" },
@@ -42,7 +42,10 @@ export const rooms: Room[] = [
     id: "city-double-balcony",
     name: { en: "City Double Room with Balcony", ar: "غرفة دبل بإطلالة على المدينة مع بلكونة" },
     status: "unconfirmed",
-    beds: { value: { en: "1 double + 1 queen", ar: "سرير دبل + سرير كوين" }, status: "unconfirmed" },
+    beds: {
+      value: { en: "1 double + 1 queen", ar: "سرير دبل + سرير كوين" },
+      status: "unconfirmed",
+    },
     sizeM2: { value: 15, status: "unconfirmed" },
     sleeps: { value: 2, status: "unconfirmed" },
     photoKeys: ["room-triple", "room-beds-3"],
@@ -53,10 +56,13 @@ export const rooms: Room[] = [
     id: "design-triple-city-view",
     name: { en: "Design Triple Room, City View", ar: "غرفة تريبل ديزاين بإطلالة على المدينة" },
     status: "verified",
-    beds: { value: { en: "1 queen + 2 double beds", ar: "سرير كوين + سريران دبل" }, status: "verified" },
+    beds: {
+      value: { en: "1 queen + 2 double beds", ar: "سرير كوين + سريران دبل" },
+      status: "verified",
+    },
     sizeM2: { value: 18, status: "verified" },
     sleeps: { value: 3, status: "unconfirmed" },
-    photoKeys: ["room-triple", "room-beds-1"],
+    photoKeys: ["room-triple", "room-beds-1", "room-beds-3"],
     features: [
       { value: { en: "City view", ar: "إطلالة على المدينة" }, status: "verified" },
       { value: { en: "Air conditioning", ar: "تكييف" }, status: "verified" },

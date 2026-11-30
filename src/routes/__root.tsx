@@ -9,30 +9,45 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
-import { I18nextProvider } from "react-i18next";
+import { useEffect, useState, type ReactNode } from "react";
+import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import i18n from "@/data/i18n";
 import ar from "@/data/i18n/ar.json";
-import en from "@/data/i18n/en.json";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider, useHotelSite } from "@/features/hotel-site/site-context";
 import { FloatingNavigation, SiteFooter, SiteHeader } from "@/features/hotel-site/sections";
-import { hotelPaths, type HotelPageKey } from "@/features/hotel-site/page-head";
-import { buildFaqJsonLd, buildHotelJsonLd } from "@/lib/hotel-content";
+import {
+  findPublishedRoom,
+  hotelPaths,
+  seoCopyForPath,
+  type HotelPageKey,
+} from "@/features/hotel-site/page-head";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHotelJsonLd,
+  buildRoomJsonLd,
+} from "@/lib/hotel-content";
+
+const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
 
 function NotFoundComponent() {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("pages.notFound.title")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("pages.notFound.body")}</p>
         <div className="mt-6">
-          <Link to="/" className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-            Go home
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            {t("pages.notFound.home")}
           </Link>
         </div>
       </div>
@@ -50,13 +65,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Something went wrong on our end. You can try refreshing or head back home.</p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
             Try again
           </button>
-          <Link to="/" className="inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
             Go home
           </Link>
         </div>
@@ -86,7 +114,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/images/logo-crest.jpg", type: "image/jpeg" },
+      { rel: "canonical", href: "/" },
+      { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
+      { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
+      { rel: "alternate", hrefLang: "x-default", href: "/?lang=ar" },
     ],
   }),
   shellComponent: RootShell,
@@ -98,7 +130,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <head><HeadContent /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <HeadContent />
+      </head>
       <body>
         {children}
         <Scripts />
@@ -129,37 +164,63 @@ function setLink(rel: string, href: string, hreflang?: string) {
   node.href = href;
 }
 
+function jsonLd(value: Record<string, unknown>): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 function HotelDocument() {
   const { locale } = useHotelSite();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const pageEntry = Object.entries(hotelPaths).find(([, path]) => path === pathname);
-  const page = (pageEntry?.[0] ?? "home") as HotelPageKey;
+  const [origin, setOrigin] = useState("");
 
   useEffect(() => {
-    const copy = locale === "ar" ? ar : en;
-    const path = hotelPaths[page];
-    const title = page === "home" ? copy.meta.title : `${copy.sections[page].title} | ${hotel.name}`;
-    const description = page === "home" ? copy.meta.description : `${copy.sections[page].subtitle} ${copy.meta.description}`;
-    document.title = title;
-    setMeta("name", "description", description);
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", description);
-    setMeta("name", "twitter:title", title);
-    setMeta("name", "twitter:description", description);
-    const canonical = new URL(path, window.location.origin).toString();
+    setOrigin(window.location.origin);
+  }, []);
+
+  const seo = seoCopyForPath(pathname, locale);
+  const pageEntry = Object.entries(hotelPaths).find(([, path]) => path === pathname);
+  const page = (pageEntry?.[0] ?? "home") as HotelPageKey;
+  const roomSlug = pathname.startsWith("/rooms/") ? pathname.slice("/rooms/".length) : null;
+  const room = roomSlug ? findPublishedRoom(roomSlug) : undefined;
+
+  useEffect(() => {
+    setMeta("name", "description", seo.description);
+    setMeta("property", "og:title", seo.title);
+    setMeta("property", "og:description", seo.description);
+    setMeta("name", "twitter:title", seo.title);
+    setMeta("name", "twitter:description", seo.description);
+    document.title = seo.title;
+    const canonical = new URL(seo.canonicalPath, window.location.origin).toString();
     setLink("canonical", canonical);
     setLink("alternate", `${canonical}?lang=ar`, "ar");
     setLink("alternate", `${canonical}?lang=en`, "en");
     setLink("alternate", `${canonical}?lang=ar`, "x-default");
-  }, [locale, page]);
-
-  const hotelJsonLd = JSON.stringify(buildHotelJsonLd(locale)).replace(/</g, "\\u003c");
-  const faqJsonLd = JSON.stringify(buildFaqJsonLd(locale)).replace(/</g, "\\u003c");
+  }, [seo.canonicalPath, seo.description, seo.title]);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: hotelJsonLd }} />
-      {page === "faq" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(buildHotelJsonLd(locale)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(buildBreadcrumbJsonLd(locale, pathname, origin)),
+        }}
+      />
+      {room && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(buildRoomJsonLd(room, locale, origin)) }}
+        />
+      )}
+      {page === "faq" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(buildFaqJsonLd(locale)) }}
+        />
+      )}
     </>
   );
 }
@@ -174,7 +235,9 @@ function RootComponent() {
           <div className="min-h-screen overflow-x-clip bg-background text-foreground">
             <HotelDocument />
             <SiteHeader />
-            <main><Outlet /></main>
+            <main id="main-content">
+              <Outlet />
+            </main>
             <SiteFooter />
             <FloatingNavigation />
           </div>

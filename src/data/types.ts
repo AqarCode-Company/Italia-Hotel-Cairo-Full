@@ -11,7 +11,9 @@ export interface LocalizedText {
   ar: string;
 }
 
-export function isPublishable(status: Verification): status is Exclude<Verification, "unconfirmed"> {
+export function isPublishable(
+  status: Verification,
+): status is Exclude<Verification, "unconfirmed"> {
   return status !== "unconfirmed";
 }
 

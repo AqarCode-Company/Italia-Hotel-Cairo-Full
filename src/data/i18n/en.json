@@ -1,47 +1,210 @@
 {
   "meta": {
-    "title": "Italia Hotel Cairo | Downtown Cairo Stay",
-    "description": "Discover Italia Hotel Cairo on 45 Champollion Road in Downtown Cairo, near Gamal Abdel Nasser metro, Tahrir Square and the Egyptian Museum. Ask directly about room availability and today's rate."
+    "title": "Italia Hotel Cairo | Boutique Stay in Downtown Cairo",
+    "description": "Italia Hotel Cairo: air-conditioned rooms, free Wi-Fi, 24-hour front desk and made-to-order Egyptian breakfast on the 6th floor at 45 Champollion Road, Downtown Cairo. Steps from Gamal Abdel Nasser metro, Tahrir Square and the Egyptian Museum. Book on WhatsApp."
   },
   "nav": {
-    "home": "Home", "rooms": "Rooms", "amenities": "Amenities", "gallery": "Gallery", "location": "Location", "reviews": "Reviews", "faq": "FAQ", "contact": "Contact", "book": "Ask about a room", "switchLanguage": "العربية", "openMenu": "Open navigation", "closeMenu": "Close navigation", "menuTitle": "Explore Italia Hotel Cairo"
+    "home": "Home",
+    "rooms": "Rooms",
+    "amenities": "Amenities",
+    "gallery": "Gallery",
+    "location": "Location",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "book": "Book now",
+    "switchLanguage": "العربية",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "menuTitle": "Explore Italia Hotel Cairo"
   },
   "hero": {
-    "eyebrow": "Downtown Cairo · 45 Champollion Road",
+    "eyebrow": "Downtown Cairo, 6th floor, 45 Champollion Road",
     "title": "A hotel in the heart of everything",
-    "subtitle": "An inviting city-centre stay, moments from the streets, museums and metro of Downtown Cairo.",
-    "ctaPrimary": "Ask about availability",
-    "ctaSecondary": "Explore the rooms",
+    "subtitle": "Boutique budget stay steps from the metro, Tahrir Square and the Egyptian Museum.",
+    "ctaPrimary": "Book on WhatsApp",
+    "ctaSecondary": "Explore rooms",
     "google": "Google guest rating",
     "bookingAward": "Booking.com Traveller Review Award 2026",
-    "scroll": "Discover the hotel"
+    "scroll": "Discover the hotel",
+    "badges": {
+      "google": "4.4 on Google",
+      "bookingAward": "Booking.com Traveller Review Award 2026 - 8.8"
+    }
   },
   "sections": {
-    "rooms": { "eyebrow": "Stay your way", "title": "Rooms", "subtitle": "Explore the room details currently confirmed by the hotel listings." },
-    "amenities": { "eyebrow": "Thoughtful essentials", "title": "Amenities", "subtitle": "A considered collection of essentials for your stay in Downtown Cairo." },
-    "gallery": { "eyebrow": "A closer look", "title": "Gallery", "subtitle": "Guest-room views from the hotel's current photo listings." },
-    "location": { "eyebrow": "At the centre of Cairo", "title": "Find us in Downtown", "subtitle": "A central address close to metro stations, museums and the city's familiar landmarks." },
-    "reviews": { "eyebrow": "From our guests", "title": "Guest reviews", "subtitle": "Recent impressions shared by guests across travel platforms." },
-    "faq": { "eyebrow": "Before you arrive", "title": "Good to know", "subtitle": "Helpful details for planning your stay." },
-    "contact": { "eyebrow": "Your Cairo stay starts here", "title": "Ask us directly", "subtitle": "Send your dates and room preferences; the hotel will confirm availability and today's rate." }
+    "rooms": {
+      "eyebrow": "Stay your way",
+      "title": "Rooms",
+      "subtitle": "Compare the rooms available now and ask for today's rate on WhatsApp."
+    },
+    "amenities": {
+      "eyebrow": "Thoughtful essentials",
+      "title": "Amenities",
+      "subtitle": "Everything you need for a comfortable Downtown stay."
+    },
+    "gallery": {
+      "eyebrow": "A closer look",
+      "title": "Gallery",
+      "subtitle": "A look inside Italia Hotel Cairo."
+    },
+    "location": {
+      "eyebrow": "At the centre of Cairo",
+      "title": "Location",
+      "subtitle": "In the heart of Downtown Cairo."
+    },
+    "reviews": {
+      "eyebrow": "From our guests",
+      "title": "Guest reviews",
+      "subtitle": "What guests say about their stay."
+    },
+    "faq": {
+      "eyebrow": "Before you arrive",
+      "title": "Questions",
+      "subtitle": "Quick answers before you book."
+    },
+    "contact": {
+      "eyebrow": "Your Cairo stay starts here",
+      "title": "Contact & booking",
+      "subtitle": "Message us and we confirm your room directly."
+    }
   },
   "room": {
-    "size": "{{size}} m²", "sleeps": "Sleeps {{count}}", "priceOnRequest": "Ask for today's rate", "perNight": "per night", "ask": "Ask about this room", "bedDetails": "Bed details", "roomDetails": "Room details"
+    "size": "{{size}} m²",
+    "sleeps": "Sleeps {{count}}",
+    "priceOnRequest": "Ask for today's rate",
+    "perNight": "per night",
+    "ask": "Ask about this room",
+    "bedDetails": "Bed details",
+    "roomDetails": "Room details",
+    "from": "From",
+    "bookRoom": "Ask about this room",
+    "backToRooms": "Back to all rooms",
+    "photos": "Room photos",
+    "features": "Room features",
+    "detailsTitle": "A place to rest in Downtown Cairo"
   },
-  "amenities": { "verifiedLabel": "Confirmed amenities" },
-  "gallery": { "openImage": "Open image {{number}}", "imageNumber": "Image {{number}}", "close": "Close image", "previous": "Previous image", "next": "Next image" },
+  "amenities": {
+    "verifiedLabel": "Confirmed amenities"
+  },
+  "gallery": {
+    "openImage": "Open image {{number}}",
+    "imageNumber": "Image {{number}}",
+    "close": "Close image",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
   "location": {
-    "address": "Address", "nearby": "Nearby", "openMaps": "Open in Google Maps", "mapTitle": "Map showing Italia Hotel Cairo in Downtown Cairo", "distance": "Distance"
+    "address": "Address",
+    "nearby": "Nearby",
+    "openMaps": "Open in Google Maps",
+    "mapTitle": "Map showing Italia Hotel Cairo in Downtown Cairo",
+    "distance": "Distance",
+    "nearestMetro": "Gamal Abdel Nasser metro, 190 m",
+    "museum": "Egyptian Museum, 0.8 km",
+    "tahrir": "Tahrir Square, 0.9 km",
+    "airport": "Cairo Airport, about 16-17 km - transfers available",
+    "openInMaps": "Open in Google Maps"
   },
   "reviews": {
-    "google": "Google", "booking": "Booking.com", "ratingOutOf": "out of {{count}}", "reviewCount": "{{count}} guest ratings", "award": "Traveller Review Award 2026", "stars": "{{count}} out of 5 stars", "source": "Shared on {{platform}} · {{date}}"
+    "google": "Google",
+    "booking": "Booking.com",
+    "ratingOutOf": "out of {{count}}",
+    "reviewCount": "{{count}} guest ratings",
+    "award": "Traveller Review Award 2026",
+    "stars": "{{count}} out of 5 stars",
+    "source": "Shared on {{platform}} · {{date}}"
   },
   "booking": {
-    "title": "Booking inquiry", "checkIn": "Check-in", "checkOut": "Check-out", "guests": "Guests", "roomType": "Room type", "anyRoom": "No preference", "notes": "Notes", "datePlaceholder": "Choose a date", "submit": "Continue on WhatsApp", "whatsappPrefill": "Hello Italia Hotel Cairo, I would like to ask about a stay.", "availabilityNote": "We confirm availability and today's rate directly.", "callUs": "Call the hotel", "emailUs": "Email the hotel", "dateError": "Choose a check-in and check-out date. Check-out must be after check-in.", "required": "This field is required", "phoneLabel": "Phone", "emailLabel": "Email", "roomChoice": "Selected room"
+    "title": "Booking inquiry",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "roomType": "Room type",
+    "anyRoom": "No preference",
+    "notes": "Notes",
+    "datePlaceholder": "Choose a date",
+    "submit": "Send via WhatsApp",
+    "whatsappPrefill": "Hello Italia Hotel Cairo, I would like to book a room.",
+    "availabilityNote": "We confirm availability and today's rate directly.",
+    "callUs": "Call us",
+    "emailUs": "Email us",
+    "dateError": "Choose a check-in and check-out date. Check-out must be after check-in.",
+    "required": "This field is required",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "roomChoice": "Selected room"
   },
-  "home": { "eyebrow": "Welcome to Italia", "explore": "Explore this page" },
-  "footer": { "quickLinks": "Explore", "rights": "All rights reserved.", "copyright": "© {{year}} Italia Hotel Cairo", "address": "Address", "language": "Language", "appearance": "Appearance", "locationLabel": "Cairo · Downtown" },
-  "theme": { "switchToLight": "Switch to light appearance", "switchToDark": "Switch to dark appearance", "light": "Light", "dark": "Dark" },
-  "aria": { "logo": "Italia Hotel Cairo home", "mainNavigation": "Main navigation", "mobileNavigation": "Quick navigation", "rating": "Rating", "openWhatsApp": "Open a WhatsApp inquiry", "roomPhoto": "Room photograph", "themeToggle": "Change appearance", "languageToggle": "Change language" },
-  "common": { "loading": "Loading", "close": "Close", "stars": "stars", "unknown": "Ask the hotel" }
+  "home": {
+    "eyebrow": "Welcome to Italia",
+    "explore": "Explore this page"
+  },
+  "footer": {
+    "quickLinks": "Explore",
+    "rights": "All rights reserved.",
+    "copyright": "© {{year}} Italia Hotel Cairo",
+    "address": "45 Champollion Road, 6th floor, Downtown, Cairo 11757, Egypt",
+    "language": "العربية",
+    "appearance": "Appearance",
+    "locationLabel": "Cairo · Downtown",
+    "theme": "Appearance"
+  },
+  "theme": {
+    "switchToLight": "Switch to light appearance",
+    "switchToDark": "Switch to dark appearance",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "aria": {
+    "logo": "Italia Hotel Cairo home",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Quick navigation",
+    "rating": "Rating",
+    "openWhatsApp": "Open a WhatsApp inquiry",
+    "roomPhoto": "Room photograph",
+    "themeToggle": "Change appearance",
+    "languageToggle": "Change language"
+  },
+  "common": {
+    "loading": "Loading",
+    "close": "Close",
+    "stars": "stars",
+    "unknown": "Ask the hotel",
+    "readMore": "Read more"
+  },
+  "pages": {
+    "rooms": {
+      "title": "Rooms | Italia Hotel Cairo",
+      "description": "Rooms available at Italia Hotel Cairo in Downtown Cairo. Ask for today's rate on WhatsApp."
+    },
+    "amenities": {
+      "title": "Amenities | Italia Hotel Cairo",
+      "description": "Wi-Fi, air conditioning, 24-hour front desk and made-to-order Egyptian breakfast."
+    },
+    "gallery": {
+      "title": "Gallery | Italia Hotel Cairo",
+      "description": "Photos of the rooms and the area around Italia Hotel Cairo."
+    },
+    "location": {
+      "title": "Location | Italia Hotel Cairo",
+      "description": "45 Champollion Road, Downtown Cairo, 190 m from Gamal Abdel Nasser metro."
+    },
+    "reviews": {
+      "title": "Guest reviews | Italia Hotel Cairo",
+      "description": "Google 4.4 from 52 ratings and Booking.com Traveller Review Award 2026."
+    },
+    "faq": {
+      "title": "FAQ | Italia Hotel Cairo",
+      "description": "Quick answers about booking, rooms and getting to the hotel."
+    },
+    "contact": {
+      "title": "Contact and booking | Italia Hotel Cairo",
+      "description": "Send a booking inquiry on WhatsApp or call the hotel."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "body": "This page does not exist.",
+      "home": "Back to Home"
+    }
+  }
 }

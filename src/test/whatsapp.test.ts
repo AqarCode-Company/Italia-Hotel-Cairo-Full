@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { bookingUrl, buildBookingMessage } from "@/lib/whatsapp";
+
+describe("WhatsApp booking inquiries", () => {
+  it("uses English field labels and the supplied room name", () => {
+    const message = buildBookingMessage("en", {
+      checkIn: "2026-12-10",
+      checkOut: "2026-12-12",
+      guests: 2,
+      roomName: "Superior Room",
+      notes: "Quiet room please",
+    });
+
+    expect(message).toContain("Hello Italia Hotel Cairo");
+    expect(message).toContain("Room: Superior Room");
+    expect(message).toContain("Check-in: 2026-12-10");
+    expect(message).toContain("Check-out: 2026-12-12");
+    expect(message).toContain("Guests: 2");
+    expect(message).toContain("Notes: Quiet room please");
+  });
+
+  it("uses Arabic field labels when the visitor is in Arabic mode", () => {
+    const message = buildBookingMessage("ar", {
+      checkIn: "2026-12-10",
+      roomName: "غرفة سوبيريور",
+    });
+
+    expect(message).toContain("أهلا فندق إيطاليا القاهرة");
+    expect(message).toContain("الغرفة: غرفة سوبيريور");
+    expect(message).toContain("الدخول: 2026-12-10");
+    expect(message).not.toContain("Check-in");
+  });
+
+  it("encodes the localized message into the published WhatsApp link", () => {
+    const url = bookingUrl("en", { guests: 1 });
+    expect(url).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    expect(url).toContain(encodeURIComponent("Hello Italia Hotel Cairo"));
+  });
+});

@@ -11,7 +11,14 @@ export interface RatingSummary {
 
 export const ratings: RatingSummary[] = [
   { platform: "Google", score: 4.4, outOf: 5, reviewCount: 52, status: "verified" },
-  { platform: "Booking.com", score: 8.8, outOf: 10, reviewCount: null, note: "Traveller Review Award 2026", status: "verified" },
+  {
+    platform: "Booking.com",
+    score: 8.8,
+    outOf: 10,
+    reviewCount: null,
+    note: "Traveller Review Award 2026",
+    status: "verified",
+  },
   { platform: "Agoda", score: 7.5, outOf: 10, reviewCount: 215, status: "verified" },
   { platform: "Expedia", score: 9.4, outOf: 10, reviewCount: null, status: "verified" },
   { platform: "Trip.com", score: 6.8, outOf: 10, reviewCount: 17, status: "verified" },

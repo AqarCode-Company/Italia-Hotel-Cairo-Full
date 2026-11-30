@@ -1,7 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { hotelPageHead, hotelPaths, type HotelPageKey } from "@/features/hotel-site/page-head";
+import {
+  hotelPageHead,
+  hotelPaths,
+  roomPageHead,
+  type HotelPageKey,
+} from "@/features/hotel-site/page-head";
 
-const pages: HotelPageKey[] = ["home", "rooms", "amenities", "gallery", "location", "reviews", "faq", "contact"];
+const pages: HotelPageKey[] = [
+  "home",
+  "rooms",
+  "amenities",
+  "gallery",
+  "location",
+  "reviews",
+  "faq",
+  "contact",
+];
 
 describe("hotel page metadata", () => {
   it("gives every dedicated page a unique title and description", () => {
@@ -23,5 +37,12 @@ describe("hotel page metadata", () => {
         { rel: "alternate", hrefLang: "x-default", href: `${hotelPaths[page]}?lang=ar` },
       ]);
     }
+  });
+
+  it("gives published room detail pages their own metadata and hides unpublished slugs", () => {
+    const head = roomPageHead("superior-room");
+    expect(head?.links[0]).toEqual({ rel: "canonical", href: "/rooms/superior-room" });
+    expect(head?.meta[0]?.title).toContain("غرفة سوبيريور");
+    expect(roomPageHead("economy-single")).toBeNull();
   });
 });

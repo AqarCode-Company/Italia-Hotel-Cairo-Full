@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import type { Locale } from "@/data/types";
 import i18n from "@/data/i18n";
@@ -40,7 +48,8 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const syncSystemTheme = (event: MediaQueryListEvent | MediaQueryList) => setSystemPrefersDark(event.matches);
+    const syncSystemTheme = (event: MediaQueryListEvent | MediaQueryList) =>
+      setSystemPrefersDark(event.matches);
     syncSystemTheme(media);
     media.addEventListener("change", syncSystemTheme);
     return () => media.removeEventListener("change", syncSystemTheme);
@@ -52,48 +61,62 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
     void i18n.changeLanguage(locale);
   }, [locale]);
 
-  useEffect(() => {
-    if (theme === "system") {
-      document.documentElement.removeAttribute("data-theme");
-    } else {
-      document.documentElement.dataset["theme"] = theme;
-    }
-    window.localStorage.setItem("italia-theme", theme);
-  }, [theme]);
+  const resolvedTheme: ResolvedTheme =
+    theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme;
 
-  const resolvedTheme: ResolvedTheme = theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme;
+  useEffect(() => {
+    // Always reflect the resolved palette so Tailwind's dark variant and CSS
+    // tokens match the toggle, including when the visitor chose "system".
+    document.documentElement.dataset["theme"] = resolvedTheme;
+    window.localStorage.setItem("italia-theme", theme);
+  }, [resolvedTheme, theme]);
 
   const setLocale = (nextLocale: Locale) => {
     setLocaleState(nextLocale);
     window.localStorage.setItem("italia-locale", nextLocale);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", nextLocale);
-    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
   };
 
-  const toggleTheme = (target: HTMLElement) => {
-    const nextTheme: ResolvedTheme = resolvedTheme === "light" ? "dark" : "light";
-    const bounds = target.getBoundingClientRect();
-    document.documentElement.style.setProperty("--theme-x", `${bounds.left + bounds.width / 2}px`);
-    document.documentElement.style.setProperty("--theme-y", `${bounds.top + bounds.height / 2}px`);
-    const commit = () => {
-      setThemeState(nextTheme);
-      window.localStorage.setItem("italia-theme", nextTheme);
-    };
-    const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (viewDocument.startViewTransition && !reduceMotion) {
-      viewDocument.startViewTransition(commit);
-    } else {
-      document.documentElement.classList.add("theme-switching");
-      commit();
-      window.setTimeout(() => document.documentElement.classList.remove("theme-switching"), 320);
-    }
-  };
+  const toggleTheme = useCallback(
+    (target: HTMLElement) => {
+      const nextTheme: ResolvedTheme = resolvedTheme === "light" ? "dark" : "light";
+      const bounds = target.getBoundingClientRect();
+      document.documentElement.style.setProperty(
+        "--theme-x",
+        `${bounds.left + bounds.width / 2}px`,
+      );
+      document.documentElement.style.setProperty(
+        "--theme-y",
+        `${bounds.top + bounds.height / 2}px`,
+      );
+      const commit = () => {
+        setThemeState(nextTheme);
+        window.localStorage.setItem("italia-theme", nextTheme);
+      };
+      const viewDocument = document as Document & {
+        startViewTransition?: (callback: () => void) => unknown;
+      };
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (viewDocument.startViewTransition && !reduceMotion) {
+        viewDocument.startViewTransition(commit);
+      } else {
+        document.documentElement.classList.add("theme-switching");
+        commit();
+        window.setTimeout(() => document.documentElement.classList.remove("theme-switching"), 320);
+      }
+    },
+    [resolvedTheme],
+  );
 
   const value = useMemo(
     () => ({ locale, setLocale, theme, resolvedTheme, toggleTheme, selectedRoom, setSelectedRoom }),
-    [locale, theme, resolvedTheme, selectedRoom],
+    [locale, theme, resolvedTheme, selectedRoom, toggleTheme],
   );
 
   return <HotelSiteContext.Provider value={value}>{children}</HotelSiteContext.Provider>;

@@ -2,16 +2,30 @@ import { describe, expect, it } from "vitest";
 import en from "@/data/i18n/en.json";
 import { excludedFakeClaims } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
+import { gallery, logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
-import { buildFaqJsonLd, buildHotelJsonLd, buildWhatsAppLink, getPublishedAmenities, getPublishedRooms } from "@/lib/hotel-content";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHotelJsonLd,
+  buildRoomJsonLd,
+  buildWhatsAppLink,
+  getPublishedAmenities,
+  getPublishedRooms,
+} from "@/lib/hotel-content";
 
 describe("public hotel content", () => {
   it("keeps unconfirmed room types and capacities out of the visitor-facing list", () => {
-    expect(getPublishedRooms().map((room) => room.id)).toEqual(["superior-room", "design-triple-city-view"]);
-    expect(publicValue(getPublishedRooms()[0]?.sleeps ?? { value: null, status: "unconfirmed" })).toBe(1);
+    expect(getPublishedRooms().map((room) => room.id)).toEqual([
+      "superior-room",
+      "design-triple-city-view",
+    ]);
+    expect(
+      publicValue(getPublishedRooms()[0]?.sleeps ?? { value: null, status: "unconfirmed" }),
+    ).toBe(1);
     const triple = getPublishedRooms().find((room) => room.id === "design-triple-city-view");
     expect(triple?.sleeps.status).toBe("unconfirmed");
     expect(triple ? publicValue(triple.sleeps) : null).toBeUndefined();
@@ -26,9 +40,13 @@ describe("public hotel content", () => {
   });
 
   it("keeps owner-only and explicitly excluded amenities out of published content", () => {
-    const publishedLabels = getPublishedAmenities().map((amenity) => amenity.label.en.toLowerCase());
+    const publishedLabels = getPublishedAmenities().map((amenity) =>
+      amenity.label.en.toLowerCase(),
+    );
     expect(getPublishedAmenities().every((amenity) => amenity.status === "confirmed")).toBe(true);
-    expect(excludedFakeClaims.some((claim) => publishedLabels.some((label) => label.includes(claim)))).toBe(false);
+    expect(
+      excludedFakeClaims.some((claim) => publishedLabels.some((label) => label.includes(claim))),
+    ).toBe(false);
   });
 
   it("keeps unconfirmed policy questions out of visitor-facing FAQs and FAQ schema", () => {
@@ -55,5 +73,41 @@ describe("public hotel content", () => {
     expect(ratings.find((rating) => rating.platform === "Google")?.score).toBe(4.4);
     expect(ratings.find((rating) => rating.platform === "Google")?.reviewCount).toBe(52);
     expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(8.8);
+  });
+
+  it("uses only local image files, with no Lovable proxy or remote hotlinks", () => {
+    expect(gallery.length).toBeGreaterThanOrEqual(12);
+    expect(new Set(gallery.map((image) => image.key)).size).toBe(gallery.length);
+    expect(
+      [...gallery.map((image) => image.url), logo.url].every((url) => url.startsWith("/images/")),
+    ).toBe(true);
+    expect(
+      [...gallery.map((image) => image.url), logo.url].some(
+        (url) => url.includes("__l5e") || url.startsWith("http"),
+      ),
+    ).toBe(false);
+  });
+
+  it("builds room and breadcrumb schema from published data only", () => {
+    const room = getPublishedRooms()[1];
+    if (!room) throw new Error("Expected a published room for schema testing");
+    const schema = buildRoomJsonLd(room, "en", "https://example.test");
+    expect(schema["@type"]).toBe("HotelRoom");
+    expect(schema["url"]).toBe("https://example.test/rooms/design-triple-city-view");
+    expect(JSON.stringify(schema)).not.toContain("price");
+    expect(schema["occupancy"]).toBeUndefined();
+
+    const breadcrumbs = buildBreadcrumbJsonLd(
+      "en",
+      "/rooms/design-triple-city-view",
+      "https://example.test",
+    );
+    const items = breadcrumbs["itemListElement"] as Array<{ name: string; item: string }>;
+    expect(items.map((item) => item.item)).toEqual([
+      "https://example.test/",
+      "https://example.test/rooms",
+      "https://example.test/rooms/design-triple-city-view",
+    ]);
+    expect(items[2]?.name).toBe("Design Triple Room, City View");
   });
 });

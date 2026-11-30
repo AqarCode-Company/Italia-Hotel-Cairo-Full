@@ -1,12 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { RoomsSection } from "@/features/hotel-site/sections";
+import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { hotelPageHead } from "@/features/hotel-site/page-head";
 
 export const Route = createFileRoute("/rooms")({
   head: () => hotelPageHead("rooms"),
-  component: RoomsPage,
+  component: () => <Outlet />,
 });
-
-function RoomsPage() {
-  return <RoomsSection standalone />;
-}

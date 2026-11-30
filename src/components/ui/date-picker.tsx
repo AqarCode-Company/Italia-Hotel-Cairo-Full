@@ -26,7 +26,15 @@ function selectedDate(value: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-export function DatePicker({ id, value, onChange, locale, placeholder, disabled, invalid = false }: DatePickerProps) {
+export function DatePicker({
+  id,
+  value,
+  onChange,
+  locale,
+  placeholder,
+  disabled,
+  invalid = false,
+}: DatePickerProps) {
   const [open, setOpen] = useState(false);
   const selected = selectedDate(value);
   const dateLocale = locale === "ar" ? arEG : enUS;
@@ -39,10 +47,15 @@ export function DatePicker({ id, value, onChange, locale, placeholder, disabled,
           type="button"
           variant="outline"
           aria-invalid={invalid}
-          className={cn("w-full justify-start px-3 font-normal", !selected && "text-muted-foreground")}
+          className={cn(
+            "w-full justify-start px-3 font-normal",
+            !selected && "text-muted-foreground",
+          )}
         >
           <CalendarDays className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="truncate">{selected ? format(selected, "PPP", { locale: dateLocale }) : placeholder}</span>
+          <span className="truncate">
+            {selected ? format(selected, "PPP", { locale: dateLocale }) : placeholder}
+          </span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
@@ -57,8 +70,10 @@ export function DatePicker({ id, value, onChange, locale, placeholder, disabled,
           disabled={disabled ?? []}
           locale={dateLocale}
           formatters={{
-            formatMonthDropdown: (date) => date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { month: "long" }),
-            formatWeekdayName: (date) => date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { weekday: "narrow" }),
+            formatMonthDropdown: (date) =>
+              date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { month: "long" }),
+            formatWeekdayName: (date) =>
+              date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { weekday: "narrow" }),
           }}
           dir={locale === "ar" ? "rtl" : "ltr"}
           captionLayout="dropdown"

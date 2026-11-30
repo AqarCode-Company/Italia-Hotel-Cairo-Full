@@ -8,7 +8,9 @@ interface ContactSearch {
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): ContactSearch => {
-    return typeof search["room"] === "string" && search["room"].length > 0 ? { room: search["room"] } : {};
+    return typeof search["room"] === "string" && search["room"].length > 0
+      ? { room: search["room"] }
+      : {};
   },
   head: () => hotelPageHead("contact"),
   component: ContactPage,
