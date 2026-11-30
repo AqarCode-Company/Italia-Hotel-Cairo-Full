@@ -17,6 +17,7 @@ import i18n, { getMessages } from "@/i18n";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider, useHotelSite } from "@/features/hotel-site/site-context";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
+import { FloatingActions } from "@/features/hotel-site/layout/floating-actions";
 import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
 import { SiteHeader } from "@/features/hotel-site/header/site-header";
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
@@ -232,6 +233,7 @@ function RootComponent() {
             </main>
             <SiteFooter />
             <FloatingNavigation />
+            <FloatingActions />
           </div>
         </HotelSiteProvider>
       </I18nextProvider>

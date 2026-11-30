@@ -9,7 +9,6 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { useSiteCopy } from "../site-context";
 
-import { LanguageButton, ThemeButton } from "../header/header-actions";
 import { navItems } from "../header/nav-items";
 
 function LogoLockup({ compact = false }: { compact?: boolean }) {
@@ -95,10 +94,6 @@ export function SiteFooter() {
                 WhatsApp
               </a>
             )}
-            <div className="flex items-center gap-2 pt-2">
-              <LanguageButton />
-              <ThemeButton />
-            </div>
           </div>
         </div>
         <p className="pt-5 text-xs text-muted-foreground">

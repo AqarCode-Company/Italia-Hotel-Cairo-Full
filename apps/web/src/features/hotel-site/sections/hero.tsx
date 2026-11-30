@@ -144,7 +144,7 @@ export function HeroSection() {
       </div>
       <Link
         to="/rooms"
-        className="absolute bottom-7 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-hero-muted md:flex"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-center text-xs text-hero-muted md:flex"
         aria-label={t("hero.scroll")}
       >
         <span>{t("hero.scroll")}</span>
