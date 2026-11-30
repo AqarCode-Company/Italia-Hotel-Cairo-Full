@@ -44,7 +44,7 @@ export function HeaderActions({ menuOpen = false }: { menuOpen?: boolean }) {
   const { t } = useSiteCopy();
   return (
     <>
-      <div className="hidden shrink-0 items-center gap-2 md:flex">
+      <div className="hidden shrink-0 items-center gap-2 xl:flex">
         <LanguageButton className="min-h-11" />
         <ThemeButton className="size-11" />
         <Button asChild className="min-h-11 rounded-full px-4">
@@ -56,7 +56,7 @@ export function HeaderActions({ menuOpen = false }: { menuOpen?: boolean }) {
       <Button
         asChild
         size="sm"
-        className={`${menuOpen ? "hidden" : "sm:inline-flex"} hidden min-h-10 rounded-full px-3 md:hidden`}
+        className={`${menuOpen ? "hidden" : "hidden sm:inline-flex"} min-h-10 rounded-full px-3 xl:hidden`}
       >
         <Link to="/contact" aria-label={t("nav.book")}>
           {t("nav.book")}

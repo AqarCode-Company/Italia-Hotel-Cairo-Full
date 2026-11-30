@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteMenu } from "@/features/hotel-site/header/site-menu";
@@ -44,6 +44,7 @@ vi.mock("@/features/hotel-site/site-context", () => ({
         "nav.faq": "الأسئلة الشائعة",
         "nav.contact": "التواصل",
         "nav.more": "المزيد",
+        "nav.book": "احجز دلوقتي",
         "nav.openMenu": "افتح قائمة التنقل",
         "nav.closeMenu": "اقفل قائمة التنقل",
         "nav.switchLanguage": "English",
@@ -73,10 +74,19 @@ describe("SiteMenu disclosure", () => {
     fireEvent.click(trigger);
 
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("navigation", { name: "التنقل الرئيسي" })).toBeInTheDocument();
+    const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
+    expect(navigation).toBeInTheDocument();
+    expect(within(navigation).getAllByRole("link")).toHaveLength(8);
     expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveClass("text-center");
     expect(screen.getByRole("link", { name: "الأسئلة الشائعة" })).toHaveAttribute("href", "/faq");
+    expect(screen.getByRole("link", { name: "احجز دلوقتي" })).toBeInTheDocument();
+    expect(navigation.parentElement).toHaveClass(
+      "site-menu-panel",
+      "overflow-y-auto",
+      "overscroll-y-contain",
+      "max-h-[calc(100dvh-6.25rem)]",
+    );
     expect(document.body.style.overflow).toBe("");
   });
 

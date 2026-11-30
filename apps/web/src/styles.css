@@ -175,13 +175,12 @@
 @layer base {
   * {
     border-color: var(--color-border);
-    scrollbar-color: var(--brand-gold) var(--background);
-    scrollbar-width: thin;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
   }
 
   html {
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
   }
 
   body {
@@ -198,44 +197,12 @@
   }
 }
 
-/* Theme-colored scrollbar with no arrow buttons. Webkit pseudo-elements keep
- * arrows hidden on Chrome/Edge/Windows; Firefox gets the standard fallback. */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--brand-gold);
-  border: 2px solid var(--background);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-gold-hover);
-}
-
-::-webkit-scrollbar-button,
-::-webkit-scrollbar-button:single-button,
-::-webkit-scrollbar-button:start:decrement,
-::-webkit-scrollbar-button:end:increment,
-::-webkit-scrollbar-button:vertical:start:increment,
-::-webkit-scrollbar-button:vertical:end:decrement,
-::-webkit-scrollbar-corner {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-@supports (-moz-appearance: none) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--brand-gold) var(--background);
-  }
+/* Keep scrolling available while hiding viewport and nested scrollbars. */
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 
 /* Shared layout and glass surfaces used by the hotel sections. */
@@ -258,36 +225,15 @@
 
 .hero {
   background: var(--brand-teal);
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
 }
 
 .hero-scrim {
   background:
     linear-gradient(90deg, oklch(0.12 0.02 60 / 0.82), oklch(0.12 0.02 60 / 0.2)),
     linear-gradient(0deg, oklch(0.12 0.02 60 / 0.55), transparent 55%);
-}
-
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  position: absolute;
-  inset-block-end: -0.35rem;
-  inset-inline-start: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--brand-gold);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: inline-start;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-link:hover::after,
-.nav-link[data-status="active"]::after,
-.nav-link[aria-current="page"]::after {
-  transform: scaleX(1);
 }
 
 .rtl-flip {

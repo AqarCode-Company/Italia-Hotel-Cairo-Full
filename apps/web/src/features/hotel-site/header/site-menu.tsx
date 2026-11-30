@@ -19,7 +19,7 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [desktop, setDesktop] = useState(false);
+  const [wideScreen, setWideScreen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -27,9 +27,9 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
   useEffect(() => onOpenChange?.(open), [onOpenChange, open]);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
+    const media = window.matchMedia("(min-width: 1280px)");
     const sync = () => {
-      setDesktop(media.matches);
+      setWideScreen(media.matches);
       setOpen(false);
     };
     sync();
@@ -74,20 +74,24 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
     }
   };
 
-  const visibleItems = desktop ? navItems.filter((item) => !item.primary) : navItems;
   const panelInitial = reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96 };
   const panelAnimate = reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 };
 
   return (
-    <div ref={rootRef} className="relative shrink-0" onKeyDown={onKeyDown} onBlur={onBlur}>
+    <div
+      ref={rootRef}
+      className="relative shrink-0 xl:hidden"
+      onKeyDown={onKeyDown}
+      onBlur={onBlur}
+    >
       <Button
         ref={triggerRef}
         type="button"
         variant="outline"
         aria-expanded={open}
         aria-controls="hotel-site-menu-panel"
-        aria-label={open ? t("nav.closeMenu") : desktop ? t("nav.more") : t("nav.openMenu")}
-        className="min-h-11 min-w-11 rounded-full border-border bg-background/70 md:min-w-11"
+        aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
+        className="min-h-11 min-w-11 rounded-full border-border bg-background/70"
         onClick={toggle}
       >
         <motion.span
@@ -98,7 +102,6 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </motion.span>
-        <span className="hidden md:inline">{t("nav.more")}</span>
       </Button>
 
       <AnimatePresence>
@@ -112,10 +115,10 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
             transition={
               reduceMotion ? { duration: 0.15 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,36rem)] w-[min(100vw_-_1.5rem,22rem)] origin-top-right overflow-y-auto rounded-3xl border border-border/70 bg-[var(--surface-glass)] p-2 shadow-lift backdrop-blur-2xl ltr:origin-top-right rtl:origin-top-left"
+            className="site-menu-panel absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(22rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/70 bg-[var(--surface-glass)] p-2 shadow-lift backdrop-blur-2xl ltr:origin-top-right rtl:origin-top-left"
           >
-            <nav aria-label={t("aria.mainNavigation")} className="grid gap-1">
-              {visibleItems.map((item, index) => (
+            <nav aria-label={t("aria.mainNavigation")} className="grid gap-0.5">
+              {navItems.map((item, index) => (
                 <motion.div
                   key={item.id}
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
@@ -141,12 +144,12 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
               ))}
             </nav>
 
-            {!desktop && (
+            {!wideScreen && (
               <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
                 <LanguageButton className="min-h-11" />
                 <ThemeButton className="size-11" />
                 <div className="min-w-full pt-1">
-                  <Button asChild className="min-h-11 w-full rounded-full md:hidden">
+                  <Button asChild className="min-h-11 w-full rounded-full">
                     <Link to="/contact" onClick={() => setOpen(false)}>
                       {t("nav.book")}
                     </Link>

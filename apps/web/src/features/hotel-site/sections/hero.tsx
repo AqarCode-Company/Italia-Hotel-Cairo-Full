@@ -69,7 +69,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="hero relative isolate flex min-h-[38rem] items-center overflow-hidden md:min-h-[44rem]"
+      className="hero relative isolate -mt-[4.75rem] flex items-center overflow-hidden pt-[4.75rem]"
     >
       <img
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"

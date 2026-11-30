@@ -61,10 +61,10 @@ export function SiteHeader() {
             : "bg-[var(--surface-glass)] py-2.5 shadow-soft"
         }`}
       >
-        <div className="flex w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 sm:gap-3 sm:px-4">
           <LogoLockup />
           <HeaderNav />
-          <div className="ms-auto flex shrink-0 items-center gap-2">
+          <div className="col-start-3 flex shrink-0 items-center justify-self-end gap-2">
             <HeaderActions menuOpen={menuOpen} />
             <SiteMenu onOpenChange={setMenuOpen} />
           </div>
