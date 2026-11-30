@@ -1,34 +1,31 @@
-# Italia Hotel Cairo — Public Website
+# Italia Hotel Cairo
 
-This Lovable-connected TanStack Start project is the **public-facing hotel website**. It owns guest pages, bilingual hotel content, navigation, and the current contact/booking inquiry flow.
+This repository is organized for three separately scoped parts:
 
-## Application boundaries
+- `apps/web/` — the current public hotel website.
+- `apps/dashboard/` — a future private management application; README only for now.
+- `backend/` — a future Supabase service; README only for now.
 
-The intended product has three parts, delivered in stages:
-
-1. **Public website (this project):** guest-facing pages and public hotel information.
-2. **Management dashboard (future app):** private staff tools for maintaining hotel content and handling operational workflows.
-3. **Supabase backend (future service):** database, authentication, access policies, and server-side data access shared by the public website and dashboard where needed.
-
-Only the public website is implemented in this repository today. Keep its guest routes in TanStack file routes and shared presentation in `src/features/hotel-site`. Bilingual hotel facts belong in `src/data/`; visitor-facing facts must remain gated by verification status. The website currently uses local content and WhatsApp/contact inquiry flows; it does not yet read or write Supabase data.
-
-The dashboard and Supabase integration should be introduced when their workflows and access rules are ready. Keep private management screens and credentials out of public routes and browser code. This project is connected to Lovable: database schema changes and secrets are managed there, and pushed commits sync back to the editor. See [AGENTS.md](AGENTS.md) for the repository-specific rules.
+The public website is a TanStack Start app with React 19, Tailwind CSS, and English/Arabic content. Guest routes remain TanStack file routes, shared presentation lives in `apps/web/src/features/hotel-site`, and visitor-facing hotel facts must pass their verification gate.
 
 ## Development
 
-Requires Node.js and npm.
+Requires pnpm. Install the web app dependencies once from the repository root, then run its development server:
 
 ```sh
-npm install
-npm run dev
+pnpm run setup
+pnpm run dev
 ```
 
-Other available commands:
+The root package forwards these commands into `apps/web/`. The pnpm lockfile is kept in that app.
+
+Other commands from the root:
 
 ```sh
-npm run lint
-npm test
-npm run build
+pnpm run lint
+pnpm run test
+pnpm run build
+pnpm run preview
 ```
 
-Continue editing in the [Lovable project](https://lovable.dev/projects/2f39360d-e3f5-48df-aa64-93d7068062b3) or work locally and push changes to the connected branch.
+See [roadmap.md](roadmap.md) for staged plans and [AGENTS.md](AGENTS.md) for repository architecture rules.

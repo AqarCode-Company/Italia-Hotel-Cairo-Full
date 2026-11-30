@@ -7,10 +7,9 @@ import roomTriple from "@/assets/italia-room-triple.asset.json";
 import type { LocalizedText } from "./types";
 
 /**
- * Photos are vendored into public/images so the site never depends on
- * Lovable's /__l5e proxy or third-party hotlinking. Image rights are still
- * unconfirmed and must be replaced with the hotel's original photography
- * before launch.
+ * Photos are stored locally in public/images so the site does not depend on
+ * third-party hotlinking. Image rights are still unconfirmed and must be
+ * replaced with the hotel's original photography before launch.
  */
 export type GalleryKind =
   "exterior" | "room" | "beds" | "food" | "facilities" | "details" | "skyline";

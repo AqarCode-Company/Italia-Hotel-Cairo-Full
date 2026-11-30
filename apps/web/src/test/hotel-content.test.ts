@@ -74,16 +74,14 @@ describe("public hotel content", () => {
     expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(8.8);
   });
 
-  it("uses only local image files, with no Lovable proxy or remote hotlinks", () => {
+  it("uses only local image files and no remote hotlinks", () => {
     expect(gallery.length).toBeGreaterThanOrEqual(12);
     expect(new Set(gallery.map((image) => image.key)).size).toBe(gallery.length);
     expect(
       [...gallery.map((image) => image.url), logo.url].every((url) => url.startsWith("/images/")),
     ).toBe(true);
     expect(
-      [...gallery.map((image) => image.url), logo.url].some(
-        (url) => url.includes("__l5e") || url.startsWith("http"),
-      ),
+      [...gallery.map((image) => image.url), logo.url].some((url) => url.startsWith("http")),
     ).toBe(false);
   });
 
