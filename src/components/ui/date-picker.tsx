@@ -1,11 +1,27 @@
-import { useState } from "react";
-import { format, parseISO } from "date-fns";
+import { useEffect, useRef, useState } from "react";
+import {
+  addMonths,
+  endOfMonth,
+  format,
+  isValid,
+  parseISO,
+  startOfDay,
+  startOfMonth,
+} from "date-fns";
 import { arEG, enUS } from "date-fns/locale";
 import { CalendarDays } from "lucide-react";
 import type { Matcher } from "react-day-picker";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/data/types";
@@ -17,13 +33,30 @@ interface DatePickerProps {
   locale: Locale;
   placeholder: string;
   disabled?: Matcher | Matcher[] | undefined;
-  invalid?: boolean;
+  invalid?: boolean | undefined;
+  minDate?: Date | undefined;
+  maxDate?: Date | undefined;
+  /** Month to show when opening with no selected value. */
+  defaultMonth?: Date | undefined;
+  ariaDescribedBy?: string | undefined;
 }
 
 function selectedDate(value: string): Date | undefined {
   if (!value) return undefined;
   const date = parseISO(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
+  return isValid(date) ? date : undefined;
+}
+
+function useIsMobile(): boolean {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const sync = () => setMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  return mobile;
 }
 
 export function DatePicker({
@@ -34,52 +67,143 @@ export function DatePicker({
   placeholder,
   disabled,
   invalid = false,
+  minDate,
+  maxDate,
+  defaultMonth,
+  ariaDescribedBy,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<Date | undefined>(undefined);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const isMobile = useIsMobile();
   const selected = selectedDate(value);
-  const dateLocale = locale === "ar" ? arEG : enUS;
+  const localeObject = locale === "ar" ? arEG : enUS;
+  const [today, setToday] = useState<Date | undefined>(undefined);
+  useEffect(() => {
+    setToday(startOfDay(new Date()));
+  }, []);
+  const fallbackToday = today ?? startOfDay(new Date(2026, 0, 1));
+  const computedMin = minDate ? startOfDay(minDate) : undefined;
+  const computedMax = maxDate ? startOfDay(maxDate) : undefined;
+  const startMonth = startOfMonth(computedMin ?? today ?? startOfDay(new Date(2026, 0, 1)));
+  // Technical calendar horizon only; never presented as a hotel booking policy.
+  const endMonth = endOfMonth(computedMax ?? addMonths(startMonth, 24));
+  const disabledMatchers: Matcher[] = [];
+  if (computedMin) disabledMatchers.push({ before: computedMin });
+  if (computedMax) disabledMatchers.push({ after: computedMax });
+  if (disabled) disabledMatchers.push(...(Array.isArray(disabled) ? disabled : [disabled]));
+
+  const label = selected ? format(selected, "PPP", { locale: localeObject }) : placeholder;
+
+  const calendar = (picked: Date | undefined, pick: (date: Date | undefined) => void) => (
+    <Calendar
+      mode="single"
+      selected={picked}
+      onSelect={pick}
+      defaultMonth={picked ?? defaultMonth ?? computedMin ?? today ?? startMonth}
+      startMonth={startMonth}
+      endMonth={endMonth}
+      disabled={disabledMatchers}
+      locale={localeObject}
+      weekStartsOn={locale === "ar" ? 6 : 0}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      autoFocus
+      className="bg-popover [--cell-size:2.5rem] max-[399px]:[--cell-size:2.25rem]"
+    />
+  );
+
+  if (isMobile) {
+    return (
+      <Drawer
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next);
+          if (next) setDraft(selected);
+        }}
+      >
+        <Button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          variant="outline"
+          aria-describedby={ariaDescribedBy}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setDraft(selected);
+            setOpen(true);
+          }}
+          className={cn(
+            "h-11 w-full justify-start gap-2 rounded-md px-3 text-start font-normal",
+            !selected && "text-muted-foreground",
+            invalid && "border-destructive text-destructive focus-visible:ring-destructive",
+          )}
+        >
+          <CalendarDays className="size-4 shrink-0 opacity-70" aria-hidden="true" />
+          <span className="truncate">{label}</span>
+        </Button>
+        <DrawerContent className="mx-auto max-w-lg">
+          <DrawerHeader className="pb-2">
+            <DrawerTitle>{placeholder}</DrawerTitle>
+          </DrawerHeader>
+          <div className="overflow-x-auto px-2 pb-2">
+            {calendar(draft, (date) => setDraft(date))}
+          </div>
+          <DrawerFooter className="grid grid-cols-2 gap-3 pt-2">
+            <DrawerClose asChild>
+              <Button type="button" variant="outline">
+                {locale === "ar" ? "إلغاء" : "Cancel"}
+              </Button>
+            </DrawerClose>
+            <Button
+              type="button"
+              onClick={() => {
+                if (draft) onChange(format(draft, "yyyy-MM-dd"));
+                setOpen(false);
+              }}
+            >
+              {locale === "ar" ? "تم" : "Done"}
+            </Button>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
 
   return (
     <Popover open={open} onOpenChange={setOpen} modal={false}>
       <PopoverTrigger asChild>
         <Button
+          ref={triggerRef}
           id={id}
           type="button"
           variant="outline"
-          aria-invalid={invalid}
+          aria-describedby={ariaDescribedBy}
+          aria-expanded={open}
           className={cn(
-            "w-full justify-start px-3 font-normal",
+            "h-11 w-full justify-start gap-2 rounded-md px-3 text-start font-normal",
             !selected && "text-muted-foreground",
+            invalid && "border-destructive text-destructive focus-visible:ring-destructive",
           )}
         >
-          <CalendarDays className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="truncate">
-            {selected ? format(selected, "PPP", { locale: dateLocale }) : placeholder}
-          </span>
+          <CalendarDays className="size-4 shrink-0 opacity-70" aria-hidden="true" />
+          <span className="truncate">{label}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-auto p-0">
-        <Calendar
-          mode="single"
-          selected={selected}
-          defaultMonth={selected ?? new Date()}
-          onSelect={(date) => {
-            onChange(date ? format(date, "yyyy-MM-dd") : "");
-            setOpen(false);
-          }}
-          disabled={disabled ?? []}
-          locale={dateLocale}
-          formatters={{
-            formatMonthDropdown: (date) =>
-              date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { month: "long" }),
-            formatWeekdayName: (date) =>
-              date.toLocaleString(locale === "ar" ? "ar-EG" : "en-US", { weekday: "narrow" }),
-          }}
-          dir={locale === "ar" ? "rtl" : "ltr"}
-          captionLayout="dropdown"
-          endMonth={new Date(new Date().getFullYear() + 5, 11)}
-          autoFocus
-        />
+      <PopoverContent
+        align="start"
+        side="bottom"
+        sideOffset={8}
+        collisionPadding={16}
+        avoidCollisions
+        className="w-auto rounded-xl border border-border bg-popover p-0 shadow-lift z-50"
+      >
+        {calendar(selected, (date) => {
+          if (!date) return;
+          onChange(format(date, "yyyy-MM-dd"));
+          setOpen(false);
+          triggerRef.current?.focus();
+        })}
       </PopoverContent>
     </Popover>
   );

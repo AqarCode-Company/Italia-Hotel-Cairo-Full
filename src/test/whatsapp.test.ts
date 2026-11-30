@@ -9,6 +9,7 @@ describe("WhatsApp booking inquiries", () => {
       guests: 2,
       roomName: "Superior Room",
       notes: "Quiet room please",
+      nights: 2,
     });
 
     expect(message).toContain("Hello Italia Hotel Cairo");
@@ -16,6 +17,7 @@ describe("WhatsApp booking inquiries", () => {
     expect(message).toContain("Check-in: 2026-12-10");
     expect(message).toContain("Check-out: 2026-12-12");
     expect(message).toContain("Guests: 2");
+    expect(message).toContain("Nights: 2");
     expect(message).toContain("Notes: Quiet room please");
   });
 

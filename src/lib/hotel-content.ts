@@ -82,18 +82,6 @@ export function buildWhatsAppLink(phone: string, message: string): string {
   return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
 
-export function getPublishedFaqCount(): number {
-  return getPublishedFaq().length;
-}
-
-export function getUnconfirmedFaqCount(): number {
-  return faq.filter((item) => item.status === "unconfirmed").length;
-}
-
-export function getOwnerOnlyAmenityCount(): number {
-  return amenities.filter((amenity) => amenity.status === "ownerOnly").length;
-}
-
 /** Structured data for one published room. Never emits a price. */
 export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record<string, unknown> {
   const beds = publicValue(room.beds);

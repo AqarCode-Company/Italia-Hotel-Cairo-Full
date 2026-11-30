@@ -8,6 +8,7 @@ export interface BookingInquiry {
   guests?: number | string;
   roomName?: string | undefined;
   notes?: string | undefined;
+  nights?: number | undefined;
 }
 
 const prefixes: Record<Locale, string> = {
@@ -17,13 +18,14 @@ const prefixes: Record<Locale, string> = {
 
 const labels: Record<
   Locale,
-  { room: string; checkIn: string; checkOut: string; guests: string; notes: string }
+  { room: string; checkIn: string; checkOut: string; guests: string; nights: string; notes: string }
 > = {
   en: {
     room: "Room",
     checkIn: "Check-in",
     checkOut: "Check-out",
     guests: "Guests",
+    nights: "Nights",
     notes: "Notes",
   },
   ar: {
@@ -31,6 +33,7 @@ const labels: Record<
     checkIn: "الدخول",
     checkOut: "الخروج",
     guests: "عدد الضيوف",
+    nights: "عدد الليالي",
     notes: "ملاحظات",
   },
 };
@@ -44,6 +47,7 @@ export function buildBookingMessage(locale: Locale, inquiry: BookingInquiry): st
   if (inquiry.checkIn) lines.push(`${l.checkIn}: ${inquiry.checkIn}`);
   if (inquiry.checkOut) lines.push(`${l.checkOut}: ${inquiry.checkOut}`);
   if (inquiry.guests) lines.push(`${l.guests}: ${inquiry.guests}`);
+  if (inquiry.nights && inquiry.nights > 0) lines.push(`${l.nights}: ${inquiry.nights}`);
   if (inquiry.notes?.trim()) lines.push(`${l.notes}: ${inquiry.notes.trim()}`);
 
   return lines.join("\n");

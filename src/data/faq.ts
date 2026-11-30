@@ -73,5 +73,3 @@ export const faq: FaqItem[] = [
 export function getPublishedFaq(): FaqItem[] {
   return faq.filter((item) => item.status === "verified");
 }
-
-export const checkOutFact = { value: "13:00", status: "unconfirmed" } satisfies Fact<string>;

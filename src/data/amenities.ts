@@ -127,9 +127,4 @@ export function getConfirmedAmenities(): Amenity[] {
   return amenities.filter((amenity) => amenity.status === "confirmed");
 }
 
-export function asVerifiedFeature(amenity: Amenity): Fact<LocalizedText> {
-  return {
-    value: amenity.label,
-    status: amenity.status === "confirmed" ? "verified" : "unconfirmed",
-  };
-}
+

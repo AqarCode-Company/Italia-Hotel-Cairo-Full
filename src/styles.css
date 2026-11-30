@@ -181,6 +181,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -197,7 +198,8 @@
   }
 }
 
-/* Theme-colored scrollbar with no arrow buttons. */
+/* Theme-colored scrollbar with no arrow buttons. Webkit pseudo-elements keep
+ * arrows hidden on Chrome/Edge/Windows; Firefox gets the standard fallback. */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -218,10 +220,22 @@
 }
 
 ::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment,
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement,
 ::-webkit-scrollbar-corner {
   display: none;
   width: 0;
   height: 0;
+}
+
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-gold) var(--background);
+  }
 }
 
 /* Shared layout and glass surfaces used by the hotel sections. */

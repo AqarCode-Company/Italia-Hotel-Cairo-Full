@@ -16,7 +16,8 @@
     "switchLanguage": "English",
     "openMenu": "افتح قائمة التنقل",
     "closeMenu": "اقفل قائمة التنقل",
-    "menuTitle": "استكشف فندق إيطاليا القاهرة"
+    "menuTitle": "استكشف فندق إيطاليا القاهرة",
+    "skip": "تخطي إلى المحتوى"
   },
   "hero": {
     "eyebrow": "وسط البلد، الدور السادس، 45 شارع شامبليون",
@@ -92,7 +93,17 @@
     "imageNumber": "الصورة {{number}}",
     "close": "اقفل الصورة",
     "previous": "الصورة السابقة",
-    "next": "الصورة التالية"
+    "next": "الصورة التالية",
+    "all": "الكل",
+    "categories": {
+      "exterior": "الخارج",
+      "room": "الغرف",
+      "beds": "الأسرّة",
+      "food": "الطعام",
+      "facilities": "المرافق",
+      "details": "تفاصيل",
+      "skyline": "إطلالة"
+    }
   },
   "location": {
     "address": "العنوان",
@@ -104,7 +115,10 @@
     "museum": "المتحف المصري، 0.8 كم",
     "tahrir": "ميدان التحرير، 0.9 كم",
     "airport": "مطار القاهرة، حوالي 16-17 كم - فيه نقل متاح",
-    "openInMaps": "افتح في جوجل مابس"
+    "openInMaps": "افتح في جوجل مابس",
+    "howToReach": "كيفية الوصول",
+    "copyAddress": "انسخ العنوان",
+    "copied": "تم النسخ"
   },
   "reviews": {
     "google": "جوجل",
@@ -113,7 +127,9 @@
     "reviewCount": "تقييم من النزلاء: {{count}}",
     "award": "جائزة تقييمات النزلاء ٢٠٢٦",
     "stars": "{{count}} من ٥ نجوم",
-    "source": "نُشر على {{platform}} · {{date}}"
+    "source": "نُشر على {{platform}} · {{date}}",
+    "summary": "ملخص التقييمات",
+    "filterAll": "كل المنصات"
   },
   "booking": {
     "title": "طلب حجز",
@@ -133,11 +149,37 @@
     "required": "هذا الحقل مطلوب",
     "phoneLabel": "الهاتف",
     "emailLabel": "البريد الإلكتروني",
-    "roomChoice": "الغرفة المختارة"
+    "roomChoice": "الغرفة المختارة",
+    "dateRequired": "اختار تاريخ الدخول والخروج.",
+    "checkOutAfter": "تاريخ الخروج لازم يكون بعد الدخول.",
+    "checkInPast": "تاريخ الدخول ما ينفعش يكون في الماضي.",
+    "nights": "ليلة واحدة",
+    "nights_plural": "{{count}} ليالي",
+    "whatsappUnavailable": "حجز واتساب غير متاح حالياً. كلمنا أو ابعتلنا إيميل.",
+    "thankYou": "رسالة واتساب جاهزة.",
+    "thankYouBody": "لو واتساب ما فتحش، كلمنا أو ابعتلنا إيميل وهنأكد التوفر وسعر النهاردة.",
+    "address": "العنوان",
+    "checkInTime": "تسجيل الدخول",
+    "checkOutTime": "تسجيل الخروج",
+    "copyAddress": "انسخ العنوان",
+    "copied": "تم النسخ",
+    "openMaps": "افتح في خرائط جوجل",
+    "guestsIncrease": "زيادة عدد الضيوف",
+    "guestsDecrease": "تقليل عدد الضيوف",
+    "clear": "مسح",
+    "done": "تم",
+    "cancel": "إلغاء"
   },
   "home": {
     "eyebrow": "أهلاً بيك في إيطاليا",
-    "explore": "استكشف الصفحة"
+    "explore": "استكشف الصفحة",
+    "quickFacts": "حقائق سريعة",
+    "featuredRooms": "غرف مختارة",
+    "amenitiesTeaser": "إيه اللي تتوقعه",
+    "reviewsTeaser": "انطباعات الضيوف",
+    "locationTeaser": "في قلب وسط البلد",
+    "finalCta": "جاهز تخطط لإقامتك؟",
+    "finalCtaBody": "ابعتلنا على واتساب للتأكد من التوفر وسعر النهاردة."
   },
   "footer": {
     "quickLinks": "استكشف",
@@ -206,5 +248,17 @@
       "body": "الصفحة دي مش موجودة.",
       "home": "ارجع للرئيسية"
     }
+  },
+  "rooms": {
+    "filterGuests": "عدد الضيوف",
+    "filterBed": "نوع السرير",
+    "allBeds": "كل أنواع الأسرّة",
+    "compare": "قارن الغرف",
+    "policies": "معلومات مهمة",
+    "noResults": "لا توجد غرف مطابقة لهذه الفلاتر."
+  },
+  "faq": {
+    "search": "ابحث في الأسئلة",
+    "noResults": "لا توجد أسئلة مطابقة."
   }
 }

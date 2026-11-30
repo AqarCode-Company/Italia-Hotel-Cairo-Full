@@ -16,7 +16,8 @@
     "switchLanguage": "العربية",
     "openMenu": "Open navigation",
     "closeMenu": "Close navigation",
-    "menuTitle": "Explore Italia Hotel Cairo"
+    "menuTitle": "Explore Italia Hotel Cairo",
+    "skip": "Skip to content"
   },
   "hero": {
     "eyebrow": "Downtown Cairo, 6th floor, 45 Champollion Road",
@@ -92,7 +93,17 @@
     "imageNumber": "Image {{number}}",
     "close": "Close image",
     "previous": "Previous image",
-    "next": "Next image"
+    "next": "Next image",
+    "all": "All",
+    "categories": {
+      "exterior": "Exterior",
+      "room": "Rooms",
+      "beds": "Beds",
+      "food": "Food",
+      "facilities": "Facilities",
+      "details": "Details",
+      "skyline": "Skyline"
+    }
   },
   "location": {
     "address": "Address",
@@ -104,7 +115,10 @@
     "museum": "Egyptian Museum, 0.8 km",
     "tahrir": "Tahrir Square, 0.9 km",
     "airport": "Cairo Airport, about 16-17 km - transfers available",
-    "openInMaps": "Open in Google Maps"
+    "openInMaps": "Open in Google Maps",
+    "howToReach": "How to get here",
+    "copyAddress": "Copy address",
+    "copied": "Copied"
   },
   "reviews": {
     "google": "Google",
@@ -113,7 +127,9 @@
     "reviewCount": "{{count}} guest ratings",
     "award": "Traveller Review Award 2026",
     "stars": "{{count}} out of 5 stars",
-    "source": "Shared on {{platform}} · {{date}}"
+    "source": "Shared on {{platform}} · {{date}}",
+    "summary": "Rating summary",
+    "filterAll": "All platforms"
   },
   "booking": {
     "title": "Booking inquiry",
@@ -133,11 +149,37 @@
     "required": "This field is required",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
-    "roomChoice": "Selected room"
+    "roomChoice": "Selected room",
+    "dateRequired": "Choose a check-in and check-out date.",
+    "checkOutAfter": "Check-out must be after check-in.",
+    "checkInPast": "Check-in cannot be in the past.",
+    "nights": "{{count}} night",
+    "nights_plural": "{{count}} nights",
+    "whatsappUnavailable": "WhatsApp booking is unavailable right now. Call or email us instead.",
+    "thankYou": "Your WhatsApp message is ready.",
+    "thankYouBody": "If WhatsApp did not open, call or email us and we will confirm availability and today?s rate directly.",
+    "address": "Address",
+    "checkInTime": "Check-in",
+    "checkOutTime": "Check-out",
+    "copyAddress": "Copy address",
+    "copied": "Copied",
+    "openMaps": "Open in Google Maps",
+    "guestsIncrease": "Increase guests",
+    "guestsDecrease": "Decrease guests",
+    "clear": "Clear",
+    "done": "Done",
+    "cancel": "Cancel"
   },
   "home": {
     "eyebrow": "Welcome to Italia",
-    "explore": "Explore this page"
+    "explore": "Explore this page",
+    "quickFacts": "Quick facts",
+    "featuredRooms": "Featured rooms",
+    "amenitiesTeaser": "What to expect",
+    "reviewsTeaser": "Guest impressions",
+    "locationTeaser": "In the center of Downtown Cairo",
+    "finalCta": "Ready to plan your stay?",
+    "finalCtaBody": "Message us on WhatsApp for availability and today?s rate."
   },
   "footer": {
     "quickLinks": "Explore",
@@ -206,5 +248,17 @@
       "body": "This page does not exist.",
       "home": "Back to Home"
     }
+  },
+  "rooms": {
+    "filterGuests": "Guests",
+    "filterBed": "Bed type",
+    "allBeds": "All bed types",
+    "compare": "Compare rooms",
+    "policies": "Good to know",
+    "noResults": "No rooms match these filters."
+  },
+  "faq": {
+    "search": "Search questions",
+    "noResults": "No questions match your search."
   }
 }
