@@ -49,17 +49,6 @@ type FieldErrors = {
   guests?: string | undefined;
 };
 
-function hotelToday(): Date {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Cairo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "1970";
-  return startOfDay(new Date(Number(get("year")), Number(get("month")) - 1, Number(get("day"))));
-}
-
 export function BookingSection({
   standalone = false,
   initialRoom,
@@ -89,6 +78,8 @@ export function BookingSection({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const whatsapp = publicValue(hotel.contact.whatsapp);
+  const phone = hotel.contact.landline;
+  const email = publicValue(hotel.contact.email);
   const selectedRoomData = publishedRooms.find((room) => room.id === roomId);
   const maxGuests = maxGuestsFor(roomId);
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
@@ -217,14 +208,16 @@ export function BookingSection({
                       placeholder={t("datePlaceholder")}
                       invalid={Boolean(errors.checkOut)}
                       minDate={
-                        checkInDate ? addDays(startOfDay(checkInDate), 1) : addDays(today, 1)
+                        checkInDate
+                          ? addDaysLocal(startOfLocalDay(checkInDate), 1)
+                          : addDaysLocal(today, 1)
                       }
                       maxDate={
                         checkInDate && bookingRules.maxStayNights !== null
-                          ? addDays(startOfDay(checkInDate), bookingRules.maxStayNights)
+                          ? addDaysLocal(startOfLocalDay(checkInDate), bookingRules.maxStayNights)
                           : maxDate
                       }
-                      defaultMonth={checkInDate ?? addDays(today, 1)}
+                      defaultMonth={checkInDate ?? addDaysLocal(today, 1)}
                       ariaDescribedBy={
                         errors.checkOut
                           ? "check-out-error"
@@ -278,7 +271,7 @@ export function BookingSection({
                       value={roomId}
                       onChange={(next) => {
                         setRoomId(next);
-                        setGuests((value) => Math.min(value, maxGuestsForRoom(next)));
+                        setGuests((value) => Math.min(value, maxGuestsFor(next)));
                       }}
                       ariaLabelledBy="room-type-label"
                       options={[

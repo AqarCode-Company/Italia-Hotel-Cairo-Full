@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { gallery } from "@/data/gallery";
+import { getDirection } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 import { useReveal } from "../components/reveal";
@@ -11,7 +12,8 @@ import { SkeletonImage } from "../components/skeleton-image";
 import { useGalleryMarquee } from "./gallery/use-gallery-marquee";
 
 export function GallerySection() {
-  const { t: tGallery } = useSiteCopy("gallery");
+  const { t: tGallery, locale } = useSiteCopy("gallery");
+  const rtl = getDirection(locale) === "rtl";
   const reveal = useReveal();
   const reduceMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -30,12 +32,12 @@ export function GallerySection() {
   useEffect(() => {
     if (activeIndex === null) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") changeImage(1);
-      if (event.key === "ArrowLeft") changeImage(-1);
+      if (event.key === "ArrowRight") changeImage(rtl ? -1 : 1);
+      if (event.key === "ArrowLeft") changeImage(rtl ? 1 : -1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, changeImage]);
+  }, [activeIndex, changeImage, rtl]);
 
   const slides = [...gallery, ...gallery];
 

@@ -10,6 +10,7 @@
     "preview": "pnpm --dir apps/web run preview",
     "lint": "pnpm --dir apps/web run lint",
     "format": "pnpm --dir apps/web run format",
-    "test": "pnpm --dir apps/web run test"
+    "test": "pnpm --dir apps/web run test",
+    "verify": "pnpm run lint && pnpm --dir apps/web run typecheck && pnpm run test && pnpm run build"
   }
 }

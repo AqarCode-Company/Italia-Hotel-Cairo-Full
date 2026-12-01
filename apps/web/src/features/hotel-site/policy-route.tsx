@@ -6,7 +6,7 @@ import { PolicyPage } from "./sections/policy-page";
 
 export function policyRoute(pageKey: PolicyPageKey) {
   return {
-    head: (ctx: { match: { searchStr?: string } }) =>
+    head: (ctx: Parameters<typeof localeFromHeadContext>[0]) =>
       hotelPageHead(pageKey, localeFromHeadContext(ctx)),
     beforeLoad: () => {
       if (!getPolicyPage(policyMode, pageKey)) throw notFound();

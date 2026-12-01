@@ -17,8 +17,9 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
   });
 
   useEffect(() => {
+    if (reduceMotion) return;
     let rafId = 0;
-    const speed = reduceMotion ? 0 : 0.8;
+    const speed = 0.8;
     const getLoopWidth = (tr: HTMLDivElement) => {
       const anchor = tr.children[itemCount] as HTMLElement | undefined;
       if (anchor) return anchor.offsetLeft;

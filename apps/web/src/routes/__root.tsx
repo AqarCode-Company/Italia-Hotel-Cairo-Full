@@ -17,7 +17,7 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import i18n, { getT } from "@/i18n";
-import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
+import { getDirection, getFontPreloadsForLocale, isLocale, localeFromSearch } from "@/i18n/config";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
@@ -83,10 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ? match.search.lang
       : localeFromSearch(match.searchStr);
     const meta = getT(locale, "meta");
-    const fontPreloads =
-      locale === "ar"
-        ? ["/fonts/amiri-700-arabic.woff2", "/fonts/tajawal-400-arabic.woff2"]
-        : ["/fonts/cormorant-garamond-600-latin.woff2", "/fonts/montserrat-400-latin.woff2"];
+    const fontPreloads = getFontPreloadsForLocale(locale);
     return {
       meta: [
         { charSet: "utf-8" },

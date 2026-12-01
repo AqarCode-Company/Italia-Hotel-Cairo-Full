@@ -10,7 +10,7 @@ import {
 } from "date-fns";
 import { useTranslation } from "react-i18next";
 import { getDirection, getWeekStartsOn } from "@/i18n/config";
-import { getDateLocale } from "@/lib/date-locale";
+import { getDateLocale } from "@/i18n/date-locale";
 import { CalendarDays } from "lucide-react";
 import type { Matcher } from "react-day-picker";
 

@@ -11,7 +11,7 @@ import { featuredReviews, ratings } from "@/data/reviews";
 import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
-import { getDateLocale } from "@/lib/date-locale";
+import { getDateLocale } from "@/i18n/date-locale";
 import { format, parseISO } from "date-fns";
 
 import { LtrValue } from "../components/ltr-value";

@@ -93,7 +93,7 @@ if (!i18n.isInitialized) {
         lng: defaultLocale,
         fallbackLng: fallbackLocale,
         defaultNS: "common",
-        ns: [...namespaces],
+        ns: Object.keys(inlineResources.en),
         interpolation: { escapeValue: false },
         returnNull: false,
         react: { useSuspense: false },

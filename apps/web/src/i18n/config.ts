@@ -65,6 +65,16 @@ export function formatCurrencyForLocale(amount: number, locale: Locale): string 
   }).format(amount);
 }
 
+export function getIntlLocale(locale: Locale): "ar-EG" | "en-US" {
+  return locale === "ar" ? "ar-EG" : "en-US";
+}
+
+export function getFontPreloadsForLocale(locale: Locale): string[] {
+  return locale === "ar"
+    ? ["/fonts/amiri-700-arabic.woff2", "/fonts/tajawal-400-arabic.woff2"]
+    : ["/fonts/cormorant-garamond-600-latin.woff2", "/fonts/montserrat-400-latin.woff2"];
+}
+
 export const dynamicKeyPrefixes = [
   "nav:",
   "nav:items.",

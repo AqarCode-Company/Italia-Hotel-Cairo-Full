@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import { getDirection, getWeekStartsOn, type Locale } from "@/i18n/config";
-import { getDateLocale } from "@/lib/date-locale";
+import { getDateLocale } from "@/i18n/date-locale";
 
 export default function BookingCalendar({
   selected,

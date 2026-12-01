@@ -87,74 +87,77 @@ export function HeroSection() {
       className="relative isolate -mt-header h-[100svh] min-h-[680px] overflow-hidden bg-brand-teal"
     >
       <div ref={slidesRef} className="absolute inset-0 will-change-transform">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            ref={(node) => {
-              slideRefs.current[index] = node;
-            }}
-            data-slide={slide.id}
-            aria-hidden={index !== activeIndex}
-            className={cn(
-              "absolute inset-0 overflow-hidden",
-              index === 0 ? "visible z-[2]" : "invisible z-0",
-            )}
-          >
-            {(index === 0 || secondaryReady) && (
-              <img
-                ref={(node) => {
-                  photoRefs.current[index] = node;
-                }}
-                {...responsiveImageProps(slide.photo.url, "hero")}
-                alt={tGallery(`items.${slide.photo.key}.alt`)}
-                width="1920"
-                height="1080"
-                fetchPriority={index === 0 ? "high" : undefined}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-                className={cn(
-                  "absolute inset-0 size-full object-cover will-change-transform",
-                  slide.position,
-                )}
-              />
-            )}
-            <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/20 to-transparent" />
-            <div className="absolute inset-y-0 start-0 w-3/4 bg-linear-to-r from-black/55 to-transparent rtl:bg-linear-to-l" />
-            <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2">
-              <Container>
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-white/85 rtl:tracking-normal">
-                  <span className="h-px w-8 bg-brand-gold" />
-                  {tHero("eyebrow")}
-                </p>
-                <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.32] md:max-w-[58vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
-                  {slide.titles.map((line, lineIndex) => (
-                    <span
-                      key={lineIndex}
-                      className="block overflow-hidden pb-[0.24em] pt-[0.12em] rtl:-mt-[0.16em] rtl:pt-[0.3em]"
-                    >
-                      {line.split(" ").map((word, wordIndex, words) => (
-                        <m.span
-                          key={`${lineIndex}-${wordIndex}`}
-                          className="inline-block align-top"
-                          initial={mounted && !reduceMotion && index > 0 ? { y: "120%" } : false}
-                          animate={{ y: 0 }}
-                          transition={{
-                            duration: reduceMotion ? 0.01 : 1.15,
-                            delay: reduceMotion ? 0 : 0.3 + (lineIndex * 2 + wordIndex) * 0.09,
-                            ease: EASE_OUT,
-                          }}
-                        >
-                          {word}
-                          {wordIndex < words.length - 1 ? "\u00a0" : ""}
-                        </m.span>
-                      ))}
-                    </span>
-                  ))}
-                </h1>
-              </Container>
+        {slides.map((slide, index) => {
+          const HeadingTag = index === 0 ? "h1" : "p";
+          return (
+            <div
+              key={slide.id}
+              ref={(node) => {
+                slideRefs.current[index] = node;
+              }}
+              data-slide={slide.id}
+              aria-hidden={index !== activeIndex}
+              className={cn(
+                "absolute inset-0 overflow-hidden",
+                index === 0 ? "visible z-[2]" : "invisible z-0",
+              )}
+            >
+              {(index === 0 || secondaryReady) && (
+                <img
+                  ref={(node) => {
+                    photoRefs.current[index] = node;
+                  }}
+                  {...responsiveImageProps(slide.photo.url, "hero")}
+                  alt={tGallery(`items.${slide.photo.key}.alt`)}
+                  width="1920"
+                  height="1080"
+                  fetchPriority={index === 0 ? "high" : undefined}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className={cn(
+                    "absolute inset-0 size-full object-cover will-change-transform",
+                    slide.position,
+                  )}
+                />
+              )}
+              <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/20 to-transparent" />
+              <div className="absolute inset-y-0 start-0 w-3/4 bg-linear-to-r from-black/55 to-transparent rtl:bg-linear-to-l" />
+              <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2">
+                <Container>
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-white/85 rtl:tracking-normal">
+                    <span className="h-px w-8 bg-brand-gold" />
+                    {tHero("eyebrow")}
+                  </p>
+                  <HeadingTag className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.32] md:max-w-[58vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
+                    {slide.titles.map((line, lineIndex) => (
+                      <span
+                        key={lineIndex}
+                        className="block overflow-hidden pb-[0.24em] pt-[0.12em] rtl:-mt-[0.16em] rtl:pt-[0.3em]"
+                      >
+                        {line.split(" ").map((word, wordIndex, words) => (
+                          <m.span
+                            key={`${lineIndex}-${wordIndex}`}
+                            className="inline-block align-top"
+                            initial={mounted && !reduceMotion && index > 0 ? { y: "120%" } : false}
+                            animate={{ y: 0 }}
+                            transition={{
+                              duration: reduceMotion ? 0.01 : 1.15,
+                              delay: reduceMotion ? 0 : 0.3 + (lineIndex * 2 + wordIndex) * 0.09,
+                              ease: EASE_OUT,
+                            }}
+                          >
+                            {word}
+                            {wordIndex < words.length - 1 ? "\u00a0" : ""}
+                          </m.span>
+                        ))}
+                      </span>
+                    ))}
+                  </HeadingTag>
+                </Container>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div

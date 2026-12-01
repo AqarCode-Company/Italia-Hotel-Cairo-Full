@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Locale } from "@/i18n/config";
+import { getIntlLocale, type Locale } from "@/i18n/config";
 import { parseIsoDate } from "@/lib/booking-dates";
 
 const LazyBookingCalendar = lazy(() => import("../../components/booking-calendar"));
@@ -30,7 +30,7 @@ export function DateField({
   const [open, setOpen] = useState(false);
   const selected = value ? parseIsoDate(value) : undefined;
   const display = selected
-    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+    ? new Intl.DateTimeFormat(getIntlLocale(locale), {
         dateStyle: "medium",
       }).format(selected)
     : placeholder;

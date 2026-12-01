@@ -12,7 +12,7 @@ dist
 dist-ssr
 .output
 .vercel/
-apps/web/image-library/team/owner-review/
+apps/web/image-library/
 .vinxi
 .tanstack/**
 .nitro
