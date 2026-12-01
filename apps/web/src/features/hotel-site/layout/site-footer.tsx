@@ -89,13 +89,16 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-background pb-24 pt-14 md:pb-8 md:pt-16">
       <div
         aria-hidden="true"
-        className="pointer-events-none mx-auto w-full max-w-6xl select-none overflow-hidden px-4 sm:px-6 lg:px-0"
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden px-4"
       >
-        <span className="block whitespace-nowrap text-center font-display text-[clamp(1.75rem,6.5vw,6.25rem)] font-bold leading-none tracking-tight text-foreground/5 rtl:tracking-normal">
+        <span
+          dir="ltr"
+          className="block whitespace-nowrap text-center font-display text-[clamp(2.25rem,9.2vw,10rem)] font-bold leading-none tracking-tight text-foreground/[0.045]"
+        >
           {hotel.name}
         </span>
       </div>
-      <div className="relative -mt-3 mx-auto w-full max-w-6xl px-4 sm:px-6 md:-mt-6 lg:px-0">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-border pb-9 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <LogoLockup />

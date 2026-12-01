@@ -25,6 +25,7 @@ import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
 import { SiteHeader } from "@/features/hotel-site/header/site-header";
 import { NotFoundView } from "@/features/hotel-site/components/not-found-view";
 import { CookieConsentBanner } from "@/features/hotel-site/components/cookie-consent";
+import { ScrollProgress } from "@/features/hotel-site/components/scroll-progress";
 import { SectionDivider } from "@/features/hotel-site/components/section-divider";
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
@@ -242,6 +243,7 @@ function RootComponent() {
         <HotelSiteProvider>
           <>
             <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
+              <ScrollProgress />
               <HotelDocument />
               <SiteHeader />
               <main id="main-content">
