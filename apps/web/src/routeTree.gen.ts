@@ -17,7 +17,6 @@ import { Route as CancellationRouteImport } from './routes/cancellation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HotelPoliciesRouteImport } from './routes/hotel-policies'
 import { Route as HowToBookRouteImport } from './routes/how-to-book'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
@@ -69,11 +68,6 @@ const CookiesRoute = CookiesRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GalleryRoute = GalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HotelPoliciesRoute = HotelPoliciesRouteImport.update({
@@ -146,7 +140,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
-  '/gallery': typeof GalleryRoute
   '/hotel-policies': typeof HotelPoliciesRoute
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
@@ -169,7 +162,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
-  '/gallery': typeof GalleryRoute
   '/hotel-policies': typeof HotelPoliciesRoute
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
@@ -192,7 +184,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
-  '/gallery': typeof GalleryRoute
   '/hotel-policies': typeof HotelPoliciesRoute
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
@@ -217,7 +208,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
-    | '/gallery'
     | '/hotel-policies'
     | '/how-to-book'
     | '/legal-notice'
@@ -240,7 +230,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
-    | '/gallery'
     | '/hotel-policies'
     | '/how-to-book'
     | '/legal-notice'
@@ -262,7 +251,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
-    | '/gallery'
     | '/hotel-policies'
     | '/how-to-book'
     | '/legal-notice'
@@ -286,7 +274,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   FaqRoute: typeof FaqRoute
-  GalleryRoute: typeof GalleryRoute
   HotelPoliciesRoute: typeof HotelPoliciesRoute
   HowToBookRoute: typeof HowToBookRoute
   LegalNoticeRoute: typeof LegalNoticeRoute
@@ -355,13 +342,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gallery': {
-      id: '/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hotel-policies': {
@@ -472,7 +452,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   FaqRoute: FaqRoute,
-  GalleryRoute: GalleryRoute,
   HotelPoliciesRoute: HotelPoliciesRoute,
   HowToBookRoute: HowToBookRoute,
   LegalNoticeRoute: LegalNoticeRoute,

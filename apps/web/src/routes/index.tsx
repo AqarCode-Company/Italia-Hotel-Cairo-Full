@@ -19,7 +19,7 @@ function Index() {
         <SectionDivider />
       </div>
       <HomeBooking />
-      <div className="relative z-20 -mt-12 text-muted/50">
+      <div className="relative z-20 -mt-12 text-background">
         <SectionDivider />
       </div>
       <GallerySection />

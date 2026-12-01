@@ -15,7 +15,6 @@ export type PageSeo = {
 const SECTION_NAMESPACE: Partial<Record<HotelPageKey, Namespace>> = {
   rooms: "rooms",
   amenities: "amenities",
-  gallery: "gallery",
   location: "location",
   reviews: "reviews",
   faq: "faq",

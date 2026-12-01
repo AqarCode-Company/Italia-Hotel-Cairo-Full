@@ -78,7 +78,7 @@ describe("Header navigation", () => {
 
     const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
     expect(navigation).toHaveClass("md:flex");
-    expect(within(navigation).getAllByRole("link")).toHaveLength(4);
+    expect(within(navigation).getAllByRole("link")).toHaveLength(3);
     expect(screen.queryByText("المزيد")).not.toBeInTheDocument();
   });
 });
@@ -98,7 +98,7 @@ describe("SiteMenu disclosure", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
     expect(navigation).toBeInTheDocument();
-    expect(within(navigation).getAllByRole("link")).toHaveLength(4);
+    expect(within(navigation).getAllByRole("link")).toHaveLength(3);
     expect(screen.getByRole("link", { name: "الغرف" })).toHaveAttribute("href", "/rooms");
     expect(screen.getByRole("link", { name: "الغرف" })).toHaveClass("text-center");
     expect(screen.queryByRole("link", { name: "الأسئلة الشائعة" })).not.toBeInTheDocument();

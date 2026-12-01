@@ -1,78 +1,40 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-
-import { motion } from "framer-motion";
-
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  Bath,
-  BedDouble,
-  Briefcase,
-  Car,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Star,
-  Sun,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
-
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-
-import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "@/data/gallery";
-
+import { gallery } from "@/data/gallery";
 import { cn } from "@/lib/utils";
-
-import { useHotelSite, useSiteCopy } from "../site-context";
-
-import { RevealItem, Section, useReveal } from "../components/section";
-
+import { useSiteCopy } from "../site-context";
+import { useReveal } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
-export function GallerySection({ standalone = false }: { standalone?: boolean }) {
-  const { t: tGallery, locale } = useSiteCopy("gallery");
+export function GallerySection() {
+  const { t: tGallery } = useSiteCopy("gallery");
   const reveal = useReveal();
+  const reduceMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [filter, setFilter] = useState<GalleryKind | "all">("all");
-  const categories: Array<GalleryKind | "all"> = [
-    "all",
-    "room",
-    "beds",
-    "food",
-    "facilities",
-    "exterior",
-    "skyline",
-    "details",
-  ];
-  const filtered = filter === "all" ? gallery : gallery.filter((image) => image.kind === filter);
-  const activeImage = activeIndex === null ? null : filtered[activeIndex];
+  const [dragging, setDragging] = useState(false);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const stateRef = useRef({
+    off: 0,
+    vel: 0,
+    drag: false,
+    moved: false,
+    sx: 0,
+    so: 0,
+    lx: 0,
+    lt: 0,
+  });
+
+  const activeImage = activeIndex === null ? null : gallery[activeIndex];
   const changeImage = useCallback(
     (amount: number) => {
-      if (activeIndex === null || filtered.length === 0) return;
-      setActiveIndex((activeIndex + amount + filtered.length) % filtered.length);
+      if (activeIndex === null || gallery.length === 0) return;
+      setActiveIndex((activeIndex + amount + gallery.length) % gallery.length);
     },
-    [activeIndex, filtered.length],
+    [activeIndex],
   );
 
   useEffect(() => {
@@ -85,49 +47,127 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
     return () => window.removeEventListener("keydown", onKey);
   }, [activeIndex, changeImage]);
 
+  useEffect(() => {
+    let rafId = 0;
+    const speed = reduceMotion ? 0 : 0.8;
+    const tick = () => {
+      const tr = trackRef.current;
+      const st = stateRef.current;
+      if (tr) {
+        const half = tr.scrollWidth / 2;
+        if (!st.drag && half > 0) {
+          if (Math.abs(st.vel) > 0.1) {
+            st.off += st.vel;
+            st.vel *= 0.95;
+          } else {
+            st.vel = 0;
+            st.off -= speed;
+          }
+          if (st.off <= -half) st.off += half;
+          if (st.off > 0) st.off -= half;
+          tr.style.transform = `translate3d(${st.off}px, 0, 0)`;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [reduceMotion]);
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    const tr = trackRef.current;
+    if (!tr) return;
+    const st = stateRef.current;
+    st.drag = true;
+    st.moved = false;
+    st.vel = 0;
+    st.sx = event.clientX;
+    st.lx = event.clientX;
+    st.so = st.off;
+    st.lt = performance.now();
+    setDragging(true);
+    try {
+      tr.setPointerCapture(event.pointerId);
+    } catch {
+      // ignore if pointer capture is unavailable
+    }
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const st = stateRef.current;
+    if (!st.drag) return;
+    const now = performance.now();
+    const dt = Math.max(now - st.lt, 1);
+    if (Math.abs(event.clientX - st.sx) > 6) st.moved = true;
+    st.vel = ((event.clientX - st.lx) / dt) * 16;
+    st.lx = event.clientX;
+    st.lt = now;
+    st.off = st.so + (event.clientX - st.sx);
+    if (trackRef.current) {
+      const half = trackRef.current.scrollWidth / 2;
+      if (half > 0) {
+        if (st.off <= -half) st.off += half;
+        if (st.off > 0) st.off -= half;
+      }
+      trackRef.current.style.transform = `translate3d(${st.off}px, 0, 0)`;
+    }
+  };
+
+  const endDrag = () => {
+    stateRef.current.drag = false;
+    setDragging(false);
+  };
+
+  const slides = [...gallery, ...gallery];
+
   return (
-    <motion.section
-      id="gallery"
-      {...reveal}
-      className={cn(
-        "scroll-mt-24",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "bg-muted/50 py-14 md:py-20 lg:py-24",
-      )}
-    >
+    <motion.section id="gallery" {...reveal} className="scroll-mt-24 bg-background py-14 md:py-20">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <SectionHeading
-          level={standalone ? 1 : 2}
+          level={2}
           title={tGallery("title")}
           subtitle={tGallery("subtitle")}
           eyebrow={tGallery("eyebrow")}
         />
-        {standalone && (
-          <div className="mb-8 flex flex-wrap justify-center gap-2">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                type="button"
-                variant={filter === category ? "default" : "outline"}
-                size="sm"
-                className="rounded-full"
-                onClick={() => {
-                  setFilter(category);
-                  setActiveIndex(null);
-                }}
-              >
-                {category === "all" ? tGallery("all") : tGallery(`categories.${category}`)}
-              </Button>
-            ))}
-          </div>
-        )}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-          {filtered.map((image, index) => (
-            <RevealItem key={image.key} index={index}>
+      </div>
+
+      <div className="relative overflow-hidden py-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 text-background sm:h-24"
+        >
+          <svg
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+            className="block size-full fill-current"
+          >
+            <path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z" />
+          </svg>
+        </div>
+
+        <div
+          ref={trackRef}
+          dir="ltr"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          className={cn(
+            "flex w-max touch-pan-y select-none gap-3 py-4 will-change-transform sm:gap-4",
+            dragging ? "cursor-grabbing" : "cursor-grab",
+          )}
+        >
+          {slides.map((image, idx) => {
+            const realIndex = idx % gallery.length;
+            return (
               <button
+                key={`${image.key}-${idx}`}
                 type="button"
-                className="group relative block w-full overflow-hidden rounded-xl bg-muted text-start shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={() => setActiveIndex(index)}
-                aria-label={tGallery("openImage", { number: index + 1 })}
+                onClick={() => {
+                  if (!stateRef.current.moved) setActiveIndex(realIndex);
+                }}
+                aria-label={tGallery("openImage", { number: realIndex + 1 })}
+                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl bg-muted text-start shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[30rem] sm:w-80"
               >
                 <img
                   src={image.url}
@@ -136,16 +176,31 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
                   height="720"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  draggable={false}
+                  className="pointer-events-none size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/75 to-transparent p-4 pt-12 text-xs font-medium text-background">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent p-4 pt-12 text-xs font-medium text-white">
                   {tGallery(`items.${image.key}.alt`)}
                 </span>
               </button>
-            </RevealItem>
-          ))}
+            );
+          })}
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 text-background sm:h-24"
+        >
+          <svg
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+            className="block size-full fill-current"
+          >
+            <path d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z" />
+          </svg>
         </div>
       </div>
+
       <Dialog
         open={activeIndex !== null}
         onOpenChange={(open) => {

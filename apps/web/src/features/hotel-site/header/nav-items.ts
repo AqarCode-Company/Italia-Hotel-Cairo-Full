@@ -2,7 +2,6 @@
 export const primaryNavItems = [
   { id: "rooms", key: "rooms", to: "/rooms" },
   { id: "amenities", key: "amenities", to: "/amenities" },
-  { id: "gallery", key: "gallery", to: "/gallery" },
   { id: "location", key: "location", to: "/location" },
 ] as const;
 
