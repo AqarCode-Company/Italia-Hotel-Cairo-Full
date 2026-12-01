@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HeroSection } from "@/features/hotel-site/sections/hero";
+import { HomeBooking } from "@/features/hotel-site/sections/home-booking";
 import { HomeOverview } from "@/features/hotel-site/sections/home-overview";
 import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
 
@@ -12,6 +13,7 @@ function Index() {
   return (
     <>
       <HeroSection />
+      <HomeBooking />
       <HomeOverview />
     </>
   );

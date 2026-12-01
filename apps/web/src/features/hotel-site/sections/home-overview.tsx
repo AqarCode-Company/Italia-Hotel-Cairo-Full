@@ -1,36 +1,22 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
 import { motion } from "framer-motion";
 
 import {
-  ArrowDown,
-  ArrowLeft,
   ArrowRight,
   Banknote,
   Bath,
-  BedDouble,
   Briefcase,
   Car,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   Coffee,
   CookingPot,
-  Copy,
-  Home,
   MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
   ShieldCheck,
   Shirt,
   Snowflake,
   Star,
-  Sun,
   Tv,
   UtensilsCrossed,
   Wifi,
@@ -38,11 +24,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-
-import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "@/data/gallery";
+import { photoByKey } from "@/data/gallery";
 
 import { hotel } from "@/data/hotel";
 
@@ -52,10 +36,9 @@ import { publicValue } from "@/data/types";
 
 import { getConfirmedAmenities } from "@/data/amenities";
 
-import { getPublishedRooms } from "@/lib/published";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context";
 
 import { EditorialPhoto } from "../components/editorial-photo";
 
@@ -80,19 +63,16 @@ const iconByName = {
 } as const;
 
 export function HomeOverview() {
-  const { t: tHome, locale } = useSiteCopy("home");
-  const { t: tRooms } = useSiteCopy("rooms");
+  const { t: tHome } = useSiteCopy("home");
   const { t: tAmenities } = useSiteCopy("amenities");
   const { t: tReviews } = useSiteCopy("reviews");
   const { t: tLocation } = useSiteCopy("location");
   const { t: tCommon } = useSiteCopy("common");
-  const { t: tRoom } = useSiteCopy("room");
   const { t: tHero } = useSiteCopy("hero");
   const { t: tHotel } = useSiteCopy("hotel");
   const { t: tGallery } = useSiteCopy("gallery");
   const { t: tBooking } = useSiteCopy("booking");
   const reveal = useReveal();
-  const rooms = getPublishedRooms().slice(0, 2);
   const highlights = getConfirmedAmenities().slice(0, 6);
   const reviews = featuredReviews.filter((r) => r.rating.status === "verified").slice(0, 2);
   const google = ratings.find((r) => r.platform === "Google" && r.status === "verified");
@@ -106,7 +86,7 @@ export function HomeOverview() {
     ...(google ? [{ icon: Star, label: `${google.score.toFixed(1)}/5 Google` }] : []),
   ];
   const storyPhotos = [
-    { key: "room-1", captionKey: "room" },
+    { key: "room-beds-1", captionKey: "room" },
     { key: "facilities-1", captionKey: "facilities" },
     { key: "skyline", captionKey: "skyline" },
   ];
@@ -160,55 +140,6 @@ export function HomeOverview() {
               </figure>
             );
           })}
-        </div>
-      </Section>
-
-      <Section muted>
-        <SectionHeading
-          eyebrow={tRooms("eyebrow")}
-          title={tHome("featuredRooms")}
-          subtitle={tRooms("subtitle")}
-        />
-        <div className="grid gap-5 md:grid-cols-2">
-          {rooms.map((room) => (
-            <Card key={room.id} className="overflow-hidden border-border/80 shadow-soft">
-              <EditorialPhoto
-                imageKey={room.photoKeys[0] ?? "room-1"}
-                imgClassName="aspect-[4/3] w-full object-cover"
-              />
-              <CardHeader>
-                <CardTitle className="font-display text-3xl">
-                  {tRoom(`items.${room.id}.name`)}
-                </CardTitle>
-                <p className="text-sm text-muted-foreground">
-                  {[
-                    publicValue(room.sizeM2) ? `${publicValue(room.sizeM2)} m²` : null,
-                    publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
-                {room.features
-                  .filter((f) => f.status === "verified")
-                  .slice(0, 3)
-                  .map((f, i) => (
-                    <Badge key={i} variant="secondary">
-                      {tRoom(`items.${room.id}.features.${f.id}`)}
-                    </Badge>
-                  ))}
-              </CardContent>
-              <CardFooter className="justify-between gap-3 border-t border-border/70 pt-4">
-                <span className="text-sm font-medium text-primary">{tRoom("priceOnRequest")}</span>
-                <Button asChild variant="outline" className="rounded-full">
-                  <Link to="/rooms/$slug" params={{ slug: room.id }}>
-                    {tCommon("readMore")}
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
         </div>
       </Section>
 

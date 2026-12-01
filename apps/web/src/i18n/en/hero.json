@@ -6,5 +6,19 @@
   "ctaSecondary": "Explore rooms",
   "google": "Google guest rating",
   "bookingAward": "Booking.com Traveller Review Award 2026",
-  "scroll": "Discover the hotel"
+  "scroll": "Discover the hotel",
+  "slides": {
+    "welcome": {
+      "line1": "Welcome to",
+      "line2": "Italia Hotel"
+    },
+    "rooms": {
+      "line1": "Find your",
+      "line2": "Room"
+    },
+    "cairo": {
+      "line1": "Explore",
+      "line2": "Downtown Cairo"
+    }
+  }
 }

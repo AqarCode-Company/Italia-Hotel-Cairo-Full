@@ -1,7 +1,9 @@
 import type { Fact } from "./types";
 
+export type RatePlanId = "single" | "double" | "triple";
+
 export interface RatePlan {
-  id: "single" | "double" | "triple";
+  id: RatePlanId;
   guests: 1 | 2 | 3;
   egp: Fact<number>;
   usd: Fact<number>;

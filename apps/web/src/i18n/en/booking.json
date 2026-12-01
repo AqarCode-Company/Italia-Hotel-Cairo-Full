@@ -30,6 +30,14 @@
   "guestsDecrease": "Decrease guests",
   "done": "Done",
   "cancel": "Cancel",
+  "bar": {
+    "destination": "Destination",
+    "destinationHint": "Cairo · Downtown",
+    "addDate": "Add date",
+    "search": "Search rooms",
+    "guestCount": "{{count}} guest",
+    "guestCountPlural": "{{count}} guests"
+  },
   "whatsapp": {
     "prefix": "Hello Italia Hotel Cairo, I would like to book a room.",
     "room": "Room",

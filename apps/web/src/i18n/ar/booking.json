@@ -30,6 +30,14 @@
   "guestsDecrease": "تقليل عدد الضيوف",
   "done": "تم",
   "cancel": "إلغاء",
+  "bar": {
+    "destination": "المكان",
+    "destinationHint": "القاهرة · وسط البلد",
+    "addDate": "ضيف التاريخ",
+    "search": "دوّر على غرفة",
+    "guestCount": "ضيف واحد",
+    "guestCountPlural": "{{count}} ضيوف"
+  },
   "whatsapp": {
     "prefix": "أهلا فندق إيطاليا القاهرة، حابب أحجز غرفة.",
     "room": "الغرفة",

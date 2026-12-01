@@ -1,4 +1,5 @@
 import type { Fact } from "./types";
+import type { RatePlanId } from "./rates";
 
 export interface Room {
   id: string;
@@ -9,6 +10,7 @@ export interface Room {
   sleeps: Fact<number | null>;
   photoKeys: string[];
   features: Array<{ id: string; status: "verified" | "unconfirmed" }>;
+  ratePlanId?: RatePlanId;
   priceFrom: null;
 }
 
@@ -38,6 +40,7 @@ export const rooms: Room[] = [
       { id: "airConditioning", status: "verified" },
       { id: "satelliteTv", status: "verified" },
     ],
+    ratePlanId: "single",
     priceFrom: null,
   },
   {
@@ -58,13 +61,14 @@ export const rooms: Room[] = [
     bedTypes: ["queen", "double"],
     sizeM2: { value: 18, status: "verified" },
     sleeps: { value: 3, status: "unconfirmed" },
-    photoKeys: ["room-triple", "room-beds-1", "room-beds-3"],
+    photoKeys: ["room-beds-3", "room-triple", "room-beds-1"],
     features: [
       { id: "cityView", status: "verified" },
       { id: "airConditioning", status: "verified" },
       { id: "satelliteTv", status: "verified" },
       { id: "electricKettle", status: "verified" },
     ],
+    ratePlanId: "triple",
     priceFrom: null,
   },
 ];
