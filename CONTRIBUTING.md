@@ -1,23 +1,18 @@
 # Contributing
 
-The public website is the only implemented application. Keep changes within the existing app structure and do not describe or add future backend or dashboard behavior as if it exists.
+The public website in `apps/web/` is the only implemented application. Keep changes within the existing app structure and do not describe or add unimplemented dashboard or backend behavior.
 
 ## Setup
 
-Use Node.js 22.x and pnpm 12.14.0. From the repository root, install dependencies and start the site with:
-
-```sh
-pnpm run setup
-pnpm run dev
-```
+Follow [Development](docs/development.md) for Node.js/pnpm requirements, local setup, and available scripts.
 
 ## Branches and commits
 
-Use a short, descriptive branch name. Existing commit subjects use these prefixes: `feat:`, `fix:`, `refactor:`, and `docs:`. Choose the prefix that describes the change and keep the subject concise.
+Use a short, descriptive branch name. Use standard commit prefixes (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`) with a concise subject.
 
 ## Before opening a pull request
 
-Run these checks from the repository root:
+Run these checks from the repository root (matching `.github/pull_request_template.md`):
 
 ```sh
 pnpm run lint
@@ -26,8 +21,8 @@ pnpm run test
 pnpm run build
 ```
 
-Include screenshots for visible layout or interaction changes. Do not include secrets, local environment files, or credentials in a change.
+Include screenshots for visible layout or interaction changes, and never commit secrets, credentials, or local environment files.
 
 ## Hotel content
 
-Keep hotel facts in `apps/web/src/data/` and preserve their verification status. Facts with status `unconfirmed` must not appear in visitor-facing output; publish a fact only after it is confirmed and marked `verified` or `owner`. Include the source or confirmation context in the pull request when changing public hotel facts.
+Keep hotel facts in `apps/web/src/data/` and preserve their verification status as documented in [Content and verification](docs/content-and-verification.md). Facts marked `unconfirmed` must not appear in visitor-facing output. Include the source or owner confirmation context in the pull request when updating public hotel facts.

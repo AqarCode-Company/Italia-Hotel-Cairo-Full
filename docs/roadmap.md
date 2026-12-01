@@ -1,4 +1,4 @@
-# Italia Hotel Cairo roadmap
+# Italia Hotel Cairo Roadmap
 
 ## Current focus: public website
 
@@ -12,7 +12,7 @@
 ## Later: management dashboard
 
 - [ ] Define staff roles, workflows, and the exact hotel content that staff need to manage.
-- [ ] Build the dashboard as a separate private application with authenticated access.
+- [ ] Build the dashboard as a separate private application in `apps/dashboard/` with authenticated access.
 - [ ] Keep dashboard routes, credentials, and management-only data out of the public website code.
 
 ## Later: Supabase backend
@@ -22,18 +22,4 @@
 - [ ] Connect the dashboard and public website only to the data each needs, through server-side access where appropriate.
 - [ ] Verify authorization and public-content verification gates before enabling live data.
 
-## Target shape
-
-The product is expected to have three separately scoped parts:
-
-```text
-/
-├─ apps/
-│  ├─ web/          # Current public website
-│  └─ dashboard/    # Future private management app (README only for now)
-├─ backend/         # Future Supabase service (README only for now)
-├─ package.json     # Root scripts forwarded to apps/web
-└─ AGENTS.md
-```
-
-This repository currently contains only the public website implementation. Keep it focused on that role until dashboard workflows and backend policies are defined and ready to implement.
+> This repository currently implements only the public website (`apps/web/`). Keep it focused on that scope until dashboard workflows and backend policies are defined.
