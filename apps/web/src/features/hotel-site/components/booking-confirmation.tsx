@@ -19,7 +19,9 @@ export function BookingConfirmation({
   const { t } = useSiteCopy("booking");
   const reduceMotion = useReducedMotion() ?? false;
   const guestText =
-    guests === 1 ? t("bar.guestCount", { count: guests }) : t("bar.guestCountPlural", { count: guests });
+    guests === 1
+      ? t("bar.guestCount", { count: guests })
+      : t("bar.guestCountPlural", { count: guests });
 
   return (
     <motion.div
@@ -31,17 +33,30 @@ export function BookingConfirmation({
       <motion.div
         initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.4,
+          delay: reduceMotion ? 0 : 0.08,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-primary/15 text-primary"
       >
-        <svg viewBox="0 0 24 24" className="size-7 fill-none stroke-current" strokeWidth={2.4} aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="size-7 fill-none stroke-current"
+          strokeWidth={2.4}
+          aria-hidden="true"
+        >
           <motion.path
             d="M5 13l4 4L19 7"
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={reduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.45,
+              delay: reduceMotion ? 0 : 0.18,
+              ease: "easeOut",
+            }}
           />
         </svg>
       </motion.div>

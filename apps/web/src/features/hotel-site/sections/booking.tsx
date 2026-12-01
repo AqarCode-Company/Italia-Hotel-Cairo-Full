@@ -57,6 +57,8 @@ import { bookingRules } from "@/data/booking-rules";
 
 import { hotel } from "@/data/hotel";
 
+import { rates } from "@/data/rates";
+
 import { publicValue } from "@/data/types";
 
 import { getPublishedRooms } from "@/lib/published";
@@ -126,7 +128,7 @@ export function BookingSection({
     if (id === "any") return Math.max(...rates.map((r) => r.guests));
     const found = publishedRooms.find((room) => room.id === id);
     const rate = found?.ratePlanId ? rates.find((plan) => plan.id === found.ratePlanId) : undefined;
-    return rate?.guests ?? publicValue(found?.sleeps) ?? 3;
+    return rate?.guests ?? (found ? publicValue(found.sleeps) : undefined) ?? 3;
   };
   const maxGuests = maxGuestsForRoom(roomId);
   const checkInDate = checkIn ? parseISO(checkIn) : undefined;

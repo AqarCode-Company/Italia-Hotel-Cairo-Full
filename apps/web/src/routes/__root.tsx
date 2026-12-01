@@ -23,6 +23,7 @@ import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
 import { FloatingActions } from "@/features/hotel-site/layout/floating-actions";
 import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
 import { SiteHeader } from "@/features/hotel-site/header/site-header";
+import { NotFoundView } from "@/features/hotel-site/components/not-found-view";
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
 import { siteRouteForPath } from "@/features/hotel-site/site-routes";
@@ -36,27 +37,7 @@ import {
 const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
 
 function NotFoundComponent() {
-  const { t } = useTranslation("notfound");
-  return (
-    <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t("body")}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Button asChild size="lg" className="min-h-11 rounded-full px-5 py-2.5">
-            <Link to="/">{t("home")}</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
-            <Link to="/rooms">{t("rooms")}</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
-            <Link to="/contact">{t("contact")}</Link>
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
+  return <NotFoundView />;
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
