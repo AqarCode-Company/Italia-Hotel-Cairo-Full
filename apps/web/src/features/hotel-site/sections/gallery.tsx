@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -103,7 +103,7 @@ export function GallerySection() {
     if (!st.drag) return;
     const now = performance.now();
     const dt = Math.max(now - st.lt, 1);
-    if (Math.abs(event.clientX - st.sx) > 6) st.moved = true;
+    if (Math.abs(event.clientX - st.sx) > 10) st.moved = true;
     st.vel = ((event.clientX - st.lx) / dt) * 16;
     st.lx = event.clientX;
     st.lt = now;
@@ -140,7 +140,7 @@ export function GallerySection() {
       <div dir="ltr" className="relative overflow-hidden py-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 text-background sm:h-14"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 text-background sm:h-12"
         >
           <svg
             viewBox="0 0 1440 100"
@@ -159,7 +159,7 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-10 will-change-transform sm:gap-4 sm:py-14",
+            "flex w-max touch-pan-y select-none gap-3 py-12 will-change-transform sm:gap-4 sm:py-16",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -173,7 +173,7 @@ export function GallerySection() {
                   if (!stateRef.current.moved) setActiveIndex(realIndex);
                 }}
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
-                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-3xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[30rem] sm:w-80"
+                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
               >
                 <img
                   src={image.url}
@@ -206,7 +206,7 @@ export function GallerySection() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 text-background sm:h-14"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 text-background sm:h-12"
         >
           <svg
             viewBox="0 0 1440 100"
@@ -233,12 +233,22 @@ export function GallerySection() {
               <DialogDescription className="sr-only">
                 {tGallery("imageNumber", { number: (activeIndex ?? 0) + 1 })}
               </DialogDescription>
-              <div className="relative grid min-h-[18rem] place-items-center overflow-hidden rounded-md bg-muted sm:min-h-[32rem]">
-                <img
-                  src={activeImage.url}
-                  alt={tGallery(`items.${activeImage.key}.alt`)}
-                  className="max-h-[78dvh] w-full object-contain"
-                />
+              <div className="relative grid min-h-[18rem] place-items-center overflow-hidden rounded-xl bg-muted sm:min-h-[32rem]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeImage.key}
+                    src={activeImage.url}
+                    alt={tGallery(`items.${activeImage.key}.alt`)}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: reduceMotion ? 0.12 : 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="max-h-[78dvh] w-full object-contain"
+                  />
+                </AnimatePresence>
                 <Button
                   type="button"
                   variant="secondary"
