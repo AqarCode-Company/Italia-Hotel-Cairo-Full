@@ -355,6 +355,13 @@
             "chairman": "Chairman of the board",
             "manager": "Manager",
             "reception": "Reception"
+          },
+          "members": {
+            "ahmed-bakhit": "Ahmed Bakhit",
+            "mahmoud-bakhit": "Mahmoud Bakhit",
+            "jana-mamdouh": "Jana Mamdouh",
+            "rafat-bakhit": "Rafat Bakhit",
+            "basant-bakhit": "Basant Bakhit"
           }
         }
       }

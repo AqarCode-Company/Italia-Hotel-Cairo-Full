@@ -355,6 +355,13 @@
             "chairman": "رئيس مجلس الإدارة",
             "manager": "مدير",
             "reception": "استقبال"
+          },
+          "members": {
+            "ahmed-bakhit": "أحمد بخيت",
+            "mahmoud-bakhit": "محمود بخيت",
+            "jana-mamdouh": "جنى ممدوح",
+            "rafat-bakhit": "رافت بخيت",
+            "basant-bakhit": "بسنت بخيت"
           }
         }
       }

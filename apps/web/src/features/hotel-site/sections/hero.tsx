@@ -85,9 +85,6 @@ export function HeroSection() {
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
   const photoRefs = useRef<Array<HTMLImageElement | null>>([]);
   const slidesRef = useRef<HTMLDivElement | null>(null);
-  const cloudsRef = useRef<HTMLDivElement | null>(null);
-  const topCloudRef = useRef<HTMLDivElement | null>(null);
-  const mistRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const currentRef = useRef(0);
   const busyRef = useRef(false);
@@ -169,7 +166,6 @@ export function HeroSection() {
         incoming.style.zIndex = "2";
         outgoingPhoto.style.transform = "";
         incomingPhoto.style.transform = "";
-        if (mistRef.current) mistRef.current.style.opacity = "0";
         currentRef.current = next;
         busyRef.current = false;
         startKenBurns(next);
@@ -197,11 +193,6 @@ export function HeroSection() {
         incoming.style.webkitMaskImage = mask;
         incomingPhoto.style.transform = `scale(${1.12 - 0.08 * eased}) translateX(${(1 - eased) * 2}%)`;
         outgoingPhoto.style.transform = `scale(${1.04 + 0.05 * eased}) translateX(${-eased * 2}%)`;
-        if (mistRef.current) {
-          const edge = 100 - (eased * 135 - 17.5);
-          mistRef.current.style.setProperty("inset-inline-start", `${edge}%`);
-          mistRef.current.style.opacity = (Math.sin(Math.PI * progress) * 0.95).toFixed(3);
-        }
         if (progress < 1) window.requestAnimationFrame(tick);
         else finish();
       };
@@ -248,13 +239,6 @@ export function HeroSection() {
       const height = window.innerHeight;
       if (slidesRef.current) {
         slidesRef.current.style.transform = `translateY(${y * 0.42}px)`;
-      }
-      if (cloudsRef.current) {
-        cloudsRef.current.style.transform = `translateY(${-y * 0.38}px) scale(${1 + (y / height) * 0.35})`;
-      }
-      if (topCloudRef.current) {
-        topCloudRef.current.style.opacity = Math.min(1, y / (height * 0.45)).toFixed(3);
-        topCloudRef.current.style.transform = `scaleY(-1) translateY(${-y * 0.25}px)`;
       }
       if (railRef.current) {
         railRef.current.style.transform = `translateY(${y * 0.2}px)`;
@@ -312,14 +296,14 @@ export function HeroSection() {
                 slide.position,
               )}
             />
-            <div className="absolute inset-0 bg-linear-to-b from-brand-teal/55 via-brand-teal/10 to-transparent" />
-            <div className="absolute inset-y-0 start-0 w-3/4 bg-linear-to-r from-brand-teal/60 to-transparent rtl:bg-linear-to-l" />
-            <div className="absolute inset-x-0 top-0 z-10 px-4 pt-28 sm:px-6 sm:pt-32 lg:px-8">
-              <p className="inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/80">
+            <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/20 to-transparent" />
+            <div className="absolute inset-y-0 start-0 w-3/4 bg-linear-to-r from-black/55 to-transparent rtl:bg-linear-to-l" />
+            <div className="absolute inset-x-0 top-1/2 z-10 mx-auto w-full max-w-7xl -translate-y-1/2 px-4 sm:px-6 lg:px-8">
+              <p className="inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/85">
                 <span className="h-px w-8 bg-brand-gold" />
                 {tHero("eyebrow")}
               </p>
-              <h1 className="mt-4 max-w-[82vw] bg-linear-to-b from-white via-white/85 to-white/25 bg-clip-text font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[0.9] tracking-tight text-transparent md:max-w-[62vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
+              <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[0.9] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] md:max-w-[62vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
                 {slide.titles.map((line, lineIndex) => (
                   <span key={lineIndex} className="block overflow-hidden pb-[0.06em]">
                     {line.split(" ").map((word, wordIndex, words) => (
@@ -347,47 +331,8 @@ export function HeroSection() {
       </div>
 
       <div
-        ref={cloudsRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[-4%] bottom-[-6%] z-[7] h-[70%] mix-blend-screen will-change-transform"
-      >
-        <motion.div
-          className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(255,255,255,0.5),transparent)] blur-2xl"
-          animate={{ x: reduceMotion ? "0%" : ["-3%", "3%"] }}
-          transition={{
-            duration: reduceMotion ? 0 : 26,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(255,255,255,0.34),transparent)] blur-3xl"
-          animate={{ x: reduceMotion ? "0%" : ["4%", "-4%"] }}
-          transition={{
-            duration: reduceMotion ? 0 : 34,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-
-      <div
-        ref={topCloudRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[-6%] top-[-24%] z-[7] h-[56%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.35),transparent)] opacity-0 mix-blend-screen blur-3xl will-change-transform"
-      />
-
-      <div
-        ref={mistRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-[-10%] w-[34vw] bg-[radial-gradient(closest-side,rgba(255,236,226,0.75),transparent)] opacity-0 blur-xl will-change-transform"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[38%] bg-linear-to-b from-transparent via-background/35 via-60% to-background"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[32%] bg-linear-to-b from-transparent via-background/35 via-60% to-background"
       />
 
       <div className="absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">

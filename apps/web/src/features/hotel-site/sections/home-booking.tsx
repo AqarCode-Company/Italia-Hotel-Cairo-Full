@@ -77,7 +77,7 @@ function DateField({
         align="start"
         sideOffset={10}
         collisionPadding={12}
-        className="w-auto rounded-2xl border border-border bg-popover p-0 shadow-lift"
+        className="w-auto overflow-hidden rounded-2xl border border-border bg-popover p-0 shadow-lift"
       >
         <Calendar
           mode="single"
@@ -302,7 +302,17 @@ export function HomeBooking() {
               </Button>
             </div>
           ) : (
-            <div id="rooms-grid" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              id="rooms-grid"
+              className={cn(
+                "grid gap-5",
+                visibleRooms.length === 1
+                  ? "mx-auto max-w-md grid-cols-1"
+                  : visibleRooms.length === 2
+                    ? "grid-cols-1 sm:grid-cols-2"
+                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+              )}
+            >
               {visibleRooms.map((room, index) => {
                 const rate = rates.find((plan) => plan.id === room.ratePlanId);
                 const egp = rate ? publicValue(rate.egp) : undefined;
@@ -312,14 +322,14 @@ export function HomeBooking() {
                     <Link
                       to="/rooms/$slug"
                       params={{ slug: room.id }}
-                      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[3/4]"
                     >
                       <EditorialPhoto
                         imageKey={room.photoKeys[0] ?? "room-1"}
                         className="absolute inset-0"
                         imgClassName="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/25 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
                       <div className="absolute start-3 top-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
                         {egp !== undefined && usd !== undefined ? (
                           <>
@@ -334,11 +344,11 @@ export function HomeBooking() {
                           <p className="text-sm font-semibold">{tRoom("priceOnRequest")}</p>
                         )}
                       </div>
-                      <div className="absolute inset-x-4 bottom-4 text-start text-background">
+                      <div className="absolute inset-x-4 bottom-4 text-start text-white">
                         <h3 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
                           {tRoom(`items.${room.id}.name`)}
                         </h3>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-background/85">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-white/85">
                           <MapPin className="size-3.5" aria-hidden="true" />
                           {tHotel("locationLabel")}
                         </p>
@@ -349,6 +359,41 @@ export function HomeBooking() {
               })}
             </div>
           )}
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {rates.map((plan, index) => {
+              const egp = publicValue(plan.egp);
+              const usd = publicValue(plan.usd);
+              if (egp === undefined || usd === undefined) return null;
+              return (
+                <RevealItem key={plan.id} index={index}>
+                  <Link
+                    to="/contact"
+                    className="flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-2xl font-semibold text-foreground">
+                        {tRooms(`rates.${plan.id}`)}
+                      </h3>
+                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                        {tRooms("rates.unit")}
+                      </span>
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border/70 pt-3 text-sm">
+                      <div>
+                        <p className="text-[0.7rem] text-muted-foreground">{tRooms("rates.egp")}</p>
+                        <p className="mt-0.5 font-semibold text-foreground">{money(egp, "EGP")}</p>
+                      </div>
+                      <div>
+                        <p className="text-[0.7rem] text-muted-foreground">{tRooms("rates.usd")}</p>
+                        <p className="mt-0.5 font-semibold text-foreground">{money(usd, "USD")}</p>
+                      </div>
+                    </div>
+                  </Link>
+                </RevealItem>
+              );
+            })}
+          </div>
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-6 text-muted-foreground">
             {tRooms("rates.ownerNote")}
           </p>
