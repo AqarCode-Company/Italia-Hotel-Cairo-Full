@@ -2,6 +2,7 @@
   "name": "italia-hotel-cairo",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.14.0",
   "scripts": {
     "setup": "pnpm --dir apps/web install",
     "dev": "pnpm --dir apps/web run dev",

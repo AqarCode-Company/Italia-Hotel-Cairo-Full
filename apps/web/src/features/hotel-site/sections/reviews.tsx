@@ -43,13 +43,15 @@ import { featuredReviews, ratings } from "@/data/reviews";
 import { cn } from "@/lib/utils";
 
 import { useHotelSite, useSiteCopy } from "../site-context";
+import { getDateLocale } from "@/i18n/config";
+import { format, parseISO } from "date-fns";
 
 import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
 export function ReviewsSection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tReviews, locale } = useSiteCopy("reviews");
   const [filter, setFilter] = useState("all");
   const verifiedRatings = ratings.filter((rating) => rating.status === "verified");
   const featuredRatings = verifiedRatings.filter((rating) =>
@@ -68,13 +70,13 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
         "scroll-mt-24",
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
-      containerClassName="hotel-container px-4 sm:px-6 lg:px-0"
+      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
     >
       <SectionHeading
         level={standalone ? 1 : 2}
-        title={t("sections.reviews.title")}
-        subtitle={t("sections.reviews.subtitle")}
-        eyebrow={t("sections.reviews.eyebrow")}
+        title={tReviews("title")}
+        subtitle={tReviews("subtitle")}
+        eyebrow={tReviews("eyebrow")}
       />
       <div className="mb-8 grid gap-4 sm:grid-cols-2">
         {featuredRatings.map((rating) => (
@@ -86,11 +88,11 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               <p className="text-sm font-semibold">{rating.platform}</p>
               {rating.reviewCount !== null && (
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {t("reviews.reviewCount", { count: rating.reviewCount })}
+                  {tReviews("reviewCount", { total: rating.reviewCount })}
                 </p>
               )}
-              {rating.note && (
-                <p className="mt-1 text-xs text-muted-foreground">{t("reviews.award")}</p>
+              {rating.platform === "Booking.com" && (
+                <p className="mt-1 text-xs text-muted-foreground">{tReviews("award")}</p>
               )}
             </div>
             <div className="flex items-baseline gap-1 text-brand-gold">
@@ -112,7 +114,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               className="rounded-full"
               onClick={() => setFilter(value)}
             >
-              {value === "all" ? t("reviews.filterAll") : value}
+              {value === "all" ? tReviews("filterAll") : value}
             </Button>
           ))}
         </div>
@@ -126,21 +128,29 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
             <CardContent className="p-6">
               <div
                 className="mb-4 flex gap-1 text-brand-gold"
-                aria-label={t("reviews.stars", { count: review.rating.value })}
+                aria-label={tReviews("stars", { stars: review.rating.value })}
               >
                 {Array.from({ length: review.outOf }, (_, index) => (
                   <Star
                     key={index}
-                    className={`size-4 ${index < Math.round(review.rating.value) ? "fill-current" : ""}`}
+                    className={cn(
+                      "size-4",
+                      index < Math.round(review.rating.value) && "fill-current",
+                    )}
                     aria-hidden="true"
                   />
                 ))}
               </div>
               <blockquote className="min-h-28 text-sm leading-7 text-foreground">
-                “{review.quote[locale]}”
+                “{tReviews(`items.${review.id}.quote`)}”
               </blockquote>
               <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-                {t("reviews.source", { platform: review.platform, date: review.date })}
+                {tReviews("source", {
+                  platform: review.platform,
+                  date: format(parseISO(review.date), "MMM yyyy", {
+                    locale: getDateLocale(locale),
+                  }),
+                })}
               </p>
             </CardContent>
           </Card>

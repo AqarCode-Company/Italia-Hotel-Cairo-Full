@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Container } from "./container";
 
 export function useReveal(delay = 0) {
   const reduceMotion = useReducedMotion();
@@ -27,7 +28,7 @@ export function Section({
   children,
   className = "",
   exactClassName,
-  containerClassName = "hotel-container px-4 sm:px-6 lg:px-0",
+  containerClassName = "",
   muted = false,
   reveal = false,
 }: {
@@ -53,7 +54,7 @@ export function Section({
         )
       }
     >
-      <div className={containerClassName}>{children}</div>
+      <Container className={containerClassName}>{children}</Container>
     </motion.section>
   );
 }

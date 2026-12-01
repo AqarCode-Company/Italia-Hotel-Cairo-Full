@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a problem with the public hotel website.
+title: "bug: "
+labels: []
+assignees: []
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Which page shows the problem?
+      placeholder: "/rooms"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do before the problem appeared?
+      placeholder: "1. Open...\n2. Select..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Chrome on Android"
+  - type: dropdown
+    id: language
+    attributes:
+      label: Website language
+      options:
+        - Arabic
+        - English
+        - Both

@@ -94,7 +94,10 @@ export function BookingSection({
   standalone?: boolean;
   initialRoom?: string;
 }) {
-  const { t, locale } = useSiteCopy();
+  const { t, locale } = useSiteCopy("booking");
+  const { t: tContact } = useSiteCopy("contact");
+  const { t: tHotel } = useSiteCopy("hotel");
+  const { t: tRoom } = useSiteCopy("room");
   const reveal = useReveal();
   const publishedRooms = getPublishedRooms();
   const [today, setToday] = useState<Date>(() => startOfDay(new Date()));
@@ -126,17 +129,16 @@ export function BookingSection({
     const next: FieldErrors = {};
     const minCheckIn = today;
     const minCheckOut = checkInDate ? addDays(startOfDay(checkInDate), 1) : addDays(today, 1);
-    if (!checkIn) next.checkIn = t("booking.dateRequired");
-    else if (checkInDate && startOfDay(checkInDate) < minCheckIn)
-      next.checkIn = t("booking.checkInPast");
+    if (!checkIn) next.checkIn = t("dateRequired");
+    else if (checkInDate && startOfDay(checkInDate) < minCheckIn) next.checkIn = t("checkInPast");
     else if (maxDate && checkInDate && startOfDay(checkInDate) > maxDate)
-      next.checkIn = t("booking.dateRequired");
+      next.checkIn = t("dateRequired");
 
-    if (!checkOut) next.checkOut = t("booking.dateRequired");
+    if (!checkOut) next.checkOut = t("dateRequired");
     else if (checkInDate && checkOutDate && startOfDay(checkOutDate) <= startOfDay(checkInDate))
-      next.checkOut = t("booking.checkOutAfter");
+      next.checkOut = t("checkOutAfter");
     else if (checkOutDate && startOfDay(checkOutDate) < minCheckOut)
-      next.checkOut = t("booking.checkOutAfter");
+      next.checkOut = t("checkOutAfter");
     else if (
       bookingRules.maxStayNights !== null &&
       checkInDate &&
@@ -144,9 +146,9 @@ export function BookingSection({
       differenceInCalendarDays(startOfDay(checkOutDate), startOfDay(checkInDate)) >
         bookingRules.maxStayNights
     )
-      next.checkOut = t("booking.checkOutAfter");
+      next.checkOut = t("checkOutAfter");
 
-    if (guests < 1) next.guests = t("booking.required");
+    if (guests < 1) next.guests = t("required");
     return next;
   };
 
@@ -161,7 +163,7 @@ export function BookingSection({
       checkIn,
       checkOut,
       guests,
-      roomName: room ? room.name[locale] : undefined,
+      roomName: room ? tRoom(`items.${room.id}.name`) : undefined,
       notes,
       nights: nights > 0 ? nights : undefined,
     });
@@ -172,7 +174,7 @@ export function BookingSection({
 
   const copyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(hotel.address.localized[locale]);
+      await navigator.clipboard.writeText(tHotel("address"));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -189,23 +191,23 @@ export function BookingSection({
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
     >
-      <div className="hotel-container px-4 pb-28 sm:px-6 md:pb-0 lg:px-0">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6 md:pb-0 lg:px-0">
         <SectionHeading
           inverse
           level={standalone ? 1 : 2}
-          title={t("sections.contact.title")}
-          subtitle={t("sections.contact.subtitle")}
-          eyebrow={t("sections.contact.eyebrow")}
+          title={tContact("title")}
+          subtitle={tContact("subtitle")}
+          eyebrow={tContact("eyebrow")}
           className={standalone ? "mb-8 md:mb-10" : undefined}
         />
         <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-5">
             <div className="rounded-xl border border-secondary-foreground/15 bg-secondary-foreground/5 p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-gold">
-                {t("booking.address")}
+                {t("address")}
               </p>
               <p className="mt-2 text-sm leading-7 text-secondary-foreground/85">
-                {hotel.address.localized[locale]}
+                {tHotel("address")}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button
@@ -216,7 +218,7 @@ export function BookingSection({
                   onClick={copyAddress}
                 >
                   <Copy className="size-4" aria-hidden="true" />
-                  {copied ? t("booking.copied") : t("booking.copyAddress")}
+                  {copied ? t("copied") : t("copyAddress")}
                 </Button>
                 <Button
                   asChild
@@ -226,7 +228,7 @@ export function BookingSection({
                 >
                   <a href={hotel.geo.mapsUrl} target="_blank" rel="noreferrer">
                     <MapPin className="size-4" aria-hidden="true" />
-                    {t("booking.openMaps")}
+                    {t("openMaps")}
                   </a>
                 </Button>
               </div>
@@ -237,12 +239,10 @@ export function BookingSection({
                 className="flex items-center justify-between gap-4 border-b border-secondary-foreground/20 py-4 transition-colors hover:text-brand-gold"
               >
                 <span>
-                  <span className="block text-xs text-secondary-foreground/70">
-                    {t("booking.callUs")}
-                  </span>
+                  <span className="block text-xs text-secondary-foreground/70">{t("callUs")}</span>
                   <span className="mt-1 block text-lg font-semibold">{phone.display}</span>
                 </span>
-                <ArrowRight className="size-5 rtl-flip" aria-hidden="true" />
+                <ArrowRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
             )}
             {email && (
@@ -251,39 +251,35 @@ export function BookingSection({
                 className="flex items-center justify-between gap-4 border-b border-secondary-foreground/20 py-4 transition-colors hover:text-brand-gold"
               >
                 <span>
-                  <span className="block text-xs text-secondary-foreground/70">
-                    {t("booking.emailUs")}
-                  </span>
+                  <span className="block text-xs text-secondary-foreground/70">{t("emailUs")}</span>
                   <span className="mt-1 block break-all text-lg font-semibold">{email}</span>
                 </span>
-                <ArrowRight className="size-5 rtl-flip" aria-hidden="true" />
+                <ArrowRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
             )}
             {publicValue(hotel.checkIn) && (
               <p className="text-sm text-secondary-foreground/80">
-                <span className="font-medium text-secondary-foreground">
-                  {t("booking.checkInTime")}:
-                </span>{" "}
+                <span className="font-medium text-secondary-foreground">{t("checkInTime")}:</span>{" "}
                 {publicValue(hotel.checkIn)}
               </p>
             )}
             <p className="max-w-sm text-sm leading-7 text-secondary-foreground/80">
-              {t("booking.availabilityNote")}
+              {t("availabilityNote")}
             </p>
           </div>
 
           <Card className="border-border/70 bg-card text-card-foreground shadow-lift">
             <CardHeader className="px-6 pb-2 pt-6 sm:px-8 sm:pt-8">
-              <CardTitle className="font-display text-3xl">{t("booking.title")}</CardTitle>
+              <CardTitle className="font-display text-3xl">{t("title")}</CardTitle>
             </CardHeader>
             <CardContent className="px-6 pb-7 sm:px-8 sm:pb-8">
               {submitted ? (
                 <div className="rounded-xl border border-primary/25 bg-primary/5 p-6 text-center">
                   <p className="font-display text-2xl font-semibold text-foreground">
-                    {t("booking.thankYou")}
+                    {t("thankYou")}
                   </p>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    {t("booking.thankYouBody")}
+                    {t("thankYouBody")}
                   </p>
                 </div>
               ) : (
@@ -292,7 +288,7 @@ export function BookingSection({
                   onSubmit={submitInquiry}
                   noValidate
                 >
-                  <FormField id="check-in" label={t("booking.checkIn")} error={errors.checkIn}>
+                  <FormField id="check-in" label={t("checkIn")} error={errors.checkIn}>
                     <DatePicker
                       id="check-in"
                       value={checkIn}
@@ -306,7 +302,7 @@ export function BookingSection({
                         }));
                       }}
                       locale={locale}
-                      placeholder={t("booking.datePlaceholder")}
+                      placeholder={t("datePlaceholder")}
                       invalid={Boolean(errors.checkIn)}
                       minDate={today}
                       maxDate={maxDate}
@@ -315,9 +311,15 @@ export function BookingSection({
                   </FormField>
                   <FormField
                     id="check-out"
-                    label={t("booking.checkOut")}
+                    label={t("checkOut")}
                     error={errors.checkOut}
-                    hint={nights > 0 ? t("booking.nights", { count: nights }) : undefined}
+                    hint={
+                      nights > 0
+                        ? nights === 1
+                          ? t("nights")
+                          : t("nightsPlural", { count: nights })
+                        : undefined
+                    }
                   >
                     <DatePicker
                       id="check-out"
@@ -327,7 +329,7 @@ export function BookingSection({
                         setErrors((current) => ({ ...current, checkOut: undefined }));
                       }}
                       locale={locale}
-                      placeholder={t("booking.datePlaceholder")}
+                      placeholder={t("datePlaceholder")}
                       invalid={Boolean(errors.checkOut)}
                       minDate={
                         checkInDate ? addDays(startOfDay(checkInDate), 1) : addDays(today, 1)
@@ -347,14 +349,14 @@ export function BookingSection({
                       }
                     />
                   </FormField>
-                  <FormField id="guests" label={t("booking.guests")} error={errors.guests}>
+                  <FormField id="guests" label={t("guests")} error={errors.guests}>
                     <div className="flex h-11 items-center rounded-md border border-input bg-background shadow-sm">
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon"
                         className="h-full rounded-none rounded-s-md"
-                        aria-label={t("booking.guestsDecrease")}
+                        aria-label={t("guestsDecrease")}
                         onClick={() => setGuests((value) => Math.max(1, value - 1))}
                         disabled={guests <= 1}
                       >
@@ -377,31 +379,31 @@ export function BookingSection({
                         variant="ghost"
                         size="icon"
                         className="h-full rounded-none rounded-e-md"
-                        aria-label={t("booking.guestsIncrease")}
+                        aria-label={t("guestsIncrease")}
                         onClick={() => setGuests((value) => value + 1)}
                       >
                         <Plus className="size-4" aria-hidden="true" />
                       </Button>
                     </div>
                   </FormField>
-                  <FormField id="room-type" label={t("booking.roomType")}>
+                  <FormField id="room-type" label={t("roomType")}>
                     <ListboxSelect
                       id="room-type"
                       value={roomId}
                       onChange={setRoomId}
                       ariaLabelledBy="room-type-label"
                       options={[
-                        { value: "any", label: t("booking.anyRoom") },
+                        { value: "any", label: t("anyRoom") },
                         ...publishedRooms.map((room) => ({
                           value: room.id,
-                          label: room.name[locale],
+                          label: tRoom(`items.${room.id}.name`),
                         })),
                       ]}
                     />
                   </FormField>
                   <div className="grid gap-2 sm:col-span-2">
                     <label htmlFor="notes" className="text-sm font-medium leading-none">
-                      {t("booking.notes")}
+                      {t("notes")}
                     </label>
                     <Textarea
                       id="notes"
@@ -413,36 +415,34 @@ export function BookingSection({
                   </div>
                   {selectedRoomData && (
                     <p className="sm:col-span-2 text-xs text-muted-foreground">
-                      {t("booking.roomChoice")}: {selectedRoomData.name[locale]}
+                      {t("roomChoice")}: {tRoom(`items.${selectedRoomData.id}.name`)}
                     </p>
                   )}
                   <div className="sm:col-span-2">
                     {whatsapp ? (
                       <Button type="submit" size="lg" className="h-11 w-full rounded-full">
-                        {t("booking.submit")}
-                        <ArrowRight className="rtl-flip" aria-hidden="true" />
+                        {t("submit")}
+                        <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
                       </Button>
                     ) : (
                       <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm">
-                        <p className="font-medium text-foreground">
-                          {t("booking.whatsappUnavailable")}
-                        </p>
+                        <p className="font-medium text-foreground">{t("whatsappUnavailable")}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {phone && (
                             <Button asChild variant="outline" className="rounded-full">
-                              <a href={`tel:${phone.value}`}>{t("booking.callUs")}</a>
+                              <a href={`tel:${phone.value}`}>{t("callUs")}</a>
                             </Button>
                           )}
                           {email && (
                             <Button asChild variant="outline" className="rounded-full">
-                              <a href={`mailto:${email}`}>{t("booking.emailUs")}</a>
+                              <a href={`mailto:${email}`}>{t("emailUs")}</a>
                             </Button>
                           )}
                         </div>
                       </div>
                     )}
                     <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">
-                      {t("booking.availabilityNote")}
+                      {t("availabilityNote")}
                     </p>
                   </div>
                 </form>

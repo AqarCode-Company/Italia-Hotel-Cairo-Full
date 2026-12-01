@@ -1,0 +1,23 @@
+{
+  "eyebrow": "From our guests",
+  "title": "Guest reviews",
+  "subtitle": "What guests say about their stay.",
+
+  "reviewCount": "{{count}} guest ratings",
+  "award": "Traveller Review Award 2026",
+  "stars": "{{count}} out of 5 stars",
+  "source": "Shared on {{platform}} · {{date}}",
+
+  "filterAll": "All platforms",
+  "items": {
+    "trip-com-2026-10": {
+      "quote": "The Egyptian breakfast is made to order, the location is perfect and the staff are great."
+    },
+    "tripadvisor-trip-com-2025-07": {
+      "quote": "Close to the metro station, friendly staff and helpful owner, fast Wi-Fi and fair price."
+    },
+    "tripadvisor-2026-01": {
+      "quote": "Old building in an alley with an old elevator — but the rooms themselves are clean and quiet."
+    }
+  }
+}

@@ -1,31 +1,53 @@
 # Italia Hotel Cairo
 
-This repository is organized for three separately scoped parts:
+This repository currently implements the **public hotel website only**. It is a bilingual Arabic and English TanStack Start application in `apps/web/`. The dashboard and backend directories are placeholders with README files; neither application is implemented.
 
-- `apps/web/` — the current public hotel website.
-- `apps/dashboard/` — a future private management application; README only for now.
-- `backend/` — a future Supabase service; README only for now.
+## Requirements
 
-The public website is a TanStack Start app with React 19, Tailwind CSS, and English/Arabic content. Guest routes remain TanStack file routes, shared presentation lives in `apps/web/src/features/hotel-site`, and visitor-facing hotel facts must pass their verification gate.
+- Node.js 22.x (the CI target and version recorded as tested for this project).
+- pnpm 12.14.0.
 
-## Development
+The repository pins pnpm with `packageManager` in the root `package.json`.
 
-Requires pnpm. Install the web app dependencies once from the repository root, then run its development server:
+## Commands
 
-```sh
-pnpm run setup
-pnpm run dev
+Run these commands from the repository root:
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm run setup` | Install the public website dependencies |
+| `pnpm run dev` | Start the local development server |
+| `pnpm run lint` | Run ESLint |
+| `pnpm run test` | Run the unit and component tests once |
+| `pnpm run build` | Build the website for production |
+| `pnpm run preview` | Preview the production build locally |
+| `pnpm --dir apps/web exec tsc --noEmit` | Check TypeScript without emitting files |
+
+## Repository layout
+
+```text
+.
+├── apps/
+│   ├── web/          # Implemented public website
+│   └── dashboard/    # Placeholder; README only
+├── backend/          # Placeholder; README only
+├── docs/             # Project and development documentation
+├── .github/          # Read-only CI and contribution templates
+├── package.json      # Root scripts forwarded to apps/web
+└── vercel.json       # TanStack Start framework declaration
 ```
 
-The root package forwards these commands into `apps/web/`. The pnpm lockfile is kept in that app.
+## Documentation
 
-Other commands from the root:
+- [Documentation index](docs/README.md)
+- [Architecture](docs/architecture.md)
+- [Development](docs/development.md)
+- [Deployment](docs/deployment.md)
+- [Content and verification](docs/content-and-verification.md)
+- [Roadmap](docs/roadmap.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
 
-```sh
-pnpm run lint
-pnpm run test
-pnpm run build
-pnpm run preview
-```
+## License and content
 
-See [roadmap.md](roadmap.md) for staged plans and [AGENTS.md](AGENTS.md) for repository architecture rules.
+This repository has no open-source license, and it does not contain a `LICENSE` file. Do not assume that the repository grants permission to reuse its contents. Hotel photos and hotel content belong to their respective owners; usage rights for the current photos have not been confirmed.

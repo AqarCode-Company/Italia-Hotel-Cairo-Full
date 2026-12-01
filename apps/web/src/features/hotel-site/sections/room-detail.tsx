@@ -59,7 +59,12 @@ import { useHotelSite, useSiteCopy } from "../site-context";
 import { Section, useReveal } from "../components/section";
 
 export function RoomDetailSection({ room }: { room: Room }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tRoom, locale } = useSiteCopy("room");
+  const { t: tNav } = useSiteCopy("nav");
+  const { t: tA11y } = useSiteCopy("a11y");
+  const { t: tCommon } = useSiteCopy("common");
+  const { t: tGallery } = useSiteCopy("gallery");
+  const { t: tSections } = useSiteCopy("rooms");
   const reveal = useReveal();
   const [activePhoto, setActivePhoto] = useState(0);
   const photos = room.photoKeys
@@ -76,20 +81,20 @@ export function RoomDetailSection({ room }: { room: Room }) {
 
   return (
     <motion.article {...reveal} className="py-14 md:py-20 lg:py-24">
-      <div className="hotel-container px-4 sm:px-6 lg:px-0">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <nav
-          aria-label={t("aria.mainNavigation")}
+          aria-label={tA11y("mainNavigation")}
           className="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
         >
           <Link to="/" className="hover:text-primary">
-            {t("nav.home")}
+            {tNav("home")}
           </Link>
           <span aria-hidden="true">/</span>
           <Link to="/rooms" className="hover:text-primary">
-            {t("nav.rooms")}
+            {tNav("rooms")}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="font-medium text-foreground">{room.name[locale]}</span>
+          <span className="font-medium text-foreground">{tRoom(`items.${room.id}.name`)}</span>
         </nav>
 
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
@@ -98,7 +103,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
               <div className="overflow-hidden rounded-2xl bg-muted shadow-soft">
                 <img
                   src={mainPhoto.url}
-                  alt={mainPhoto.alt[locale]}
+                  alt={tGallery(`items.${mainPhoto.key}.alt`)}
                   width="1280"
                   height="960"
                   loading="eager"
@@ -118,7 +123,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
                       "overflow-hidden rounded-lg border-2",
                       index === activePhoto ? "border-primary" : "border-transparent",
                     )}
-                    aria-label={photo.alt[locale]}
+                    aria-label={tGallery(`items.${photo.key}.alt`)}
                   >
                     <img
                       src={photo.url}
@@ -136,48 +141,49 @@ export function RoomDetailSection({ room }: { room: Room }) {
           </div>
 
           <div className="h-fit rounded-2xl border border-border bg-card p-7 shadow-lift md:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
-              {t("room.roomDetails")}
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+              {tRoom("roomDetails")}
             </p>
             <h1 className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">
-              {room.name[locale]}
+              {tRoom(`items.${room.id}.name`)}
             </h1>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">{t("room.detailsTitle")}</p>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">{tRoom("detailsTitle")}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {size !== null && size !== undefined && (
                 <Badge variant="outline" className="rounded-full">
-                  {t("room.size", { size })}
+                  {tRoom("size", { size })}
                 </Badge>
               )}
               {sleeps !== null && sleeps !== undefined && (
                 <Badge variant="outline" className="rounded-full">
-                  {t("room.sleeps", { count: sleeps })}
+                  {tRoom("sleeps", { count: sleeps })}
                 </Badge>
               )}
             </div>
             {beds && (
               <p className="mt-6 text-sm text-muted-foreground">
-                {t("room.bedDetails")}: {beds[locale]}
+                {tRoom("bedDetails")}:{" "}
+                {publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : "—"}
               </p>
             )}
-            <h2 className="mt-8 text-sm font-semibold">{t("room.features")}</h2>
+            <h2 className="mt-8 text-sm font-semibold">{tRoom("features")}</h2>
             <ul className="mt-3 grid gap-2 text-sm text-muted-foreground">
               {features.map((feature, index) => (
                 <li key={`${room.id}-detail-feature-${index}`} className="flex items-center gap-2">
                   <Check className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-                  {feature.value[locale]}
+                  {tRoom(`items.${room.id}.features.${feature.id}`)}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 font-semibold text-primary">{t("room.priceOnRequest")}</p>
+            <p className="mt-8 font-semibold text-primary">{tRoom("priceOnRequest")}</p>
             <Button asChild size="lg" className="mt-5 w-full rounded-full shadow-gold">
               <Link to="/contact" search={{ room: room.id }}>
-                {t("room.ask")}
-                <ArrowRight className="rtl-flip" aria-hidden="true" />
+                {tRoom("ask")}
+                <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild variant="ghost" className="mt-3 w-full rounded-full">
-              <Link to="/rooms">{t("room.backToRooms")}</Link>
+              <Link to="/rooms">{tRoom("backToRooms")}</Link>
             </Button>
           </div>
         </div>
@@ -185,7 +191,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
         {others.length > 0 && (
           <section className="mt-16" aria-labelledby="other-rooms-title">
             <h2 id="other-rooms-title" className="font-display text-3xl font-semibold">
-              {t("sections.rooms.title")}
+              {tSections("title")}
             </h2>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               {others.map((other) => {
@@ -195,7 +201,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
                     {photo && (
                       <img
                         src={photo.url}
-                        alt={photo.alt[locale]}
+                        alt={tGallery(`items.${photo.key}.alt`)}
                         width="960"
                         height="720"
                         loading="lazy"
@@ -204,12 +210,14 @@ export function RoomDetailSection({ room }: { room: Room }) {
                       />
                     )}
                     <CardHeader>
-                      <CardTitle className="font-display text-2xl">{other.name[locale]}</CardTitle>
+                      <CardTitle className="font-display text-2xl">
+                        {tRoom(`items.${other.id}.name`)}
+                      </CardTitle>
                     </CardHeader>
                     <CardFooter>
                       <Button asChild variant="outline" className="rounded-full">
                         <Link to="/rooms/$slug" params={{ slug: other.id }}>
-                          {t("common.readMore")}
+                          {tCommon("readMore")}
                         </Link>
                       </Button>
                     </CardFooter>

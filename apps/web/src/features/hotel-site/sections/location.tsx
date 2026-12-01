@@ -51,11 +51,12 @@ import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function LocationSection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tLocation, locale } = useSiteCopy("location");
+  const { t: tHotel } = useSiteCopy("hotel");
   const [copied, setCopied] = useState(false);
   const copyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(hotel.address.localized[locale]);
+      await navigator.clipboard.writeText(tHotel("address"));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -70,19 +71,19 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
         "scroll-mt-24 bg-muted/50",
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
-      containerClassName="hotel-container px-4 sm:px-6 lg:px-0"
+      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
     >
       <SectionHeading
         level={standalone ? 1 : 2}
-        title={t("sections.location.title")}
-        subtitle={t("sections.location.subtitle")}
-        eyebrow={t("sections.location.eyebrow")}
+        title={tLocation("title")}
+        subtitle={tLocation("subtitle")}
+        eyebrow={tLocation("eyebrow")}
       />
       <div className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="flex flex-col gap-4">
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-soft">
             <iframe
-              title={t("location.mapTitle")}
+              title={tLocation("mapTitle")}
               src={hotel.geo.mapEmbedUrl}
               className="aspect-[4/3] w-full border-0"
               loading="lazy"
@@ -97,36 +98,33 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
           />
         </div>
         <div className="flex flex-col justify-center rounded-xl border border-border bg-card p-7 shadow-soft md:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
-            {t("location.address")}
+          <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+            {tLocation("address")}
           </p>
-          <p className="mt-3 font-display text-3xl font-semibold">
-            {hotel.address.localized[locale]}
-          </p>
+          <p className="mt-3 font-display text-3xl font-semibold">{tHotel("address")}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button asChild variant="outline" className="rounded-full">
               <a href={hotel.geo.mapsUrl} target="_blank" rel="noreferrer">
                 <MapPin className="size-4" aria-hidden="true" />
-                {t("location.openMaps")}
+                {tLocation("openMaps")}
               </a>
             </Button>
             <Button type="button" variant="outline" className="rounded-full" onClick={copyAddress}>
               <Copy className="size-4" aria-hidden="true" />
-              {copied ? t("location.copied") : t("location.copyAddress")}
+              {copied ? tLocation("copied") : tLocation("copyAddress")}
             </Button>
           </div>
           <div className="mt-8 border-t border-border pt-6">
-            <h3 className="text-sm font-semibold">{t("location.nearby")}</h3>
+            <h3 className="text-sm font-semibold">{tLocation("nearby")}</h3>
             <ul className="mt-3 grid gap-3">
               {hotel.nearby.map((place) => {
                 const distance = publicValue(place.distance);
                 if (!distance) return null;
                 return (
-                  <li
-                    key={place.name.en}
-                    className="flex items-center justify-between gap-4 text-sm"
-                  >
-                    <span className="text-muted-foreground">{place.name[locale]}</span>
+                  <li key={place.id} className="flex items-center justify-between gap-4 text-sm">
+                    <span className="text-muted-foreground">
+                      {tLocation(`nearbyItems.${place.id}`)}
+                    </span>
                     <span className="shrink-0 font-medium text-foreground">{distance}</span>
                   </li>
                 );

@@ -16,6 +16,10 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+/pnpm-lock.yaml
+.env
+.env.*
+!.env.example
 
 # Wrangler / Cloudflare
 .wrangler/

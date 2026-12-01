@@ -1,22 +1,9 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
-/* Theme choice is stored on <html data-theme> by src/features/hotel-site/site-context.tsx. */
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
 
-/*
- * Italia Hotel design system.
- * All colors are oklch. The @theme inline block maps CSS custom properties to
- * Tailwind utility classes (e.g. --color-brand-gold -> text-brand-gold).
- */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -24,7 +11,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
 
   --font-display: var(--font-display-local);
   --font-body: var(--font-body-local);
@@ -49,31 +35,24 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
   --color-brand-gold: var(--brand-gold);
-  --color-brand-gold-hover: var(--brand-gold-hover);
   --color-brand-teal: var(--brand-teal);
-  --color-whatsapp: #25d366;
-  --color-whatsapp-hover: #1ebe5d;
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
+  --color-surface-glass: var(--surface-glass);
+  --spacing-header: 4.75rem;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5d;
+  --tracking-eyebrow: 0.12em;
+  --text-nav: 0.8rem;
 
   --shadow-soft: 0 4px 24px -8px oklch(0.16 0.02 230 / 0.18);
   --shadow-lift: 0 18px 48px -16px oklch(0.16 0.02 230 / 0.28);
   --shadow-gold: 0 0 0 1px oklch(0.67 0.13 82 / 0.35), 0 10px 36px -10px oklch(0.67 0.13 82 / 0.34);
+}
+@theme {
+  --hero-foreground: oklch(0.98 0.01 85);
+  --hero-muted: oklch(0.94 0.02 85 / 0.82);
 }
 
 :root {
@@ -102,25 +81,9 @@
   --border: oklch(0.9 0.02 82);
   --input: oklch(0.9 0.02 82);
   --ring: oklch(0.67 0.13 82);
-  --chart-1: oklch(0.65 0.16 82);
-  --chart-2: oklch(0.55 0.1 220);
-  --chart-3: oklch(0.45 0.08 150);
-  --chart-4: oklch(0.72 0.15 70);
-  --chart-5: oklch(0.6 0.14 35);
-  --sidebar: oklch(0.98 0.012 85);
-  --sidebar-foreground: oklch(0.22 0.03 70);
-  --sidebar-primary: oklch(0.58 0.12 78);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.93 0.04 82);
-  --sidebar-accent-foreground: oklch(0.22 0.03 70);
-  --sidebar-border: oklch(0.9 0.02 82);
-  --sidebar-ring: oklch(0.67 0.13 82);
 
   --brand-gold: oklch(0.67 0.13 82);
-  --brand-gold-hover: oklch(0.75 0.13 82);
   --brand-teal: oklch(0.35 0.06 220);
-  --hero-foreground: oklch(0.98 0.01 85);
-  --hero-muted: oklch(0.94 0.02 85 / 0.82);
   --surface-glass: oklch(1 0 0 / 0.72);
 }
 
@@ -129,7 +92,6 @@
   --font-body-local: "Tajawal", system-ui, sans-serif;
 }
 
-.dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
@@ -152,37 +114,21 @@
   --border: oklch(1 0 0 / 0.12);
   --input: oklch(1 0 0 / 0.16);
   --ring: oklch(0.75 0.13 82);
-  --chart-1: oklch(0.72 0.14 82);
-  --chart-2: oklch(0.65 0.1 220);
-  --chart-3: oklch(0.6 0.09 150);
-  --chart-4: oklch(0.78 0.13 70);
-  --chart-5: oklch(0.7 0.13 35);
-  --sidebar: oklch(0.21 0.025 225);
-  --sidebar-foreground: oklch(0.96 0.01 85);
-  --sidebar-primary: oklch(0.75 0.13 82);
-  --sidebar-primary-foreground: oklch(0.16 0.02 230);
-  --sidebar-accent: oklch(0.28 0.03 225);
-  --sidebar-accent-foreground: oklch(0.96 0.01 85);
-  --sidebar-border: oklch(1 0 0 / 0.12);
-  --sidebar-ring: oklch(0.75 0.13 82);
 
   --brand-gold: oklch(0.78 0.13 82);
-  --brand-gold-hover: oklch(0.85 0.12 82);
   --brand-teal: oklch(0.72 0.07 220);
-  --hero-foreground: oklch(0.98 0.01 85);
-  --hero-muted: oklch(0.94 0.02 85 / 0.82);
   --surface-glass: oklch(0.21 0.025 225 / 0.76);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
   }
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
   }
 
   body {
@@ -199,75 +145,7 @@
   }
 }
 
-/* Keep the scrollbar visible while removing the legacy arrow buttons. */
-*::-webkit-scrollbar {
-  width: 0.625rem;
-  height: 0.625rem;
-  background: transparent !important;
-}
-
-*::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  border: 2px solid transparent;
-  border-radius: 9999px;
-  background: color-mix(in oklch, var(--brand-gold) 55%, transparent);
-  background-clip: padding-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-gold);
-  background-clip: padding-box;
-}
-
-/* Shared layout and glass surfaces used by the hotel sections. */
-.hotel-container {
-  width: min(100% - 2rem, 72rem);
-  margin-inline: auto;
-}
-
-.glass-header {
-  background: var(--surface-glass);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-}
-
-.glass-rating {
-  background: color-mix(in oklch, var(--hero-foreground) 14%, transparent);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-}
-
-.hero {
-  background: var(--brand-teal);
-  min-height: 100vh;
-  min-height: 100svh;
-  min-height: 100dvh;
-}
-
-.hero-scrim {
-  background:
-    linear-gradient(90deg, oklch(0.12 0.02 60 / 0.82), oklch(0.12 0.02 60 / 0.2)),
-    linear-gradient(0deg, oklch(0.12 0.02 60 / 0.55), transparent 55%);
-}
-
-.rtl-flip {
-  transform: scaleX(1);
-}
-
-[dir="rtl"] .rtl-flip {
-  transform: scaleX(-1);
-}
-
-/* Animated light/dark switch. */
+/* !important preserves this theme transition over component utilities while the class is set. */
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after {
@@ -305,13 +183,13 @@
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: none !important;
+    animation: none;
   }
 
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
   }
 }

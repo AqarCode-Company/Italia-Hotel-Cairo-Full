@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
 import {
   Outlet,
   Link,
@@ -13,7 +14,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
-import i18n, { getMessages } from "@/i18n";
+import i18n, { getT } from "@/i18n";
+import { defaultLocale, getDirection, isLocale, localeFromSearch } from "@/i18n/config";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider, useHotelSite } from "@/features/hotel-site/site-context";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
@@ -33,20 +35,23 @@ import {
 const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
 
 function NotFoundComponent() {
-  const { t } = useTranslation();
+  const { t } = useTranslation("notfound");
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-20">
+    <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("pages.notFound.title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t("pages.notFound.body")}</p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            {t("pages.notFound.home")}
-          </Link>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("title")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("body")}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <Button asChild size="lg" className="min-h-11 rounded-full px-5 py-2.5">
+            <Link to="/">{t("home")}</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
+            <Link to="/rooms">{t("rooms")}</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
+            <Link to="/contact">{t("contact")}</Link>
+          </Button>
         </div>
       </div>
     </div>
@@ -55,32 +60,26 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
+  const { t } = useTranslation("notfound");
   const router = useRouter();
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-20">
+    <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("error.body")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="min-h-11 rounded-full px-5 py-2.5"
           >
-            Try again
-          </button>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </Link>
+            {t("error.retry")}
+          </Button>
+          <Button asChild variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
+            <Link to="/">{t("error.home")}</Link>
+          </Button>
         </div>
       </div>
     </div>
@@ -88,33 +87,43 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: getMessages("ar").meta.title },
-      { name: "description", content: getMessages("ar").meta.description },
-      { name: "author", content: hotel.name },
-      { property: "og:title", content: getMessages("ar").meta.title },
-      { property: "og:description", content: getMessages("ar").meta.description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap",
-      },
-      { rel: "icon", href: "/images/logo-crest.jpg", type: "image/jpeg" },
-      { rel: "canonical", href: "/" },
-      { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
-      { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
-      { rel: "alternate", hrefLang: "x-default", href: "/?lang=ar" },
-    ],
-  }),
+  head: (ctx) => {
+    const match = ctx.match as unknown as {
+      search?: { lang?: unknown };
+      searchStr?: string;
+    };
+    const locale = isLocale(match.search?.lang)
+      ? match.search.lang
+      : localeFromSearch(match.searchStr);
+    const meta = getT(locale, "meta");
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: meta("site.title") },
+        { name: "description", content: meta("site.description") },
+        { name: "author", content: hotel.name },
+        { property: "og:title", content: meta("site.title") },
+        { property: "og:description", content: meta("site.description") },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap",
+        },
+        { rel: "icon", href: "/images/logo-crest.jpg", type: "image/jpeg" },
+        { rel: "canonical", href: "/" },
+        { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
+        { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
+        { rel: "alternate", hrefLang: "x-default", href: "/?lang=ar" },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -122,8 +131,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const searchStr = useRouterState({ select: (state) => state.location.searchStr });
+  const locale = localeFromSearch(searchStr);
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={locale} dir={getDirection(locale)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
@@ -158,6 +169,20 @@ function setLink(rel: string, href: string, hreflang?: string) {
   node.href = href;
 }
 
+function setRobots(noindex: boolean) {
+  const node = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (!noindex) {
+    node?.remove();
+    return;
+  }
+  const target = node ?? document.createElement("meta");
+  if (!node) {
+    target.name = "robots";
+    document.head.append(target);
+  }
+  target.content = "noindex, nofollow";
+}
+
 function jsonLd(value: Record<string, unknown>): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
 }
@@ -188,7 +213,8 @@ function HotelDocument() {
     setLink("alternate", `${canonical}?lang=ar`, "ar");
     setLink("alternate", `${canonical}?lang=en`, "en");
     setLink("alternate", `${canonical}?lang=ar`, "x-default");
-  }, [seo.canonicalPath, seo.description, seo.title]);
+    setRobots(seo.noindex);
+  }, [seo.canonicalPath, seo.description, seo.noindex, seo.title]);
 
   return (
     <>
@@ -226,7 +252,7 @@ function RootComponent() {
       <I18nextProvider i18n={i18n}>
         <HotelSiteProvider>
           <>
-            <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+            <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
               <HotelDocument />
               <SiteHeader />
               <main id="main-content">

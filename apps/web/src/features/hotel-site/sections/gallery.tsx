@@ -51,7 +51,7 @@ import { Section, useReveal } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function GallerySection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tGallery, locale } = useSiteCopy("gallery");
   const reveal = useReveal();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [filter, setFilter] = useState<GalleryKind | "all">("all");
@@ -94,12 +94,12 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
     >
-      <div className="hotel-container px-4 sm:px-6 lg:px-0">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <SectionHeading
           level={standalone ? 1 : 2}
-          title={t("sections.gallery.title")}
-          subtitle={t("sections.gallery.subtitle")}
-          eyebrow={t("sections.gallery.eyebrow")}
+          title={tGallery("title")}
+          subtitle={tGallery("subtitle")}
+          eyebrow={tGallery("eyebrow")}
         />
         {standalone && (
           <div className="mb-8 flex flex-wrap justify-center gap-2">
@@ -115,7 +115,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
                   setActiveIndex(null);
                 }}
               >
-                {category === "all" ? t("gallery.all") : t(`gallery.categories.${category}`)}
+                {category === "all" ? tGallery("all") : tGallery(`categories.${category}`)}
               </Button>
             ))}
           </div>
@@ -127,19 +127,19 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
               type="button"
               className="group relative overflow-hidden rounded-xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => setActiveIndex(index)}
-              aria-label={t("gallery.openImage", { number: index + 1 })}
+              aria-label={tGallery("openImage", { number: index + 1 })}
             >
               <img
                 src={image.url}
-                alt={image.alt[locale]}
+                alt={tGallery(`items.${image.key}.alt`)}
                 width="960"
                 height="720"
                 loading="lazy"
                 decoding="async"
                 className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/75 to-transparent p-4 pt-12 text-xs font-medium text-background">
-                {image.alt[locale]}
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/75 to-transparent p-4 pt-12 text-xs font-medium text-background">
+                {tGallery(`items.${image.key}.alt`)}
               </span>
             </button>
           ))}
@@ -154,38 +154,42 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
         <DialogContent className="max-w-5xl border-border bg-card p-3 sm:p-5">
           {activeImage && (
             <>
-              <DialogTitle className="sr-only">{activeImage.alt[locale]}</DialogTitle>
+              <DialogTitle className="sr-only">
+                {tGallery(`items.${activeImage.key}.alt`)}
+              </DialogTitle>
               <DialogDescription className="sr-only">
-                {t("gallery.imageNumber", { number: (activeIndex ?? 0) + 1 })}
+                {tGallery("imageNumber", { number: (activeIndex ?? 0) + 1 })}
               </DialogDescription>
               <div className="relative grid min-h-[18rem] place-items-center overflow-hidden rounded-md bg-muted sm:min-h-[32rem]">
                 <img
                   src={activeImage.url}
-                  alt={activeImage.alt[locale]}
-                  className="max-h-[78vh] w-full object-contain"
+                  alt={tGallery(`items.${activeImage.key}.alt`)}
+                  className="max-h-[78dvh] w-full object-contain"
                 />
                 <Button
                   type="button"
                   variant="secondary"
                   size="icon"
                   className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full"
-                  aria-label={t("gallery.previous")}
+                  aria-label={tGallery("previous")}
                   onClick={() => changeImage(-1)}
                 >
-                  <ChevronLeft className="size-5 rtl-flip" aria-hidden="true" />
+                  <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
                   size="icon"
                   className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full"
-                  aria-label={t("gallery.next")}
+                  aria-label={tGallery("next")}
                   onClick={() => changeImage(1)}
                 >
-                  <ChevronRight className="size-5 rtl-flip" aria-hidden="true" />
+                  <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
               </div>
-              <p className="px-1 text-sm text-muted-foreground">{activeImage.alt[locale]}</p>
+              <p className="px-1 text-sm text-muted-foreground">
+                {tGallery(`items.${activeImage.key}.alt`)}
+              </p>
             </>
           )}
         </DialogContent>

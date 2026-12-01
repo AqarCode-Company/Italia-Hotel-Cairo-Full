@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getMessages } from "@/i18n";
+import { getT } from "@/i18n";
 import { excludedFakeClaims } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
@@ -40,7 +40,7 @@ describe("public hotel content", () => {
 
   it("keeps owner-only and explicitly excluded amenities out of published content", () => {
     const publishedLabels = getPublishedAmenities().map((amenity) =>
-      amenity.label.en.toLowerCase(),
+      getT("en", "amenities")(`items.${amenity.id}`).toLowerCase(),
     );
     expect(getPublishedAmenities().every((amenity) => amenity.status === "confirmed")).toBe(true);
     expect(
@@ -49,7 +49,9 @@ describe("public hotel content", () => {
   });
 
   it("keeps unconfirmed policy questions out of visitor-facing FAQs and FAQ schema", () => {
-    const visibleQuestions = getPublishedFaq().map((item) => item.q.en.toLowerCase());
+    const visibleQuestions = getPublishedFaq().map((item) =>
+      getT("en", "faq")(`items.${item.id}.q`).toLowerCase(),
+    );
     const schema = buildFaqJsonLd("en");
     const entities = schema["mainEntity"] as Array<{ name: string }>;
     expect(visibleQuestions.some((question) => question.includes("parking"))).toBe(false);
@@ -58,7 +60,7 @@ describe("public hotel content", () => {
   });
 
   it("uses the requested today-rate language and never invents room prices", () => {
-    expect(getMessages("en").room.priceOnRequest).toBe("Ask for today's rate");
+    expect(getT("en", "room")("priceOnRequest")).toBe("Ask for today's rate");
     expect(rooms.every((room) => room.priceFrom === null)).toBe(true);
   });
 

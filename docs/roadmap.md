@@ -13,7 +13,7 @@
 
 - [ ] Define staff roles, workflows, and the exact hotel content that staff need to manage.
 - [ ] Build the dashboard as a separate private application with authenticated access.
-- [ ] Keep dashboard routes, credentials, and management-only data out of the public website bundle.
+- [ ] Keep dashboard routes, credentials, and management-only data out of the public website code.
 
 ## Later: Supabase backend
 

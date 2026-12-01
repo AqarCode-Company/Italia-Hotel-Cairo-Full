@@ -80,7 +80,17 @@ const iconByName = {
 } as const;
 
 export function HomeOverview() {
-  const { t, locale } = useSiteCopy();
+  const { t: tHome, locale } = useSiteCopy("home");
+  const { t: tRooms } = useSiteCopy("rooms");
+  const { t: tAmenities } = useSiteCopy("amenities");
+  const { t: tReviews } = useSiteCopy("reviews");
+  const { t: tLocation } = useSiteCopy("location");
+  const { t: tCommon } = useSiteCopy("common");
+  const { t: tRoom } = useSiteCopy("room");
+  const { t: tHero } = useSiteCopy("hero");
+  const { t: tHotel } = useSiteCopy("hotel");
+  const { t: tGallery } = useSiteCopy("gallery");
+  const { t: tBooking } = useSiteCopy("booking");
   const reveal = useReveal();
   const rooms = getPublishedRooms().slice(0, 2);
   const highlights = getConfirmedAmenities().slice(0, 6);
@@ -89,24 +99,24 @@ export function HomeOverview() {
   const booking = ratings.find((r) => r.platform === "Booking.com" && r.status === "verified");
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const facts = [
-    { icon: Clock3, label: locale === "ar" ? "استقبال 24 ساعة" : "24-hour front desk" },
-    { icon: Wifi, label: locale === "ar" ? "واي فاي مجاني" : "Free Wi-Fi" },
-    { icon: Snowflake, label: locale === "ar" ? "تكييف" : "Air conditioning" },
-    { icon: MapPin, label: locale === "ar" ? "وسط البلد، القاهرة" : "Downtown Cairo" },
+    { icon: Clock3, label: tAmenities("items.front-desk-24") },
+    { icon: Wifi, label: tAmenities("items.wifi") },
+    { icon: Snowflake, label: tAmenities("items.ac") },
+    { icon: MapPin, label: tHome("facts.downtownCairo") },
     ...(google ? [{ icon: Star, label: `${google.score.toFixed(1)}/5 Google` }] : []),
   ];
   const storyPhotos = [
-    { key: "room-1", caption: { en: "Comfortable guest rooms", ar: "غرف نزلاء مريحة" } },
-    { key: "facilities-1", caption: { en: "Hotel facilities", ar: "مرافق الفندق" } },
-    { key: "skyline", caption: { en: "Downtown Cairo nearby", ar: "قريب من وسط البلد" } },
+    { key: "room-1", captionKey: "room" },
+    { key: "facilities-1", captionKey: "facilities" },
+    { key: "skyline", captionKey: "skyline" },
   ];
 
   return (
     <>
       <Section aria-labelledby="welcome-title">
         <motion.div {...reveal} className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
-            {t("home.eyebrow")}
+          <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+            {tHome("eyebrow")}
           </p>
           <h2
             id="welcome-title"
@@ -115,7 +125,7 @@ export function HomeOverview() {
             {hotel.name}
           </h2>
           <p className="mx-auto mt-5 max-w-prose text-sm leading-7 text-muted-foreground md:text-base">
-            {hotel.summary[locale]}
+            {tHotel("summary")}
           </p>
         </motion.div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -137,7 +147,7 @@ export function HomeOverview() {
               <figure key={item.key} className="overflow-hidden rounded-xl bg-muted shadow-soft">
                 <img
                   src={photo.url}
-                  alt={photo.alt[locale]}
+                  alt={tGallery(`items.${photo.key}.alt`)}
                   width="1200"
                   height="800"
                   loading="lazy"
@@ -145,7 +155,7 @@ export function HomeOverview() {
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                  {item.caption[locale]}
+                  {tHome(`story.${item.captionKey}`)}
                 </figcaption>
               </figure>
             );
@@ -155,9 +165,9 @@ export function HomeOverview() {
 
       <Section muted>
         <SectionHeading
-          eyebrow={t("sections.rooms.eyebrow")}
-          title={t("home.featuredRooms")}
-          subtitle={t("sections.rooms.subtitle")}
+          eyebrow={tRooms("eyebrow")}
+          title={tHome("featuredRooms")}
+          subtitle={tRooms("subtitle")}
         />
         <div className="grid gap-5 md:grid-cols-2">
           {rooms.map((room) => (
@@ -167,11 +177,13 @@ export function HomeOverview() {
                 imgClassName="aspect-[4/3] w-full object-cover"
               />
               <CardHeader>
-                <CardTitle className="font-display text-3xl">{room.name[locale]}</CardTitle>
+                <CardTitle className="font-display text-3xl">
+                  {tRoom(`items.${room.id}.name`)}
+                </CardTitle>
                 <p className="text-sm text-muted-foreground">
                   {[
                     publicValue(room.sizeM2) ? `${publicValue(room.sizeM2)} m²` : null,
-                    publicValue(room.beds)?.[locale],
+                    publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : null,
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -183,15 +195,15 @@ export function HomeOverview() {
                   .slice(0, 3)
                   .map((f, i) => (
                     <Badge key={i} variant="secondary">
-                      {f.value[locale]}
+                      {tRoom(`items.${room.id}.features.${f.id}`)}
                     </Badge>
                   ))}
               </CardContent>
               <CardFooter className="justify-between gap-3 border-t border-border/70 pt-4">
-                <span className="text-sm font-medium text-primary">{t("room.priceOnRequest")}</span>
+                <span className="text-sm font-medium text-primary">{tRoom("priceOnRequest")}</span>
                 <Button asChild variant="outline" className="rounded-full">
                   <Link to="/rooms/$slug" params={{ slug: room.id }}>
-                    {t("common.readMore")}
+                    {tCommon("readMore")}
                   </Link>
                 </Button>
               </CardFooter>
@@ -202,9 +214,9 @@ export function HomeOverview() {
 
       <Section>
         <SectionHeading
-          eyebrow={t("sections.amenities.eyebrow")}
-          title={t("home.amenitiesTeaser")}
-          subtitle={t("sections.amenities.subtitle")}
+          eyebrow={tAmenities("eyebrow")}
+          title={tHome("amenitiesTeaser")}
+          subtitle={tAmenities("subtitle")}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((amenity) => {
@@ -215,7 +227,7 @@ export function HomeOverview() {
                 className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-4 shadow-soft"
               >
                 <Icon className="size-5 text-brand-gold" aria-hidden="true" />
-                <span className="text-sm font-medium">{amenity.label[locale]}</span>
+                <span className="text-sm font-medium">{tAmenities(`items.${amenity.id}`)}</span>
               </div>
             );
           })}
@@ -224,23 +236,23 @@ export function HomeOverview() {
 
       <Section muted>
         <SectionHeading
-          eyebrow={t("sections.reviews.eyebrow")}
-          title={t("home.reviewsTeaser")}
-          subtitle={t("sections.reviews.subtitle")}
+          eyebrow={tReviews("eyebrow")}
+          title={tHome("reviewsTeaser")}
+          subtitle={tReviews("subtitle")}
         />
         <div className="mb-8 flex flex-wrap justify-center gap-4">
           {google && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
               <p className="font-display text-2xl text-brand-gold">{google.score.toFixed(1)}/5</p>
               <p className="text-xs text-muted-foreground">
-                Google · {t("reviews.reviewCount", { count: google.reviewCount ?? 0 })}
+                Google · {tReviews("reviewCount", { total: google.reviewCount ?? 0 })}
               </p>
             </div>
           )}
           {booking && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
               <p className="font-display text-2xl text-brand-gold">{booking.score.toFixed(1)}/10</p>
-              <p className="text-xs text-muted-foreground">Booking.com · {booking.note}</p>
+              <p className="text-xs text-muted-foreground">Booking.com · {tReviews("award")}</p>
             </div>
           )}
         </div>
@@ -248,7 +260,9 @@ export function HomeOverview() {
           {reviews.map((review, i) => (
             <Card key={i} className="shadow-soft">
               <CardContent className="p-6">
-                <p className="text-sm leading-7 text-muted-foreground">“{review.quote[locale]}”</p>
+                <p className="text-sm leading-7 text-muted-foreground">
+                  “{tReviews(`items.${review.id}.quote`)}”
+                </p>
                 <p className="mt-4 text-xs font-medium text-primary">
                   {review.platform} · {review.date}
                 </p>
@@ -261,32 +275,30 @@ export function HomeOverview() {
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
-              {t("sections.location.eyebrow")}
+            <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+              {tLocation("eyebrow")}
             </p>
             <h2 className="font-display text-4xl font-semibold md:text-5xl">
-              {t("home.locationTeaser")}
+              {tHome("locationTeaser")}
             </h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              {hotel.address.localized[locale]}
-            </p>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">{tHotel("address")}</p>
             <ul className="mt-6 space-y-3">
               {hotel.nearby.slice(0, 3).map((place) => (
-                <li key={place.name.en} className="flex items-start gap-3 text-sm">
+                <li key={place.id} className="flex items-start gap-3 text-sm">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                   <span>
-                    {place.name[locale]} —{" "}
+                    {tLocation(`nearbyItems.${place.id}`)} —{" "}
                     {place.distance.status === "verified"
                       ? place.distance.value
-                      : t("common.unknown")}
+                      : tCommon("unknown")}
                   </span>
                 </li>
               ))}
             </ul>
             <Button asChild variant="outline" className="mt-6 rounded-full">
               <Link to="/location">
-                {t("home.explore")}
-                <ArrowRight className="rtl-flip" aria-hidden="true" />
+                {tHome("explore")}
+                <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -299,21 +311,21 @@ export function HomeOverview() {
       </Section>
 
       <section className="bg-secondary py-14 text-secondary-foreground md:py-20">
-        <div className="hotel-container px-4 text-center sm:px-6 lg:px-0">
-          <h2 className="font-display text-4xl font-semibold md:text-5xl">{t("home.finalCta")}</h2>
+        <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-0">
+          <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
           <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-secondary-foreground/80">
-            {t("home.finalCtaBody")}
+            {tHome("finalCtaBody")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="rounded-full px-6">
               <a
                 href={
-                  whatsapp ? buildWhatsAppLink(whatsapp, t("booking.whatsappPrefill")) : "/contact"
+                  whatsapp ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix")) : "/contact"
                 }
                 target={whatsapp ? "_blank" : undefined}
                 rel={whatsapp ? "noreferrer" : undefined}
               >
-                {t("hero.ctaPrimary")}
+                {tHero("ctaPrimary")}
               </a>
             </Button>
             {hotel.contact.landline && (
@@ -323,7 +335,7 @@ export function HomeOverview() {
                 variant="outline"
                 className="rounded-full border-secondary-foreground/30 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10"
               >
-                <a href={`tel:${hotel.contact.landline.value}`}>{t("booking.callUs")}</a>
+                <a href={`tel:${hotel.contact.landline.value}`}>{tBooking("callUs")}</a>
               </Button>
             )}
           </div>

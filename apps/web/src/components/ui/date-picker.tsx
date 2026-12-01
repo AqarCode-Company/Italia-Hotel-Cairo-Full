@@ -8,7 +8,8 @@ import {
   startOfDay,
   startOfMonth,
 } from "date-fns";
-import { arEG, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
+import { getDateLocale, getDirection, getWeekStartsOn } from "@/i18n/config";
 import { CalendarDays } from "lucide-react";
 import type { Matcher } from "react-day-picker";
 
@@ -24,7 +25,7 @@ import {
 } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/data/types";
+import type { Locale } from "@/i18n/config";
 
 interface DatePickerProps {
   id: string;
@@ -77,7 +78,8 @@ export function DatePicker({
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const isMobile = useIsMobile();
   const selected = selectedDate(value);
-  const localeObject = locale === "ar" ? arEG : enUS;
+  const localeObject = getDateLocale(locale);
+  const { t } = useTranslation("booking", { lng: locale });
   const [today, setToday] = useState<Date | undefined>(undefined);
   useEffect(() => {
     setToday(startOfDay(new Date()));
@@ -105,8 +107,8 @@ export function DatePicker({
       endMonth={endMonth}
       disabled={disabledMatchers}
       locale={localeObject}
-      weekStartsOn={locale === "ar" ? 6 : 0}
-      dir={locale === "ar" ? "rtl" : "ltr"}
+      weekStartsOn={getWeekStartsOn(locale)}
+      dir={getDirection(locale)}
       autoFocus
       className="bg-popover [--cell-size:2.5rem] max-[399px]:[--cell-size:2.25rem]"
     />
@@ -152,7 +154,7 @@ export function DatePicker({
           <DrawerFooter className="grid grid-cols-2 gap-3 pt-2">
             <DrawerClose asChild>
               <Button type="button" variant="outline">
-                {locale === "ar" ? "إلغاء" : "Cancel"}
+                {t("cancel")}
               </Button>
             </DrawerClose>
             <Button
@@ -162,7 +164,7 @@ export function DatePicker({
                 setOpen(false);
               }}
             >
-              {locale === "ar" ? "تم" : "Done"}
+              {t("done")}
             </Button>
           </DrawerFooter>
         </DrawerContent>

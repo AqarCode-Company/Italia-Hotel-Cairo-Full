@@ -7,9 +7,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import type { Locale } from "@/data/types";
+import type { Locale } from "@/i18n/config";
 import i18n from "@/i18n";
+import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
@@ -27,7 +29,8 @@ interface HotelSiteContextValue {
 const HotelSiteContext = createContext<HotelSiteContextValue | null>(null);
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("ar");
+  const searchStr = useRouterState({ select: (state) => state.location.searchStr });
+  const [locale, setLocaleState] = useState<Locale>(() => localeFromSearch(searchStr));
   const [theme, setThemeState] = useState<ThemeChoice>("system");
   const [systemPrefersDark, setSystemPrefersDark] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
@@ -35,9 +38,9 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const queryLocale = new URLSearchParams(window.location.search).get("lang");
     const savedLocale = window.localStorage.getItem("italia-locale");
-    if (queryLocale === "en" || queryLocale === "ar") {
+    if (isLocale(queryLocale)) {
       setLocaleState(queryLocale);
-    } else if (savedLocale === "en" || savedLocale === "ar") {
+    } else if (isLocale(savedLocale)) {
       setLocaleState(savedLocale);
     }
     const savedTheme = window.localStorage.getItem("italia-theme");
@@ -57,7 +60,7 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = getDirection(locale);
     void i18n.changeLanguage(locale);
   }, [locale]);
 
@@ -128,8 +131,9 @@ export function useHotelSite(): HotelSiteContextValue {
   return value;
 }
 
-export function useSiteCopy() {
+export function useSiteCopy<N extends import("@/i18n/config").Namespace>(namespace: N) {
   const { locale } = useHotelSite();
-  const { t } = useTranslation(undefined, { lng: locale });
+  const { t } = useTranslation(namespace);
+  void locale;
   return { t, locale };
 }

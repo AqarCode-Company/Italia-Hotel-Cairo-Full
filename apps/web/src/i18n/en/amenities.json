@@ -1,0 +1,30 @@
+{
+  "eyebrow": "Thoughtful essentials",
+  "title": "Amenities",
+  "subtitle": "Everything you need for a comfortable Downtown stay.",
+
+  "groups": {
+    "inRoom": "In room",
+    "services": "Services",
+    "diningFacilities": "Dining & facilities"
+  },
+  "items": {
+    "wifi": "Free Wi-Fi",
+    "front-desk-24": "24-hour front desk",
+    "security-24": "24-hour security",
+    "ac": "Air conditioning",
+    "satellite-tv": "Satellite TV",
+    "private-bathroom": "Private bathroom with bidet",
+    "kettle": "Electric kettle",
+    "breakfast": "Made-to-order Egyptian breakfast",
+    "shared-kitchen": "Shared kitchen",
+    "airport-transfer": "Paid airport transfers",
+    "elevator": "Elevator",
+    "luggage-storage": "Luggage storage",
+    "laundry": "Laundry and ironing",
+    "currency-exchange": "Currency exchange and ATM",
+    "minimarket": "On-site mini market",
+    "tours-tickets": "Tours and ticket service",
+    "microwave-safe": "Microwave and in-room safe"
+  }
+}

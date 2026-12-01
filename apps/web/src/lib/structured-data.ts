@@ -1,13 +1,18 @@
 import { getPublishedFaq } from "@/data/faq";
 import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
-import { getMessages } from "@/i18n";
+import { policyMode } from "@/data/policies";
 import { ratings } from "@/data/reviews";
 import { type Room } from "@/data/rooms";
 import { publicValue, type Locale } from "@/data/types";
-import { getPublishedAmenities, getPublishedRooms } from "./published";
+import { getPublishedAmenities, getPublishedRooms, isVisiblePagePath } from "@/lib/published";
+import { getT } from "@/i18n";
 
-export function buildHotelJsonLd(locale: Locale): Record<string, unknown> {
+type JsonLd = Record<string, unknown>;
+
+export function buildHotelJsonLd(locale: Locale): JsonLd {
+  const tHotel = getT(locale, "hotel");
+  const amenityT = getT(locale, "amenities");
   const address: Record<string, string> = {};
   const street = publicValue(hotel.address.street);
   const district = publicValue(hotel.address.district);
@@ -22,11 +27,11 @@ export function buildHotelJsonLd(locale: Locale): Record<string, unknown> {
   if (postalCode) address["postalCode"] = postalCode;
 
   const rating = ratings.find((item) => item.platform === "Google" && item.status === "verified");
-  const schema: Record<string, unknown> = {
+  const schema: JsonLd = {
     "@context": "https://schema.org",
     "@type": "Hotel",
     name: hotel.name,
-    description: hotel.summary[locale],
+    description: tHotel("summary"),
     address: { "@type": "PostalAddress", ...address },
     geo: {
       "@type": "GeoCoordinates",
@@ -35,7 +40,7 @@ export function buildHotelJsonLd(locale: Locale): Record<string, unknown> {
     },
     amenityFeature: getPublishedAmenities().map((amenity) => ({
       "@type": "LocationFeatureSpecification",
-      name: amenity.label[locale],
+      name: amenityT(`items.${amenity.id}`),
       value: true,
     })),
     sameAs: hotel.geo.mapsUrl,
@@ -56,33 +61,36 @@ export function buildHotelJsonLd(locale: Locale): Record<string, unknown> {
   return schema;
 }
 
-export function buildFaqJsonLd(locale: Locale): Record<string, unknown> {
+export function buildFaqJsonLd(locale: Locale): JsonLd {
+  const tFaq = getT(locale, "faq");
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: getPublishedFaq().map((item) => ({
       "@type": "Question",
-      name: item.q[locale],
-      acceptedAnswer: { "@type": "Answer", text: item.a[locale] },
+      name: tFaq(`items.${item.id}.q`),
+      acceptedAnswer: { "@type": "Answer", text: tFaq(`items.${item.id}.a`) },
     })),
   };
 }
 
-/** Structured data for one published room. Never emits a price. */
-export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record<string, unknown> {
+export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): JsonLd {
+  const tRoom = getT(locale, "room");
   const beds = publicValue(room.beds);
   const size = publicValue(room.sizeM2);
   const sleeps = publicValue(room.sleeps);
   const features = room.features
     .filter((feature) => feature.status === "verified")
-    .map((feature) => feature.value[locale]);
+    .map((feature) => tRoom(`items.${room.id}.features.${feature.id}`));
   const photo = room.photoKeys.map(photoByKey).find((image) => Boolean(image));
-  const description = [beds?.[locale], ...features].filter(Boolean).join(". ");
+  const description = [beds ? tRoom(`items.${room.id}.beds`) : null, ...features]
+    .filter(Boolean)
+    .join(". ");
 
   return {
     "@context": "https://schema.org",
     "@type": "HotelRoom",
-    name: room.name[locale],
+    name: tRoom(`items.${room.id}.name`),
     description,
     url: `${origin}/rooms/${room.id}`,
     ...(photo ? { image: `${origin}${photo.url}` } : {}),
@@ -97,25 +105,21 @@ export function buildRoomJsonLd(room: Room, locale: Locale, origin = ""): Record
   };
 }
 
-/** Breadcrumbs for the current URL, using only published, localized labels. */
-export function buildBreadcrumbJsonLd(
-  locale: Locale,
-  pathname: string,
-  origin = "",
-): Record<string, unknown> {
-  const copy = getMessages(locale);
+export function buildBreadcrumbJsonLd(locale: Locale, pathname: string, origin = ""): JsonLd {
+  const nav = getT(locale, "nav");
+  const roomNs = getT(locale, "room");
   const segments = pathname.split("/").filter(Boolean);
   const labels: Record<string, string> = {
-    rooms: copy.nav.rooms,
-    amenities: copy.nav.amenities,
-    gallery: copy.nav.gallery,
-    location: copy.nav.location,
-    reviews: copy.nav.reviews,
-    faq: copy.nav.faq,
-    contact: copy.nav.contact,
+    rooms: nav("rooms"),
+    amenities: nav("amenities"),
+    gallery: nav("gallery"),
+    location: nav("location"),
+    reviews: nav("reviews"),
+    faq: nav("faq"),
+    contact: nav("contact"),
   };
-  const itemListElement: Array<Record<string, unknown>> = [
-    { "@type": "ListItem", position: 1, name: copy.nav.home, item: `${origin}/` },
+  const itemListElement: JsonLd[] = [
+    { "@type": "ListItem", position: 1, name: nav("home"), item: `${origin}/` },
   ];
 
   segments.forEach((segment, index) => {
@@ -123,7 +127,9 @@ export function buildBreadcrumbJsonLd(
       index === 1 && segments[0] === "rooms"
         ? getPublishedRooms().find((item) => item.id === segment)
         : undefined;
-    const name = roomFromSlug?.name[locale] ?? labels[segment] ?? segment;
+    const name = roomFromSlug
+      ? roomNs(`items.${roomFromSlug.id}.name`)
+      : (labels[segment] ?? segment);
     itemListElement.push({
       "@type": "ListItem",
       position: index + 2,

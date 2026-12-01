@@ -1,0 +1,61 @@
+{
+  "eyebrow": "A closer look",
+  "title": "Gallery",
+  "subtitle": "A look inside Italia Hotel Cairo.",
+  "all": "All",
+  "openImage": "Open image {{number}}",
+  "imageNumber": "Image {{number}}",
+
+  "previous": "Previous image",
+  "next": "Next image",
+  "categories": {
+    "exterior": "Exterior",
+    "room": "Rooms",
+    "beds": "Beds",
+    "food": "Food",
+    "facilities": "Facilities",
+    "details": "Details",
+    "skyline": "Skyline"
+  },
+  "logo": {
+    "alt": "Italia Hotel Cairo gold crest logo"
+  },
+  "items": {
+    "hero-exterior": {
+      "alt": "Historic corner building at 45 Champollion Road, Downtown Cairo - the hotel is on the 6th floor"
+    },
+    "room-triple": {
+      "alt": "Triple room with three beds, TV and air conditioning"
+    },
+    "room-1": {
+      "alt": "Guest room with beds and television"
+    },
+    "room-beds-1": {
+      "alt": "Guest room bed detail"
+    },
+    "room-beds-2": {
+      "alt": "Guest room beds"
+    },
+    "room-beds-3": {
+      "alt": "Room bed arrangement"
+    },
+    "breakfast": {
+      "alt": "Egyptian breakfast served at the hotel"
+    },
+    "food-2": {
+      "alt": "Food served at the hotel"
+    },
+    "details-1": {
+      "alt": "Guest room details"
+    },
+    "facilities-1": {
+      "alt": "Hotel facilities"
+    },
+    "skyline": {
+      "alt": "Cairo skyline"
+    },
+    "exterior-2": {
+      "alt": "Building exterior in Downtown Cairo"
+    }
+  }
+}

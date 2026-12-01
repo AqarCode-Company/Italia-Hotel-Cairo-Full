@@ -1,14 +1,9 @@
-export type Locale = "en" | "ar";
+export type { Locale } from "@/i18n/config";
 export type Verification = "verified" | "owner" | "unconfirmed";
 
 export interface Fact<T> {
   value: T;
   status: Verification;
-}
-
-export interface LocalizedText {
-  en: string;
-  ar: string;
 }
 
 export function isPublishable(

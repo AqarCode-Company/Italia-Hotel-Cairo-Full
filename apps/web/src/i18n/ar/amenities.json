@@ -1,0 +1,30 @@
+{
+  "eyebrow": "أساسيات مريحة",
+  "title": "المرافق",
+  "subtitle": "كل اللي محتاجه لإقامة مريحة في وسط البلد.",
+
+  "groups": {
+    "inRoom": "الغرفة",
+    "services": "الخدمات",
+    "diningFacilities": "الطعام والمرافق"
+  },
+  "items": {
+    "wifi": "واي فاي مجاني",
+    "front-desk-24": "استقبال 24 ساعة",
+    "security-24": "أمن 24 ساعة",
+    "ac": "تكييف",
+    "satellite-tv": "تلفزيون ساتلايت",
+    "private-bathroom": "حمام خاص مع بيديه",
+    "kettle": "غلاية كهربائية",
+    "breakfast": "فطار مصري يتحضر على الطلب",
+    "shared-kitchen": "مطبخ مشترك",
+    "airport-transfer": "نقل من وإلى المطار برسوم",
+    "elevator": "أسانسير",
+    "luggage-storage": "تخزين الحقائب",
+    "laundry": "غسيل وكي الملابس",
+    "currency-exchange": "تبديل عملة وماكينة ATM",
+    "minimarket": "سوبر ماركت صغير",
+    "tours-tickets": "جولات وخدمة تذاكر",
+    "microwave-safe": "ميكروويف وخزنة"
+  }
+}

@@ -1,0 +1,32 @@
+name: Hotel content correction
+description: Suggest a correction to a public hotel fact and provide its source.
+title: "content: "
+labels: []
+assignees: []
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      description: Where does the current information appear?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current information
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source or owner confirmation
+      description: Provide a public source link or describe how the hotel owner confirmed it.
+    validations:
+      required: true

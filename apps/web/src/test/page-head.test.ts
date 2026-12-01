@@ -39,6 +39,16 @@ describe("hotel page metadata", () => {
     }
   });
 
+  it("localizes server-rendered page metadata when the visitor locale is English", () => {
+    expect(hotelPageHead("home", "en").meta[0]?.title).toBe(
+      "Italia Hotel Cairo | Boutique Stay in Downtown Cairo",
+    );
+    expect(hotelPageHead("rooms", "en").meta[0]?.title).toBe("Rooms | Italia Hotel Cairo");
+    expect(roomPageHead("superior-room", "en")?.meta[0]?.title).toBe(
+      "Superior Room | Italia Hotel Cairo",
+    );
+  });
+
   it("gives published room detail pages their own metadata and hides unpublished slugs", () => {
     const head = roomPageHead("superior-room");
     expect(head?.links[0]).toEqual({ rel: "canonical", href: "/rooms/superior-room" });

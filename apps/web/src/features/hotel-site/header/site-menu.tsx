@@ -11,31 +11,17 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteCopy } from "../site-context";
-import { LanguageButton, ThemeButton } from "./header-actions";
-import { navItems } from "./nav-items";
+import { primaryNavItems } from "./nav-items";
 
-export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
-  const { t } = useSiteCopy();
+export function SiteMenu() {
+  const { t: tNav } = useSiteCopy("nav");
+  const { t: tA11y } = useSiteCopy("a11y");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const [wideScreen, setWideScreen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => onOpenChange?.(open), [onOpenChange, open]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1280px)");
-    const sync = () => {
-      setWideScreen(media.matches);
-      setOpen(false);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -80,7 +66,7 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
   return (
     <div
       ref={rootRef}
-      className="relative shrink-0 xl:hidden"
+      className="relative shrink-0 md:hidden"
       onKeyDown={onKeyDown}
       onBlur={onBlur}
     >
@@ -90,8 +76,8 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
         variant="outline"
         aria-expanded={open}
         aria-controls="hotel-site-menu-panel"
-        aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
-        className="min-h-11 min-w-11 rounded-full border-border bg-background/70"
+        aria-label={open ? tNav("closeMenu") : tNav("openMenu")}
+        className="size-10 min-h-10 min-w-10 rounded-full border-border bg-background/70"
         onClick={toggle}
       >
         <motion.span
@@ -115,10 +101,11 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
             transition={
               reduceMotion ? { duration: 0.15 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
-            className="site-menu-panel absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(22rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/70 bg-[var(--surface-glass)] p-2 shadow-lift backdrop-blur-2xl ltr:origin-top-right rtl:origin-top-left"
+            data-slot="site-menu-panel"
+            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/70 bg-surface-glass p-2 shadow-lift backdrop-blur-2xl ltr:origin-top-right rtl:origin-top-left"
           >
-            <nav aria-label={t("aria.mainNavigation")} className="grid gap-0.5">
-              {navItems.map((item, index) => (
+            <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
+              {primaryNavItems.map((item, index) => (
                 <motion.div
                   key={item.id}
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
@@ -138,25 +125,11 @@ export function SiteMenu({ onOpenChange }: { onOpenChange?: (open: boolean) => v
                         "flex min-h-12 items-center justify-center rounded-2xl bg-muted px-4 py-3 text-center text-base font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     }}
                   >
-                    {t(`nav.${item.key}`)}
+                    {tNav(item.key)}
                   </Link>
                 </motion.div>
               ))}
             </nav>
-
-            {!wideScreen && (
-              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
-                <LanguageButton className="min-h-11" />
-                <ThemeButton className="size-11" />
-                <div className="min-w-full pt-1">
-                  <Button asChild className="min-h-11 w-full rounded-full">
-                    <Link to="/contact" onClick={() => setOpen(false)}>
-                      {t("nav.book")}
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            )}
           </motion.div>
         )}
       </AnimatePresence>

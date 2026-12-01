@@ -1,22 +1,22 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import en from "./en.json";
-import ar from "./ar.json";
-import type { Locale } from "@/data/types";
+import { defaultLocale, fallbackLocale, namespaces } from "./config";
+import { resources } from "./resources";
+import type { Locale, Namespace } from "./config";
 
-export function getMessages(locale: Locale) {
-  return locale === "ar" ? ar : en;
+export function getT(locale: Locale, namespace: Namespace) {
+  return i18n.getFixedT(locale, namespace);
 }
 
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
-    resources: {
-      en: { translation: en },
-      ar: { translation: ar },
-    },
-    lng: "ar",
-    fallbackLng: "ar",
+    resources,
+    lng: defaultLocale,
+    fallbackLng: fallbackLocale,
+    defaultNS: "common",
+    ns: [...namespaces],
     interpolation: { escapeValue: false },
+    returnNull: false,
   });
 }
 

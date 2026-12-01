@@ -1,53 +1,120 @@
-import { getMessages } from "@/i18n";
+import { getT } from "@/i18n";
 import { hotel } from "@/data/hotel";
-import type { Locale } from "@/data/types";
-import { getPublishedRooms } from "@/lib/published";
+import { policyMode, type PolicyMode } from "@/data/policies";
+import type { Locale, Namespace } from "@/i18n/config";
+import { getPolicyPage, getPublishedRooms } from "@/lib/published";
 import { hotelPaths, siteRouteForPath, siteRoutes, type HotelPageKey } from "./site-routes";
 
-type PageSeo = { title: string; description: string; canonicalPath: string };
+export type PageSeo = {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  noindex: boolean;
+};
+
+const SECTION_NAMESPACE: Partial<Record<HotelPageKey, Namespace>> = {
+  rooms: "rooms",
+  amenities: "amenities",
+  gallery: "gallery",
+  location: "location",
+  reviews: "reviews",
+  faq: "faq",
+  contact: "contact",
+};
 
 /** Resolve server-head page keys and client pathname metadata from one source. */
-export function getPageSeo(pageOrPath: string, locale: Locale): PageSeo {
-  const copy = getMessages(locale);
-  const ar = getMessages("ar");
-  const pageKey = siteRoutes.find((route) => route.id === pageOrPath)?.id;
+export function getPageSeo(
+  pageOrPath: string,
+  locale: Locale,
+  mode: PolicyMode = policyMode,
+): PageSeo {
+  const meta = getT(locale, "meta");
+  const serverKey = siteRoutes.find((route) => route.id === pageOrPath);
+  const pageKey = (serverKey ?? siteRouteForPath(pageOrPath))?.id;
 
-  // Route head() currently reaches the server with a page key and Arabic copy.
   if (pageKey) {
-    const title =
-      pageKey === "home" ? ar.meta.title : `${ar.sections[pageKey].title} | ${hotel.name}`;
+    const policy = getPolicyPage(mode, pageKey);
+    if (policy) {
+      const pt = getT(locale, policy.namespace);
+      return {
+        title: `${pt(`pages.${policy.id}.title`)} | ${hotel.name}`,
+        description: pt(`pages.${policy.id}.description`),
+        canonicalPath: policy.path,
+        noindex: !policy.indexable,
+      };
+    }
+
+    if (mode === "live" && !policy && pageKey !== "home") {
+      const fallback = siteRouteForPath(pageOrPath) ?? serverKey;
+      return {
+        title: `${getT(locale, "notfound")("title")} | ${hotel.name}`,
+        description: getT(locale, "notfound")("body"),
+        canonicalPath: fallback?.path ?? "/",
+        noindex: true,
+      };
+    }
+  }
+
+  // Route head() reaches the server with a page key; localize from ?lang.
+  if (pageKey && serverKey && SECTION_NAMESPACE[pageKey]) {
+    const ns = SECTION_NAMESPACE[pageKey];
+    const st = getT(locale, ns);
+    const title = pageKey === "home" ? meta("site.title") : `${st("title")} | ${hotel.name}`;
     const description =
       pageKey === "home"
-        ? ar.meta.description
-        : `${ar.sections[pageKey].subtitle} ${ar.meta.description}`;
-    return { title, description, canonicalPath: hotelPaths[pageKey] };
+        ? meta("site.description")
+        : `${st("subtitle")} ${meta("site.description")}`;
+    return { title, description, canonicalPath: hotelPaths[pageKey], noindex: false };
   }
 
   const slug = pageOrPath.startsWith("/rooms/") ? pageOrPath.slice("/rooms/".length) : null;
   const room = slug ? getPublishedRooms().find((item) => item.id === slug) : undefined;
   if (room) {
+    const roomT = getT(locale, "room");
+    const roomTitle = roomT(`items.${room.id}.name`);
     return {
-      title: `${room.name[locale]} | ${hotel.name}`,
-      description: `${copy.pages.rooms.description} ${room.name[locale]}.`,
+      title: `${roomTitle} | ${hotel.name}`,
+      description: `${meta("pages.rooms.description")} ${roomTitle}.`,
       canonicalPath: `/rooms/${room.id}`,
+      noindex: false,
     };
   }
 
   const page = (siteRouteForPath(pageOrPath)?.id ?? "home") as HotelPageKey;
-  const pages = copy.pages as unknown as Record<
-    string,
-    { title: string; description: string } | undefined
-  >;
-  const pageMeta = page === "home" ? undefined : pages[page];
+  if (page === "home") {
+    return {
+      title: meta("site.title"),
+      description: meta("site.description"),
+      canonicalPath: hotelPaths.home,
+      noindex: false,
+    };
+  }
 
-  if (pageMeta) return { ...pageMeta, canonicalPath: hotelPaths[page] };
+  const pageMetaTitle = meta(`pages.${page}.title`);
+  const pageMetaDescription = meta(`pages.${page}.description`);
+  if (pageMetaTitle && !pageMetaTitle.startsWith("pages.")) {
+    return {
+      title: pageMetaTitle,
+      description: pageMetaDescription,
+      canonicalPath: hotelPaths[page],
+      noindex: false,
+    };
+  }
 
+  const ns = SECTION_NAMESPACE[page];
+  if (!ns) {
+    return {
+      title: meta("site.title"),
+      description: meta("site.description"),
+      canonicalPath: hotelPaths[page],
+      noindex: true,
+    };
+  }
+  const sectionT = getT(locale, ns);
   return {
-    title: page === "home" ? copy.meta.title : `${copy.sections[page].title} | ${hotel.name}`,
-    description:
-      page === "home"
-        ? copy.meta.description
-        : `${copy.sections[page].subtitle} ${copy.meta.description}`,
+    title: `${sectionT("title")} | ${hotel.name}`,
+    description: `${sectionT("subtitle")} ${meta("site.description")}`,
     canonicalPath: hotelPaths[page],
+    noindex: false,
   };
 }

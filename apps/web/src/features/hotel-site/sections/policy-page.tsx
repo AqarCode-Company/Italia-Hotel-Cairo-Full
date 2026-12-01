@@ -1,0 +1,138 @@
+import { Link } from "@tanstack/react-router";
+import { policyMode, type PolicyPageKey } from "@/data/policies";
+import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
+import { useSiteCopy } from "../site-context";
+import { useTranslation } from "react-i18next";
+import { DraftBanner } from "../components/draft-banner";
+import { PolicyPlaceholder } from "../components/policy-placeholder";
+
+function isExternal(path: string): boolean {
+  return path.startsWith("http://") || path.startsWith("https://");
+}
+
+export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
+  const { t: tChrome } = useSiteCopy("policies");
+  const { t: tA11y } = useSiteCopy("a11y");
+  const page = getPolicyPage(policyMode, pageKey);
+  const { t: tPage } = useTranslation(page?.namespace ?? "policies");
+  if (!page) return null;
+
+  const publishedPaths = new Set(getPublishedPolicies(policyMode).map((item) => item.path));
+  const related = page.related.filter((link) => isExternal(link.to) || publishedPaths.has(link.to));
+  const showToc = page.sections.length > 4;
+
+  return (
+    <div className="bg-background">
+      {policyMode === "demo" && <DraftBanner />}
+      <article className="pb-16 pt-24 md:pb-24 md:pt-28">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
+          <header className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
+              {tChrome("chrome.eyebrow")}
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground md:text-5xl">
+              {tPage(`pages.${page.id}.title`)}
+            </h1>
+            <p className="mt-4 max-w-prose text-sm leading-7 text-muted-foreground md:text-base">
+              {tPage(`pages.${page.id}.intro`)}
+            </p>
+            {policyMode === "demo" && (
+              <p className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span>{tChrome("chrome.updated")}:</span>
+                <PolicyPlaceholder />
+              </p>
+            )}
+          </header>
+
+          {showToc && (
+            <nav
+              aria-label={tA11y("policySections")}
+              className="mt-8 max-w-3xl rounded-xl border border-border bg-muted/40 p-4"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                {tChrome("chrome.toc")}
+              </p>
+              <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {page.sections.map((section, index) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${page.id}-${section.id}`}
+                      className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                    >
+                      {index + 1}. {tPage(`pages.${page.id}.sections.${section.id}.title`)}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          <div className="mt-8 grid gap-6 md:gap-8">
+            {page.sections.map((section) => (
+              <section
+                key={section.id}
+                id={`${page.id}-${section.id}`}
+                className="scroll-mt-32 rounded-xl border border-border bg-card p-6 shadow-soft md:p-8"
+              >
+                <h2 className="font-display text-2xl font-semibold text-foreground">
+                  {tPage(`pages.${page.id}.sections.${section.id}.title`)}
+                </h2>
+                {section.hasBody && (
+                  <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground">
+                    {tPage(`pages.${page.id}.sections.${section.id}.body`)}
+                  </p>
+                )}
+                {section.items.length > 0 && (
+                  <dl className="mt-5 divide-y divide-border border-t border-border">
+                    {section.items.map((item) => {
+                      let value: string | null = null;
+                      if (item.value?.kind === "literal") value = item.value.text;
+                      else if (item.value?.kind === "i18n")
+                        value = tPage(
+                          `pages.${page.id}.sections.${section.id}.items.${item.id}.value`,
+                        );
+                      return (
+                        <div
+                          key={item.id}
+                          className="grid gap-1 py-3 sm:grid-cols-[1fr_1.1fr] sm:gap-6"
+                        >
+                          <dt className="text-sm font-medium text-foreground">
+                            {tPage(
+                              `pages.${page.id}.sections.${section.id}.items.${item.id}.label`,
+                            )}
+                          </dt>
+                          <dd className="text-sm leading-6 text-muted-foreground">
+                            {item.showPlaceholder ? <PolicyPlaceholder /> : value}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                )}
+              </section>
+            ))}
+          </div>
+
+          <footer className="mt-12 flex flex-wrap items-center gap-3 border-t border-border pt-6">
+            {related.map((link) => (
+              <a
+                key={link.to}
+                href={link.to}
+                {...(isExternal(link.to) ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {tChrome(`related.${link.labelKey}`)}
+              </a>
+            ))}
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {tChrome("chrome.contactCta")}
+            </Link>
+          </footer>
+        </div>
+      </article>
+    </div>
+  );
+}

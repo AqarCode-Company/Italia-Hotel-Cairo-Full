@@ -14,12 +14,15 @@ import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function FaqSection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tFaq, locale } = useSiteCopy("faq");
   const [query, setQuery] = useState("");
   const publishedFaq = getPublishedFaq().filter((item) => {
     if (!query.trim()) return true;
     const q = query.toLowerCase();
-    return item.q[locale].toLowerCase().includes(q) || item.a[locale].toLowerCase().includes(q);
+    return (
+      tFaq(`items.${item.id}.q`).toLowerCase().includes(q) ||
+      tFaq(`items.${item.id}.a`).toLowerCase().includes(q)
+    );
   });
   return (
     <Section
@@ -29,18 +32,18 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
         "scroll-mt-24 bg-muted/50",
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
-      containerClassName="hotel-container max-w-4xl px-4 sm:px-6 lg:px-0"
+      containerClassName="mx-auto w-full max-w-6xl max-w-4xl px-4 sm:px-6 lg:px-0"
     >
       <SectionHeading
         level={standalone ? 1 : 2}
-        title={t("sections.faq.title")}
-        subtitle={t("sections.faq.subtitle")}
-        eyebrow={t("sections.faq.eyebrow")}
+        title={tFaq("title")}
+        subtitle={tFaq("subtitle")}
+        eyebrow={tFaq("eyebrow")}
       />
       {standalone && (
         <div className="mb-6">
           <label htmlFor="faq-search" className="sr-only">
-            {t("faq.search")}
+            {tFaq("search")}
           </label>
           <div className="relative">
             <Search
@@ -51,7 +54,7 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
               id="faq-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={t("faq.search")}
+              placeholder={tFaq("search")}
               className="h-11 bg-background ps-9"
             />
           </div>
@@ -61,16 +64,16 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
         {publishedFaq.map((item) => (
           <AccordionItem value={item.id} key={item.id} className="border-b border-border">
             <AccordionTrigger className="py-5 text-start text-base font-semibold hover:no-underline">
-              {item.q[locale]}
+              {tFaq(`items.${item.id}.q`)}
             </AccordionTrigger>
             <AccordionContent className="max-w-3xl pb-5 text-sm leading-7 text-muted-foreground">
-              {item.a[locale]}
+              {tFaq(`items.${item.id}.a`)}
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
       {standalone && publishedFaq.length === 0 && (
-        <p className="mt-6 text-center text-sm text-muted-foreground">{t("faq.noResults")}</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground">{tFaq("noResults")}</p>
       )}
     </Section>
   );

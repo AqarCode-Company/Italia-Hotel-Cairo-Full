@@ -11,11 +11,11 @@ export function EditorialPhoto({
   className?: string;
   imgClassName?: string;
 }) {
-  const { locale } = useSiteCopy();
+  const { t } = useSiteCopy("gallery");
   const photo = photoByKey(imageKey);
   if (!photo) return null;
   return (
-    <figure role="img" aria-label={photo.alt[locale]} className={className}>
+    <figure role="img" aria-label={t(`items.${photo.key}.alt`)} className={className}>
       <img
         src={photo.url}
         alt=""

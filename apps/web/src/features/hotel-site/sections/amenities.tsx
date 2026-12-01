@@ -61,19 +61,19 @@ const iconByName = {
 } as const;
 
 export function AmenitiesSection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tAmenities, locale } = useSiteCopy("amenities");
   const publishedAmenities = getPublishedAmenities();
   const groups = [
     {
-      title: locale === "ar" ? "الغرفة" : "In room",
+      title: tAmenities("groups.inRoom"),
       ids: ["ac", "satellite-tv", "private-bathroom", "kettle"],
     },
     {
-      title: locale === "ar" ? "الخدمات" : "Services",
+      title: tAmenities("groups.services"),
       ids: ["front-desk-24", "security-24", "luggage-storage", "laundry", "currency-exchange"],
     },
     {
-      title: locale === "ar" ? "الطعام والمرافق" : "Dining & facilities",
+      title: tAmenities("groups.diningFacilities"),
       ids: ["breakfast", "shared-kitchen", "airport-transfer", "elevator", "wifi"],
     },
   ]
@@ -91,13 +91,13 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
         "scroll-mt-24 bg-muted/50",
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
-      containerClassName="hotel-container px-4 sm:px-6 lg:px-0"
+      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
     >
       <SectionHeading
         level={standalone ? 1 : 2}
-        title={t("sections.amenities.title")}
-        subtitle={t("sections.amenities.subtitle")}
-        eyebrow={t("sections.amenities.eyebrow")}
+        title={tAmenities("title")}
+        subtitle={tAmenities("subtitle")}
+        eyebrow={tAmenities("eyebrow")}
       />
       <div className="grid gap-6 lg:grid-cols-3">
         {groups.map((group) => (
@@ -114,7 +114,7 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-brand-gold">
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
-                    <span className="pt-1.5">{amenity.label[locale]}</span>
+                    <span className="pt-1.5">{tAmenities(`items.${amenity.id}`)}</span>
                   </li>
                 );
               })}

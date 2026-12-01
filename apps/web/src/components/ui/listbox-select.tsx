@@ -176,7 +176,7 @@ export function ListboxSelect({
           disabled={disabled}
           onKeyDown={onTriggerKeyDown}
           className={cn(
-            "flex h-11 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm ring-offset-background transition-colors",
+            "flex h-11 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs ring-offset-background transition-colors",
             "focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
             !selected && "text-muted-foreground",
             invalid && "border-destructive focus-visible:ring-destructive",
@@ -224,7 +224,7 @@ export function ListboxSelect({
                 aria-selected={isSelected}
                 disabled={option.disabled}
                 className={cn(
-                  "relative flex min-h-10 w-full cursor-pointer select-none items-center rounded-sm py-2 pe-2 ps-8 text-start text-sm outline-hidden",
+                  "relative flex min-h-10 w-full cursor-pointer select-none items-center rounded-xs py-2 pe-2 ps-8 text-start text-sm outline-hidden",
                   "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
                   isActive && "bg-accent text-accent-foreground",
                   isSelected && "font-medium",

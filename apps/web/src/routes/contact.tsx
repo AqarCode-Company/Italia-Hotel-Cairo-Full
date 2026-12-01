@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookingSection } from "@/features/hotel-site/sections/booking";
-import { hotelPageHead } from "@/features/hotel-site/page-head";
+import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
 
 interface ContactSearch {
   room?: string;
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contact")({
       ? { room: search["room"] }
       : {};
   },
-  head: () => hotelPageHead("contact"),
+  head: (ctx) => hotelPageHead("contact", localeFromHeadContext(ctx)),
   component: ContactPage,
 });
 

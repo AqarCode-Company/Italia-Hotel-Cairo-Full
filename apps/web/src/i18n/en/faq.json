@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Before you arrive",
+  "title": "Questions",
+  "subtitle": "Quick answers before you book.",
+  "search": "Search questions",
+  "noResults": "No questions match your search.",
+  "items": {
+    "nearest-metro": {
+      "q": "What is the nearest metro station?",
+      "a": "Gamal Abdel Nasser station is about 190 meters away. Orabi station is about 620 meters away."
+    },
+    "airport": {
+      "q": "How far is the airport?",
+      "a": "Cairo International Airport is about 16–17 km away. Paid airport transfers can be arranged on request."
+    },
+    "breakfast": {
+      "q": "Is breakfast available?",
+      "a": "An Egyptian breakfast is made to order. It may be included in some rates or available for a fee at the property."
+    },
+    "check-in": {
+      "q": "What time is check-in?",
+      "a": "Check-in begins at 14:00. Please confirm the check-out time directly with reception."
+    },
+    "pets": {
+      "q": "Are pets allowed?",
+      "a": "No, pets are not allowed."
+    },
+    "nearby": {
+      "q": "What is nearby?",
+      "a": "The Egyptian Museum, Tahrir Square, metro stations and Downtown Cairo are nearby."
+    },
+    "booking": {
+      "q": "How do I ask about a room?",
+      "a": "Send a booking inquiry and the hotel will confirm availability and today's rate directly."
+    }
+  }
+}

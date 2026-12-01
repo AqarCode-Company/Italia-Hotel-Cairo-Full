@@ -1,0 +1,13 @@
+{
+  "title": "Page not found",
+  "body": "This page does not exist.",
+  "home": "Back to Home",
+  "rooms": "Browse rooms",
+  "contact": "Contact the hotel",
+  "error": {
+    "title": "This page didn't load",
+    "body": "Something went wrong on our end. You can try refreshing or head back home.",
+    "retry": "Try again",
+    "home": "Go home"
+  }
+}

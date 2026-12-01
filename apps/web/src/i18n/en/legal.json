@@ -1,0 +1,47 @@
+{
+  "pages": {
+    "legal-notice": {
+      "title": "Legal hotel details",
+      "description": "Commercial name, address and contact details for Italia Hotel Cairo, with registration details pending.",
+      "intro": "The hotel's commercial name, address and contact details are listed here. Registration details are still being confirmed.",
+      "sections": {
+        "operator": {
+          "title": "Hotel details",
+          "items": {
+            "trade-name": {
+              "label": "Trade name"
+            },
+            "address": {
+              "label": "Full address",
+              "value": "45 Champollion Road, 6th floor, Downtown Cairo, Egypt"
+            },
+            "phone": {
+              "label": "Phone"
+            },
+            "email": {
+              "label": "Email"
+            }
+          }
+        },
+        "registration": {
+          "title": "Registration details",
+          "body": "These registration details have not been confirmed by the hotel owner yet.",
+          "items": {
+            "legal-name": {
+              "label": "Legal entity name"
+            },
+            "commercial-register": {
+              "label": "Commercial register number"
+            },
+            "tourism-license": {
+              "label": "Tourism license number"
+            },
+            "tax-number": {
+              "label": "Tax registration number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

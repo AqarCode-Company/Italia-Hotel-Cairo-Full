@@ -1,0 +1,42 @@
+{
+  "size": "{{size}} m²",
+  "sleeps": "Sleeps {{count}}",
+  "priceOnRequest": "Ask for today's rate",
+  "ask": "Ask about this room",
+  "bedDetails": "Bed details",
+  "roomDetails": "Room details",
+  "backToRooms": "Back to all rooms",
+  "features": "Room features",
+  "detailsTitle": "A place to rest in Downtown Cairo",
+  "sizeShort": "m²",
+  "items": {
+    "economy-single": {
+      "name": "Economy Single Room",
+      "beds": "1 single bed",
+      "features": {}
+    },
+    "superior-room": {
+      "name": "Superior Room",
+      "beds": "1 large single bed",
+      "features": {
+        "airConditioning": "Air conditioning",
+        "satelliteTv": "Satellite TV"
+      }
+    },
+    "city-double-balcony": {
+      "name": "City Double Room with Balcony",
+      "beds": "1 double + 1 queen",
+      "features": {}
+    },
+    "design-triple-city-view": {
+      "name": "Design Triple Room, City View",
+      "beds": "1 queen + 2 double beds",
+      "features": {
+        "cityView": "City view",
+        "airConditioning": "Air conditioning",
+        "satelliteTv": "Satellite TV",
+        "electricKettle": "Electric kettle"
+      }
+    }
+  }
+}

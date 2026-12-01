@@ -61,7 +61,12 @@ import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
-  const { t, locale } = useSiteCopy();
+  const { t: tRooms, locale } = useSiteCopy("rooms");
+  const { t: tRoom } = useSiteCopy("room");
+  const { t: tCommon } = useSiteCopy("common");
+  const { t: tBooking } = useSiteCopy("booking");
+  const { t: tNav } = useSiteCopy("nav");
+  const { t: tGallery } = useSiteCopy("gallery");
   const publishedRooms = getPublishedRooms();
   const [guestFilter, setGuestFilter] = useState("any");
   const [bedFilter, setBedFilter] = useState("any");
@@ -70,12 +75,8 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
     const guestsOk =
       guestFilter === "any" ||
       (sleeps !== null && sleeps !== undefined && sleeps >= Number(guestFilter));
-    const bed = publicValue(room.beds)?.en.toLowerCase() ?? "";
     const bedOk =
-      bedFilter === "any" ||
-      (bedFilter === "single" && bed.includes("single")) ||
-      (bedFilter === "double" && bed.includes("double")) ||
-      (bedFilter === "queen" && bed.includes("queen"));
+      bedFilter === "any" || room.bedTypes.includes(bedFilter as "single" | "double" | "queen");
     return guestsOk && bedOk;
   });
 
@@ -87,39 +88,39 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
         "scroll-mt-24",
         standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
       )}
-      containerClassName="hotel-container px-4 sm:px-6 lg:px-0"
+      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
     >
       <SectionHeading
         level={standalone ? 1 : 2}
-        title={t("sections.rooms.title")}
-        subtitle={t("sections.rooms.subtitle")}
-        eyebrow={t("sections.rooms.eyebrow")}
+        title={tRooms("title")}
+        subtitle={tRooms("subtitle")}
+        eyebrow={tRooms("eyebrow")}
       />
       {standalone && (
         <div className="mb-8 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-soft sm:flex-row sm:items-end">
-          <FormField id="filter-guests" label={t("rooms.filterGuests")} className="sm:max-w-48">
+          <FormField id="filter-guests" label={tRooms("filterGuests")} className="sm:max-w-48">
             <ListboxSelect
               id="filter-guests"
               value={guestFilter}
               onChange={setGuestFilter}
               options={[
-                { value: "any", label: t("booking.anyRoom") },
+                { value: "any", label: tBooking("anyRoom") },
                 { value: "1", label: "1+" },
                 { value: "2", label: "2+" },
                 { value: "3", label: "3+" },
               ]}
             />
           </FormField>
-          <FormField id="filter-bed" label={t("rooms.filterBed")} className="sm:max-w-56">
+          <FormField id="filter-bed" label={tRooms("filterBed")} className="sm:max-w-56">
             <ListboxSelect
               id="filter-bed"
               value={bedFilter}
               onChange={setBedFilter}
               options={[
-                { value: "any", label: t("rooms.allBeds") },
-                { value: "single", label: locale === "ar" ? "سرير مفرد" : "Single bed" },
-                { value: "double", label: locale === "ar" ? "سرير دبل" : "Double bed" },
-                { value: "queen", label: locale === "ar" ? "سرير كوين" : "Queen bed" },
+                { value: "any", label: tRooms("allBeds") },
+                { value: "single", label: tRooms("beds.single") },
+                { value: "double", label: tRooms("beds.double") },
+                { value: "queen", label: tRooms("beds.queen") },
               ]}
             />
           </FormField>
@@ -141,7 +142,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
                 {photo && (
                   <img
                     src={photo.url}
-                    alt={photo.alt[locale]}
+                    alt={tGallery(`items.${photo.key}.alt`)}
                     width="960"
                     height="720"
                     loading="lazy"
@@ -152,17 +153,17 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
               </div>
               <CardHeader className="gap-3 px-6 pb-3 pt-6">
                 <CardTitle className="font-display text-3xl font-semibold">
-                  {room.name[locale]}
+                  {tRoom(`items.${room.id}.name`)}
                 </CardTitle>
                 <div className="flex flex-wrap gap-2">
                   {size !== null && size !== undefined && (
                     <Badge variant="outline" className="rounded-full">
-                      {t("room.size", { size })}
+                      {tRoom("size", { size })}
                     </Badge>
                   )}
                   {sleeps !== null && sleeps !== undefined && (
                     <Badge variant="outline" className="rounded-full">
-                      {t("room.sleeps", { count: sleeps })}
+                      {tRoom("sleeps", { count: sleeps })}
                     </Badge>
                   )}
                 </div>
@@ -170,7 +171,8 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
               <CardContent className="flex-1 px-6 pb-5">
                 {beds && (
                   <p className="text-sm text-muted-foreground">
-                    {t("room.bedDetails")}: {beds[locale]}
+                    {tRoom("bedDetails")}:{" "}
+                    {publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : "—"}
                   </p>
                 )}
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -180,25 +182,25 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
                       className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
                     >
                       <Check className="size-3.5 text-brand-gold" aria-hidden="true" />
-                      {feature.value[locale]}
+                      {tRoom(`items.${room.id}.features.${feature.id}`)}
                     </span>
                   ))}
                   {features.length > 4 && (
                     <span className="text-xs text-muted-foreground">+{features.length - 4}</span>
                   )}
                 </div>
-                <p className="mt-5 font-semibold text-primary">{t("room.priceOnRequest")}</p>
+                <p className="mt-5 font-semibold text-primary">{tRoom("priceOnRequest")}</p>
               </CardContent>
               <CardFooter className="grid gap-2 px-6 pb-6 sm:grid-cols-2">
                 <Button asChild variant="outline" className="rounded-full">
                   <Link to="/rooms/$slug" params={{ slug: room.id }}>
-                    {t("common.readMore")}
+                    {tCommon("readMore")}
                   </Link>
                 </Button>
                 <Button asChild className="rounded-full">
                   <Link to="/contact" search={{ room: room.id }}>
-                    {t("room.ask")}
-                    <ArrowRight className="rtl-flip" aria-hidden="true" />
+                    {tRoom("ask")}
+                    <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
                   </Link>
                 </Button>
               </CardFooter>
@@ -207,33 +209,33 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
         })}
       </div>
       {standalone && filtered.length === 0 && (
-        <p className="mt-6 text-center text-sm text-muted-foreground">{t("rooms.noResults")}</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground">{tRooms("noResults")}</p>
       )}
       {standalone && publishedRooms.length > 0 && (
         <div className="mt-12 overflow-x-auto rounded-xl border border-border bg-card shadow-soft">
           <table className="w-full min-w-[36rem] text-start text-sm">
             <thead className="bg-muted/50 text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 font-medium">{t("nav.rooms")}</th>
-                <th className="px-4 py-3 font-medium">
-                  {t("room.size", { size: "" }).replace(/\s*m²/, "") || "m²"}
-                </th>
-                <th className="px-4 py-3 font-medium">{t("room.bedDetails")}</th>
-                <th className="px-4 py-3 font-medium">{t("room.features")}</th>
+                <th className="px-4 py-3 font-medium">{tNav("rooms")}</th>
+                <th className="px-4 py-3 font-medium">{tRoom("sizeShort")}</th>
+                <th className="px-4 py-3 font-medium">{tRoom("bedDetails")}</th>
+                <th className="px-4 py-3 font-medium">{tRoom("features")}</th>
               </tr>
             </thead>
             <tbody>
               {publishedRooms.map((room) => (
                 <tr key={room.id} className="border-t border-border align-top">
-                  <td className="px-4 py-3 font-medium">{room.name[locale]}</td>
+                  <td className="px-4 py-3 font-medium">{tRoom(`items.${room.id}.name`)}</td>
                   <td className="px-4 py-3">
                     {publicValue(room.sizeM2) ? `${publicValue(room.sizeM2)} m²` : "—"}
                   </td>
-                  <td className="px-4 py-3">{publicValue(room.beds)?.[locale] ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    {publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : "-"}
+                  </td>
                   <td className="px-4 py-3">
                     {room.features
                       .filter((f) => f.status === "verified")
-                      .map((f) => f.value[locale])
+                      .map((f) => tRoom(`items.${room.id}.features.${f.id}`))
                       .join(" · ") || "—"}
                   </td>
                 </tr>

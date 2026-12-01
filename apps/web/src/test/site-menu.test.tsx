@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { HeaderActions } from "@/features/hotel-site/header/header-actions";
+import { HeaderNav } from "@/features/hotel-site/header/header-nav";
 import { SiteMenu } from "@/features/hotel-site/header/site-menu";
 
 const router = vi.hoisted(() => ({ pathname: "/" }));
@@ -35,23 +37,23 @@ vi.mock("@/features/hotel-site/site-context", () => ({
     locale: "ar",
     t: (key: string) =>
       ({
-        "nav.home": "الرئيسية",
-        "nav.rooms": "الغرف",
-        "nav.amenities": "المرافق",
-        "nav.gallery": "الصور",
-        "nav.location": "الموقع",
-        "nav.reviews": "التقييمات",
-        "nav.faq": "الأسئلة الشائعة",
-        "nav.contact": "التواصل",
-        "nav.more": "المزيد",
-        "nav.book": "احجز دلوقتي",
-        "nav.openMenu": "افتح قائمة التنقل",
-        "nav.closeMenu": "اقفل قائمة التنقل",
-        "nav.switchLanguage": "English",
-        "aria.mainNavigation": "التنقل الرئيسي",
-        "aria.languageToggle": "تغيير اللغة",
-        "theme.switchToDark": "التبديل للمظهر الداكن",
-        "theme.switchToLight": "التبديل للمظهر الفاتح",
+        home: "الرئيسية",
+        rooms: "الغرف",
+        amenities: "المرافق",
+        gallery: "الصور",
+        location: "الموقع",
+        reviews: "التقييمات",
+        faq: "الأسئلة الشائعة",
+        contact: "التواصل",
+        more: "المزيد",
+        book: "احجز دلوقتي",
+        openMenu: "افتح قائمة التنقل",
+        closeMenu: "اقفل قائمة التنقل",
+        switchLanguage: "English",
+        mainNavigation: "التنقل الرئيسي",
+        languageToggle: "تغيير اللغة",
+        switchToDark: "التبديل للمظهر الداكن",
+        switchToLight: "التبديل للمظهر الفاتح",
       })[key] ?? key,
   }),
   useHotelSite: () => ({
@@ -60,6 +62,26 @@ vi.mock("@/features/hotel-site/site-context", () => ({
     toggleTheme: vi.fn(),
   }),
 }));
+
+describe("Header navigation", () => {
+  it("keeps the option icons in the header and primary links from tablet width", () => {
+    render(
+      <>
+        <HeaderNav />
+        <HeaderActions />
+      </>,
+    );
+
+    expect(screen.getByRole("button", { name: "تغيير اللغة" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "التبديل للمظهر الداكن" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "احجز دلوقتي" })).toBeInTheDocument();
+
+    const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
+    expect(navigation).toHaveClass("md:flex");
+    expect(within(navigation).getAllByRole("link")).toHaveLength(4);
+    expect(screen.queryByText("المزيد")).not.toBeInTheDocument();
+  });
+});
 
 describe("SiteMenu disclosure", () => {
   beforeEach(() => {
@@ -76,13 +98,14 @@ describe("SiteMenu disclosure", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
     expect(navigation).toBeInTheDocument();
-    expect(within(navigation).getAllByRole("link")).toHaveLength(8);
-    expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveClass("text-center");
-    expect(screen.getByRole("link", { name: "الأسئلة الشائعة" })).toHaveAttribute("href", "/faq");
-    expect(screen.getByRole("link", { name: "احجز دلوقتي" })).toBeInTheDocument();
+    expect(within(navigation).getAllByRole("link")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "الغرف" })).toHaveAttribute("href", "/rooms");
+    expect(screen.getByRole("link", { name: "الغرف" })).toHaveClass("text-center");
+    expect(screen.queryByRole("link", { name: "الأسئلة الشائعة" })).not.toBeInTheDocument();
+    expect(screen.queryByText("المزيد")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "احجز دلوقتي" })).not.toBeInTheDocument();
+    expect(navigation.parentElement).toHaveAttribute("data-slot", "site-menu-panel");
     expect(navigation.parentElement).toHaveClass(
-      "site-menu-panel",
       "overflow-y-auto",
       "overscroll-y-contain",
       "max-h-[calc(100dvh-6.25rem)]",
@@ -94,7 +117,7 @@ describe("SiteMenu disclosure", () => {
     render(<SiteMenu />);
     const trigger = screen.getByRole("button", { name: "افتح قائمة التنقل" });
     fireEvent.click(trigger);
-    const firstLink = await screen.findByRole("link", { name: "الرئيسية" });
+    const firstLink = await screen.findByRole("link", { name: "الغرف" });
     firstLink.focus();
     fireEvent.keyDown(firstLink, { key: "Escape" });
 

@@ -1,0 +1,36 @@
+{
+  "site": {
+    "title": "Italia Hotel Cairo | Boutique Stay in Downtown Cairo",
+    "description": "Italia Hotel Cairo: air-conditioned rooms, free Wi-Fi, 24-hour front desk and made-to-order Egyptian breakfast on the 6th floor at 45 Champollion Road, Downtown Cairo. Steps from Gamal Abdel Nasser metro, Tahrir Square and the Egyptian Museum. Book on WhatsApp."
+  },
+  "pages": {
+    "rooms": {
+      "title": "Rooms | Italia Hotel Cairo",
+      "description": "Rooms available at Italia Hotel Cairo in Downtown Cairo. Ask for today's rate on WhatsApp."
+    },
+    "amenities": {
+      "title": "Amenities | Italia Hotel Cairo",
+      "description": "Wi-Fi, air conditioning, 24-hour front desk and made-to-order Egyptian breakfast."
+    },
+    "gallery": {
+      "title": "Gallery | Italia Hotel Cairo",
+      "description": "Photos of the rooms and the area around Italia Hotel Cairo."
+    },
+    "location": {
+      "title": "Location | Italia Hotel Cairo",
+      "description": "45 Champollion Road, Downtown Cairo, 190 m from Gamal Abdel Nasser metro."
+    },
+    "reviews": {
+      "title": "Guest reviews | Italia Hotel Cairo",
+      "description": "Google 4.4 from 52 ratings and Booking.com Traveller Review Award 2026."
+    },
+    "faq": {
+      "title": "FAQ | Italia Hotel Cairo",
+      "description": "Quick answers about booking, rooms and getting to the hotel."
+    },
+    "contact": {
+      "title": "Contact and booking | Italia Hotel Cairo",
+      "description": "Send a booking inquiry on WhatsApp or call the hotel."
+    }
+  }
+}

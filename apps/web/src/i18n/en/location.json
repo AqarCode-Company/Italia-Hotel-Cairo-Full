@@ -1,0 +1,20 @@
+{
+  "eyebrow": "At the centre of Cairo",
+  "title": "Location",
+  "subtitle": "In the heart of Downtown Cairo.",
+  "address": "Address",
+  "nearby": "Nearby",
+  "openMaps": "Open in Google Maps",
+  "mapTitle": "Map showing Italia Hotel Cairo in Downtown Cairo",
+  "copyAddress": "Copy address",
+  "copied": "Copied",
+  "nearbyItems": {
+    "metro-gamal-abdel-nasser": "Gamal Abdel Nasser metro station",
+    "metro-orabi": "Orabi metro station",
+    "museum": "Egyptian Museum",
+    "tahrir": "Tahrir Square",
+    "talaat-harb": "Talaat Harb Street",
+    "zamalek": "Zamalek",
+    "airport": "Cairo International Airport"
+  }
+}

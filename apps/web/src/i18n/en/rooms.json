@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Stay your way",
+  "title": "Rooms",
+  "subtitle": "Compare the rooms available now and ask for today's rate on WhatsApp.",
+  "filterGuests": "Guests",
+  "filterBed": "Bed type",
+  "allBeds": "All bed types",
+  "beds": {
+    "single": "Single bed",
+    "double": "Double bed",
+    "queen": "Queen bed"
+  },
+  "noResults": "No rooms match these filters."
+}

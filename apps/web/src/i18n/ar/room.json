@@ -1,0 +1,42 @@
+{
+  "size": "{{size}} م²",
+  "sleeps": "تسع {{count}}",
+  "priceOnRequest": "اسأل عن سعر النهاردة",
+  "ask": "اسأل عن الغرفة دي",
+  "bedDetails": "تفاصيل الأسرّة",
+  "roomDetails": "تفاصيل الغرفة",
+  "backToRooms": "ارجع لكل الغرف",
+  "features": "مزايا الغرفة",
+  "detailsTitle": "مكان للراحة في قلب وسط البلد",
+  "sizeShort": "م²",
+  "items": {
+    "economy-single": {
+      "name": "غرفة إيكونومي مفردة",
+      "beds": "سرير مفرد",
+      "features": {}
+    },
+    "superior-room": {
+      "name": "غرفة سوبيريور",
+      "beds": "سرير مفرد كبير",
+      "features": {
+        "airConditioning": "تكييف",
+        "satelliteTv": "تلفزيون ساتلايت"
+      }
+    },
+    "city-double-balcony": {
+      "name": "غرفة دبل بإطلالة على المدينة مع بلكونة",
+      "beds": "سرير دبل + سرير كوين",
+      "features": {}
+    },
+    "design-triple-city-view": {
+      "name": "غرفة تريبل ديزاين بإطلالة على المدينة",
+      "beds": "سرير كوين + سريران دبل",
+      "features": {
+        "cityView": "إطلالة على المدينة",
+        "airConditioning": "تكييف",
+        "satelliteTv": "تلفزيون ساتلايت",
+        "electricKettle": "غلاية كهربائية"
+      }
+    }
+  }
+}
