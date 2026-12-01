@@ -32,7 +32,7 @@ vi.mock("@tanstack/react-router", () => ({
     select({ location: { pathname: router.pathname } }),
 }));
 
-vi.mock("@/features/hotel-site/site-context", () => ({
+vi.mock("@/features/hotel-site/site-context-hooks", () => ({
   useSiteCopy: () => ({
     locale: "ar",
     t: (key: string) =>

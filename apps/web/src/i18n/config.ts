@@ -1,6 +1,5 @@
 export type Locale = "en" | "ar";
 
-export const locales = ["ar", "en"] as const;
 export const defaultLocale: Locale = "ar";
 export const fallbackLocale: Locale = "ar";
 
@@ -28,8 +27,6 @@ export const namespaces = [
   "legal",
 ] as const;
 export type Namespace = (typeof namespaces)[number];
-
-export const defaultNS: Namespace = "common";
 
 export function isLocale(value: unknown): value is Locale {
   return value === "ar" || value === "en";

@@ -1,40 +1,8 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useState } from "react";
 
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  Bath,
-  BedDouble,
-  Briefcase,
-  Car,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Star,
-  Sun,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -46,19 +14,18 @@ import { FormField } from "@/components/ui/form-field";
 
 import { ListboxSelect } from "@/components/ui/listbox-select";
 
-import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "@/data/gallery";
+import { photoByKey } from "@/data/gallery";
 
 import { publicValue } from "@/data/types";
 import { rates } from "@/data/rates";
 
-import { formatCurrencyForLocale, getCurrencyForLocale } from "@/i18n/config";
 import { getPublishedRooms } from "@/lib/published";
 
-import { cn } from "@/lib/utils";
+import { useSiteCopy } from "../site-context-hooks";
+import { useRoomPrice } from "../use-room-price";
 
-import { useHotelSite, useSiteCopy } from "../site-context";
-
-import { RevealItem, Section } from "../components/section";
+import { RevealItem } from "../components/reveal";
+import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 import { SkeletonImage } from "../components/skeleton-image";
@@ -70,6 +37,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
   const { t: tBooking } = useSiteCopy("booking");
   const { t: tNav } = useSiteCopy("nav");
   const { t: tGallery } = useSiteCopy("gallery");
+  const { currencyKey, money } = useRoomPrice(locale);
   const publishedRooms = getPublishedRooms();
   const [guestFilter, setGuestFilter] = useState("any");
   const [bedFilter, setBedFilter] = useState("any");
@@ -112,24 +80,22 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
                 </tr>
               </thead>
               <tbody>
-                {[getCurrencyForLocale(locale)].map((currency) => (
-                  <tr key={currency} className="border-b border-border last:border-0">
-                    <th scope="row" className="px-3 py-4 text-start font-medium">
-                      {tRooms(`rates.${currency}`)}
-                    </th>
-                    {rates.map((rate) => {
-                      const amount = publicValue(rate[currency]);
-                      return (
-                        <td key={rate.id} className="px-3 py-4 text-center">
-                          {amount === undefined ? "—" : formatCurrencyForLocale(amount, locale)}{" "}
-                          <span className="text-xs text-muted-foreground">
-                            {tRooms("rates.unit")}
-                          </span>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
+                <tr className="border-b border-border last:border-0">
+                  <th scope="row" className="px-3 py-4 text-start font-medium">
+                    {tRooms(`rates.${currencyKey}`)}
+                  </th>
+                  {rates.map((rate) => {
+                    const amount = publicValue(rate[currencyKey]);
+                    return (
+                      <td key={rate.id} className="px-3 py-4 text-center">
+                        {amount === undefined ? "—" : money(amount)}{" "}
+                        <span className="text-xs text-muted-foreground">
+                          {tRooms("rates.unit")}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
               </tbody>
             </table>
           </div>

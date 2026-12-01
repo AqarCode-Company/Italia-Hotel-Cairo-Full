@@ -1,17 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { policyMode } from "@/data/policies";
-import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
-import { PolicyPage } from "@/features/hotel-site/sections/policy-page";
-import { getPolicyPage } from "@/lib/published";
+import { createFileRoute } from "@tanstack/react-router";
+import { policyRoute } from "@/features/hotel-site/policy-route";
 
-export const Route = createFileRoute("/privacy")({
-  head: (ctx) => hotelPageHead("privacy", localeFromHeadContext(ctx)),
-  beforeLoad: () => {
-    if (!getPolicyPage(policyMode, "privacy")) throw notFound();
-  },
-  component: PrivacyPage,
-});
-
-function PrivacyPage() {
-  return <PolicyPage pageKey="privacy" />;
-}
+export const Route = createFileRoute("/privacy")(policyRoute("privacy"));

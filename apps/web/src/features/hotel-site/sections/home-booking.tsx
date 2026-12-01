@@ -1,51 +1,29 @@
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 
 import { Link } from "@tanstack/react-router";
 
 import { useReducedMotion } from "framer-motion";
 
-import { CalendarDays, MapPin, Minus, Plus, Search, Users } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Skeleton } from "@/components/ui/skeleton";
 
-import { hotel } from "@/data/hotel";
 import { rates } from "@/data/rates";
 import type { PublishedRoom } from "@/data/rooms";
 import { publicValue } from "@/data/types";
 
-import { formatCurrencyForLocale, getCurrencyForLocale } from "@/i18n/config";
+import { hotelToday, maxGuestsFor, minCheckOut, parseIsoDate } from "@/lib/booking-dates";
 import { getPublishedRooms } from "@/lib/published";
 import { cn } from "@/lib/utils";
 
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
+import { useRoomPrice } from "../use-room-price";
 
 import { Container } from "../components/container";
 import { EditorialPhoto } from "../components/editorial-photo";
-import { RevealItem } from "../components/section";
-
-const LazyBookingCalendar = lazy(() => import("../components/booking-calendar"));
-
-function startOfDayLocal(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function addDaysLocal(date: Date, days: number): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
-}
-
-function parseIsoDateLocal(value: string): Date | undefined {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return undefined;
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
-type RoomFilter = "any" | "single" | "double" | "triple";
-
-const FIELD_CLASS =
-  "flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl px-3 py-2.5 text-start transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+import { RevealItem } from "../components/reveal";
+import { DateField, HOME_BOOKING_FIELD_CLASS } from "./home-booking/date-field";
+import { GuestPicker, type RoomFilter } from "./home-booking/guest-picker";
 
 function matchesFilter(room: PublishedRoom, filter: RoomFilter): boolean {
   if (filter === "any") return true;
@@ -53,66 +31,6 @@ function matchesFilter(room: PublishedRoom, filter: RoomFilter): boolean {
   if (filter === "double")
     return room.bedTypes.includes("double") || room.bedTypes.includes("queen");
   return room.ratePlanId === "triple" || room.bedTypes.includes("queen");
-}
-
-function DateField({
-  id,
-  label,
-  value,
-  placeholder,
-  minDate,
-  onChange,
-  locale,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  placeholder: string;
-  minDate: Date;
-  onChange: (value: string) => void;
-  locale: "en" | "ar";
-}) {
-  const [open, setOpen] = useState(false);
-  const selected = value ? parseIsoDateLocal(value) : undefined;
-  const display = selected
-    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
-        dateStyle: "medium",
-      }).format(selected)
-    : placeholder;
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <button type="button" id={id} className={FIELD_CLASS} aria-expanded={open}>
-          <CalendarDays className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
-          <span className="flex min-w-0 flex-col">
-            <b className="truncate text-sm font-semibold leading-tight">{label}</b>
-            <small className="mt-0.5 truncate text-xs text-muted-foreground">{display}</small>
-          </span>
-        </button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        sideOffset={10}
-        collisionPadding={12}
-        className="w-auto overflow-hidden rounded-2xl border border-border bg-popover p-0 shadow-lift"
-      >
-        {open && (
-          <Suspense fallback={<Skeleton className="h-[310px] w-[280px] rounded-2xl" />}>
-            <LazyBookingCalendar
-              selected={selected}
-              minDate={minDate}
-              locale={locale}
-              onSelectDate={(isoDate) => {
-                onChange(isoDate);
-                setOpen(false);
-              }}
-            />
-          </Suspense>
-        )}
-      </PopoverContent>
-    </Popover>
-  );
 }
 
 export function HomeBooking() {
@@ -124,20 +42,16 @@ export function HomeBooking() {
   const { t: tHotel } = useSiteCopy("hotel");
   const reduceMotion = useReducedMotion() ?? false;
 
-  const today = startOfDayLocal(new Date());
+  const today = hotelToday();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
   const [roomFilter, setRoomFilter] = useState<RoomFilter>("any");
 
-  const maxGuestsForFilter = (filter: RoomFilter): number => {
-    if (filter === "any") return Math.max(...rates.map((r) => r.guests));
-    return rates.find((r) => r.id === filter)?.guests ?? 3;
-  };
-  const maxGuests = maxGuestsForFilter(roomFilter);
+  const maxGuests = maxGuestsFor(roomFilter);
 
-  const checkInDate = checkIn ? parseIsoDateLocal(checkIn) : undefined;
-  const checkInMin = checkInDate ? addDaysLocal(checkInDate, 1) : addDaysLocal(today, 1);
+  const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
+  const checkInMin = minCheckOut(checkInDate, today);
 
   const publishedRooms = getPublishedRooms();
   const visibleRooms = publishedRooms.filter((room) => matchesFilter(room, roomFilter));
@@ -154,8 +68,7 @@ export function HomeBooking() {
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
 
-  const currencyKey = getCurrencyForLocale(locale);
-  const money = (amount: number) => formatCurrencyForLocale(amount, locale);
+  const { currencyKey, money, priceForRoom } = useRoomPrice(locale);
 
   const showRooms = () => {
     document
@@ -167,7 +80,7 @@ export function HomeBooking() {
     <>
       <Container className="relative z-30 mt-4 md:mt-6">
         <div className="grid grid-cols-1 gap-1.5 rounded-3xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-1">
-          <div className={cn(FIELD_CLASS, "cursor-default")}>
+          <div className={cn(HOME_BOOKING_FIELD_CLASS, "cursor-default")}>
             <MapPin className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
               <b className="truncate text-sm font-semibold leading-tight">{t("bar.destination")}</b>
@@ -200,80 +113,22 @@ export function HomeBooking() {
             onChange={setCheckOut}
           />
 
-          <Popover>
-            <PopoverTrigger asChild>
-              <button type="button" className={FIELD_CLASS}>
-                <Users className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
-                <span className="flex min-w-0 flex-col">
-                  <b className="truncate text-sm font-semibold leading-tight">{t("guests")}</b>
-                  <small className="mt-0.5 truncate text-xs text-muted-foreground">
-                    {guestLabel} · {activeRoomType}
-                  </small>
-                </span>
-              </button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="end"
-              sideOffset={10}
-              collisionPadding={12}
-              className="w-72 rounded-2xl border border-border bg-popover p-4 shadow-lift"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-sm font-medium">{t("guests")}</span>
-                <div className="flex items-center gap-2">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="outline"
-                    className="size-8 rounded-full"
-                    aria-label={t("guestsDecrease")}
-                    disabled={guests <= 1}
-                    onClick={() => setGuests((count) => Math.max(1, count - 1))}
-                  >
-                    <Minus className="size-3.5" aria-hidden="true" />
-                  </Button>
-                  <span className="w-6 text-center text-sm font-semibold" aria-live="polite">
-                    {guests}
-                  </span>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="outline"
-                    className="size-8 rounded-full"
-                    aria-label={t("guestsIncrease")}
-                    disabled={guests >= maxGuests}
-                    onClick={() => setGuests((count) => Math.min(maxGuests, count + 1))}
-                  >
-                    <Plus className="size-3.5" aria-hidden="true" />
-                  </Button>
-                </div>
-              </div>
-              <div className="mt-4 border-t border-border/70 pt-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("roomType")}</p>
-                <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  {roomTypes.map((type) => (
-                    <button
-                      key={type.id}
-                      type="button"
-                      aria-pressed={roomFilter === type.id}
-                      onClick={() => {
-                        setRoomFilter(type.id);
-                        setGuests((count) => Math.min(count, maxGuestsForFilter(type.id)));
-                      }}
-                      className={cn(
-                        "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-                        roomFilter === type.id
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border bg-background text-foreground hover:bg-muted",
-                      )}
-                    >
-                      {type.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </PopoverContent>
-          </Popover>
+          <GuestPicker
+            label={t("guests")}
+            summary={`${guestLabel} · ${activeRoomType}`}
+            guests={guests}
+            maxGuests={maxGuests}
+            decreaseLabel={t("guestsDecrease")}
+            increaseLabel={t("guestsIncrease")}
+            roomTypeLabel={t("roomType")}
+            roomFilter={roomFilter}
+            roomTypes={roomTypes}
+            onGuestsChange={setGuests}
+            onRoomFilterChange={(next) => {
+              setRoomFilter(next);
+              setGuests((count) => Math.min(count, maxGuestsFor(next)));
+            }}
+          />
 
           <Button
             type="button"
@@ -334,8 +189,7 @@ export function HomeBooking() {
               )}
             >
               {visibleRooms.map((room, index) => {
-                const rate = rates.find((plan) => plan.id === room.ratePlanId);
-                const amount = rate ? publicValue(rate[currencyKey]) : undefined;
+                const amount = priceForRoom(room);
                 return (
                   <RevealItem key={room.id} index={index} className="h-full">
                     <Link

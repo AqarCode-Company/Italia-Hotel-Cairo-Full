@@ -1,53 +1,22 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useState } from "react";
 
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  Bath,
-  BedDouble,
-  Briefcase,
-  Car,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Star,
-  Sun,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
+import { Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { featuredReviews, ratings } from "@/data/reviews";
 
 import { cn } from "@/lib/utils";
 
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { getDateLocale } from "@/lib/date-locale";
 import { format, parseISO } from "date-fns";
 
 import { LtrValue } from "../components/ltr-value";
-import { RevealItem, Section } from "../components/section";
+import { RevealItem } from "../components/reveal";
+import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 

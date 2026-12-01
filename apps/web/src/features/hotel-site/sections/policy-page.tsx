@@ -4,12 +4,12 @@ import { policyMode, showTeam, type PolicyPageKey } from "@/data/policies";
 import { getTeamMemberName, team } from "@/data/team";
 import { publicValue } from "@/data/types";
 import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { useTranslation } from "react-i18next";
 import { Container } from "../components/container";
 import { DraftBanner } from "../components/draft-banner";
 import { PolicyPlaceholder } from "../components/policy-placeholder";
-import { RevealItem } from "../components/section";
+import { RevealItem } from "../components/reveal";
 
 function isExternal(path: string): boolean {
   return path.startsWith("http://") || path.startsWith("https://");

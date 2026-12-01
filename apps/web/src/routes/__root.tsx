@@ -17,9 +17,10 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import i18n, { getT } from "@/i18n";
-import { defaultLocale, getDirection, isLocale, localeFromSearch } from "@/i18n/config";
+import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
 import { hotel } from "@/data/hotel";
-import { HotelSiteProvider, useHotelSite } from "@/features/hotel-site/site-context";
+import { HotelSiteProvider } from "@/features/hotel-site/site-context";
+import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
 import { FloatingActions } from "@/features/hotel-site/layout/floating-actions";
 import { SiteFooter } from "@/features/hotel-site/layout/site-footer";

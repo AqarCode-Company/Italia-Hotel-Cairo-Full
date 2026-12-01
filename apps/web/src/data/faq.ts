@@ -3,7 +3,7 @@ export interface FaqItem {
   status: "verified" | "unconfirmed";
 }
 
-export const faq: FaqItem[] = [
+const faq: FaqItem[] = [
   { id: "nearest-metro", status: "verified" },
   { id: "airport", status: "verified" },
   { id: "breakfast", status: "verified" },

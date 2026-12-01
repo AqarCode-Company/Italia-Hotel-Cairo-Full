@@ -1,4 +1,4 @@
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 /** Shown on policy pages while the site is in demo mode. */
 export function DraftBanner() {

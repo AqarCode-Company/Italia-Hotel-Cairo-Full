@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BedDouble, Home, MapPin, MessageCircle } from "lucide-react";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 const floatingItems = [
   { id: "home", key: "home", to: "/", icon: Home },

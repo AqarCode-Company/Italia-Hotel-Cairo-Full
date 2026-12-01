@@ -1,46 +1,28 @@
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
   Banknote,
   Bath,
-  BedDouble,
   Briefcase,
   Car,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   Coffee,
   CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
   ShieldCheck,
   Shirt,
   Snowflake,
-  Star,
-  Sun,
   Tv,
   UtensilsCrossed,
   Wifi,
 } from "lucide-react";
 
-import { getPublishedAmenities } from "@/lib/published";
+import { getConfirmedAmenities } from "@/data/amenities";
 
-import { cn } from "@/lib/utils";
-
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 import { EditorialPhoto } from "../components/editorial-photo";
 
-import { RevealItem, Section } from "../components/section";
+import { RevealItem } from "../components/reveal";
+import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -61,8 +43,8 @@ const iconByName = {
 } as const;
 
 export function AmenitiesSection({ standalone = false }: { standalone?: boolean }) {
-  const { t: tAmenities, locale } = useSiteCopy("amenities");
-  const publishedAmenities = getPublishedAmenities();
+  const { t: tAmenities } = useSiteCopy("amenities");
+  const publishedAmenities = getConfirmedAmenities();
   const groups = [
     {
       title: tAmenities("groups.inRoom"),

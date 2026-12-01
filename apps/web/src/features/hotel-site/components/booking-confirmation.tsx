@@ -1,7 +1,7 @@
 import { m, useReducedMotion } from "framer-motion";
 import { CalendarDays, RotateCcw, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 export function BookingConfirmation({
   checkIn,

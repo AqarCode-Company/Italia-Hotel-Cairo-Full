@@ -85,7 +85,6 @@ export function DatePicker({
   useEffect(() => {
     setToday(startOfDay(new Date()));
   }, []);
-  const fallbackToday = today ?? startOfDay(new Date(2026, 0, 1));
   const computedMin = minDate ? startOfDay(minDate) : undefined;
   const computedMax = maxDate ? startOfDay(maxDate) : undefined;
   const startMonth = startOfMonth(computedMin ?? today ?? startOfDay(new Date(2026, 0, 1)));

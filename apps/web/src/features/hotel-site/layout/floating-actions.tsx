@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { hotel } from "@/data/hotel";
 import { publicValue } from "@/data/types";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 export function FloatingActions() {
   const { t } = useSiteCopy("a11y");

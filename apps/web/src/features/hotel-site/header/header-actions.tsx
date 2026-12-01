@@ -3,7 +3,7 @@ import { CalendarDays, Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useHotelSite, useSiteCopy } from "../site-context-hooks";
 import { toggleLocale } from "@/i18n/config";
 
 function actionToneClass(overHero: boolean) {
@@ -12,7 +12,7 @@ function actionToneClass(overHero: boolean) {
     : "border-border bg-foreground/5 text-foreground/80 hover:bg-foreground/10 hover:text-foreground";
 }
 
-export function LanguageButton({
+function LanguageButton({
   className = "",
   overHero = false,
 }: {
@@ -46,7 +46,7 @@ export function LanguageButton({
   );
 }
 
-export function ThemeButton({
+function ThemeButton({
   className = "",
   overHero = false,
 }: {

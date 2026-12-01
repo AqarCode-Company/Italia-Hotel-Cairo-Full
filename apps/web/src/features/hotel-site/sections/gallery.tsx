@@ -1,34 +1,29 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { gallery } from "@/data/gallery";
 import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
-import { useReveal } from "../components/section";
+import { useSiteCopy } from "../site-context-hooks";
+import { useReveal } from "../components/reveal";
 import { SkeletonImage } from "../components/skeleton-image";
+import { useGalleryMarquee } from "./gallery/use-gallery-marquee";
 
 export function GallerySection() {
   const { t: tGallery } = useSiteCopy("gallery");
   const reveal = useReveal();
   const reduceMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [dragging, setDragging] = useState(false);
-
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const inViewRef = useRef(false);
-  const stateRef = useRef({
-    off: 0,
-    vel: 0,
-    drag: false,
-    moved: false,
-    sx: 0,
-    so: 0,
-    lx: 0,
-    lt: 0,
-  });
+  const {
+    sectionRef,
+    trackRef,
+    dragging,
+    wasDragged,
+    onPointerDown,
+    onPointerMove,
+    endDrag,
+  } = useGalleryMarquee(gallery.length, reduceMotion);
 
   const activeImage = activeIndex === null ? null : gallery[activeIndex];
   const changeImage = useCallback(
@@ -48,127 +43,6 @@ export function GallerySection() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [activeIndex, changeImage]);
-
-  useEffect(() => {
-    let rafId = 0;
-    const speed = reduceMotion ? 0 : 0.8;
-    const getLoopWidth = (tr: HTMLDivElement) => {
-      const anchor = tr.children[gallery.length] as HTMLElement | undefined;
-      if (anchor) return anchor.offsetLeft;
-      return tr.scrollWidth / 2;
-    };
-    const tick = () => {
-      rafId = 0;
-      if (!inViewRef.current || document.hidden) return;
-      const tr = trackRef.current;
-      const st = stateRef.current;
-      if (tr) {
-        const loopWidth = getLoopWidth(tr);
-        if (!st.drag && loopWidth > 0) {
-          if (Math.abs(st.vel) > 0.1) {
-            st.off += st.vel;
-            st.vel *= 0.95;
-          } else {
-            st.vel = 0;
-            st.off -= speed;
-          }
-          while (st.off <= -loopWidth) st.off += loopWidth;
-          while (st.off > 0) st.off -= loopWidth;
-          tr.style.transform = `translate3d(${st.off}px, 0, 0)`;
-        }
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-    const startLoop = () => {
-      if (!rafId && inViewRef.current && !document.hidden) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-    const stopLoop = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    const target = sectionRef.current;
-    const observer =
-      target && typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            ([entry]) => {
-              inViewRef.current = Boolean(entry?.isIntersecting);
-              if (inViewRef.current) startLoop();
-              else stopLoop();
-            },
-            { rootMargin: "120px 0px" },
-          )
-        : null;
-    if (target && observer) observer.observe(target);
-    else {
-      inViewRef.current = true;
-      startLoop();
-    }
-
-    const onVisibility = () => {
-      if (document.hidden) stopLoop();
-      else startLoop();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      stopLoop();
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [reduceMotion]);
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    const tr = trackRef.current;
-    if (!tr) return;
-    const st = stateRef.current;
-    st.drag = true;
-    st.moved = false;
-    st.vel = 0;
-    st.sx = event.clientX;
-    st.lx = event.clientX;
-    st.so = st.off;
-    st.lt = performance.now();
-  };
-
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const st = stateRef.current;
-    if (!st.drag) return;
-    const now = performance.now();
-    const dt = Math.max(now - st.lt, 1);
-    if (!st.moved && Math.abs(event.clientX - st.sx) > 8) {
-      st.moved = true;
-      setDragging(true);
-      try {
-        trackRef.current?.setPointerCapture(event.pointerId);
-      } catch {
-        // ignore if pointer capture is unavailable
-      }
-    }
-    if (!st.moved) return;
-    st.vel = ((event.clientX - st.lx) / dt) * 16;
-    st.lx = event.clientX;
-    st.lt = now;
-    st.off = st.so + (event.clientX - st.sx);
-    if (trackRef.current) {
-      const anchor = trackRef.current.children[gallery.length] as HTMLElement | undefined;
-      const loopWidth = anchor ? anchor.offsetLeft : trackRef.current.scrollWidth / 2;
-      if (loopWidth > 0) {
-        while (st.off <= -loopWidth) st.off += loopWidth;
-        while (st.off > 0) st.off -= loopWidth;
-      }
-      trackRef.current.style.transform = `translate3d(${st.off}px, 0, 0)`;
-    }
-  };
-
-  const endDrag = () => {
-    stateRef.current.drag = false;
-    setDragging(false);
-  };
 
   const slides = [...gallery, ...gallery];
 
@@ -213,7 +87,7 @@ export function GallerySection() {
                 key={`${image.key}-${idx}`}
                 type="button"
                 onClick={() => {
-                  if (!stateRef.current.moved) setActiveIndex(realIndex);
+                  if (!wasDragged()) setActiveIndex(realIndex);
                 }}
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
                 className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"

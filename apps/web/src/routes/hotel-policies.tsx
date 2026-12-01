@@ -1,17 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { policyMode } from "@/data/policies";
-import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
-import { PolicyPage } from "@/features/hotel-site/sections/policy-page";
-import { getPolicyPage } from "@/lib/published";
+import { createFileRoute } from "@tanstack/react-router";
+import { policyRoute } from "@/features/hotel-site/policy-route";
 
-export const Route = createFileRoute("/hotel-policies")({
-  head: (ctx) => hotelPageHead("hotel-policies", localeFromHeadContext(ctx)),
-  beforeLoad: () => {
-    if (!getPolicyPage(policyMode, "hotel-policies")) throw notFound();
-  },
-  component: HotelPoliciesPage,
-});
-
-function HotelPoliciesPage() {
-  return <PolicyPage pageKey="hotel-policies" />;
-}
+export const Route = createFileRoute("/hotel-policies")(policyRoute("hotel-policies"));

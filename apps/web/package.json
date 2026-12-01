@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "knip": "knip"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -28,7 +29,6 @@
     "@tanstack/react-query": "^5.101.1",
     "@tanstack/react-router": "1.170.42",
     "@tanstack/react-start": "1.168.61",
-    "@tanstack/router-plugin": "1.168.43",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",

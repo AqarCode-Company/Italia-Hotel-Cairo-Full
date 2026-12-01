@@ -4,7 +4,7 @@ export type PolicyMode = "demo" | "live";
 export const policyMode: PolicyMode = "demo";
 export const showTeam: Record<PolicyMode, boolean> = { demo: true, live: false };
 
-export type PolicyStatus = "confirmed" | "draft";
+type PolicyStatus = "confirmed" | "draft";
 
 export type PolicyPageKey =
   | "privacy"
@@ -17,7 +17,7 @@ export type PolicyPageKey =
   | "about"
   | "how-to-book";
 
-export type PolicyValue =
+type PolicyValue =
   { readonly kind: "literal"; readonly text: string } | { readonly kind: "i18n" } | null;
 
 export interface PolicyItem {
@@ -32,7 +32,7 @@ export interface PolicySection {
   readonly items: readonly PolicyItem[];
 }
 
-export interface PolicyRelatedLink {
+interface PolicyRelatedLink {
   readonly to: string;
   readonly labelKey: string;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getT } from "@/i18n";
-import { excludedFakeClaims } from "@/data/amenities";
+import { excludedFakeClaims, getConfirmedAmenities } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
@@ -11,7 +11,7 @@ import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { getPublishedAmenities, getPublishedRooms } from "@/lib/published";
+import { getPublishedRooms } from "@/lib/published";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -47,10 +47,10 @@ describe("public hotel content", () => {
   });
 
   it("keeps owner-only and explicitly excluded amenities out of published content", () => {
-    const publishedLabels = getPublishedAmenities().map((amenity) =>
+    const publishedLabels = getConfirmedAmenities().map((amenity) =>
       getT("en", "amenities")(`items.${amenity.id}`).toLowerCase(),
     );
-    expect(getPublishedAmenities().every((amenity) => amenity.status === "confirmed")).toBe(true);
+    expect(getConfirmedAmenities().every((amenity) => amenity.status === "confirmed")).toBe(true);
     expect(
       excludedFakeClaims.some((claim) => publishedLabels.some((label) => label.includes(claim))),
     ).toBe(false);

@@ -1,4 +1,4 @@
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 /** Marks a value the hotel owner still has to confirm. */
 export function PolicyPlaceholder() {

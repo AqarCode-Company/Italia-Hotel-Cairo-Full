@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { HeaderActions } from "./header-actions";
 import { HeaderNav } from "./header-nav";
 import { SiteMenu } from "./site-menu";

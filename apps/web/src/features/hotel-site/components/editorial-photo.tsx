@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { photoByKey, responsiveImageProps, type ImageUsage } from "@/data/gallery";
 import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 /** Reuses a gallery photo in context, so every vendored image has a real job. */
 export function EditorialPhoto({

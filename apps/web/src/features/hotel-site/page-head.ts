@@ -2,7 +2,7 @@ import type { PublishedRoom, Room } from "@/data/rooms";
 import { defaultLocale, isLocale, localeFromSearch, type Locale } from "@/i18n/config";
 import { getPublishedRooms } from "@/lib/published";
 import { getPageSeo } from "./seo";
-import { hotelPaths, type HotelPageKey } from "./site-routes";
+import { type HotelPageKey } from "./site-routes";
 
 export { hotelPaths, type HotelPageKey } from "./site-routes";
 
@@ -10,7 +10,7 @@ export function findPublishedRoom(slug: string): PublishedRoom | undefined {
   return getPublishedRooms().find((room) => room.id === slug);
 }
 
-export function roomPath(room: Room): string {
+function roomPath(room: Room): string {
   return `/rooms/${room.id}`;
 }
 

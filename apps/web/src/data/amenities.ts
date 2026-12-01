@@ -4,7 +4,7 @@ export interface Amenity {
   status: "confirmed" | "ownerOnly";
 }
 
-export const amenities: Amenity[] = [
+const amenities: Amenity[] = [
   { id: "wifi", icon: "Wifi", status: "confirmed" },
   { id: "front-desk-24", icon: "Clock3", status: "confirmed" },
   { id: "security-24", icon: "ShieldCheck", status: "confirmed" },

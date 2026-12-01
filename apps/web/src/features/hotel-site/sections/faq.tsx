@@ -8,13 +8,12 @@ import {
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { getPublishedFaq } from "@/data/faq";
-import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function FaqSection({ standalone = false }: { standalone?: boolean }) {
-  const { t: tFaq, locale } = useSiteCopy("faq");
+  const { t: tFaq } = useSiteCopy("faq");
   const [query, setQuery] = useState("");
   const publishedFaq = getPublishedFaq().filter((item) => {
     if (!query.trim()) return true;

@@ -3,8 +3,9 @@ import { Clock3, MapPin, Snowflake, Star, Wifi } from "lucide-react";
 import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
-import { useSiteCopy } from "../site-context";
-import { RevealItem, Section, useReveal } from "../components/section";
+import { useSiteCopy } from "../site-context-hooks";
+import { RevealItem, useReveal } from "../components/reveal";
+import { Section } from "../components/section";
 import { SkeletonImage } from "../components/skeleton-image";
 
 export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {

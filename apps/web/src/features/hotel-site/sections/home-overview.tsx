@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Shirt,
   Snowflake,
-  Star,
   Tv,
   UtensilsCrossed,
   Wifi,
@@ -30,7 +29,7 @@ import { getConfirmedAmenities } from "@/data/amenities";
 
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 import { LtrValue } from "../components/ltr-value";
 import { Section } from "../components/section";

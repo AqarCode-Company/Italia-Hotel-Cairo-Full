@@ -1,11 +1,11 @@
+import { getConfirmedAmenities } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
-import { policyMode } from "@/data/policies";
 import { ratings } from "@/data/reviews";
 import { type Room } from "@/data/rooms";
 import { publicValue, type Locale } from "@/data/types";
-import { getPublishedAmenities, getPublishedRooms, isVisiblePagePath } from "@/lib/published";
+import { getPublishedRooms } from "@/lib/published";
 import { getT } from "@/i18n";
 
 type JsonLd = Record<string, unknown>;
@@ -38,7 +38,7 @@ export function buildHotelJsonLd(locale: Locale): JsonLd {
       latitude: publicValue(hotel.geo.latitude),
       longitude: publicValue(hotel.geo.longitude),
     },
-    amenityFeature: getPublishedAmenities().map((amenity) => ({
+    amenityFeature: getConfirmedAmenities().map((amenity) => ({
       "@type": "LocationFeatureSpecification",
       name: amenityT(`items.${amenity.id}`),
       value: true,

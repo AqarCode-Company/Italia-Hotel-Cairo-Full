@@ -1,12 +1,12 @@
 export type { Locale } from "@/i18n/config";
-export type Verification = "verified" | "owner" | "unconfirmed";
+type Verification = "verified" | "owner" | "unconfirmed";
 
 export interface Fact<T> {
   value: T;
   status: Verification;
 }
 
-export function isPublishable(
+function isPublishable(
   status: Verification,
 ): status is Exclude<Verification, "unconfirmed"> {
   return status !== "unconfirmed";

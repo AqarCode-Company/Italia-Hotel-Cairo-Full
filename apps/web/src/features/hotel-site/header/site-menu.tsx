@@ -11,7 +11,7 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { primaryNavItems } from "./nav-items";
 
 export function SiteMenu({ overHero = false }: { overHero?: boolean }) {

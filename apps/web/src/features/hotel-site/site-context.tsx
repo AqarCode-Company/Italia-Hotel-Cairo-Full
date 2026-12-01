@@ -1,32 +1,13 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
 import type { Locale } from "@/i18n/config";
 import i18n from "@/i18n";
 import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
-
-export type ThemeChoice = "system" | "light" | "dark";
-export type ResolvedTheme = "light" | "dark";
-
-interface HotelSiteContextValue {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  theme: ThemeChoice;
-  resolvedTheme: ResolvedTheme;
-  toggleTheme: (target: HTMLElement) => void;
-  selectedRoom: string | null;
-  setSelectedRoom: (roomId: string | null) => void;
-}
-
-const HotelSiteContext = createContext<HotelSiteContextValue | null>(null);
+import {
+  HotelSiteContext,
+  type ResolvedTheme,
+  type ThemeChoice,
+} from "./site-context-hooks";
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
@@ -123,17 +104,4 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
   );
 
   return <HotelSiteContext.Provider value={value}>{children}</HotelSiteContext.Provider>;
-}
-
-export function useHotelSite(): HotelSiteContextValue {
-  const value = useContext(HotelSiteContext);
-  if (!value) throw new Error("Hotel site context is unavailable.");
-  return value;
-}
-
-export function useSiteCopy<N extends import("@/i18n/config").Namespace>(namespace: N) {
-  const { locale } = useHotelSite();
-  const { t } = useTranslation(namespace);
-  void locale;
-  return { t, locale };
 }

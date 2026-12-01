@@ -8,9 +8,9 @@ import { publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import { openCookieConsentModal } from "../components/cookie-consent";
+import { openCookieConsentModal } from "@/lib/cookie-consent";
 import { Container } from "../components/container";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { FLOATING_SAFE_PADDING_BOTTOM } from "./floating-clearance";
 import {
   footerExploreItems,
@@ -20,11 +20,8 @@ import {
 } from "../header/nav-items";
 
 function LogoLockup({ compact = false }: { compact?: boolean }) {
-  const { t: tA11y, locale } = useSiteCopy("a11y");
+  const { t: tA11y } = useSiteCopy("a11y");
   const { t: tGallery } = useSiteCopy("gallery");
-  const { t: tFooter } = useSiteCopy("footer");
-  const { t: tNav } = useSiteCopy("nav");
-  const { t: tBooking } = useSiteCopy("booking");
   const { t: tHotel } = useSiteCopy("hotel");
   return (
     <Link to="/" className="inline-flex min-w-0 items-center gap-3" aria-label={tA11y("logo")}>
@@ -77,7 +74,6 @@ function FooterColumn({ title, items }: { title: string; items: readonly SiteNav
 const COPYRIGHT_YEAR = 2026;
 
 export function SiteFooter() {
-  const { t: tA11y, locale } = useSiteCopy("a11y");
   const { t: tFooter } = useSiteCopy("footer");
   const { t: tNav } = useSiteCopy("nav");
   const { t: tBooking } = useSiteCopy("booking");

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import { useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 import { primaryNavItems } from "./nav-items";
 
 export function HeaderNav({ overHero = false }: { overHero?: boolean }) {

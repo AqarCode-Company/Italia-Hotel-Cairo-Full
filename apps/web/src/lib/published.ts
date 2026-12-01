@@ -1,4 +1,3 @@
-import { getConfirmedAmenities } from "@/data/amenities";
 import {
   policyPages,
   type PolicyItem,
@@ -12,15 +11,11 @@ export function getPublishedRooms(): PublishedRoom[] {
   return rooms.filter((room): room is PublishedRoom => room.status === "verified");
 }
 
-export function getPublishedAmenities() {
-  return getConfirmedAmenities();
-}
-
-export interface PublishedPolicyItem extends PolicyItem {
+interface PublishedPolicyItem extends PolicyItem {
   readonly showPlaceholder: boolean;
 }
 
-export interface PublishedPolicySection extends Omit<PolicySection, "items"> {
+interface PublishedPolicySection extends Omit<PolicySection, "items"> {
   readonly items: readonly PublishedPolicyItem[];
 }
 

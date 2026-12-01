@@ -1,39 +1,7 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  Bath,
-  BedDouble,
-  Briefcase,
-  Car,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Star,
-  Sun,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
+import { Copy, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -41,9 +9,7 @@ import { hotel } from "@/data/hotel";
 
 import { publicValue } from "@/data/types";
 
-import { cn } from "@/lib/utils";
-
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
 import { EditorialPhoto } from "../components/editorial-photo";
 
@@ -52,7 +18,7 @@ import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 
 export function LocationSection({ standalone = false }: { standalone?: boolean }) {
-  const { t: tLocation, locale } = useSiteCopy("location");
+  const { t: tLocation } = useSiteCopy("location");
   const { t: tHotel } = useSiteCopy("hotel");
   const [copied, setCopied] = useState(false);
   const copyAddress = async () => {

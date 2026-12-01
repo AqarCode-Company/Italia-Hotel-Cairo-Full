@@ -1,50 +1,18 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useState } from "react";
 
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
 import { m } from "framer-motion";
 
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  Bath,
-  BedDouble,
-  Briefcase,
-  Car,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  CookingPot,
-  Copy,
-  Home,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Minus,
-  Moon,
-  Plus,
-  Search,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Star,
-  Sun,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 import { Badge } from "@/components/ui/badge";
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
-import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "@/data/gallery";
+import { photoByKey, type GalleryImage } from "@/data/gallery";
 
 import { type Room } from "@/data/rooms";
 
@@ -54,13 +22,13 @@ import { getPublishedRooms } from "@/lib/published";
 
 import { cn } from "@/lib/utils";
 
-import { useHotelSite, useSiteCopy } from "../site-context";
+import { useSiteCopy } from "../site-context-hooks";
 
-import { Section, useReveal } from "../components/section";
+import { useReveal } from "../components/reveal";
 import { SkeletonImage } from "../components/skeleton-image";
 
 export function RoomDetailSection({ room }: { room: Room }) {
-  const { t: tRoom, locale } = useSiteCopy("room");
+  const { t: tRoom } = useSiteCopy("room");
   const { t: tNav } = useSiteCopy("nav");
   const { t: tA11y } = useSiteCopy("a11y");
   const { t: tCommon } = useSiteCopy("common");
