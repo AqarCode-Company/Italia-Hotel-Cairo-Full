@@ -48,7 +48,7 @@ export function GallerySection() {
       id="gallery"
       aria-label={tGallery("title")}
       {...reveal}
-      className="relative -mt-12 scroll-mt-24 bg-background py-4 md:py-6"
+      className="relative scroll-mt-24 bg-background py-4 md:py-6"
     >
       <SectionDivider className="pointer-events-none absolute inset-x-0 bottom-full z-20 mb-[-2px] text-background" />
       <div dir="ltr" className="relative overflow-hidden py-2">
