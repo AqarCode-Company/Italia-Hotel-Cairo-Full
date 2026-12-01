@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { gallery } from "@/data/gallery";
@@ -140,7 +140,7 @@ export function GallerySection() {
       <div dir="ltr" className="relative overflow-hidden py-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 text-background sm:h-24"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 text-background sm:h-14"
         >
           <svg
             viewBox="0 0 1440 100"
@@ -159,7 +159,7 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-4 will-change-transform sm:gap-4",
+            "flex w-max touch-pan-y select-none gap-3 py-10 will-change-transform sm:gap-4 sm:py-14",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -173,7 +173,7 @@ export function GallerySection() {
                   if (!stateRef.current.moved) setActiveIndex(realIndex);
                 }}
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
-                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
+                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-3xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[30rem] sm:w-80"
               >
                 <img
                   src={image.url}
@@ -183,8 +183,22 @@ export function GallerySection() {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="pointer-events-none block size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-4 bottom-4 flex translate-y-3 flex-col gap-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                      {tGallery(`categories.${image.kind}`)}
+                    </span>
+                    <span className="inline-flex size-8 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md">
+                      <Expand className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <p className="line-clamp-2 text-xs font-medium leading-5 text-white/95 sm:text-sm">
+                    {tGallery(`items.${image.key}.alt`)}
+                  </p>
+                </div>
               </button>
             );
           })}
@@ -192,7 +206,7 @@ export function GallerySection() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 text-background sm:h-24"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 text-background sm:h-14"
         >
           <svg
             viewBox="0 0 1440 100"
