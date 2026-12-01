@@ -137,7 +137,7 @@ export function GallerySection() {
         />
       </div>
 
-      <div className="relative overflow-hidden py-2">
+      <div dir="ltr" className="relative overflow-hidden py-2">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 text-background sm:h-10"

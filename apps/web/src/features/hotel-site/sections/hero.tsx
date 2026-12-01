@@ -303,9 +303,9 @@ export function HeroSection() {
                 <span className="h-px w-8 bg-brand-gold" />
                 {tHero("eyebrow")}
               </p>
-              <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[0.9] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] md:max-w-[62vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
+              <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.24] md:max-w-[58vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
                 {slide.titles.map((line, lineIndex) => (
-                  <span key={lineIndex} className="block overflow-hidden pb-[0.06em]">
+                  <span key={lineIndex} className="block overflow-hidden pb-[0.22em] pt-[0.06em]">
                     {line.split(" ").map((word, wordIndex, words) => (
                       <motion.span
                         key={`${lineIndex}-${wordIndex}`}
@@ -366,7 +366,7 @@ export function HeroSection() {
               <span>{tHero("google")}</span>
               {google.reviewCount !== null && (
                 <span className="text-white/60">
-                  {tReviews("reviewCount", { total: google.reviewCount })}
+                  {tReviews("reviewCount", { count: google.reviewCount })}
                 </span>
               )}
             </div>

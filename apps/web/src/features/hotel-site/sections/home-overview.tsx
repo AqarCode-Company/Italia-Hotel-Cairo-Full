@@ -181,7 +181,7 @@ export function HomeOverview() {
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
               <p className="font-display text-2xl text-brand-gold">{google.score.toFixed(1)}/5</p>
               <p className="text-xs text-muted-foreground">
-                Google · {tReviews("reviewCount", { total: google.reviewCount ?? 0 })}
+                Google · {tReviews("reviewCount", { count: google.reviewCount ?? 0 })}
               </p>
             </div>
           )}

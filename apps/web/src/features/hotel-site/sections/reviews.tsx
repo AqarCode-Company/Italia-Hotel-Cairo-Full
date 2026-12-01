@@ -89,7 +89,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               <p className="text-sm font-semibold">{rating.platform}</p>
               {rating.reviewCount !== null && (
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {tReviews("reviewCount", { total: rating.reviewCount })}
+                  {tReviews("reviewCount", { count: rating.reviewCount })}
                 </p>
               )}
               {rating.platform === "Booking.com" && (
@@ -127,7 +127,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               <CardContent className="p-6">
                 <div
                   className="mb-4 flex gap-1 text-brand-gold"
-                  aria-label={tReviews("stars", { stars: review.rating.value })}
+                  aria-label={tReviews("stars", { count: review.rating.value })}
                 >
                   {Array.from({ length: review.outOf }, (_, index) => (
                     <Star
