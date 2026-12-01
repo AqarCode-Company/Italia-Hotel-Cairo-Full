@@ -1,6 +1,8 @@
-html {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
+  }
 }
 
 ::-webkit-scrollbar {
