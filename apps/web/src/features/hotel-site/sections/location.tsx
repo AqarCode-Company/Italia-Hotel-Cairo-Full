@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { toast } from "sonner";
 
 import {
   ArrowDown,
@@ -58,6 +59,7 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
     try {
       await navigator.clipboard.writeText(tHotel("address"));
       setCopied(true);
+      toast.success(tLocation("copied"));
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
       setCopied(false);

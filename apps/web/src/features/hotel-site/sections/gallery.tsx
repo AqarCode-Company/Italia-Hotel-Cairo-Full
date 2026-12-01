@@ -50,12 +50,17 @@ export function GallerySection() {
   useEffect(() => {
     let rafId = 0;
     const speed = reduceMotion ? 0 : 0.8;
+    const getLoopWidth = (tr: HTMLDivElement) => {
+      const anchor = tr.children[gallery.length] as HTMLElement | undefined;
+      if (anchor) return anchor.offsetLeft;
+      return tr.scrollWidth / 4;
+    };
     const tick = () => {
       const tr = trackRef.current;
       const st = stateRef.current;
       if (tr) {
-        const half = tr.scrollWidth / 2;
-        if (!st.drag && half > 0) {
+        const loopWidth = getLoopWidth(tr);
+        if (!st.drag && loopWidth > 0) {
           if (Math.abs(st.vel) > 0.1) {
             st.off += st.vel;
             st.vel *= 0.95;
@@ -63,8 +68,8 @@ export function GallerySection() {
             st.vel = 0;
             st.off -= speed;
           }
-          if (st.off <= -half) st.off += half;
-          if (st.off > 0) st.off -= half;
+          while (st.off <= -loopWidth) st.off += loopWidth;
+          while (st.off > 0) st.off -= loopWidth;
           tr.style.transform = `translate3d(${st.off}px, 0, 0)`;
         }
       }
@@ -104,10 +109,11 @@ export function GallerySection() {
     st.lt = now;
     st.off = st.so + (event.clientX - st.sx);
     if (trackRef.current) {
-      const half = trackRef.current.scrollWidth / 2;
-      if (half > 0) {
-        if (st.off <= -half) st.off += half;
-        if (st.off > 0) st.off -= half;
+      const anchor = trackRef.current.children[gallery.length] as HTMLElement | undefined;
+      const loopWidth = anchor ? anchor.offsetLeft : trackRef.current.scrollWidth / 4;
+      if (loopWidth > 0) {
+        while (st.off <= -loopWidth) st.off += loopWidth;
+        while (st.off > 0) st.off -= loopWidth;
       }
       trackRef.current.style.transform = `translate3d(${st.off}px, 0, 0)`;
     }
@@ -118,7 +124,7 @@ export function GallerySection() {
     setDragging(false);
   };
 
-  const slides = [...gallery, ...gallery];
+  const slides = [...gallery, ...gallery, ...gallery, ...gallery];
 
   return (
     <motion.section id="gallery" {...reveal} className="scroll-mt-24 bg-background py-14 md:py-20">
@@ -131,10 +137,10 @@ export function GallerySection() {
         />
       </div>
 
-      <div className="relative overflow-hidden py-4">
+      <div className="relative overflow-hidden py-2">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 text-background sm:h-24"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 text-background sm:h-10"
         >
           <svg
             viewBox="0 0 1440 100"
@@ -153,7 +159,7 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-4 will-change-transform sm:gap-4",
+            "flex w-max touch-pan-y select-none gap-3 py-8 will-change-transform sm:gap-4 sm:py-12",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -189,7 +195,7 @@ export function GallerySection() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 text-background sm:h-24"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 text-background sm:h-10"
         >
           <svg
             viewBox="0 0 1440 100"

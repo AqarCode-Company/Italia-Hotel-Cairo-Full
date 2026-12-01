@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useHotelSite, useSiteCopy } from "../site-context";
 import { toggleLocale } from "@/i18n/config";
@@ -23,21 +24,25 @@ export function LanguageButton({
   const { setLocale } = useHotelSite();
   const label = tA11y("languageToggle");
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      className={cn(
-        "size-10 shrink-0 rounded-full transition-all duration-300",
-        actionToneClass(overHero),
-        className,
-      )}
-      aria-label={label}
-      title={label}
-      onClick={() => setLocale(toggleLocale(locale))}
-    >
-      <Languages aria-hidden="true" />
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className={cn(
+            "size-10 shrink-0 rounded-full transition-all duration-300",
+            actionToneClass(overHero),
+            className,
+          )}
+          aria-label={label}
+          onClick={() => setLocale(toggleLocale(locale))}
+        >
+          <Languages aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -53,21 +58,25 @@ export function ThemeButton({
   const Icon = resolvedTheme === "dark" ? Sun : Moon;
   const label = resolvedTheme === "dark" ? tTheme("switchToLight") : tTheme("switchToDark");
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      className={cn(
-        "size-10 shrink-0 rounded-full transition-all duration-300",
-        actionToneClass(overHero),
-        className,
-      )}
-      aria-label={label}
-      title={label}
-      onClick={(event) => toggleTheme(event.currentTarget)}
-    >
-      <Icon aria-hidden="true" />
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className={cn(
+            "size-10 shrink-0 rounded-full transition-all duration-300",
+            actionToneClass(overHero),
+            className,
+          )}
+          aria-label={label}
+          onClick={(event) => toggleTheme(event.currentTarget)}
+        >
+          <Icon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
 

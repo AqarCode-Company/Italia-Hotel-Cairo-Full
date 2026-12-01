@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { addDays, differenceInCalendarDays, format, parseISO, startOfDay } from "date-fns";
 
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 
 import {
   ArrowDown,
@@ -176,6 +177,7 @@ export function BookingSection({
     try {
       await navigator.clipboard.writeText(tHotel("address"));
       setCopied(true);
+      toast.success(t("copied"));
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
       setCopied(false);

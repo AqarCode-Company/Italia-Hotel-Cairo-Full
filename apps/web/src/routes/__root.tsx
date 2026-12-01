@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
 import {
   Outlet,
   Link,
@@ -244,6 +245,11 @@ function HotelDocument() {
   );
 }
 
+function SiteToaster() {
+  const { resolvedTheme, locale } = useHotelSite();
+  return <Toaster theme={resolvedTheme} dir={getDirection(locale)} position="bottom-center" />;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -262,6 +268,7 @@ function RootComponent() {
               <FloatingNavigation />
             </div>
             <FloatingActions />
+            <SiteToaster />
           </>
         </HotelSiteProvider>
       </I18nextProvider>

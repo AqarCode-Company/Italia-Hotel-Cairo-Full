@@ -10,7 +10,6 @@ const pages: HotelPageKey[] = [
   "home",
   "rooms",
   "amenities",
-  "gallery",
   "location",
   "reviews",
   "faq",
