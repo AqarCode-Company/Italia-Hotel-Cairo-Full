@@ -12,9 +12,8 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: color-mix(in oklch, var(--foreground) 6%, transparent);
+  background: transparent;
   border-radius: 9999px;
-  margin-block: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
