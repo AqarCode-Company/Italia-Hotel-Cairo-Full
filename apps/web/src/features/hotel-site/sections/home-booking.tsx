@@ -115,6 +115,12 @@ export function HomeBooking() {
   const [guests, setGuests] = useState(2);
   const [roomFilter, setRoomFilter] = useState<RoomFilter>("any");
 
+  const maxGuestsForFilter = (filter: RoomFilter): number => {
+    if (filter === "any") return Math.max(...rates.map((r) => r.guests));
+    return rates.find((r) => r.id === filter)?.guests ?? 3;
+  };
+  const maxGuests = maxGuestsForFilter(roomFilter);
+
   const checkInDate = checkIn ? parseISO(checkIn) : undefined;
   const checkInMin =
     checkInDate && isValid(checkInDate) ? addDays(startOfDay(checkInDate), 1) : addDays(today, 1);
@@ -225,7 +231,8 @@ export function HomeBooking() {
                     variant="outline"
                     className="size-8 rounded-full"
                     aria-label={t("guestsIncrease")}
-                    onClick={() => setGuests((count) => count + 1)}
+                    disabled={guests >= maxGuests}
+                    onClick={() => setGuests((count) => Math.min(maxGuests, count + 1))}
                   >
                     <Plus className="size-3.5" aria-hidden="true" />
                   </Button>
@@ -239,7 +246,10 @@ export function HomeBooking() {
                       key={type.id}
                       type="button"
                       aria-pressed={roomFilter === type.id}
-                      onClick={() => setRoomFilter(type.id)}
+                      onClick={() => {
+                        setRoomFilter(type.id);
+                        setGuests((count) => Math.min(count, maxGuestsForFilter(type.id)));
+                      }}
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                         roomFilter === type.id
@@ -259,7 +269,7 @@ export function HomeBooking() {
             type="button"
             size="lg"
             onClick={showRooms}
-            className="mt-1 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:self-stretch"
+            className="mt-1 h-11 gap-2 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:size-12 lg:shrink-0 lg:self-center lg:rounded-full lg:px-0"
           >
             <Search className="size-4" aria-hidden="true" />
             <span className="lg:sr-only">{t("bar.search")}</span>
