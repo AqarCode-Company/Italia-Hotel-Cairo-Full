@@ -33,7 +33,6 @@ import { useSiteCopy } from "../site-context-hooks";
 
 import { LtrValue } from "../components/ltr-value";
 import { Section } from "../components/section";
-import { SectionDivider } from "../components/section-divider";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -67,7 +66,7 @@ export function HomeOverview() {
 
   return (
     <>
-      <Section size="compact">
+      <Section size="compact" divider className="-mt-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((amenity) => {
             const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
@@ -84,11 +83,7 @@ export function HomeOverview() {
         </div>
       </Section>
 
-      <div className="relative z-10 -mt-12 text-muted/50">
-        <SectionDivider />
-      </div>
-
-      <Section muted>
+      <Section muted divider className="-mt-12">
         <SectionHeading
           eyebrow={tReviews("eyebrow")}
           title={tHome("reviewsTeaser")}
@@ -130,11 +125,7 @@ export function HomeOverview() {
         </div>
       </Section>
 
-      <div className="relative z-10 -mt-12 text-secondary">
-        <SectionDivider />
-      </div>
-
-      <Section tone="secondary" containerClassName="text-center">
+      <Section tone="secondary" divider className="-mt-12" containerClassName="text-center">
         <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
         <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-secondary-foreground/80">
           {tHome("finalCtaBody")}

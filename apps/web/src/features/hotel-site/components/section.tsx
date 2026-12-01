@@ -3,6 +3,7 @@ import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { useReveal } from "./reveal";
+import { SectionDivider } from "./section-divider";
 
 const SECTION_SIZE = {
   default: "py-14 md:py-20 lg:py-24",
@@ -25,6 +26,7 @@ export function Section({
   tone,
   size = "default",
   standalone = false,
+  divider = false,
   reveal = true,
 }: {
   id?: string;
@@ -35,6 +37,7 @@ export function Section({
   tone?: "default" | "muted" | "secondary";
   size?: keyof typeof SECTION_SIZE;
   standalone?: boolean;
+  divider?: boolean;
   reveal?: boolean;
 }) {
   const revealProps = useReveal();
@@ -45,14 +48,28 @@ export function Section({
       : resolvedTone === "muted"
         ? "bg-muted/50"
         : "bg-background";
+  const dividerToneClass =
+    resolvedTone === "secondary"
+      ? "text-secondary"
+      : resolvedTone === "muted"
+        ? "text-muted/50"
+        : "text-background";
   const spacingClass = standalone ? STANDALONE_SIZE[size] : SECTION_SIZE[size];
 
   return (
     <m.section
       id={id}
       {...(reveal ? revealProps : {})}
-      className={cn("scroll-mt-24", toneClass, spacingClass, className)}
+      className={cn("scroll-mt-24", divider && "relative", toneClass, spacingClass, className)}
     >
+      {divider && (
+        <SectionDivider
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-full z-20 mb-[-2px]",
+            dividerToneClass,
+          )}
+        />
+      )}
       <Container className={containerClassName}>{children}</Container>
     </m.section>
   );
