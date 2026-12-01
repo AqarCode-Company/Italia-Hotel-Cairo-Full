@@ -117,7 +117,6 @@ export function buildBreadcrumbJsonLd(locale: Locale, pathname: string, origin =
   const labels: Record<string, string> = {
     rooms: nav("rooms"),
     amenities: nav("amenities"),
-    gallery: nav("gallery"),
     location: nav("location"),
     reviews: nav("reviews"),
     faq: nav("faq"),

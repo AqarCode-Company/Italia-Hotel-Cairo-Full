@@ -14,7 +14,6 @@ function wipeMask(progress: number, rtl: boolean): string {
 
 export function useHeroMotion(slideCount: number, reduceMotion: boolean, rtl: boolean) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const [secondaryReady, setSecondaryReady] = useState(false);
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
   const photoRefs = useRef<Array<HTMLImageElement | null>>([]);
@@ -141,7 +140,6 @@ export function useHeroMotion(slideCount: number, reduceMotion: boolean, rtl: bo
   }, [goTo]);
 
   useEffect(() => {
-    setMounted(true);
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(() => setSecondaryReady(true), { timeout: 1400 });
       return () => window.cancelIdleCallback(id);
@@ -215,7 +213,6 @@ export function useHeroMotion(slideCount: number, reduceMotion: boolean, rtl: bo
 
   return {
     activeIndex,
-    mounted,
     secondaryReady,
     slideRefs,
     photoRefs,

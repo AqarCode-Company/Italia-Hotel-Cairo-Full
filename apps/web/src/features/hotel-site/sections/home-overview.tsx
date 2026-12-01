@@ -97,7 +97,7 @@ export function HomeOverview() {
         <div className="mb-8 flex flex-wrap justify-center gap-4">
           {google && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <LtrValue className="font-display text-2xl text-brand-gold">
+              <LtrValue className="font-display text-2xl font-semibold text-brand-gold rtl:font-body">
                 {google.score.toFixed(1)}/5
               </LtrValue>
               <p className="text-xs text-muted-foreground">
@@ -107,7 +107,7 @@ export function HomeOverview() {
           )}
           {booking && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <LtrValue className="font-display text-2xl text-brand-gold">
+              <LtrValue className="font-display text-2xl font-semibold text-brand-gold rtl:font-body">
                 {booking.score.toFixed(1)}/10
               </LtrValue>
               <p className="text-xs text-muted-foreground">Booking.com · {tReviews("award")}</p>

@@ -33,7 +33,7 @@ function LogoLockup({ compact = false }: { compact?: boolean }) {
         height="44"
       />
       <span className="min-w-0">
-        <span className="block truncate font-display text-lg font-bold leading-none text-foreground">
+        <span className="block truncate font-display text-lg font-bold leading-none text-foreground rtl:font-body">
           {hotel.name}
         </span>
         {!compact && (
@@ -97,7 +97,7 @@ export function SiteFooter() {
       >
         <span
           dir="ltr"
-          className="block whitespace-nowrap text-center font-display text-[clamp(2.25rem,9.2vw,10rem)] font-bold leading-none tracking-tight text-foreground/[0.045]"
+          className="block whitespace-nowrap text-center font-display text-[clamp(2.25rem,9.2vw,10rem)] font-bold leading-none tracking-tight text-foreground/[0.045] rtl:font-body"
         >
           {hotel.name}
         </span>

@@ -73,7 +73,7 @@ export function HeroSection() {
     ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix"))
     : "/contact";
 
-  const { activeIndex, mounted, secondaryReady, slideRefs, photoRefs, slidesRef, railRef, goTo } =
+  const { activeIndex, secondaryReady, slideRefs, photoRefs, slidesRef, railRef, goTo } =
     useHeroMotion(slides.length, reduceMotion, rtl);
 
   if (slides.length === 0) return null;
@@ -132,24 +132,9 @@ export function HeroSection() {
                     {slide.titles.map((line, lineIndex) => (
                       <span
                         key={lineIndex}
-                        className="block overflow-hidden pb-[0.24em] pt-[0.12em] rtl:-mt-[0.16em] rtl:pt-[0.3em]"
+                        className="block pb-[0.24em] pt-[0.12em] rtl:-mt-[0.16em] rtl:pt-[0.3em]"
                       >
-                        {line.split(" ").map((word, wordIndex, words) => (
-                          <m.span
-                            key={`${lineIndex}-${wordIndex}`}
-                            className="inline-block align-top"
-                            initial={mounted && !reduceMotion && index > 0 ? { y: "120%" } : false}
-                            animate={{ y: 0 }}
-                            transition={{
-                              duration: reduceMotion ? 0.01 : 1.15,
-                              delay: reduceMotion ? 0 : 0.3 + (lineIndex * 2 + wordIndex) * 0.09,
-                              ease: EASE_OUT,
-                            }}
-                          >
-                            {word}
-                            {wordIndex < words.length - 1 ? "\u00a0" : ""}
-                          </m.span>
-                        ))}
+                        {line}
                       </span>
                     ))}
                   </HeadingTag>
@@ -243,7 +228,7 @@ export function HeroSection() {
                         className="absolute end-0 top-0 h-full w-[3px] origin-top rounded-full bg-white/90"
                       />
                       <div className="pe-4">
-                        <p className="font-display text-xl leading-tight text-white md:text-2xl">
+                        <p className="font-display text-xl font-semibold leading-tight text-white md:text-2xl">
                           {slide.caption.title}
                         </p>
                         <p className="mt-2 text-xs leading-5 text-white/80">{slide.caption.body}</p>

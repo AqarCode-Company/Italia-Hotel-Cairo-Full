@@ -31,7 +31,7 @@ function LogoLockup({ overHero }: { overHero: boolean }) {
       <span className="min-w-0">
         <span
           className={cn(
-            "block truncate font-display text-base font-extrabold leading-none tracking-tight transition-colors duration-300 sm:text-lg",
+            "block truncate font-display text-base font-extrabold leading-none tracking-tight transition-colors duration-300 rtl:font-body sm:text-lg",
             overHero ? "text-white" : "text-foreground",
           )}
         >

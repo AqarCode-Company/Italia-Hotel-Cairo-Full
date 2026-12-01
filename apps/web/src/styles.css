@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./fonts.css";
+@import "./scrollbar.css";
 
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
 
@@ -128,8 +129,6 @@
 
   html {
     scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--brand-gold) 55%, transparent) transparent;
   }
 
   body {

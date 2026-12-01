@@ -5,6 +5,7 @@ export interface GalleryImage {
   key: string;
   url: string;
   kind: GalleryKind;
+  maxWidth: number;
   rights: "unconfirmed";
 }
 
@@ -13,73 +14,91 @@ export const gallery: GalleryImage[] = [
     key: "hero-exterior",
     url: "/images/hero/hotel-building.webp",
     kind: "exterior",
+    maxWidth: 1082,
     rights: "unconfirmed",
   },
   {
     key: "room-triple",
     url: "/images/rooms/triple/multiple-beds.webp",
     kind: "room",
+    maxWidth: 1600,
     rights: "unconfirmed",
   },
   {
     key: "room-1",
     url: "/images/rooms/single/window-and-bed.webp",
     kind: "room",
+    maxWidth: 900,
     rights: "unconfirmed",
   },
   {
     key: "room-beds-1",
     url: "/images/rooms/double/decorated-bed.webp",
     kind: "beds",
+    maxWidth: 900,
     rights: "unconfirmed",
   },
   {
     key: "room-beds-2",
     url: "/images/rooms/double/balcony-room.webp",
     kind: "beds",
+    maxWidth: 1200,
     rights: "unconfirmed",
   },
   {
     key: "room-beds-3",
     url: "/images/rooms/single/desk-and-bed.webp",
     kind: "beds",
+    maxWidth: 900,
     rights: "unconfirmed",
   },
-  { key: "food-2", url: "/images/food/breakfast-table.webp", kind: "food", rights: "unconfirmed" },
+  {
+    key: "food-2",
+    url: "/images/food/breakfast-table.webp",
+    kind: "food",
+    maxWidth: 1284,
+    rights: "unconfirmed",
+  },
   {
     key: "details-1",
     url: "/images/rooms/details/vanity-and-wardrobe.webp",
     kind: "details",
+    maxWidth: 1200,
     rights: "unconfirmed",
   },
   {
     key: "facilities-1",
     url: "/images/common-areas/reception-corridor.webp",
     kind: "facilities",
+    maxWidth: 900,
     rights: "unconfirmed",
   },
   {
     key: "bathroom-1",
     url: "/images/common-areas/bathrooms/shared-bathroom.webp",
     kind: "facilities",
+    maxWidth: 1200,
     rights: "unconfirmed",
   },
   {
     key: "lounge-1",
     url: "/images/common-areas/lounge/seating-area.webp",
     kind: "facilities",
+    maxWidth: 1600,
     rights: "unconfirmed",
   },
   {
     key: "skyline",
     url: "/images/city/cairo-skyline.webp",
     kind: "skyline",
+    maxWidth: 1284,
     rights: "unconfirmed",
   },
   {
     key: "exterior-2",
     url: "/images/city/downtown-building.webp",
     kind: "exterior",
+    maxWidth: 1920,
     rights: "unconfirmed",
   },
 ];
@@ -113,7 +132,15 @@ export function photoThumbUrl(url: string): string {
 
 export function photoSrcSet(url: string): string {
   const stem = stripExtension(url);
-  return `${stem}-640.webp 640w, ${stem}-1080.webp 1080w, ${stem}-1920.webp 1920w`;
+  const maxWidth = gallery.find((item) => item.url === url)?.maxWidth ?? 1920;
+  const candidates = [`${stem}-640.webp 640w`];
+  if (maxWidth >= 1080) {
+    candidates.push(`${stem}-1080.webp 1080w`);
+    if (maxWidth > 1082) candidates.push(`${stem}-1920.webp ${maxWidth}w`);
+  } else if (maxWidth > 640) {
+    candidates.push(`${stem}-1920.webp ${maxWidth}w`);
+  }
+  return candidates.join(", ");
 }
 
 export function responsiveImageProps(url: string, usage: ImageUsage) {

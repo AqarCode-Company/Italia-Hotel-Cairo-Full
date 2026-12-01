@@ -180,7 +180,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
                       </div>
                     )}
                     <CardHeader>
-                      <CardTitle className="font-display text-2xl">
+                      <CardTitle className="font-display text-2xl font-semibold">
                         {tRoom(`items.${other.id}.name`)}
                       </CardTitle>
                     </CardHeader>
