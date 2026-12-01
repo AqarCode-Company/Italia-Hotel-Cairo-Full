@@ -5,6 +5,7 @@ import { useSiteCopy } from "../site-context";
 import { useTranslation } from "react-i18next";
 import { DraftBanner } from "../components/draft-banner";
 import { PolicyPlaceholder } from "../components/policy-placeholder";
+import { RevealItem } from "../components/section";
 
 function isExternal(path: string): boolean {
   return path.startsWith("http://") || path.startsWith("https://");
@@ -68,48 +69,49 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
           )}
 
           <div className="mt-8 grid gap-6 md:gap-8">
-            {page.sections.map((section) => (
-              <section
-                key={section.id}
-                id={`${page.id}-${section.id}`}
-                className="scroll-mt-32 rounded-xl border border-border bg-card p-6 shadow-soft md:p-8"
-              >
-                <h2 className="font-display text-2xl font-semibold text-foreground">
-                  {tPage(`pages.${page.id}.sections.${section.id}.title`)}
-                </h2>
-                {section.hasBody && (
-                  <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground">
-                    {tPage(`pages.${page.id}.sections.${section.id}.body`)}
-                  </p>
-                )}
-                {section.items.length > 0 && (
-                  <dl className="mt-5 divide-y divide-border border-t border-border">
-                    {section.items.map((item) => {
-                      let value: string | null = null;
-                      if (item.value?.kind === "literal") value = item.value.text;
-                      else if (item.value?.kind === "i18n")
-                        value = tPage(
-                          `pages.${page.id}.sections.${section.id}.items.${item.id}.value`,
+            {page.sections.map((section, index) => (
+              <RevealItem key={section.id} index={index}>
+                <section
+                  id={`${page.id}-${section.id}`}
+                  className="scroll-mt-32 rounded-xl border border-border bg-card p-6 shadow-soft transition-shadow duration-300 hover:shadow-lift md:p-8"
+                >
+                  <h2 className="font-display text-2xl font-semibold text-foreground">
+                    {tPage(`pages.${page.id}.sections.${section.id}.title`)}
+                  </h2>
+                  {section.hasBody && (
+                    <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground">
+                      {tPage(`pages.${page.id}.sections.${section.id}.body`)}
+                    </p>
+                  )}
+                  {section.items.length > 0 && (
+                    <dl className="mt-5 divide-y divide-border border-t border-border">
+                      {section.items.map((item) => {
+                        let value: string | null = null;
+                        if (item.value?.kind === "literal") value = item.value.text;
+                        else if (item.value?.kind === "i18n")
+                          value = tPage(
+                            `pages.${page.id}.sections.${section.id}.items.${item.id}.value`,
+                          );
+                        return (
+                          <div
+                            key={item.id}
+                            className="grid gap-1 py-3 sm:grid-cols-[1fr_1.1fr] sm:gap-6"
+                          >
+                            <dt className="text-sm font-medium text-foreground">
+                              {tPage(
+                                `pages.${page.id}.sections.${section.id}.items.${item.id}.label`,
+                              )}
+                            </dt>
+                            <dd className="text-sm leading-6 text-muted-foreground">
+                              {item.showPlaceholder ? <PolicyPlaceholder /> : value}
+                            </dd>
+                          </div>
                         );
-                      return (
-                        <div
-                          key={item.id}
-                          className="grid gap-1 py-3 sm:grid-cols-[1fr_1.1fr] sm:gap-6"
-                        >
-                          <dt className="text-sm font-medium text-foreground">
-                            {tPage(
-                              `pages.${page.id}.sections.${section.id}.items.${item.id}.label`,
-                            )}
-                          </dt>
-                          <dd className="text-sm leading-6 text-muted-foreground">
-                            {item.showPlaceholder ? <PolicyPlaceholder /> : value}
-                          </dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                )}
-              </section>
+                      })}
+                    </dl>
+                  )}
+                </section>
+              </RevealItem>
             ))}
           </div>
 

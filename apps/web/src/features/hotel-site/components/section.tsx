@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 
+const MOTION_EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
+
 export function useReveal(delay = 0) {
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
@@ -18,9 +20,28 @@ export function useReveal(delay = 0) {
     transition: {
       duration: 0.58,
       delay,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+      ease: MOTION_EASE,
     },
   };
+}
+
+export function RevealItem({
+  index = 0,
+  step = 0.06,
+  className,
+  children,
+}: {
+  index?: number;
+  step?: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const reveal = useReveal(Math.min(index * step, 0.36));
+  return (
+    <motion.div {...reveal} className={className}>
+      {children}
+    </motion.div>
+  );
 }
 
 export function Section({
@@ -30,7 +51,7 @@ export function Section({
   exactClassName,
   containerClassName = "",
   muted = false,
-  reveal = false,
+  reveal = true,
 }: {
   id?: string;
   children: ReactNode;

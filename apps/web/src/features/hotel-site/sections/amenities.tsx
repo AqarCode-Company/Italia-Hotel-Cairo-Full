@@ -40,7 +40,7 @@ import { useHotelSite, useSiteCopy } from "../site-context";
 
 import { EditorialPhoto } from "../components/editorial-photo";
 
-import { Section } from "../components/section";
+import { RevealItem, Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -100,10 +100,11 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
         eyebrow={tAmenities("eyebrow")}
       />
       <div className="grid gap-6 lg:grid-cols-3">
-        {groups.map((group) => (
-          <div
+        {groups.map((group, index) => (
+          <RevealItem
             key={group.title}
-            className="rounded-xl border border-border bg-card p-6 shadow-soft"
+            index={index}
+            className="rounded-xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
           >
             <h3 className="font-display text-2xl font-semibold">{group.title}</h3>
             <ul className="mt-5 space-y-4">
@@ -119,7 +120,7 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
                 );
               })}
             </ul>
-          </div>
+          </RevealItem>
         ))}
       </div>
       <div className="mt-10 grid gap-4 md:grid-cols-2">

@@ -46,7 +46,7 @@ import { useHotelSite, useSiteCopy } from "../site-context";
 import { getDateLocale } from "@/i18n/config";
 import { format, parseISO } from "date-fns";
 
-import { Section } from "../components/section";
+import { RevealItem, Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -79,10 +79,11 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
         eyebrow={tReviews("eyebrow")}
       />
       <div className="mb-8 grid gap-4 sm:grid-cols-2">
-        {featuredRatings.map((rating) => (
-          <div
+        {featuredRatings.map((rating, index) => (
+          <RevealItem
             key={rating.platform}
-            className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-5 shadow-soft"
+            index={index}
+            className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
           >
             <div>
               <p className="text-sm font-semibold">{rating.platform}</p>
@@ -100,7 +101,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               <span className="font-display text-3xl font-semibold">{rating.score.toFixed(1)}</span>
               <span className="text-sm text-muted-foreground">/{rating.outOf}</span>
             </div>
-          </div>
+          </RevealItem>
         ))}
       </div>
       {standalone && (
@@ -120,40 +121,39 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
         </div>
       )}
       <div className="grid gap-5 md:grid-cols-3">
-        {filtered.map((review) => (
-          <Card
-            key={`${review.platform}-${review.date}`}
-            className="border-border/80 bg-card shadow-soft"
-          >
-            <CardContent className="p-6">
-              <div
-                className="mb-4 flex gap-1 text-brand-gold"
-                aria-label={tReviews("stars", { stars: review.rating.value })}
-              >
-                {Array.from({ length: review.outOf }, (_, index) => (
-                  <Star
-                    key={index}
-                    className={cn(
-                      "size-4",
-                      index < Math.round(review.rating.value) && "fill-current",
-                    )}
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-              <blockquote className="min-h-28 text-sm leading-7 text-foreground">
-                “{tReviews(`items.${review.id}.quote`)}”
-              </blockquote>
-              <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-                {tReviews("source", {
-                  platform: review.platform,
-                  date: format(parseISO(review.date), "MMM yyyy", {
-                    locale: getDateLocale(locale),
-                  }),
-                })}
-              </p>
-            </CardContent>
-          </Card>
+        {filtered.map((review, index) => (
+          <RevealItem key={`${review.platform}-${review.date}`} index={index} className="h-full">
+            <Card className="h-full border-border/80 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <CardContent className="p-6">
+                <div
+                  className="mb-4 flex gap-1 text-brand-gold"
+                  aria-label={tReviews("stars", { stars: review.rating.value })}
+                >
+                  {Array.from({ length: review.outOf }, (_, index) => (
+                    <Star
+                      key={index}
+                      className={cn(
+                        "size-4",
+                        index < Math.round(review.rating.value) && "fill-current",
+                      )}
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+                <blockquote className="min-h-28 text-sm leading-7 text-foreground">
+                  “{tReviews(`items.${review.id}.quote`)}”
+                </blockquote>
+                <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+                  {tReviews("source", {
+                    platform: review.platform,
+                    date: format(parseISO(review.date), "MMM yyyy", {
+                      locale: getDateLocale(locale),
+                    }),
+                  })}
+                </p>
+              </CardContent>
+            </Card>
+          </RevealItem>
         ))}
       </div>
     </Section>

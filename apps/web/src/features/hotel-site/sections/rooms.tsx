@@ -56,7 +56,7 @@ import { cn } from "@/lib/utils";
 
 import { useHotelSite, useSiteCopy } from "../site-context";
 
-import { Section } from "../components/section";
+import { RevealItem, Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -127,84 +127,83 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
         </div>
       )}
       <div className="grid gap-5 md:grid-cols-2">
-        {filtered.map((room) => {
+        {filtered.map((room, index) => {
           const photo = photoByKey(room.photoKeys[0] ?? "");
           const size = publicValue(room.sizeM2);
           const sleeps = publicValue(room.sleeps);
           const beds = publicValue(room.beds);
           const features = room.features.filter((feature) => feature.status === "verified");
           return (
-            <Card
-              key={room.id}
-              className="group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                {photo && (
-                  <img
-                    src={photo.url}
-                    alt={tGallery(`items.${photo.key}.alt`)}
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-                  />
-                )}
-              </div>
-              <CardHeader className="gap-3 px-6 pb-3 pt-6">
-                <CardTitle className="font-display text-3xl font-semibold">
-                  {tRoom(`items.${room.id}.name`)}
-                </CardTitle>
-                <div className="flex flex-wrap gap-2">
-                  {size !== null && size !== undefined && (
-                    <Badge variant="outline" className="rounded-full">
-                      {tRoom("size", { size })}
-                    </Badge>
-                  )}
-                  {sleeps !== null && sleeps !== undefined && (
-                    <Badge variant="outline" className="rounded-full">
-                      {tRoom("sleeps", { count: sleeps })}
-                    </Badge>
+            <RevealItem key={room.id} index={index} className="h-full">
+              <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  {photo && (
+                    <img
+                      src={photo.url}
+                      alt={tGallery(`items.${photo.key}.alt`)}
+                      width="960"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                    />
                   )}
                 </div>
-              </CardHeader>
-              <CardContent className="flex-1 px-6 pb-5">
-                {beds && (
-                  <p className="text-sm text-muted-foreground">
-                    {tRoom("bedDetails")}:{" "}
-                    {publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : "—"}
-                  </p>
-                )}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {features.slice(0, 4).map((feature, index) => (
-                    <span
-                      key={`${room.id}-feature-${index}`}
-                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
-                    >
-                      <Check className="size-3.5 text-brand-gold" aria-hidden="true" />
-                      {tRoom(`items.${room.id}.features.${feature.id}`)}
-                    </span>
-                  ))}
-                  {features.length > 4 && (
-                    <span className="text-xs text-muted-foreground">+{features.length - 4}</span>
+                <CardHeader className="gap-3 px-6 pb-3 pt-6">
+                  <CardTitle className="font-display text-3xl font-semibold">
+                    {tRoom(`items.${room.id}.name`)}
+                  </CardTitle>
+                  <div className="flex flex-wrap gap-2">
+                    {size !== null && size !== undefined && (
+                      <Badge variant="outline" className="rounded-full">
+                        {tRoom("size", { size })}
+                      </Badge>
+                    )}
+                    {sleeps !== null && sleeps !== undefined && (
+                      <Badge variant="outline" className="rounded-full">
+                        {tRoom("sleeps", { count: sleeps })}
+                      </Badge>
+                    )}
+                  </div>
+                </CardHeader>
+                <CardContent className="flex-1 px-6 pb-5">
+                  {beds && (
+                    <p className="text-sm text-muted-foreground">
+                      {tRoom("bedDetails")}:{" "}
+                      {publicValue(room.beds) ? tRoom(`items.${room.id}.beds`) : "—"}
+                    </p>
                   )}
-                </div>
-                <p className="mt-5 font-semibold text-primary">{tRoom("priceOnRequest")}</p>
-              </CardContent>
-              <CardFooter className="grid gap-2 px-6 pb-6 sm:grid-cols-2">
-                <Button asChild variant="outline" className="rounded-full">
-                  <Link to="/rooms/$slug" params={{ slug: room.id }}>
-                    {tCommon("readMore")}
-                  </Link>
-                </Button>
-                <Button asChild className="rounded-full">
-                  <Link to="/contact" search={{ room: room.id }}>
-                    {tRoom("ask")}
-                    <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {features.slice(0, 4).map((feature, index) => (
+                      <span
+                        key={`${room.id}-feature-${index}`}
+                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                      >
+                        <Check className="size-3.5 text-brand-gold" aria-hidden="true" />
+                        {tRoom(`items.${room.id}.features.${feature.id}`)}
+                      </span>
+                    ))}
+                    {features.length > 4 && (
+                      <span className="text-xs text-muted-foreground">+{features.length - 4}</span>
+                    )}
+                  </div>
+                  <p className="mt-5 font-semibold text-primary">{tRoom("priceOnRequest")}</p>
+                </CardContent>
+                <CardFooter className="grid gap-2 px-6 pb-6 sm:grid-cols-2">
+                  <Button asChild variant="outline" className="rounded-full">
+                    <Link to="/rooms/$slug" params={{ slug: room.id }}>
+                      {tCommon("readMore")}
+                    </Link>
+                  </Button>
+                  <Button asChild className="rounded-full">
+                    <Link to="/contact" search={{ room: room.id }}>
+                      {tRoom("ask")}
+                      <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </RevealItem>
           );
         })}
       </div>

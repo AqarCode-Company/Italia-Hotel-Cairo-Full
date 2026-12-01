@@ -59,6 +59,7 @@ export function HeroSection() {
   const { t: tGallery } = useSiteCopy("gallery");
   const { t: tHotel } = useSiteCopy("hotel");
   const reveal = useReveal();
+  const revealBadges = useReveal(0.14);
   // Building exterior image rights are unconfirmed; use a confirmed room photo.
   const heroPhoto =
     photoByKey("room-triple") ?? gallery.find((g) => g.kind === "room") ?? gallery[0];
@@ -117,9 +118,12 @@ export function HeroSection() {
             </Button>
           </div>
         </motion.div>
-        <div className="mt-10 flex flex-wrap gap-3 md:mt-0 md:justify-end md:self-end">
+        <motion.div
+          {...revealBadges}
+          className="mt-10 flex flex-wrap gap-3 md:mt-0 md:justify-end md:self-end"
+        >
           {google && (
-            <div className="min-w-44 rounded-xl border border-hero-foreground/30 bg-hero-foreground/14 px-5 py-4 text-hero-foreground shadow-soft backdrop-blur-lg backdrop-saturate-150">
+            <div className="min-w-44 rounded-xl border border-hero-foreground/30 bg-hero-foreground/14 px-5 py-4 text-hero-foreground shadow-soft backdrop-blur-lg backdrop-saturate-150 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex items-center gap-2 text-brand-gold">
                 <Star className="size-4 fill-current" aria-hidden="true" />
                 <span className="text-xl font-semibold">
@@ -136,7 +140,7 @@ export function HeroSection() {
             </div>
           )}
           {booking && (
-            <div className="min-w-44 rounded-xl border border-hero-foreground/30 bg-hero-foreground/14 px-5 py-4 text-hero-foreground shadow-soft backdrop-blur-lg backdrop-saturate-150">
+            <div className="min-w-44 rounded-xl border border-hero-foreground/30 bg-hero-foreground/14 px-5 py-4 text-hero-foreground shadow-soft backdrop-blur-lg backdrop-saturate-150 transition-transform duration-300 hover:-translate-y-1">
               <p className="font-display text-3xl font-semibold text-brand-gold">
                 {booking.score.toFixed(1)}
                 <span className="text-base">/{booking.outOf}</span>
@@ -144,7 +148,7 @@ export function HeroSection() {
               <p className="mt-1 text-xs text-hero-muted">{tHero("bookingAward")}</p>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
       <Link
         to="/rooms"
