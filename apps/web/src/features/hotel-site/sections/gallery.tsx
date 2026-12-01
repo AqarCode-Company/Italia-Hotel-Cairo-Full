@@ -137,10 +137,10 @@ export function GallerySection() {
         />
       </div>
 
-      <div dir="ltr" className="relative overflow-hidden py-2">
+      <div dir="ltr" className="relative overflow-hidden py-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 text-background sm:h-10"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 text-background sm:h-24"
         >
           <svg
             viewBox="0 0 1440 100"
@@ -159,7 +159,7 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-8 will-change-transform sm:gap-4 sm:py-12",
+            "flex w-max touch-pan-y select-none gap-3 py-4 will-change-transform sm:gap-4",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -173,7 +173,7 @@ export function GallerySection() {
                   if (!stateRef.current.moved) setActiveIndex(realIndex);
                 }}
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
-                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl bg-muted text-start shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[30rem] sm:w-80"
+                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
               >
                 <img
                   src={image.url}
@@ -183,11 +183,8 @@ export function GallerySection() {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="pointer-events-none size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none block size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent p-4 pt-12 text-xs font-medium text-white">
-                  {tGallery(`items.${image.key}.alt`)}
-                </span>
               </button>
             );
           })}
@@ -195,7 +192,7 @@ export function GallerySection() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 text-background sm:h-10"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 text-background sm:h-24"
         >
           <svg
             viewBox="0 0 1440 100"

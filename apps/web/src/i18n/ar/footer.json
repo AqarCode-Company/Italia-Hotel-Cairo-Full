@@ -4,5 +4,7 @@
   "policies": "السياسات",
   "rights": "كل الحقوق محفوظة.",
   "copyright": "© {{year}} فندق إيطاليا القاهرة",
-  "facebook": "فيسبوك"
+  "facebook": "فيسبوك",
+  "paymentMethods": "طرق الدفع المتاحة",
+  "paymentCash": "نقداً"
 }

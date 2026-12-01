@@ -67,6 +67,7 @@ import { bookingUrl } from "@/lib/whatsapp";
 
 import { useHotelSite, useSiteCopy } from "../site-context";
 
+import { BookingConfirmation } from "../components/booking-confirmation";
 import { Section, useReveal } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
@@ -121,6 +122,13 @@ export function BookingSection({
   const phone = hotel.contact.landline;
   const email = publicValue(hotel.contact.email);
   const selectedRoomData = publishedRooms.find((room) => room.id === roomId);
+  const maxGuestsForRoom = (id: string): number => {
+    if (id === "any") return Math.max(...rates.map((r) => r.guests));
+    const found = publishedRooms.find((room) => room.id === id);
+    const rate = found?.ratePlanId ? rates.find((plan) => plan.id === found.ratePlanId) : undefined;
+    return rate?.guests ?? publicValue(found?.sleeps) ?? 3;
+  };
+  const maxGuests = maxGuestsForRoom(roomId);
   const checkInDate = checkIn ? parseISO(checkIn) : undefined;
   const checkOutDate = checkOut ? parseISO(checkOut) : undefined;
   const nights =
@@ -276,14 +284,15 @@ export function BookingSection({
             </CardHeader>
             <CardContent className="px-6 pb-7 sm:px-8 sm:pb-8">
               {submitted ? (
-                <div className="rounded-xl border border-primary/25 bg-primary/5 p-6 text-center">
-                  <p className="font-display text-2xl font-semibold text-foreground">
-                    {t("thankYou")}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    {t("thankYouBody")}
-                  </p>
-                </div>
+                <BookingConfirmation
+                  checkIn={checkIn}
+                  checkOut={checkOut}
+                  guests={guests}
+                  roomName={
+                    selectedRoomData ? tRoom(`items.${selectedRoomData.id}.name`) : t("anyRoom")
+                  }
+                  onReset={() => setSubmitted(false)}
+                />
               ) : (
                 <form
                   className="grid gap-x-5 gap-y-5 sm:grid-cols-2"
@@ -371,7 +380,7 @@ export function BookingSection({
                         value={String(guests)}
                         onChange={(event) => {
                           const digits = event.target.value.replace(/[^\d]/g, "");
-                          setGuests(digits ? Math.max(1, Number(digits)) : 1);
+                          setGuests(digits ? Math.min(maxGuests, Math.max(1, Number(digits))) : 1);
                         }}
                         aria-describedby={errors.guests ? "guests-error" : undefined}
                         className="h-full border-0 text-center shadow-none focus-visible:ring-0"
@@ -382,7 +391,8 @@ export function BookingSection({
                         size="icon"
                         className="h-full rounded-none rounded-e-md"
                         aria-label={t("guestsIncrease")}
-                        onClick={() => setGuests((value) => value + 1)}
+                        disabled={guests >= maxGuests}
+                        onClick={() => setGuests((value) => Math.min(maxGuests, value + 1))}
                       >
                         <Plus className="size-4" aria-hidden="true" />
                       </Button>
@@ -392,7 +402,10 @@ export function BookingSection({
                     <ListboxSelect
                       id="room-type"
                       value={roomId}
-                      onChange={setRoomId}
+                      onChange={(next) => {
+                        setRoomId(next);
+                        setGuests((value) => Math.min(value, maxGuestsForRoom(next)));
+                      }}
                       ariaLabelledBy="room-type-label"
                       options={[
                         { value: "any", label: t("anyRoom") },

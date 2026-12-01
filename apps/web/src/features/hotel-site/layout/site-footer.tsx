@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Banknote } from "lucide-react";
 import { logo } from "@/data/gallery";
 import { FACEBOOK_URL, hotel } from "@/data/hotel";
 import { policyMode } from "@/data/policies";
@@ -83,8 +84,13 @@ export function SiteFooter() {
   );
 
   return (
-    <footer className="bg-background pb-40 pt-12 md:pb-24">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
+    <footer className="relative overflow-hidden bg-background pb-24 pt-12 md:pb-8">
+      <div aria-hidden="true" className="pointer-events-none w-full select-none overflow-hidden">
+        <span className="block whitespace-nowrap text-center font-display text-[clamp(2.25rem,8vw,8.75rem)] font-bold leading-none tracking-tight text-foreground/5 rtl:tracking-normal">
+          {hotel.name}
+        </span>
+      </div>
+      <div className="relative -mt-10 mx-auto w-full max-w-6xl px-4 sm:px-6 md:-mt-16 lg:px-0">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-border pb-9 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <LogoLockup />
@@ -133,11 +139,48 @@ export function SiteFooter() {
           <FooterColumn title={tFooter("information")} items={footerInfoItems} />
           <FooterColumn title={tFooter("policies")} items={legalNavItems} />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4">
-          <p className="text-xs text-muted-foreground">
+        <div className="flex flex-col items-center justify-between gap-4 pt-5 md:flex-row">
+          <p className="text-center text-xs text-muted-foreground md:text-start">
             {tFooter("copyright", { year: COPYRIGHT_YEAR })} · {tFooter("rights")}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4">
+          <div
+            aria-label={tFooter("paymentMethods")}
+            className="flex flex-wrap items-center justify-center gap-2"
+          >
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-[0.7rem] font-semibold text-foreground shadow-xs">
+              <Banknote className="size-3.5 text-brand-gold" aria-hidden="true" />
+              <span>{tFooter("paymentCash")}</span>
+            </span>
+            <span
+              dir="ltr"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-[0.7rem] font-bold tracking-tight text-foreground shadow-xs"
+            >
+              <svg viewBox="0 0 20 20" className="size-3.5 text-brand-gold" aria-hidden="true">
+                <path fill="currentColor" d="M11.5 1.5L4 11h5.2L8.5 18.5L16 9h-5.2l.7-7.5z" />
+              </svg>
+              <span>InstaPay</span>
+            </span>
+            <span
+              dir="ltr"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-[0.7rem] font-bold tracking-tight text-foreground shadow-xs"
+            >
+              <svg viewBox="0 0 20 20" className="size-3.5 text-primary" aria-hidden="true">
+                <rect
+                  x="2"
+                  y="4"
+                  width="16"
+                  height="12"
+                  rx="2.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path d="M2 8.5h16" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <span>Paymop</span>
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4">
             {bottomLinks
               .filter((item) => isVisiblePagePath(item.to, policyMode))
               .map((item) => (

@@ -71,79 +71,15 @@ export function HomeOverview() {
   const { t: tCommon } = useSiteCopy("common");
   const { t: tHero } = useSiteCopy("hero");
   const { t: tHotel } = useSiteCopy("hotel");
-  const { t: tGallery } = useSiteCopy("gallery");
   const { t: tBooking } = useSiteCopy("booking");
-  const reveal = useReveal();
   const highlights = getConfirmedAmenities().slice(0, 6);
   const reviews = featuredReviews.filter((r) => r.rating.status === "verified").slice(0, 2);
   const google = ratings.find((r) => r.platform === "Google" && r.status === "verified");
   const booking = ratings.find((r) => r.platform === "Booking.com" && r.status === "verified");
   const whatsapp = publicValue(hotel.contact.whatsapp);
-  const facts = [
-    { icon: Clock3, label: tAmenities("items.front-desk-24") },
-    { icon: Wifi, label: tAmenities("items.wifi") },
-    { icon: Snowflake, label: tAmenities("items.ac") },
-    { icon: MapPin, label: tHome("facts.downtownCairo") },
-    ...(google ? [{ icon: Star, label: `${google.score.toFixed(1)}/5 Google` }] : []),
-  ];
-  const storyPhotos = [
-    { key: "room-beds-1", captionKey: "room" },
-    { key: "facilities-1", captionKey: "facilities" },
-    { key: "skyline", captionKey: "skyline" },
-  ];
 
   return (
     <>
-      <Section aria-labelledby="welcome-title">
-        <motion.div {...reveal} className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
-            {tHome("eyebrow")}
-          </p>
-          <h2
-            id="welcome-title"
-            className="font-display text-4xl font-semibold leading-tight md:text-5xl"
-          >
-            {hotel.name}
-          </h2>
-          <p className="mx-auto mt-5 max-w-prose text-sm leading-7 text-muted-foreground md:text-base">
-            {tHotel("summary")}
-          </p>
-        </motion.div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-4 shadow-soft"
-            >
-              <fact.icon className="size-5 shrink-0 text-brand-gold" aria-hidden="true" />
-              <span className="text-sm font-medium">{fact.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {storyPhotos.map((item) => {
-            const photo = photoByKey(item.key);
-            if (!photo) return null;
-            return (
-              <figure key={item.key} className="overflow-hidden rounded-xl bg-muted shadow-soft">
-                <img
-                  src={photo.url}
-                  alt={tGallery(`items.${photo.key}.alt`)}
-                  width="1200"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                  {tHome(`story.${item.captionKey}`)}
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
-      </Section>
-
       <Section>
         <SectionHeading
           eyebrow={tAmenities("eyebrow")}

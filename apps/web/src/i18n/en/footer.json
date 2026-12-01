@@ -4,5 +4,7 @@
   "policies": "Policies",
   "rights": "All rights reserved.",
   "copyright": "© {{year}} Italia Hotel Cairo",
-  "facebook": "Facebook"
+  "facebook": "Facebook",
+  "paymentMethods": "Accepted payment methods",
+  "paymentCash": "Cash"
 }

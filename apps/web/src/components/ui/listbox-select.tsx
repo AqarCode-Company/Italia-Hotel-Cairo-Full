@@ -199,7 +199,10 @@ export function ListboxSelect({
           event.preventDefault();
           triggerRef.current?.focus();
         }}
-        className={cn("w-[--radix-popover-trigger-width] min-w-[8rem] p-1", contentClassName)}
+        className={cn(
+          "w-[--radix-popover-trigger-width] min-w-[8rem] overflow-hidden rounded-xl p-1",
+          contentClassName,
+        )}
       >
         <div
           id={listId}
@@ -207,7 +210,7 @@ export function ListboxSelect({
           tabIndex={-1}
           aria-labelledby={ariaLabelledBy}
           aria-label={ariaLabel}
-          className="max-h-64 overflow-y-auto outline-hidden"
+          className="max-h-64 space-y-0.5 overflow-y-auto p-0.5 outline-hidden"
           onKeyDown={onListKeyDown}
         >
           {options.map((option, index) => {
@@ -224,7 +227,7 @@ export function ListboxSelect({
                 aria-selected={isSelected}
                 disabled={option.disabled}
                 className={cn(
-                  "relative flex min-h-10 w-full cursor-pointer select-none items-center rounded-xs py-2 pe-2 ps-8 text-start text-sm outline-hidden",
+                  "relative flex min-h-10 w-full cursor-pointer select-none items-center rounded-lg py-2 pe-2 ps-8 text-start text-sm outline-hidden transition-colors",
                   "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
                   isActive && "bg-accent text-accent-foreground",
                   isSelected && "font-medium",
