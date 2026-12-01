@@ -10,5 +10,16 @@
     "double": "Double bed",
     "queen": "Queen bed"
   },
-  "noResults": "No rooms match these filters."
+  "noResults": "No rooms match these filters.",
+  "rates": {
+    "title": "Rates",
+    "category": "Guest category",
+    "single": "Single",
+    "double": "Double",
+    "triple": "Triple",
+    "egp": "Egyptians (EGP)",
+    "usd": "Foreign guests (USD)",
+    "unit": "per night",
+    "ownerNote": "Rates as provided by the hotel; the hotel confirms the final price when booking."
+  }
 }

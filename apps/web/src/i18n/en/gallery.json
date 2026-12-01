@@ -5,7 +5,6 @@
   "all": "All",
   "openImage": "Open image {{number}}",
   "imageNumber": "Image {{number}}",
-
   "previous": "Previous image",
   "next": "Next image",
   "categories": {
@@ -25,37 +24,40 @@
       "alt": "Historic corner building at 45 Champollion Road, Downtown Cairo - the hotel is on the 6th floor"
     },
     "room-triple": {
-      "alt": "Triple room with three beds, TV and air conditioning"
+      "alt": "Guest room with several beds"
     },
     "room-1": {
-      "alt": "Guest room with beds and television"
+      "alt": "Guest room with a bed and a window"
     },
     "room-beds-1": {
-      "alt": "Guest room bed detail"
+      "alt": "Guest room bed with decorative wall art"
     },
     "room-beds-2": {
-      "alt": "Guest room beds"
+      "alt": "Guest room bed beside a balcony door"
     },
     "room-beds-3": {
-      "alt": "Room bed arrangement"
-    },
-    "breakfast": {
-      "alt": "Egyptian breakfast served at the hotel"
+      "alt": "Guest room with a bed and desk"
     },
     "food-2": {
-      "alt": "Food served at the hotel"
+      "alt": "Breakfast table with bread, salad, olives and hot drinks"
     },
     "details-1": {
-      "alt": "Guest room details"
+      "alt": "Guest room vanity and wardrobe"
     },
     "facilities-1": {
-      "alt": "Hotel facilities"
+      "alt": "Hotel reception corridor"
     },
     "skyline": {
       "alt": "Cairo skyline"
     },
     "exterior-2": {
       "alt": "Building exterior in Downtown Cairo"
+    },
+    "bathroom-1": {
+      "alt": "Guest bathroom with sink, mirror and toilet"
+    },
+    "lounge-1": {
+      "alt": "Hotel lounge seating area"
     }
   }
 }

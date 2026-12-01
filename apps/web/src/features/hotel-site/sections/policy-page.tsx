@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { policyMode, type PolicyPageKey } from "@/data/policies";
+import { hotel } from "@/data/hotel";
+import { policyMode, showTeam, type PolicyPageKey } from "@/data/policies";
+import { getTeamMemberName, team } from "@/data/team";
+import { publicValue } from "@/data/types";
 import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
 import { useSiteCopy } from "../site-context";
 import { useTranslation } from "react-i18next";
@@ -12,7 +15,7 @@ function isExternal(path: string): boolean {
 }
 
 export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
-  const { t: tChrome } = useSiteCopy("policies");
+  const { t: tChrome, locale } = useSiteCopy("policies");
   const { t: tA11y } = useSiteCopy("a11y");
   const page = getPolicyPage(policyMode, pageKey);
   const { t: tPage } = useTranslation(page?.namespace ?? "policies");
@@ -20,7 +23,10 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
 
   const publishedPaths = new Set(getPublishedPolicies(policyMode).map((item) => item.path));
   const related = page.related.filter((link) => isExternal(link.to) || publishedPaths.has(link.to));
-  const showToc = page.sections.length > 4;
+  const visibleSections = page.sections.filter(
+    (section) => section.id !== "team" || showTeam[policyMode],
+  );
+  const showToc = visibleSections.length > 4;
 
   return (
     <div className="bg-background">
@@ -54,7 +60,7 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
                 {tChrome("chrome.toc")}
               </p>
               <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {page.sections.map((section, index) => (
+                {visibleSections.map((section, index) => (
                   <li key={section.id}>
                     <a
                       href={`#${page.id}-${section.id}`}
@@ -69,7 +75,7 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
           )}
 
           <div className="mt-8 grid gap-6 md:gap-8">
-            {page.sections.map((section, index) => (
+            {visibleSections.map((section, index) => (
               <RevealItem key={section.id} index={index}>
                 <section
                   id={`${page.id}-${section.id}`}
@@ -82,6 +88,31 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
                     <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground">
                       {tPage(`pages.${page.id}.sections.${section.id}.body`)}
                     </p>
+                  )}
+                  {page.id === "about" &&
+                    section.id === "stay" &&
+                    publicValue(hotel.numberOfRooms) && (
+                      <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                        {tPage("pages.about.sections.stay.roomCount", {
+                          count: publicValue(hotel.numberOfRooms),
+                        })}
+                      </p>
+                    )}
+                  {page.id === "about" && section.id === "team" && showTeam[policyMode] && (
+                    <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                      {team
+                        .filter((member) => member.name.status !== "unconfirmed")
+                        .map((member) => (
+                          <li key={member.id} className="rounded-lg border border-border p-4">
+                            <p className="font-medium text-foreground">
+                              {getTeamMemberName(member, locale)}
+                            </p>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {tPage(`pages.about.sections.team.roles.${member.role}`)}
+                            </p>
+                          </li>
+                        ))}
+                    </ul>
                   )}
                   {section.items.length > 0 && (
                     <dl className="mt-5 divide-y divide-border border-t border-border">

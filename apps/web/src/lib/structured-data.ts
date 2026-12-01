@@ -47,7 +47,12 @@ export function buildHotelJsonLd(locale: Locale): JsonLd {
   };
 
   const checkIn = publicValue(hotel.checkIn);
-  if (checkIn) schema["checkInTime"] = checkIn;
+  if (checkIn) schema["checkinTime"] = checkIn;
+  const checkOut = publicValue(hotel.checkOut);
+  if (checkOut) schema["checkoutTime"] = checkOut;
+  const numberOfRooms = publicValue(hotel.numberOfRooms);
+  if (numberOfRooms !== null && numberOfRooms !== undefined)
+    schema["numberOfRooms"] = numberOfRooms;
   const petsAllowed = publicValue(hotel.petsAllowed);
   if (typeof petsAllowed === "boolean") schema["petsAllowed"] = petsAllowed;
   if (rating) {

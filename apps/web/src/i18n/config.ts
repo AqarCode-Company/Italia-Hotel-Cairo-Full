@@ -66,6 +66,7 @@ export const dynamicKeyPrefixes = [
   "nav:",
   "nav:items.",
   "rooms:beds.",
+  "rooms:rates.",
   "room:items.",
   "amenities:groups.",
   "amenities:items.",

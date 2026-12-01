@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bookingUrl, buildBookingMessage } from "@/lib/whatsapp";
+import { hotel } from "@/data/hotel";
 
 describe("WhatsApp booking inquiries", () => {
   it("uses English field labels and the supplied room name", () => {
@@ -50,6 +51,9 @@ describe("WhatsApp booking inquiries", () => {
   it("encodes the localized message into the published WhatsApp link", () => {
     const url = bookingUrl("en", { guests: 1 });
     expect(url).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    expect(url).toContain("wa.me/201112227679");
+    expect(url).not.toContain("201030909222");
+    expect(hotel.contact.phone.value).toBe("+201030909222");
     expect(url).toContain(encodeURIComponent("Hello Italia Hotel Cairo"));
   });
 });

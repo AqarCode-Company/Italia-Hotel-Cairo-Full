@@ -2,6 +2,7 @@ import { hotel } from "./hotel";
 
 export type PolicyMode = "demo" | "live";
 export const policyMode: PolicyMode = "demo";
+export const showTeam: Record<PolicyMode, boolean> = { demo: true, live: false };
 
 export type PolicyStatus = "confirmed" | "draft";
 
@@ -100,14 +101,14 @@ export const policyPages: readonly PolicyPageContent[] = [
     id: "cancellation",
     namespace: "policies",
     path: "/cancellation",
-    status: "draft",
+    status: "confirmed",
     related: [hotelPoliciesLink],
     sections: [
-      section("free", false, [draft("free-window")]),
-      section("late", false, [draft("late-window"), draft("late-charge")]),
+      section("free", false, [confirmed("free-window")]),
+      section("late", false, [confirmed("late-window"), draft("late-charge")]),
       section("no-show", false, [draft("no-show-charge")]),
       section("changes", false, [draft("change-window")]),
-      section("deposit", false, [draft("deposit-amount"), draft("payment-methods")]),
+      section("deposit", false, [draft("deposit-amount"), confirmed("payment-methods")]),
       section("refund", false, [draft("refund-method"), draft("refund-window")]),
       section("force-majeure", false, [draft("force-majeure-rule")]),
     ],
@@ -124,7 +125,9 @@ export const policyPages: readonly PolicyPageContent[] = [
         draft("early-check-in"),
         draft("late-arrival"),
       ]),
-      section("departure", false, [draft("check-out")]),
+      section("departure", false, [
+        confirmed("check-out", { kind: "literal", text: hotel.checkOut.value }),
+      ]),
       section("guests", false, [draft("children"), draft("extra-bed"), draft("max-occupancy")]),
       section("pets", false, [
         confirmed("pets", {
@@ -133,7 +136,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       ]),
       section("breakfast", false, [confirmed("breakfast", { kind: "i18n" })]),
       section("transfer", false, [confirmed("transfer", { kind: "i18n" })]),
-      section("smoking", false, [draft("smoking-policy")]),
+      section("smoking", false, [confirmed("smoking-policy")]),
       section("parking", false, [draft("parking-policy")]),
       section("id", false, [draft("id-egyptian"), draft("id-foreign")]),
       section("damage", false, [draft("damage-charge")]),
@@ -196,6 +199,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("location", true, []),
       section("around", true, []),
       section("stay", true, []),
+      section("team", false, []),
       section("story", false, [draft("owner-story")]),
     ],
   },
@@ -209,7 +213,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("choose", true, []),
       section("send", true, []),
       section("confirm", true, [draft("confirmation-time")]),
-      section("pay", true, [draft("payment-methods")]),
+      section("pay", true, [confirmed("payment-methods")]),
     ],
   },
 ];

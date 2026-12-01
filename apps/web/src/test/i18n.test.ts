@@ -52,6 +52,12 @@ describe("i18n guards", () => {
     }
   });
 
+  it("keeps the newly added rate, team, policy and FAQ keys bilingual", () => {
+    for (const ns of ["rooms", "policies", "faq", "footer", "hotel"] as const) {
+      expect(flatten(resources.ar[ns]).sort()).toEqual(flatten(resources.en[ns]).sort());
+    }
+  });
+
   it("has no empty values", () => {
     for (const ns of namespaces) {
       for (const lang of ["en", "ar"] as const) {

@@ -1,9 +1,4 @@
 import logoCrest from "@/assets/italia-logo-crest.asset.json";
-import room1 from "@/assets/italia-room-1.asset.json";
-import roomBeds1 from "@/assets/italia-room-beds-1.asset.json";
-import roomBeds2 from "@/assets/italia-room-beds-2.asset.json";
-import roomBeds3 from "@/assets/italia-room-beds-3.asset.json";
-import roomTriple from "@/assets/italia-room-triple.asset.json";
 
 export type GalleryKind =
   "exterior" | "room" | "beds" | "food" | "facilities" | "details" | "skyline";
@@ -18,26 +13,77 @@ export interface GalleryImage {
 export const gallery: GalleryImage[] = [
   {
     key: "hero-exterior",
-    url: "/images/hero-exterior.webp",
+    url: "/images/hero/hotel-building.webp",
     kind: "exterior",
     rights: "unconfirmed",
   },
-  { key: "room-triple", url: roomTriple.url, kind: "room", rights: "unconfirmed" },
-  { key: "room-1", url: room1.url, kind: "room", rights: "unconfirmed" },
-  { key: "room-beds-1", url: roomBeds1.url, kind: "beds", rights: "unconfirmed" },
-  { key: "room-beds-2", url: roomBeds2.url, kind: "beds", rights: "unconfirmed" },
-  { key: "room-beds-3", url: roomBeds3.url, kind: "beds", rights: "unconfirmed" },
-  { key: "breakfast", url: "/images/breakfast.webp", kind: "food", rights: "unconfirmed" },
-  { key: "food-2", url: "/images/food-2.webp", kind: "food", rights: "unconfirmed" },
-  { key: "details-1", url: "/images/details-1.webp", kind: "details", rights: "unconfirmed" },
+  {
+    key: "room-triple",
+    url: "/images/rooms/triple/multiple-beds.jpeg",
+    kind: "room",
+    rights: "unconfirmed",
+  },
+  {
+    key: "room-1",
+    url: "/images/rooms/single/window-and-bed.jpeg",
+    kind: "room",
+    rights: "unconfirmed",
+  },
+  {
+    key: "room-beds-1",
+    url: "/images/rooms/double/decorated-bed.jpeg",
+    kind: "beds",
+    rights: "unconfirmed",
+  },
+  {
+    key: "room-beds-2",
+    url: "/images/rooms/double/balcony-room.jpeg",
+    kind: "beds",
+    rights: "unconfirmed",
+  },
+  {
+    key: "room-beds-3",
+    url: "/images/rooms/single/desk-and-bed.jpeg",
+    kind: "beds",
+    rights: "unconfirmed",
+  },
+  { key: "food-2", url: "/images/food/breakfast-table.webp", kind: "food", rights: "unconfirmed" },
+  {
+    key: "details-1",
+    url: "/images/rooms/details/vanity-and-wardrobe.jpeg",
+    kind: "details",
+    rights: "unconfirmed",
+  },
   {
     key: "facilities-1",
-    url: "/images/facilities-1.webp",
+    url: "/images/common-areas/reception-corridor.jpeg",
     kind: "facilities",
     rights: "unconfirmed",
   },
-  { key: "skyline", url: "/images/skyline.webp", kind: "skyline", rights: "unconfirmed" },
-  { key: "exterior-2", url: "/images/exterior-2.webp", kind: "exterior", rights: "unconfirmed" },
+  {
+    key: "bathroom-1",
+    url: "/images/common-areas/bathrooms/shared-bathroom.jpeg",
+    kind: "facilities",
+    rights: "unconfirmed",
+  },
+  {
+    key: "lounge-1",
+    url: "/images/common-areas/lounge/seating-area.jpeg",
+    kind: "facilities",
+    rights: "unconfirmed",
+  },
+  {
+    key: "skyline",
+    url: "/images/city/cairo-skyline.webp",
+    kind: "skyline",
+    rights: "unconfirmed",
+  },
+  {
+    key: "exterior-2",
+    url: "/images/city/downtown-building.webp",
+    kind: "exterior",
+    rights: "unconfirmed",
+  },
 ];
 
 export const logo = {

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { logo } from "@/data/gallery";
-import { hotel } from "@/data/hotel";
+import { FACEBOOK_URL, hotel } from "@/data/hotel";
 import { policyMode } from "@/data/policies";
 import { publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
@@ -92,6 +92,17 @@ export function SiteFooter() {
               {tHotel("address")}
             </p>
             <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+              {publicValue(hotel.social.facebook) && (
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={tFooter("facebook")}
+                  className="flex min-h-11 items-center hover:text-primary"
+                >
+                  {tFooter("facebook")}
+                </a>
+              )}
               <a
                 href={`tel:${hotel.contact.landline.value}`}
                 className="inline-flex min-h-11 items-center hover:text-primary"

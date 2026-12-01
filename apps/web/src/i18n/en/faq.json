@@ -15,11 +15,11 @@
     },
     "breakfast": {
       "q": "Is breakfast available?",
-      "a": "An Egyptian breakfast is made to order. It may be included in some rates or available for a fee at the property."
+      "a": "An Egyptian breakfast is made to order and starts at 8:00 am. It may be included in some rates or available for a fee at the property."
     },
     "check-in": {
       "q": "What time is check-in?",
-      "a": "Check-in begins at 14:00. Please confirm the check-out time directly with reception."
+      "a": "Check-in begins at 14:00."
     },
     "pets": {
       "q": "Are pets allowed?",
@@ -32,6 +32,22 @@
     "booking": {
       "q": "How do I ask about a room?",
       "a": "Send a booking inquiry and the hotel will confirm availability and today's rate directly."
+    },
+    "check-out": {
+      "q": "What time is check-out?",
+      "a": "Check-out is at 12:00 noon."
+    },
+    "payment": {
+      "q": "Which payment methods does the hotel accept?",
+      "a": "The hotel accepts cash, InstaPay or electronic payment through Paymop. This website does not accept payments; arrange payment directly with the hotel."
+    },
+    "smoking": {
+      "q": "Is smoking allowed?",
+      "a": "Smoking is not allowed at the hotel."
+    },
+    "cancellation": {
+      "q": "What is the cancellation and refund policy?",
+      "a": "If a booking is cancelled at least 48 hours before arrival, it is refunded. Cancellations after that are not refunded."
     }
   }
 }

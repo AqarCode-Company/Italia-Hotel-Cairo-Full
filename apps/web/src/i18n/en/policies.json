@@ -97,14 +97,15 @@
     },
     "cancellation": {
       "title": "Cancellation and refunds",
-      "description": "Draft cancellation and refund policy for Italia Hotel Cairo, pending owner confirmation.",
-      "intro": "Bookings are made by contacting the hotel directly, and the site does not receive payment. The values below still need the hotel's approval.",
+      "description": "Cancellation and refund details confirmed by the hotel, with remaining terms still awaiting confirmation.",
+      "intro": "Bookings are made by contacting the hotel directly, and the site does not receive payment. The confirmed cancellation window appears below; other terms remain open.",
       "sections": {
         "free": {
           "title": "Free cancellation",
           "items": {
             "free-window": {
-              "label": "Free cancellation deadline"
+              "label": "Free cancellation deadline",
+              "value": "Cancellations made at least 48 hours before arrival are refundable."
             }
           }
         },
@@ -112,7 +113,8 @@
           "title": "Late cancellation",
           "items": {
             "late-window": {
-              "label": "Period treated as late cancellation"
+              "label": "Period treated as late cancellation",
+              "value": "Cancellations made less than 48 hours before arrival are not refundable."
             },
             "late-charge": {
               "label": "Charge or refund percentage for late cancellation"
@@ -142,7 +144,8 @@
               "label": "Advance payment or deposit amount"
             },
             "payment-methods": {
-              "label": "Accepted payment methods"
+              "label": "Accepted payment methods",
+              "value": "Payment methods accepted by the hotel: cash, InstaPay or electronic payment through Paymop. This website does not accept payments; payment arrangements are made directly with the hotel."
             }
           }
         },
@@ -222,7 +225,7 @@
           "items": {
             "breakfast": {
               "label": "Breakfast",
-              "value": "Available, paid or included depending on the rate."
+              "value": "Egyptian breakfast is made to order and starts at 8:00 am. It may be included in some rates or available for a fee."
             }
           }
         },
@@ -239,7 +242,8 @@
           "title": "Smoking",
           "items": {
             "smoking-policy": {
-              "label": "Smoking policy"
+              "label": "Smoking policy",
+              "value": "Smoking is not allowed at the hotel."
             }
           }
         },
@@ -333,7 +337,8 @@
         },
         "stay": {
           "title": "The stay",
-          "body": "Air-conditioned rooms, free Wi-Fi, a 24-hour front desk and made-to-order Egyptian breakfast."
+          "body": "Air-conditioned rooms, free Wi-Fi, a 24-hour front desk and made-to-order Egyptian breakfast.",
+          "roomCount": "{{count}} rooms"
         },
         "story": {
           "title": "The hotel story",
@@ -341,6 +346,15 @@
             "owner-story": {
               "label": "A short story from the owner"
             }
+          }
+        },
+        "team": {
+          "title": "Our team",
+          "body": "Meet the hotel team.",
+          "roles": {
+            "chairman": "Chairman of the board",
+            "manager": "Manager",
+            "reception": "Reception"
           }
         }
       }
@@ -372,7 +386,8 @@
           "body": "The site does not receive any payment. Any payment arrangement is made with the hotel directly.",
           "items": {
             "payment-methods": {
-              "label": "Accepted payment methods"
+              "label": "Accepted payment methods",
+              "value": "Payment methods accepted by the hotel: cash, InstaPay or electronic payment through Paymop. This website does not accept payments; payment arrangements are made directly with the hotel."
             }
           }
         }

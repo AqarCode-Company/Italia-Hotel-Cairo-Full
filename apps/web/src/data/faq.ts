@@ -8,9 +8,13 @@ export const faq: FaqItem[] = [
   { id: "airport", status: "verified" },
   { id: "breakfast", status: "verified" },
   { id: "check-in", status: "verified" },
+  { id: "check-out", status: "verified" },
   { id: "pets", status: "verified" },
   { id: "nearby", status: "verified" },
   { id: "booking", status: "verified" },
+  { id: "payment", status: "verified" },
+  { id: "smoking", status: "verified" },
+  { id: "cancellation", status: "verified" },
 ];
 
 export function getPublishedFaq(): FaqItem[] {

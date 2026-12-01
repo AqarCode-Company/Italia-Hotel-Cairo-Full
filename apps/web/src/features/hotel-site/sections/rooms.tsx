@@ -49,6 +49,7 @@ import { ListboxSelect } from "@/components/ui/listbox-select";
 import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "@/data/gallery";
 
 import { publicValue } from "@/data/types";
+import { rates } from "@/data/rates";
 
 import { getPublishedRooms } from "@/lib/published";
 
@@ -96,6 +97,59 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
         subtitle={tRooms("subtitle")}
         eyebrow={tRooms("eyebrow")}
       />
+      {standalone && (
+        <div className="my-8 rounded-xl border border-border bg-card p-4 shadow-soft sm:p-6">
+          <h2 className="font-display text-xl font-semibold text-foreground">
+            {tRooms("rates.title")}
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[34rem] text-start text-sm">
+              <caption className="sr-only">{tRooms("rates.title")}</caption>
+              <thead>
+                <tr className="border-b border-border text-muted-foreground">
+                  <th scope="col" className="px-3 py-3 text-start">
+                    {tRooms("rates.category")}
+                  </th>
+                  {rates.map((rate) => (
+                    <th scope="col" key={rate.id} className="px-3 py-3 text-center">
+                      {tRooms(`rates.${rate.id}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {(["egp", "usd"] as const).map((currency) => (
+                  <tr key={currency} className="border-b border-border last:border-0">
+                    <th scope="row" className="px-3 py-4 text-start font-medium">
+                      {tRooms(`rates.${currency}`)}
+                    </th>
+                    {rates.map((rate) => {
+                      const amount = publicValue(rate[currency]);
+                      return (
+                        <td key={rate.id} className="px-3 py-4 text-center">
+                          {amount === undefined
+                            ? "—"
+                            : new Intl.NumberFormat(locale, {
+                                style: "currency",
+                                currency: currency === "egp" ? "EGP" : "USD",
+                                maximumFractionDigits: 0,
+                              }).format(amount)}{" "}
+                          <span className="text-xs text-muted-foreground">
+                            {tRooms("rates.unit")}
+                          </span>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">
+            {tRooms("rates.ownerNote")}
+          </p>
+        </div>
+      )}
       {standalone && (
         <div className="mb-8 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-soft sm:flex-row sm:items-end">
           <FormField id="filter-guests" label={tRooms("filterGuests")} className="sm:max-w-48">

@@ -1,5 +1,8 @@
 import type { Fact } from "./types";
 
+export const FACEBOOK_URL =
+  "https://www.facebook.com/profile.php?id=61576867114795&mibextid=wwXIfr&rdid=cVWoz9RkdlhFmlrh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Z4D5LfkgN%2F%3Fmibextid%3DwwXIfr#";
+
 export const hotel = {
   name: "Italia Hotel Cairo",
   alternateNames: ["Italia House Hotel", "Italia House Hotel Cairo"],
@@ -23,9 +26,9 @@ export const hotel = {
   // Context only. These are not rendered as public facts until verified.
   openedYear: { value: 2025, status: "unconfirmed" } satisfies Fact<number>,
   starRating: { value: 3, status: "unconfirmed" } satisfies Fact<number>,
-  numberOfRooms: { value: 8, status: "unconfirmed" } satisfies Fact<number>,
+  numberOfRooms: { value: 5, status: "owner" } satisfies Fact<number>,
   checkIn: { value: "14:00", status: "verified" } satisfies Fact<string>,
-  checkOut: { value: "13:00", status: "unconfirmed" } satisfies Fact<string>,
+  checkOut: { value: "12:00", status: "owner" } satisfies Fact<string>,
   petsAllowed: { value: false, status: "verified" } satisfies Fact<boolean>,
   policies: {
     parking: { value: "available", status: "unconfirmed" } satisfies Fact<string>,
@@ -47,8 +50,11 @@ export const hotel = {
       display: "02 2773 4778",
       status: "verified",
     } satisfies Fact<string> & { display: string },
-    whatsapp: { value: "+201030909222", status: "owner" } satisfies Fact<string>,
+    whatsapp: { value: "+201112227679", status: "owner" } satisfies Fact<string>,
     email: { value: "italiahotelcai@gmail.com", status: "owner" } satisfies Fact<string>,
+  },
+  social: {
+    facebook: { value: FACEBOOK_URL, status: "owner" } satisfies Fact<string>,
   },
   nearby: [
     { id: "metro-gamal-abdel-nasser", distance: { value: "190 m", status: "verified" } },

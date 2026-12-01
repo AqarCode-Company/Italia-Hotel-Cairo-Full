@@ -4,6 +4,9 @@ import { excludedFakeClaims } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
+import { rates } from "@/data/rates";
+import { team } from "@/data/team";
+import { policyPages, policyMode, showTeam } from "@/data/policies";
 import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
@@ -30,12 +33,17 @@ describe("public hotel content", () => {
     expect(triple ? publicValue(triple.sleeps) : null).toBeUndefined();
   });
 
-  it("does not publish unconfirmed checkout or postal-code details in Hotel structured data", () => {
+  it("publishes owner-confirmed check-in, checkout and room count with schema key casing", () => {
     const schema = buildHotelJsonLd("en");
     const address = schema["address"] as Record<string, unknown>;
+    expect(schema["checkoutTime"]).toBe("12:00");
     expect("checkOutTime" in schema).toBe(false);
     expect("postalCode" in address).toBe(false);
-    expect(schema["checkInTime"]).toBe("14:00");
+    expect(schema["checkinTime"]).toBe("14:00");
+    expect("checkInTime" in schema).toBe(false);
+    expect(schema["numberOfRooms"]).toBe(5);
+    expect("paymentAccepted" in schema).toBe(false);
+    expect(schema["sameAs"]).toBe(hotel.geo.mapsUrl);
   });
 
   it("keeps owner-only and explicitly excluded amenities out of published content", () => {
@@ -56,17 +64,74 @@ describe("public hotel content", () => {
     const entities = schema["mainEntity"] as Array<{ name: string }>;
     expect(visibleQuestions.some((question) => question.includes("parking"))).toBe(false);
     expect(entities.some((item) => item.name.toLowerCase().includes("parking"))).toBe(false);
-    expect(entities.every((item) => !item.name.toLowerCase().includes("check-out"))).toBe(true);
+    expect(entities.some((item) => item.name.toLowerCase().includes("check-out"))).toBe(true);
   });
 
-  it("uses the requested today-rate language and never invents room prices", () => {
+  it("keeps rates separate from room types and preserves today's rate prompt", () => {
     expect(getT("en", "room")("priceOnRequest")).toBe("Ask for today's rate");
     expect(rooms.every((room) => room.priceFrom === null)).toBe(true);
+    expect(rates).toHaveLength(3);
+    expect(rates.every((rate) => rate.egp.status === "owner" && rate.usd.status === "owner")).toBe(
+      true,
+    );
+    expect(rates.map(({ egp, usd }) => [egp.value, usd.value])).toEqual([
+      [1500, 25],
+      [1800, 35],
+      [2100, 50],
+    ]);
   });
 
   it("builds an encoded WhatsApp inquiry link with the supplied contact number", () => {
     expect(buildWhatsAppLink(hotel.contact.whatsapp.value, "Hello Italia Hotel Cairo")).toBe(
-      "https://wa.me/201030909222?text=Hello%20Italia%20Hotel%20Cairo",
+      "https://wa.me/201112227679?text=Hello%20Italia%20Hotel%20Cairo",
+    );
+    expect(hotel.contact.phone.value).toBe("+201030909222");
+  });
+
+  it("keeps owner content statuses and unresolved cancellation terms explicit", () => {
+    expect(hotel.checkOut.status).toBe("owner");
+    expect(hotel.numberOfRooms.status).toBe("owner");
+    expect(hotel.social.facebook.status).toBe("owner");
+    expect(hotel.social.facebook.value).toBe(
+      "https://www.facebook.com/profile.php?id=61576867114795&mibextid=wwXIfr&rdid=cVWoz9RkdlhFmlrh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Z4D5LfkgN%2F%3Fmibextid%3DwwXIfr#",
+    );
+    expect(hotel.contact.whatsapp.value).toBe("+201112227679");
+    expect(team.every((member) => member.name.status === "owner")).toBe(true);
+    expect(
+      getPublishedFaq().some((item) => item.id === "smoking" && item.status === "verified"),
+    ).toBe(true);
+    for (const id of ["check-out", "payment", "smoking", "cancellation"])
+      expect(getPublishedFaq().some((item) => item.id === id && item.status === "verified")).toBe(
+        true,
+      );
+    expect(showTeam).toEqual({ demo: true, live: false });
+    const cancellation = policyPages.find((page) => page.id === "cancellation");
+    expect(cancellation?.status).toBe("confirmed");
+    const statuses = Object.fromEntries(
+      cancellation?.sections.flatMap((section) =>
+        section.items.map((item) => [item.id, item.status]),
+      ) ?? [],
+    );
+    for (const id of ["free-window", "late-window", "payment-methods"])
+      expect(statuses[id]).toBe("confirmed");
+    for (const id of [
+      "late-charge",
+      "no-show-charge",
+      "change-window",
+      "deposit-amount",
+      "refund-method",
+      "refund-window",
+      "force-majeure-rule",
+    ])
+      expect(statuses[id]).toBe("draft");
+    expect(policyMode).toBe("demo");
+    const hotelPolicies = policyPages.find((page) => page.id === "hotel-policies");
+    expect(
+      hotelPolicies?.sections.find((section) => section.id === "smoking")?.items[0]?.status,
+    ).toBe("confirmed");
+    const booking = policyPages.find((page) => page.id === "how-to-book");
+    expect(booking?.sections.find((section) => section.id === "pay")?.items[0]?.status).toBe(
+      "confirmed",
     );
   });
 
@@ -85,6 +150,7 @@ describe("public hotel content", () => {
     expect(
       [...gallery.map((image) => image.url), logo.url].some((url) => url.startsWith("http")),
     ).toBe(false);
+    expect(new Set(gallery.map((image) => image.url)).size).toBe(gallery.length);
   });
 
   it("builds room and breadcrumb schema from published data only", () => {
