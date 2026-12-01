@@ -6,21 +6,26 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
+  width: 10px;
+  height: 10px;
   background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: color-mix(in oklch, var(--brand-gold) 45%, transparent);
+::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--foreground) 6%, transparent);
   border-radius: 9999px;
+  margin-block: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklch, var(--brand-gold) 55%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in oklch, var(--brand-gold) 70%, transparent);
+  background-color: color-mix(in oklch, var(--brand-gold) 80%, transparent);
 }
 
 ::-webkit-scrollbar-button {
