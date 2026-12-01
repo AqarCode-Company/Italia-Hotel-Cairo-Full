@@ -7,7 +7,6 @@ import { gallery } from "@/data/gallery";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context";
 import { useReveal } from "../components/section";
-import { SectionHeading } from "../components/section-heading";
 
 export function GallerySection() {
   const { t: tGallery } = useSiteCopy("gallery");
@@ -130,17 +129,13 @@ export function GallerySection() {
   const slides = [...gallery, ...gallery, ...gallery, ...gallery];
 
   return (
-    <motion.section id="gallery" {...reveal} className="scroll-mt-24 bg-background py-14 md:py-20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
-        <SectionHeading
-          level={2}
-          title={tGallery("title")}
-          subtitle={tGallery("subtitle")}
-          eyebrow={tGallery("eyebrow")}
-        />
-      </div>
-
-      <div dir="ltr" className="relative overflow-hidden py-4">
+    <motion.section
+      id="gallery"
+      aria-label={tGallery("title")}
+      {...reveal}
+      className="scroll-mt-24 bg-background py-4 md:py-6"
+    >
+      <div dir="ltr" className="relative overflow-hidden py-2">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 text-background sm:h-12"
@@ -162,7 +157,7 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-12 will-change-transform sm:gap-4 sm:py-16",
+            "flex w-max touch-pan-y select-none gap-3 py-8 will-change-transform sm:gap-4 sm:py-12",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -227,7 +222,7 @@ export function GallerySection() {
           if (!open) setActiveIndex(null);
         }}
       >
-        <DialogContent className="max-w-5xl border-border bg-card p-3 sm:p-5">
+        <DialogContent className="w-fit max-w-[min(92vw,56rem)] rounded-2xl border-border bg-card p-3 shadow-2xl sm:p-5">
           {activeImage && (
             <>
               <DialogTitle className="sr-only">
@@ -236,7 +231,7 @@ export function GallerySection() {
               <DialogDescription className="sr-only">
                 {tGallery("imageNumber", { number: (activeIndex ?? 0) + 1 })}
               </DialogDescription>
-              <div className="relative grid min-h-[18rem] place-items-center overflow-hidden rounded-xl bg-muted sm:min-h-[32rem]">
+              <div className="relative flex min-h-[16rem] items-center justify-center overflow-hidden rounded-xl bg-muted/60">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeImage.key}
@@ -249,14 +244,14 @@ export function GallerySection() {
                       duration: reduceMotion ? 0.12 : 0.28,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="max-h-[78dvh] w-full object-contain"
+                    className="block max-h-[74dvh] w-auto max-w-full object-contain"
                   />
                 </AnimatePresence>
                 <Button
                   type="button"
                   variant="secondary"
                   size="icon"
-                  className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full"
+                  className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-background/85 shadow-soft backdrop-blur-md hover:bg-background"
                   aria-label={tGallery("previous")}
                   onClick={() => changeImage(-1)}
                 >
@@ -266,16 +261,19 @@ export function GallerySection() {
                   type="button"
                   variant="secondary"
                   size="icon"
-                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-background/85 shadow-soft backdrop-blur-md hover:bg-background"
                   aria-label={tGallery("next")}
                   onClick={() => changeImage(1)}
                 >
                   <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
               </div>
-              <p className="px-1 text-sm text-muted-foreground">
-                {tGallery(`items.${activeImage.key}.alt`)}
-              </p>
+              <div className="flex items-center justify-between gap-4 px-1 pt-1 text-sm text-muted-foreground">
+                <p>{tGallery(`items.${activeImage.key}.alt`)}</p>
+                <span className="shrink-0 text-xs font-medium tabular-nums">
+                  {(activeIndex ?? 0) + 1} / {gallery.length}
+                </span>
+              </div>
             </>
           )}
         </DialogContent>

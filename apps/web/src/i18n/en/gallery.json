@@ -1,7 +1,5 @@
 {
-  "eyebrow": "A closer look",
   "title": "Gallery",
-  "subtitle": "A look inside Italia Hotel Cairo.",
   "openImage": "Open image {{number}}",
   "imageNumber": "Image {{number}}",
   "previous": "Previous image",

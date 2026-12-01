@@ -1,9 +1,4 @@
-import { Link } from "@tanstack/react-router";
-
-import { motion } from "framer-motion";
-
 import {
-  ArrowRight,
   Banknote,
   Bath,
   Briefcase,
@@ -12,7 +7,6 @@ import {
   Clock3,
   Coffee,
   CookingPot,
-  MapPin,
   ShieldCheck,
   Shirt,
   Snowflake,
@@ -26,8 +20,6 @@ import { Button } from "@/components/ui/button";
 
 import { Card, CardContent } from "@/components/ui/card";
 
-import { photoByKey } from "@/data/gallery";
-
 import { hotel } from "@/data/hotel";
 
 import { featuredReviews, ratings } from "@/data/reviews";
@@ -40,9 +32,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { useSiteCopy } from "../site-context";
 
-import { EditorialPhoto } from "../components/editorial-photo";
-
-import { Section, useReveal } from "../components/section";
+import { Section } from "../components/section";
 import { SectionDivider } from "../components/section-divider";
 
 import { SectionHeading } from "../components/section-heading";
@@ -67,10 +57,7 @@ export function HomeOverview() {
   const { t: tHome } = useSiteCopy("home");
   const { t: tAmenities } = useSiteCopy("amenities");
   const { t: tReviews } = useSiteCopy("reviews");
-  const { t: tLocation } = useSiteCopy("location");
-  const { t: tCommon } = useSiteCopy("common");
   const { t: tHero } = useSiteCopy("hero");
-  const { t: tHotel } = useSiteCopy("hotel");
   const { t: tBooking } = useSiteCopy("booking");
   const highlights = getConfirmedAmenities().slice(0, 6);
   const reviews = featuredReviews.filter((r) => r.rating.status === "verified").slice(0, 2);
@@ -80,12 +67,7 @@ export function HomeOverview() {
 
   return (
     <>
-      <Section>
-        <SectionHeading
-          eyebrow={tAmenities("eyebrow")}
-          title={tHome("amenitiesTeaser")}
-          subtitle={tAmenities("subtitle")}
-        />
+      <Section exactClassName="scroll-mt-24 bg-background py-8 md:py-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((amenity) => {
             const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
@@ -141,48 +123,6 @@ export function HomeOverview() {
               </CardContent>
             </Card>
           ))}
-        </div>
-      </Section>
-
-      <div className="relative z-10 -mt-12 text-background">
-        <SectionDivider />
-      </div>
-
-      <Section>
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
-              {tLocation("eyebrow")}
-            </p>
-            <h2 className="font-display text-4xl font-semibold md:text-5xl">
-              {tHome("locationTeaser")}
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">{tHotel("address")}</p>
-            <ul className="mt-6 space-y-3">
-              {hotel.nearby.slice(0, 3).map((place) => (
-                <li key={place.id} className="flex items-start gap-3 text-sm">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-                  <span>
-                    {tLocation(`nearbyItems.${place.id}`)} —{" "}
-                    {place.distance.status === "verified"
-                      ? place.distance.value
-                      : tCommon("unknown")}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Button asChild variant="outline" className="mt-6 rounded-full">
-              <Link to="/location">
-                {tHome("explore")}
-                <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <EditorialPhoto
-            imageKey="skyline"
-            className="overflow-hidden rounded-xl shadow-soft"
-            imgClassName="aspect-[4/3] w-full object-cover"
-          />
         </div>
       </Section>
 
