@@ -1,13 +1,17 @@
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context";
 import { primaryNavItems } from "./nav-items";
 
-export function HeaderNav() {
+export function HeaderNav({ overHero = false }: { overHero?: boolean }) {
   const { t: tA11y } = useSiteCopy("a11y");
   const { t: tNav } = useSiteCopy("nav");
   return (
     <nav
-      className="col-start-2 hidden max-w-full items-center justify-center gap-0.5 rounded-full border border-border bg-foreground/5 px-1.5 py-1 md:flex"
+      className={cn(
+        "hidden max-w-full items-center justify-center gap-3 rounded-full border px-4 py-1.5 backdrop-blur-sm transition-all duration-300 md:flex lg:gap-6 lg:px-7",
+        overHero ? "border-white/20 bg-white/10" : "border-border bg-foreground/5",
+      )}
       aria-label={tA11y("mainNavigation")}
     >
       {primaryNavItems.map((item) => (
@@ -15,10 +19,17 @@ export function HeaderNav() {
           key={item.id}
           to={item.to}
           activeOptions={{ exact: true }}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-xs text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-2 lg:text-nav 2xl:px-2.5 2xl:text-sm"
+          className={cn(
+            "inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-sm",
+            overHero
+              ? "text-white/80 hover:text-white"
+              : "text-foreground/80 hover:text-foreground",
+          )}
           activeProps={{
-            className:
-              "inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-background px-1.5 text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-2 lg:text-nav 2xl:px-2.5 2xl:text-sm",
+            className: cn(
+              "inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-sm",
+              overHero ? "bg-white/15 text-white" : "bg-background text-primary shadow-soft",
+            ),
           }}
         >
           {tNav(item.key)}

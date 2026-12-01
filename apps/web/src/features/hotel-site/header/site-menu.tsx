@@ -10,10 +10,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context";
 import { primaryNavItems } from "./nav-items";
 
-export function SiteMenu() {
+export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
   const { t: tNav } = useSiteCopy("nav");
   const { t: tA11y } = useSiteCopy("a11y");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -77,7 +78,12 @@ export function SiteMenu() {
         aria-expanded={open}
         aria-controls="hotel-site-menu-panel"
         aria-label={open ? tNav("closeMenu") : tNav("openMenu")}
-        className="size-10 min-h-10 min-w-10 rounded-full border-border bg-background/70"
+        className={cn(
+          "size-10 min-h-10 min-w-10 rounded-full border transition-all duration-300",
+          overHero
+            ? "border-white/20 bg-white/10 text-white hover:bg-white/20"
+            : "border-border bg-foreground/5 text-foreground hover:bg-foreground/10",
+        )}
         onClick={toggle}
       >
         <motion.span
@@ -102,7 +108,7 @@ export function SiteMenu() {
               reduceMotion ? { duration: 0.15 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
             data-slot="site-menu-panel"
-            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/70 bg-surface-glass p-2 shadow-lift backdrop-blur-2xl ltr:origin-top-right rtl:origin-top-left"
+            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/60 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ltr:origin-top-right rtl:origin-top-left"
           >
             <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
               {primaryNavItems.map((item, index) => (
