@@ -51,6 +51,7 @@ import { gallery, logo, photoByKey, type GalleryImage, type GalleryKind } from "
 import { publicValue } from "@/data/types";
 import { rates } from "@/data/rates";
 
+import { formatCurrencyForLocale, getCurrencyForLocale } from "@/i18n/config";
 import { getPublishedRooms } from "@/lib/published";
 
 import { cn } from "@/lib/utils";
@@ -118,7 +119,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
                 </tr>
               </thead>
               <tbody>
-                {(["egp", "usd"] as const).map((currency) => (
+                {[getCurrencyForLocale(locale)].map((currency) => (
                   <tr key={currency} className="border-b border-border last:border-0">
                     <th scope="row" className="px-3 py-4 text-start font-medium">
                       {tRooms(`rates.${currency}`)}
@@ -127,13 +128,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
                       const amount = publicValue(rate[currency]);
                       return (
                         <td key={rate.id} className="px-3 py-4 text-center">
-                          {amount === undefined
-                            ? "—"
-                            : new Intl.NumberFormat(locale, {
-                                style: "currency",
-                                currency: currency === "egp" ? "EGP" : "USD",
-                                maximumFractionDigits: 0,
-                              }).format(amount)}{" "}
+                          {amount === undefined ? "—" : formatCurrencyForLocale(amount, locale)}{" "}
                           <span className="text-xs text-muted-foreground">
                             {tRooms("rates.unit")}
                           </span>

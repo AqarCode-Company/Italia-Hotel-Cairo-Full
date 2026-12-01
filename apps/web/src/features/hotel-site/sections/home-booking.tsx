@@ -17,7 +17,13 @@ import { rates } from "@/data/rates";
 import type { PublishedRoom } from "@/data/rooms";
 import { publicValue } from "@/data/types";
 
-import { getDateLocale, getDirection, getWeekStartsOn } from "@/i18n/config";
+import {
+  formatCurrencyForLocale,
+  getCurrencyForLocale,
+  getDateLocale,
+  getDirection,
+  getWeekStartsOn,
+} from "@/i18n/config";
 import { getPublishedRooms } from "@/lib/published";
 import { cn } from "@/lib/utils";
 
@@ -140,12 +146,8 @@ export function HomeBooking() {
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
 
-  const money = (amount: number, currency: "EGP" | "USD") =>
-    new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    }).format(amount);
+  const currencyKey = getCurrencyForLocale(locale);
+  const money = (amount: number) => formatCurrencyForLocale(amount, locale);
 
   const showRooms = () => {
     document
@@ -279,7 +281,7 @@ export function HomeBooking() {
 
       <section
         id="rooms"
-        className="relative z-20 scroll-mt-24 bg-background pb-14 pt-12 md:pb-20 md:pt-16"
+        className="relative z-20 scroll-mt-24 bg-background pb-16 pt-12 md:pb-20 md:pt-16"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
           <div className="mb-8 flex items-end justify-between gap-4">
@@ -325,29 +327,28 @@ export function HomeBooking() {
             >
               {visibleRooms.map((room, index) => {
                 const rate = rates.find((plan) => plan.id === room.ratePlanId);
-                const egp = rate ? publicValue(rate.egp) : undefined;
-                const usd = rate ? publicValue(rate.usd) : undefined;
+                const amount = rate ? publicValue(rate[currencyKey]) : undefined;
                 return (
                   <RevealItem key={room.id} index={index} className="h-full">
                     <Link
                       to="/rooms/$slug"
                       params={{ slug: room.id }}
-                      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[3/4]"
+                      className="group relative block h-72 overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-80 md:h-[22rem]"
                     >
                       <EditorialPhoto
                         imageKey={room.photoKeys[0] ?? "room-1"}
-                        className="absolute inset-0"
+                        className="absolute inset-0 size-full"
                         imgClassName="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
                       <div className="absolute start-3 top-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
-                        {egp !== undefined && usd !== undefined ? (
+                        {amount !== undefined ? (
                           <>
                             <p className="text-sm font-semibold leading-tight">
-                              {tCommon("from")} {money(egp, "EGP")}
+                              {tCommon("from")} {money(amount)}
                             </p>
                             <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
-                              {money(usd, "USD")} · {tRooms("rates.unit")}
+                              {tRooms("rates.unit")}
                             </p>
                           </>
                         ) : (
@@ -372,9 +373,8 @@ export function HomeBooking() {
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {rates.map((plan, index) => {
-              const egp = publicValue(plan.egp);
-              const usd = publicValue(plan.usd);
-              if (egp === undefined || usd === undefined) return null;
+              const amount = publicValue(plan[currencyKey]);
+              if (amount === undefined) return null;
               return (
                 <RevealItem key={plan.id} index={index}>
                   <Link
@@ -389,15 +389,13 @@ export function HomeBooking() {
                         {tRooms("rates.unit")}
                       </span>
                     </div>
-                    <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border/70 pt-3 text-sm">
-                      <div>
-                        <p className="text-[0.7rem] text-muted-foreground">{tRooms("rates.egp")}</p>
-                        <p className="mt-0.5 font-semibold text-foreground">{money(egp, "EGP")}</p>
-                      </div>
-                      <div>
-                        <p className="text-[0.7rem] text-muted-foreground">{tRooms("rates.usd")}</p>
-                        <p className="mt-0.5 font-semibold text-foreground">{money(usd, "USD")}</p>
-                      </div>
+                    <div className="mt-4 border-t border-border/70 pt-3 text-sm">
+                      <p className="text-[0.7rem] text-muted-foreground">
+                        {tRooms(`rates.${currencyKey}`)}
+                      </p>
+                      <p className="mt-0.5 text-base font-semibold text-foreground">
+                        {money(amount)}
+                      </p>
                     </div>
                   </Link>
                 </RevealItem>

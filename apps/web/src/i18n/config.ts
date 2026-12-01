@@ -62,6 +62,18 @@ export function toggleLocale(locale: Locale): Locale {
   return locale === "ar" ? "en" : "ar";
 }
 
+export function getCurrencyForLocale(locale: Locale): "egp" | "usd" {
+  return locale === "ar" ? "egp" : "usd";
+}
+
+export function formatCurrencyForLocale(amount: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: locale === "ar" ? "EGP" : "USD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export const dynamicKeyPrefixes = [
   "nav:",
   "nav:items.",

@@ -60,10 +60,14 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
           </div>
         </div>
       )}
-      <Accordion type="single" collapsible className="w-full border-t border-border">
+      <Accordion type="single" collapsible className="w-full space-y-3">
         {publishedFaq.map((item) => (
-          <AccordionItem value={item.id} key={item.id} className="border-b border-border">
-            <AccordionTrigger className="py-5 text-start text-base font-semibold hover:no-underline">
+          <AccordionItem
+            value={item.id}
+            key={item.id}
+            className="rounded-2xl border border-border/80 bg-card px-5 shadow-soft transition-all duration-300 hover:border-brand-gold/40 hover:shadow-lift data-[state=open]:border-brand-gold/50 data-[state=open]:shadow-lift sm:px-6"
+          >
+            <AccordionTrigger className="py-5 text-start text-base font-semibold hover:no-underline [&[data-state=open]]:text-brand-gold">
               {tFaq(`items.${item.id}.q`)}
             </AccordionTrigger>
             <AccordionContent className="max-w-3xl pb-5 text-sm leading-7 text-muted-foreground">
