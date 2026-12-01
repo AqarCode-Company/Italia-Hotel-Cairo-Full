@@ -65,7 +65,8 @@ export function Section({
       {divider && (
         <SectionDivider
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-full z-20 mb-[-2px]",
+            "pointer-events-none absolute inset-x-0 bottom-full z-20",
+            resolvedTone === "muted" ? "mb-0" : "mb-[-2px]",
             dividerToneClass,
           )}
         />
