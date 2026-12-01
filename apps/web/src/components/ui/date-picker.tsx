@@ -198,7 +198,7 @@ export function DatePicker({
         sideOffset={8}
         collisionPadding={16}
         avoidCollisions
-        className="w-auto rounded-xl border border-border bg-popover p-0 shadow-lift z-50"
+        className="z-50 w-auto overflow-hidden rounded-2xl border border-border bg-popover p-0 shadow-lift"
       >
         {calendar(selected, (date) => {
           if (!date) return;

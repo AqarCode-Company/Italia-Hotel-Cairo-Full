@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SectionDivider } from "@/features/hotel-site/components/section-divider";
 import { GallerySection } from "@/features/hotel-site/sections/gallery";
 import { HeroSection } from "@/features/hotel-site/sections/hero";
 import { HomeBooking } from "@/features/hotel-site/sections/home-booking";
@@ -14,8 +15,17 @@ function Index() {
   return (
     <>
       <HeroSection />
+      <div className="relative z-10 -mt-12 text-background">
+        <SectionDivider />
+      </div>
       <HomeBooking />
+      <div className="relative z-20 -mt-12 text-muted/50">
+        <SectionDivider />
+      </div>
       <GallerySection />
+      <div className="relative z-20 -mt-12 text-background">
+        <SectionDivider />
+      </div>
       <HomeOverview />
     </>
   );

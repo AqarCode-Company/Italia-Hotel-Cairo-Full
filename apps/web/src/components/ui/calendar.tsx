@@ -63,7 +63,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "bg-popover group/calendar p-3 [--cell-size:2.5rem] max-[399px]:[--cell-size:2.25rem]",
+        "rounded-2xl bg-popover group/calendar p-3 [--cell-size:2.5rem] max-[399px]:[--cell-size:2.25rem]",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,

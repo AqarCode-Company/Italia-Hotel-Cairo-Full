@@ -43,6 +43,7 @@ import { useSiteCopy } from "../site-context";
 import { EditorialPhoto } from "../components/editorial-photo";
 
 import { Section, useReveal } from "../components/section";
+import { SectionDivider } from "../components/section-divider";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -165,6 +166,10 @@ export function HomeOverview() {
         </div>
       </Section>
 
+      <div className="relative z-10 -mt-12 text-muted/50">
+        <SectionDivider />
+      </div>
+
       <Section muted>
         <SectionHeading
           eyebrow={tReviews("eyebrow")}
@@ -202,6 +207,10 @@ export function HomeOverview() {
           ))}
         </div>
       </Section>
+
+      <div className="relative z-10 -mt-12 text-background">
+        <SectionDivider />
+      </div>
 
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -241,6 +250,10 @@ export function HomeOverview() {
         </div>
       </Section>
 
+      <div className="relative z-10 -mt-12 text-secondary">
+        <SectionDivider />
+      </div>
+
       <section className="bg-secondary py-14 text-secondary-foreground md:py-20">
         <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-0">
           <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
@@ -272,6 +285,10 @@ export function HomeOverview() {
           </div>
         </div>
       </section>
+
+      <div className="relative z-10 -mt-12 text-background">
+        <SectionDivider />
+      </div>
     </>
   );
 }
