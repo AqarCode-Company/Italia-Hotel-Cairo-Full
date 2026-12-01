@@ -23,9 +23,10 @@ Root scripts forward to `apps/web/`; the lockfile is `apps/web/pnpm-lock.yaml`.
 | `pnpm run test` | Run Vitest once |
 | `pnpm run build` | Build client and Nitro SSR output |
 | `pnpm run preview` | Preview the production build locally |
-| `pnpm --dir apps/web exec tsc --noEmit` | Run TypeScript typechecking without emitting files |
+| `pnpm --dir apps/web exec tsc --noEmit` | Run TypeScript typechecking (`noUnusedLocals` / `noUnusedParameters` enabled) |
+| `pnpm --dir apps/web run knip` | Check for unused files, exports, and dependencies |
 
-Additional app-level scripts inside `apps/web/package.json` include `build:dev` and `test:watch`.
+Additional app-level scripts inside `apps/web/package.json` include `build:dev`, `test:watch`, and `knip`. ESLint enforces `@typescript-eslint/no-unused-vars` as an error.
 
 ## Tests
 

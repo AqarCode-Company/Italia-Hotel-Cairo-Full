@@ -3,11 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import type { Locale } from "@/i18n/config";
 import i18n from "@/i18n";
 import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
-import {
-  HotelSiteContext,
-  type ResolvedTheme,
-  type ThemeChoice,
-} from "./site-context-hooks";
+import { HotelSiteContext, type ResolvedTheme, type ThemeChoice } from "./site-context-hooks";
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });

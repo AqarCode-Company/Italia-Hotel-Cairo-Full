@@ -6,9 +6,7 @@ export interface Fact<T> {
   status: Verification;
 }
 
-function isPublishable(
-  status: Verification,
-): status is Exclude<Verification, "unconfirmed"> {
+function isPublishable(status: Verification): status is Exclude<Verification, "unconfirmed"> {
   return status !== "unconfirmed";
 }
 

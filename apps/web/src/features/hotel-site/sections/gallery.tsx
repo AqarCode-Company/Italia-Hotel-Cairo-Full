@@ -15,15 +15,8 @@ export function GallerySection() {
   const reveal = useReveal();
   const reduceMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const {
-    sectionRef,
-    trackRef,
-    dragging,
-    wasDragged,
-    onPointerDown,
-    onPointerMove,
-    endDrag,
-  } = useGalleryMarquee(gallery.length, reduceMotion);
+  const { sectionRef, trackRef, dragging, wasDragged, onPointerDown, onPointerMove, endDrag } =
+    useGalleryMarquee(gallery.length, reduceMotion);
 
   const activeImage = activeIndex === null ? null : gallery[activeIndex];
   const changeImage = useCallback(

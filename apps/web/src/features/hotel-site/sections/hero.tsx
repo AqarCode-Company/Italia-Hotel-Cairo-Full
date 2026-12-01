@@ -73,16 +73,8 @@ export function HeroSection() {
     ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix"))
     : "/contact";
 
-  const {
-    activeIndex,
-    mounted,
-    secondaryReady,
-    slideRefs,
-    photoRefs,
-    slidesRef,
-    railRef,
-    goTo,
-  } = useHeroMotion(slides.length, reduceMotion, rtl);
+  const { activeIndex, mounted, secondaryReady, slideRefs, photoRefs, slidesRef, railRef, goTo } =
+    useHeroMotion(slides.length, reduceMotion, rtl);
 
   if (slides.length === 0) return null;
 
