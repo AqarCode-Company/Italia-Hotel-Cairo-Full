@@ -90,12 +90,6 @@ export function GallerySection() {
     st.lx = event.clientX;
     st.so = st.off;
     st.lt = performance.now();
-    setDragging(true);
-    try {
-      tr.setPointerCapture(event.pointerId);
-    } catch {
-      // ignore if pointer capture is unavailable
-    }
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -103,7 +97,16 @@ export function GallerySection() {
     if (!st.drag) return;
     const now = performance.now();
     const dt = Math.max(now - st.lt, 1);
-    if (Math.abs(event.clientX - st.sx) > 10) st.moved = true;
+    if (!st.moved && Math.abs(event.clientX - st.sx) > 8) {
+      st.moved = true;
+      setDragging(true);
+      try {
+        trackRef.current?.setPointerCapture(event.pointerId);
+      } catch {
+        // ignore if pointer capture is unavailable
+      }
+    }
+    if (!st.moved) return;
     st.vel = ((event.clientX - st.lx) / dt) * 16;
     st.lx = event.clientX;
     st.lt = now;
