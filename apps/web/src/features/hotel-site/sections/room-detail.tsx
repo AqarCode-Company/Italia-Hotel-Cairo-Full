@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { Link, useRouterState } from "@tanstack/react-router";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import {
   ArrowDown,
@@ -57,6 +57,7 @@ import { cn } from "@/lib/utils";
 import { useHotelSite, useSiteCopy } from "../site-context";
 
 import { Section, useReveal } from "../components/section";
+import { SkeletonImage } from "../components/skeleton-image";
 
 export function RoomDetailSection({ room }: { room: Room }) {
   const { t: tRoom, locale } = useSiteCopy("room");
@@ -80,17 +81,17 @@ export function RoomDetailSection({ room }: { room: Room }) {
   const mainPhoto = photos[activePhoto] ?? photos[0];
 
   return (
-    <motion.article {...reveal} className="py-14 md:py-20 lg:py-24">
+    <m.article {...reveal} className="py-14 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <nav
           aria-label={tA11y("mainNavigation")}
           className="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
         >
-          <Link to="/" className="hover:text-primary">
+          <Link to="/" className="inline-flex min-h-6 items-center hover:text-primary">
             {tNav("home")}
           </Link>
           <span aria-hidden="true">/</span>
-          <Link to="/rooms" className="hover:text-primary">
+          <Link to="/rooms" className="inline-flex min-h-6 items-center hover:text-primary">
             {tNav("rooms")}
           </Link>
           <span aria-hidden="true">/</span>
@@ -100,15 +101,15 @@ export function RoomDetailSection({ room }: { room: Room }) {
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             {mainPhoto && (
-              <div className="overflow-hidden rounded-2xl bg-muted shadow-soft">
-                <img
-                  src={mainPhoto.url}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-soft">
+                <SkeletonImage
+                  url={mainPhoto.url}
+                  usage="roomGallery"
                   alt={tGallery(`items.${mainPhoto.key}.alt`)}
                   width="1280"
                   height="960"
                   loading="eager"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="size-full object-cover"
                 />
               </div>
             )}
@@ -120,19 +121,19 @@ export function RoomDetailSection({ room }: { room: Room }) {
                     type="button"
                     onClick={() => setActivePhoto(index)}
                     className={cn(
-                      "overflow-hidden rounded-lg border-2",
+                      "relative aspect-[4/3] overflow-hidden rounded-lg border-2 bg-muted",
                       index === activePhoto ? "border-primary" : "border-transparent",
                     )}
                     aria-label={tGallery(`items.${photo.key}.alt`)}
                   >
-                    <img
-                      src={photo.url}
+                    <SkeletonImage
+                      url={photo.url}
+                      usage="roomGallery"
+                      thumbOnly
                       alt=""
                       width="320"
                       height="240"
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="size-full object-cover"
                     />
                   </button>
                 ))}
@@ -141,7 +142,7 @@ export function RoomDetailSection({ room }: { room: Room }) {
           </div>
 
           <div className="h-fit rounded-2xl border border-border bg-card p-7 shadow-lift md:p-9">
-            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
               {tRoom("roomDetails")}
             </p>
             <h1 className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">
@@ -199,15 +200,16 @@ export function RoomDetailSection({ room }: { room: Room }) {
                 return (
                   <Card key={other.id} className="overflow-hidden shadow-soft">
                     {photo && (
-                      <img
-                        src={photo.url}
-                        alt={tGallery(`items.${photo.key}.alt`)}
-                        width="960"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                        <SkeletonImage
+                          url={photo.url}
+                          usage="roomCard"
+                          alt={tGallery(`items.${photo.key}.alt`)}
+                          width="960"
+                          height="720"
+                          className="size-full object-cover"
+                        />
+                      </div>
                     )}
                     <CardHeader>
                       <CardTitle className="font-display text-2xl">
@@ -228,6 +230,6 @@ export function RoomDetailSection({ room }: { room: Room }) {
           </section>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }

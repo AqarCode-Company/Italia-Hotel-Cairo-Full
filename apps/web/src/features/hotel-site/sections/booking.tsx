@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { addDays, differenceInCalendarDays, format, parseISO, startOfDay } from "date-fns";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { toast } from "sonner";
 
 import {
@@ -70,7 +70,8 @@ import { bookingUrl } from "@/lib/whatsapp";
 import { useHotelSite, useSiteCopy } from "../site-context";
 
 import { BookingConfirmation } from "../components/booking-confirmation";
-import { Section, useReveal } from "../components/section";
+import { LtrValue } from "../components/ltr-value";
+import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -195,15 +196,8 @@ export function BookingSection({
   };
 
   return (
-    <motion.section
-      id="contact"
-      {...reveal}
-      className={cn(
-        "scroll-mt-24 bg-secondary text-secondary-foreground",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-    >
-      <div className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6 md:pb-0 lg:px-0">
+    <Section id="contact" tone="secondary" standalone={standalone}>
+      <div>
         <SectionHeading
           inverse
           level={standalone ? 1 : 2}
@@ -215,7 +209,7 @@ export function BookingSection({
         <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-5">
             <div className="rounded-xl border border-secondary-foreground/15 bg-secondary-foreground/5 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-gold">
+              <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
                 {t("address")}
               </p>
               <p className="mt-2 text-sm leading-7 text-secondary-foreground/85">
@@ -252,7 +246,7 @@ export function BookingSection({
               >
                 <span>
                   <span className="block text-xs text-secondary-foreground/70">{t("callUs")}</span>
-                  <span className="mt-1 block text-lg font-semibold">{phone.display}</span>
+                  <LtrValue className="mt-1 block text-lg font-semibold">{phone.display}</LtrValue>
                 </span>
                 <ArrowRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
@@ -264,7 +258,9 @@ export function BookingSection({
               >
                 <span>
                   <span className="block text-xs text-secondary-foreground/70">{t("emailUs")}</span>
-                  <span className="mt-1 block break-all text-lg font-semibold">{email}</span>
+                  <LtrValue className="mt-1 block break-all text-lg font-semibold">
+                    {email}
+                  </LtrValue>
                 </span>
                 <ArrowRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
@@ -468,6 +464,6 @@ export function BookingSection({
           </Card>
         </div>
       </div>
-    </motion.section>
+    </Section>
   );
 }

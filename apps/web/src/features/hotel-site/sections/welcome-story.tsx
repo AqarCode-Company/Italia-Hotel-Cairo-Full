@@ -1,10 +1,11 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Clock3, MapPin, Snowflake, Star, Wifi } from "lucide-react";
 import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
 import { useSiteCopy } from "../site-context";
 import { RevealItem, Section, useReveal } from "../components/section";
+import { SkeletonImage } from "../components/skeleton-image";
 
 export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {
   const { t: tHome } = useSiteCopy("home");
@@ -30,8 +31,8 @@ export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {
 
   return (
     <Section muted={muted} aria-labelledby="welcome-title">
-      <motion.div {...reveal} className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+      <m.div {...reveal} className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
           {tHome("eyebrow")}
         </p>
         <h2
@@ -43,7 +44,7 @@ export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {
         <p className="mx-auto mt-5 max-w-prose text-sm leading-7 text-muted-foreground md:text-base">
           {tHotel("summary")}
         </p>
-      </motion.div>
+      </m.div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {facts.map((fact, index) => (
           <RevealItem
@@ -63,15 +64,16 @@ export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {
           return (
             <RevealItem key={item.key} index={index}>
               <figure className="overflow-hidden rounded-xl bg-muted shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-                <img
-                  src={photo.url}
-                  alt={tGallery(`items.${photo.key}.alt`)}
-                  width="1200"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                  <SkeletonImage
+                    url={photo.url}
+                    usage="editorial"
+                    alt={tGallery(`items.${photo.key}.alt`)}
+                    width="1200"
+                    height="800"
+                    className="size-full object-cover"
+                  />
+                </div>
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">
                   {tHome(`story.${item.captionKey}`)}
                 </figcaption>

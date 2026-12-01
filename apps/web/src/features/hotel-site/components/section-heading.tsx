@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const HEADING_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
@@ -19,7 +19,7 @@ export function SectionHeading({
   className?: string | undefined;
 }) {
   const reduceMotion = useReducedMotion();
-  const Heading = level === 1 ? motion.h1 : motion.h2;
+  const Heading = level === 1 ? m.h1 : m.h2;
   const reveal = (delay: number) =>
     reduceMotion
       ? {}
@@ -32,12 +32,12 @@ export function SectionHeading({
 
   return (
     <div className={cn("mx-auto mb-10 max-w-2xl text-center md:mb-12", className)}>
-      <motion.p
+      <m.p
         {...reveal(0)}
-        className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold"
+        className="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal"
       >
         {eyebrow}
-      </motion.p>
+      </m.p>
       <Heading
         {...reveal(0.08)}
         className={cn(
@@ -47,7 +47,7 @@ export function SectionHeading({
       >
         {title}
       </Heading>
-      <motion.p
+      <m.p
         {...reveal(0.16)}
         className={cn(
           "mx-auto mt-4 max-w-prose text-pretty text-sm leading-7 md:text-base",
@@ -55,7 +55,7 @@ export function SectionHeading({
         )}
       >
         {subtitle}
-      </motion.p>
+      </m.p>
     </div>
   );
 }

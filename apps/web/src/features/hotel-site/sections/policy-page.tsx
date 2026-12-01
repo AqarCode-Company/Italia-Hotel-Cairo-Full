@@ -6,6 +6,7 @@ import { publicValue } from "@/data/types";
 import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
 import { useSiteCopy } from "../site-context";
 import { useTranslation } from "react-i18next";
+import { Container } from "../components/container";
 import { DraftBanner } from "../components/draft-banner";
 import { PolicyPlaceholder } from "../components/policy-placeholder";
 import { RevealItem } from "../components/section";
@@ -32,9 +33,9 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
     <div className="bg-background">
       {policyMode === "demo" && <DraftBanner />}
       <article className="pb-16 pt-24 md:pb-24 md:pt-28">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
+        <Container>
           <header className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gold">
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
               {tChrome("chrome.eyebrow")}
             </p>
             <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground md:text-5xl">
@@ -56,7 +57,7 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
               aria-label={tA11y("policySections")}
               className="mt-8 max-w-3xl rounded-xl border border-border bg-muted/40 p-4"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground rtl:tracking-normal">
                 {tChrome("chrome.toc")}
               </p>
               <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -164,7 +165,7 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
               {tChrome("chrome.contactCta")}
             </Link>
           </footer>
-        </div>
+        </Container>
       </article>
     </div>
   );

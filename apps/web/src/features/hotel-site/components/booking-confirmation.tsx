@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { CalendarDays, RotateCcw, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteCopy } from "../site-context";
@@ -24,13 +24,13 @@ export function BookingConfirmation({
       : t("bar.guestCountPlural", { count: guests });
 
   return (
-    <motion.div
+    <m.div
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
       animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="rounded-2xl border border-primary/25 bg-primary/5 p-6 text-center sm:p-8"
     >
-      <motion.div
+      <m.div
         initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{
@@ -46,7 +46,7 @@ export function BookingConfirmation({
           strokeWidth={2.4}
           aria-hidden="true"
         >
-          <motion.path
+          <m.path
             d="M5 13l4 4L19 7"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -59,7 +59,7 @@ export function BookingConfirmation({
             }}
           />
         </svg>
-      </motion.div>
+      </m.div>
 
       <h3 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
         {t("thankYou")}
@@ -94,6 +94,6 @@ export function BookingConfirmation({
         <RotateCcw className="size-3.5" aria-hidden="true" />
         {t("submit")}
       </Button>
-    </motion.div>
+    </m.div>
   );
 }

@@ -61,6 +61,7 @@ import { useHotelSite, useSiteCopy } from "../site-context";
 import { RevealItem, Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
+import { SkeletonImage } from "../components/skeleton-image";
 
 export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
   const { t: tRooms, locale } = useSiteCopy("rooms");
@@ -83,15 +84,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
   });
 
   return (
-    <Section
-      id="rooms"
-      reveal
-      exactClassName={cn(
-        "scroll-mt-24",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
-    >
+    <Section id="rooms" standalone={standalone}>
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tRooms("title")}
@@ -187,13 +180,12 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
               <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   {photo && (
-                    <img
-                      src={photo.url}
+                    <SkeletonImage
+                      url={photo.url}
+                      usage="roomCard"
                       alt={tGallery(`items.${photo.key}.alt`)}
                       width="960"
                       height="720"
-                      loading="lazy"
-                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                     />
                   )}
@@ -261,7 +253,7 @@ export function RoomsSection({ standalone = false }: { standalone?: boolean }) {
       )}
       {standalone && publishedRooms.length > 0 && (
         <div className="mt-12 overflow-x-auto rounded-xl border border-border bg-card shadow-soft">
-          <table className="w-full min-w-[36rem] text-start text-sm">
+          <table className="w-full min-w-[34rem] text-start text-sm">
             <thead className="bg-muted/50 text-muted-foreground">
               <tr>
                 <th className="px-4 py-3 font-medium">{tNav("rooms")}</th>

@@ -12,6 +12,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import { domAnimation, LazyMotion } from "framer-motion";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
@@ -81,6 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ? match.search.lang
       : localeFromSearch(match.searchStr);
     const meta = getT(locale, "meta");
+    const fontPreloads =
+      locale === "ar"
+        ? ["/fonts/amiri-700-arabic.woff2", "/fonts/tajawal-400-arabic.woff2"]
+        : ["/fonts/cormorant-garamond-600-latin.woff2", "/fonts/montserrat-400-latin.woff2"];
     return {
       meta: [
         { charSet: "utf-8" },
@@ -95,13 +100,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap",
-        },
-        { rel: "icon", href: "/images/logo-crest.jpg", type: "image/jpeg" },
+        ...fontPreloads.map((href) => ({
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous" as const,
+          href,
+        })),
+        { rel: "icon", href: "/images/logo-crest.webp", type: "image/webp" },
         { rel: "canonical", href: "/" },
         { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
         { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
@@ -239,28 +245,30 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <I18nextProvider i18n={i18n}>
-        <HotelSiteProvider>
-          <>
-            <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
-              <ScrollProgress />
-              <HotelDocument />
-              <SiteHeader />
-              <main id="main-content">
-                <Outlet />
-              </main>
-              <div className="relative z-10 -mt-12 text-background">
-                <SectionDivider />
+      <LazyMotion features={domAnimation} strict>
+        <I18nextProvider i18n={i18n}>
+          <HotelSiteProvider>
+            <>
+              <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
+                <ScrollProgress />
+                <HotelDocument />
+                <SiteHeader />
+                <main id="main-content">
+                  <Outlet />
+                </main>
+                <div className="relative z-10 -mt-12 text-background">
+                  <SectionDivider />
+                </div>
+                <SiteFooter />
+                <FloatingNavigation />
               </div>
-              <SiteFooter />
-              <FloatingNavigation />
-            </div>
-            <FloatingActions />
-            <CookieConsentBanner />
-            <SiteToaster />
-          </>
-        </HotelSiteProvider>
-      </I18nextProvider>
+              <FloatingActions />
+              <CookieConsentBanner />
+              <SiteToaster />
+            </>
+          </HotelSiteProvider>
+        </I18nextProvider>
+      </LazyMotion>
     </QueryClientProvider>
   );
 }

@@ -7,8 +7,11 @@ import { policyMode } from "@/data/policies";
 import { publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 import { openCookieConsentModal } from "../components/cookie-consent";
+import { Container } from "../components/container";
 import { useSiteCopy } from "../site-context";
+import { FLOATING_SAFE_PADDING_BOTTOM } from "./floating-clearance";
 import {
   footerExploreItems,
   footerInfoItems,
@@ -37,7 +40,7 @@ function LogoLockup({ compact = false }: { compact?: boolean }) {
           {hotel.name}
         </span>
         {!compact && (
-          <span className="mt-1 block truncate text-[0.62rem] font-semibold uppercase tracking-eyebrow text-muted-foreground">
+          <span className="mt-1 block truncate text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground rtl:tracking-normal">
             {tHotel("locationLabel")}
           </span>
         )}
@@ -52,7 +55,7 @@ function FooterColumn({ title, items }: { title: string; items: readonly SiteNav
   if (visible.length === 0) return null;
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-eyebrow text-muted-foreground rtl:tracking-normal">
         {title}
       </p>
       <ul className="grid gap-0.5 text-sm">
@@ -86,7 +89,12 @@ export function SiteFooter() {
   );
 
   return (
-    <footer className="relative overflow-hidden bg-background pb-24 pt-14 md:pb-8 md:pt-16">
+    <footer
+      className={cn(
+        "relative overflow-hidden bg-background pt-14 md:pt-16",
+        FLOATING_SAFE_PADDING_BOTTOM,
+      )}
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden px-4"
@@ -98,7 +106,7 @@ export function SiteFooter() {
           {hotel.name}
         </span>
       </div>
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
+      <Container className="relative">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-border pb-9 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <LogoLockup />
@@ -247,7 +255,7 @@ export function SiteFooter() {
             </button>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

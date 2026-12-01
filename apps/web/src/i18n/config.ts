@@ -1,5 +1,3 @@
-import { arEG, enUS } from "date-fns/locale";
-
 export type Locale = "en" | "ar";
 
 export const locales = ["ar", "en"] as const;
@@ -48,10 +46,6 @@ export function localeFromSearch(search: string | URLSearchParams | null | undef
 
 export function getDirection(locale: Locale): "rtl" | "ltr" {
   return locale === "ar" ? "rtl" : "ltr";
-}
-
-export function getDateLocale(locale: Locale) {
-  return locale === "ar" ? arEG : enUS;
 }
 
 export function getWeekStartsOn(locale: Locale): 0 | 6 {

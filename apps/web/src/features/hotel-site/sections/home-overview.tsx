@@ -32,6 +32,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { useSiteCopy } from "../site-context";
 
+import { LtrValue } from "../components/ltr-value";
 import { Section } from "../components/section";
 import { SectionDivider } from "../components/section-divider";
 
@@ -67,7 +68,7 @@ export function HomeOverview() {
 
   return (
     <>
-      <Section exactClassName="scroll-mt-24 bg-background py-8 md:py-12">
+      <Section size="compact">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((amenity) => {
             const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
@@ -97,7 +98,9 @@ export function HomeOverview() {
         <div className="mb-8 flex flex-wrap justify-center gap-4">
           {google && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <p className="font-display text-2xl text-brand-gold">{google.score.toFixed(1)}/5</p>
+              <LtrValue className="font-display text-2xl text-brand-gold">
+                {google.score.toFixed(1)}/5
+              </LtrValue>
               <p className="text-xs text-muted-foreground">
                 Google · {tReviews("reviewCount", { count: google.reviewCount ?? 0 })}
               </p>
@@ -105,7 +108,9 @@ export function HomeOverview() {
           )}
           {booking && (
             <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <p className="font-display text-2xl text-brand-gold">{booking.score.toFixed(1)}/10</p>
+              <LtrValue className="font-display text-2xl text-brand-gold">
+                {booking.score.toFixed(1)}/10
+              </LtrValue>
               <p className="text-xs text-muted-foreground">Booking.com · {tReviews("award")}</p>
             </div>
           )}
@@ -130,37 +135,35 @@ export function HomeOverview() {
         <SectionDivider />
       </div>
 
-      <section className="bg-secondary py-14 text-secondary-foreground md:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-0">
-          <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
-          <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-secondary-foreground/80">
-            {tHome("finalCtaBody")}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="rounded-full px-6">
-              <a
-                href={
-                  whatsapp ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix")) : "/contact"
-                }
-                target={whatsapp ? "_blank" : undefined}
-                rel={whatsapp ? "noreferrer" : undefined}
-              >
-                {tHero("ctaPrimary")}
-              </a>
+      <Section tone="secondary" containerClassName="text-center">
+        <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
+        <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-secondary-foreground/80">
+          {tHome("finalCtaBody")}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg" className="rounded-full px-6">
+            <a
+              href={
+                whatsapp ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix")) : "/contact"
+              }
+              target={whatsapp ? "_blank" : undefined}
+              rel={whatsapp ? "noreferrer" : undefined}
+            >
+              {tHero("ctaPrimary")}
+            </a>
+          </Button>
+          {hotel.contact.landline && (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-secondary-foreground/30 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10"
+            >
+              <a href={`tel:${hotel.contact.landline.value}`}>{tBooking("callUs")}</a>
             </Button>
-            {hotel.contact.landline && (
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="rounded-full border-secondary-foreground/30 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10"
-              >
-                <a href={`tel:${hotel.contact.landline.value}`}>{tBooking("callUs")}</a>
-              </Button>
-            )}
-          </div>
+          )}
         </div>
-      </section>
+      </Section>
     </>
   );
 }

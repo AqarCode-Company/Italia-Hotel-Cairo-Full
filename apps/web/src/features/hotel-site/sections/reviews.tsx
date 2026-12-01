@@ -43,9 +43,10 @@ import { featuredReviews, ratings } from "@/data/reviews";
 import { cn } from "@/lib/utils";
 
 import { useHotelSite, useSiteCopy } from "../site-context";
-import { getDateLocale } from "@/i18n/config";
+import { getDateLocale } from "@/lib/date-locale";
 import { format, parseISO } from "date-fns";
 
+import { LtrValue } from "../components/ltr-value";
 import { RevealItem, Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
@@ -63,15 +64,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
       ? reviews
       : reviews.filter((review) => review.platform.toLowerCase().includes(filter.toLowerCase()));
   return (
-    <Section
-      id="reviews"
-      reveal
-      exactClassName={cn(
-        "scroll-mt-24",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
-    >
+    <Section id="reviews" standalone={standalone}>
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tReviews("title")}
@@ -98,7 +91,9 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
             </div>
             <div className="flex items-baseline gap-1 text-brand-gold">
               <Star className="size-4 fill-current" aria-hidden="true" />
-              <span className="font-display text-3xl font-semibold">{rating.score.toFixed(1)}</span>
+              <LtrValue className="font-display text-3xl font-semibold">
+                {rating.score.toFixed(1)}
+              </LtrValue>
               <span className="text-sm text-muted-foreground">/{rating.outOf}</span>
             </div>
           </RevealItem>

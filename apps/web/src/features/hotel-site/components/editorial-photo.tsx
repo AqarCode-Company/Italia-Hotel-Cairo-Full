@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { photoByKey } from "@/data/gallery";
+import { photoByKey, responsiveImageProps, type ImageUsage } from "@/data/gallery";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context";
 
@@ -9,10 +9,12 @@ export function EditorialPhoto({
   imageKey,
   className = "",
   imgClassName = "",
+  usage = "editorial",
 }: {
   imageKey: string;
   className?: string;
   imgClassName?: string;
+  usage?: ImageUsage;
 }) {
   const { t } = useSiteCopy("gallery");
   const photo = photoByKey(imageKey);
@@ -33,7 +35,7 @@ export function EditorialPhoto({
       {!loaded && <Skeleton className="absolute inset-0 size-full rounded-none" />}
       <img
         ref={imgRef}
-        src={photo.url}
+        {...responsiveImageProps(photo.url, usage)}
         alt=""
         width="1200"
         height="800"

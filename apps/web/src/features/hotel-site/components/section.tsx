@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 
@@ -46,44 +46,62 @@ export function RevealItem({
         },
       };
   return (
-    <motion.div {...motionProps} className={className}>
+    <m.div {...motionProps} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
+
+const SECTION_SIZE = {
+  default: "py-14 md:py-20 lg:py-24",
+  compact: "py-8 md:py-12",
+  flush: "py-4 md:py-6",
+} as const;
+
+const STANDALONE_SIZE = {
+  default: "pt-28 pb-14 md:pb-20 lg:pb-24",
+  compact: "pt-28 pb-8 md:pb-12",
+  flush: "pt-28 pb-4 md:pb-6",
+} as const;
 
 export function Section({
   id,
   children,
   className = "",
-  exactClassName,
   containerClassName = "",
   muted = false,
+  tone,
+  size = "default",
+  standalone = false,
   reveal = true,
 }: {
   id?: string;
   children: ReactNode;
   className?: string;
-  exactClassName?: string;
   containerClassName?: string;
   muted?: boolean;
+  tone?: "default" | "muted" | "secondary";
+  size?: keyof typeof SECTION_SIZE;
+  standalone?: boolean;
   reveal?: boolean;
 }) {
   const revealProps = useReveal();
+  const resolvedTone = tone ?? (muted ? "muted" : "default");
+  const toneClass =
+    resolvedTone === "secondary"
+      ? "bg-secondary text-secondary-foreground"
+      : resolvedTone === "muted"
+        ? "bg-muted/50"
+        : "bg-background";
+  const spacingClass = standalone ? STANDALONE_SIZE[size] : SECTION_SIZE[size];
+
   return (
-    <motion.section
+    <m.section
       id={id}
       {...(reveal ? revealProps : {})}
-      className={
-        exactClassName ??
-        cn(
-          "scroll-mt-24 py-14 md:py-20 lg:py-24",
-          muted ? "bg-muted/50" : "bg-background",
-          className,
-        )
-      }
+      className={cn("scroll-mt-24", toneClass, spacingClass, className)}
     >
       <Container className={containerClassName}>{children}</Container>
-    </motion.section>
+    </m.section>
   );
 }

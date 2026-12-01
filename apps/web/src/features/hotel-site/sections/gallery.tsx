@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -7,6 +7,7 @@ import { gallery } from "@/data/gallery";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context";
 import { useReveal } from "../components/section";
+import { SkeletonImage } from "../components/skeleton-image";
 
 export function GallerySection() {
   const { t: tGallery } = useSiteCopy("gallery");
@@ -15,7 +16,9 @@ export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const inViewRef = useRef(false);
   const stateRef = useRef({
     off: 0,
     vel: 0,
@@ -52,9 +55,11 @@ export function GallerySection() {
     const getLoopWidth = (tr: HTMLDivElement) => {
       const anchor = tr.children[gallery.length] as HTMLElement | undefined;
       if (anchor) return anchor.offsetLeft;
-      return tr.scrollWidth / 4;
+      return tr.scrollWidth / 2;
     };
     const tick = () => {
+      rafId = 0;
+      if (!inViewRef.current || document.hidden) return;
       const tr = trackRef.current;
       const st = stateRef.current;
       if (tr) {
@@ -74,8 +79,47 @@ export function GallerySection() {
       }
       rafId = window.requestAnimationFrame(tick);
     };
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (!rafId && inViewRef.current && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const target = sectionRef.current;
+    const observer =
+      target && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inViewRef.current = Boolean(entry?.isIntersecting);
+              if (inViewRef.current) startLoop();
+              else stopLoop();
+            },
+            { rootMargin: "120px 0px" },
+          )
+        : null;
+    if (target && observer) observer.observe(target);
+    else {
+      inViewRef.current = true;
+      startLoop();
+    }
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      stopLoop();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [reduceMotion]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -112,7 +156,7 @@ export function GallerySection() {
     st.off = st.so + (event.clientX - st.sx);
     if (trackRef.current) {
       const anchor = trackRef.current.children[gallery.length] as HTMLElement | undefined;
-      const loopWidth = anchor ? anchor.offsetLeft : trackRef.current.scrollWidth / 4;
+      const loopWidth = anchor ? anchor.offsetLeft : trackRef.current.scrollWidth / 2;
       if (loopWidth > 0) {
         while (st.off <= -loopWidth) st.off += loopWidth;
         while (st.off > 0) st.off -= loopWidth;
@@ -126,10 +170,11 @@ export function GallerySection() {
     setDragging(false);
   };
 
-  const slides = [...gallery, ...gallery, ...gallery, ...gallery];
+  const slides = [...gallery, ...gallery];
 
   return (
-    <motion.section
+    <m.section
+      ref={sectionRef}
       id="gallery"
       aria-label={tGallery("title")}
       {...reveal}
@@ -173,20 +218,19 @@ export function GallerySection() {
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
                 className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
               >
-                <img
-                  src={image.url}
+                <SkeletonImage
+                  url={image.url}
+                  usage="galleryCard"
                   alt={tGallery(`items.${image.key}.alt`)}
                   width="960"
                   height="720"
-                  loading="lazy"
-                  decoding="async"
                   draggable={false}
                   className="pointer-events-none block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 <div className="pointer-events-none absolute inset-x-4 bottom-4 flex translate-y-3 flex-col gap-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                    <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-eyebrow text-white backdrop-blur-md rtl:tracking-normal">
                       {tGallery(`categories.${image.kind}`)}
                     </span>
                     <span className="inline-flex size-8 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md">
@@ -233,7 +277,7 @@ export function GallerySection() {
               </DialogDescription>
               <div className="relative flex min-h-[16rem] items-center justify-center overflow-hidden rounded-xl bg-muted/60">
                 <AnimatePresence mode="wait">
-                  <motion.img
+                  <m.img
                     key={activeImage.key}
                     src={activeImage.url}
                     alt={tGallery(`items.${activeImage.key}.alt`)}
@@ -278,6 +322,6 @@ export function GallerySection() {
           )}
         </DialogContent>
       </Dialog>
-    </motion.section>
+    </m.section>
   );
 }

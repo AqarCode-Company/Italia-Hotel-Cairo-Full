@@ -7,7 +7,7 @@ import {
   type MouseEvent,
 } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -86,19 +86,19 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
         )}
         onClick={toggle}
       >
-        <motion.span
+        <m.span
           aria-hidden="true"
           animate={{ rotate: open ? 90 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.18 }}
           className="inline-flex"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </motion.span>
+        </m.span>
       </Button>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             ref={panelRef}
             id="hotel-site-menu-panel"
             initial={panelInitial}
@@ -112,7 +112,7 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
           >
             <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
               {primaryNavItems.map((item, index) => (
-                <motion.div
+                <m.div
                   key={item.id}
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -133,10 +133,10 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
                   >
                     {tNav(item.key)}
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

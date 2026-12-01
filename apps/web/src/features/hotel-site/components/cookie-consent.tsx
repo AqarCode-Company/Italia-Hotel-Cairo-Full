@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Cookie, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -146,7 +146,7 @@ export function CookieConsentBanner() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.aside
+        <m.aside
           role="dialog"
           aria-modal="false"
           aria-label={t("cookies.title")}
@@ -184,7 +184,7 @@ export function CookieConsentBanner() {
                   {t("cookies.description")}{" "}
                   <Link
                     to="/cookies"
-                    className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-brand-gold"
+                    className="inline-flex min-h-6 items-center font-medium text-foreground underline underline-offset-4 transition-colors hover:text-brand-gold"
                   >
                     {t("cookies.policyLink")}
                   </Link>
@@ -203,7 +203,7 @@ export function CookieConsentBanner() {
                       {t("cookies.categories.essential.description")}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2.5 py-1 text-[0.7rem] font-semibold text-brand-gold">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2.5 py-1 text-xs font-semibold text-brand-gold">
                     <ShieldCheck className="size-3.5" aria-hidden="true" />
                     {t("cookies.alwaysOn")}
                   </span>
@@ -292,7 +292,7 @@ export function CookieConsentBanner() {
               )}
             </div>
           </div>
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );

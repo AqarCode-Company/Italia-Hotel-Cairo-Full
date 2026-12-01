@@ -39,7 +39,7 @@ function LogoLockup({ overHero }: { overHero: boolean }) {
         </span>
         <span
           className={cn(
-            "mt-1 hidden truncate text-[0.58rem] font-semibold uppercase tracking-eyebrow transition-colors duration-300 sm:block",
+            "mt-1 hidden truncate text-xs font-semibold uppercase tracking-eyebrow transition-colors duration-300 rtl:tracking-normal sm:block",
             overHero ? "text-white/75" : "text-muted-foreground",
           )}
         >

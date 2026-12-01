@@ -25,15 +25,7 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
     );
   });
   return (
-    <Section
-      id="faq"
-      reveal
-      exactClassName={cn(
-        "scroll-mt-24 bg-muted/50",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-      containerClassName="mx-auto w-full max-w-6xl max-w-4xl px-4 sm:px-6 lg:px-0"
-    >
+    <Section id="faq" tone="muted" standalone={standalone} containerClassName="max-w-4xl">
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tFaq("title")}

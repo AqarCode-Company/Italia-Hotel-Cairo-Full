@@ -1,36 +1,46 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { Link } from "@tanstack/react-router";
-
-import { addDays, format, isValid, parseISO, startOfDay } from "date-fns";
 
 import { useReducedMotion } from "framer-motion";
 
 import { CalendarDays, MapPin, Minus, Plus, Search, Users } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { hotel } from "@/data/hotel";
 import { rates } from "@/data/rates";
 import type { PublishedRoom } from "@/data/rooms";
 import { publicValue } from "@/data/types";
 
-import {
-  formatCurrencyForLocale,
-  getCurrencyForLocale,
-  getDateLocale,
-  getDirection,
-  getWeekStartsOn,
-} from "@/i18n/config";
+import { formatCurrencyForLocale, getCurrencyForLocale } from "@/i18n/config";
 import { getPublishedRooms } from "@/lib/published";
 import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context";
 
+import { Container } from "../components/container";
 import { EditorialPhoto } from "../components/editorial-photo";
 import { RevealItem } from "../components/section";
+
+const LazyBookingCalendar = lazy(() => import("../components/booking-calendar"));
+
+function startOfDayLocal(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function addDaysLocal(date: Date, days: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function parseIsoDateLocal(value: string): Date | undefined {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
 
 type RoomFilter = "any" | "single" | "double" | "triple";
 
@@ -63,10 +73,12 @@ function DateField({
   locale: "en" | "ar";
 }) {
   const [open, setOpen] = useState(false);
-  const dateLocale = getDateLocale(locale);
-  const parsed = value ? parseISO(value) : undefined;
-  const selected = parsed && isValid(parsed) ? parsed : undefined;
-  const display = selected ? format(selected, "PP", { locale: dateLocale }) : placeholder;
+  const selected = value ? parseIsoDateLocal(value) : undefined;
+  const display = selected
+    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+        dateStyle: "medium",
+      }).format(selected)
+    : placeholder;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -85,22 +97,19 @@ function DateField({
         collisionPadding={12}
         className="w-auto overflow-hidden rounded-2xl border border-border bg-popover p-0 shadow-lift"
       >
-        <Calendar
-          mode="single"
-          selected={selected}
-          onSelect={(date) => {
-            if (!date) return;
-            onChange(format(date, "yyyy-MM-dd"));
-            setOpen(false);
-          }}
-          defaultMonth={selected ?? minDate}
-          disabled={{ before: minDate }}
-          locale={dateLocale}
-          weekStartsOn={getWeekStartsOn(locale)}
-          dir={getDirection(locale)}
-          autoFocus
-          className="bg-popover [--cell-size:2.5rem] max-[399px]:[--cell-size:2.25rem]"
-        />
+        {open && (
+          <Suspense fallback={<Skeleton className="h-[310px] w-[280px] rounded-2xl" />}>
+            <LazyBookingCalendar
+              selected={selected}
+              minDate={minDate}
+              locale={locale}
+              onSelectDate={(isoDate) => {
+                onChange(isoDate);
+                setOpen(false);
+              }}
+            />
+          </Suspense>
+        )}
       </PopoverContent>
     </Popover>
   );
@@ -115,7 +124,7 @@ export function HomeBooking() {
   const { t: tHotel } = useSiteCopy("hotel");
   const reduceMotion = useReducedMotion() ?? false;
 
-  const today = startOfDay(new Date());
+  const today = startOfDayLocal(new Date());
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
@@ -127,9 +136,8 @@ export function HomeBooking() {
   };
   const maxGuests = maxGuestsForFilter(roomFilter);
 
-  const checkInDate = checkIn ? parseISO(checkIn) : undefined;
-  const checkInMin =
-    checkInDate && isValid(checkInDate) ? addDays(startOfDay(checkInDate), 1) : addDays(today, 1);
+  const checkInDate = checkIn ? parseIsoDateLocal(checkIn) : undefined;
+  const checkInMin = checkInDate ? addDaysLocal(checkInDate, 1) : addDaysLocal(today, 1);
 
   const publishedRooms = getPublishedRooms();
   const visibleRooms = publishedRooms.filter((room) => matchesFilter(room, roomFilter));
@@ -157,7 +165,7 @@ export function HomeBooking() {
 
   return (
     <>
-      <div className="relative z-30 mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 md:mt-6 lg:px-0">
+      <Container className="relative z-30 mt-4 md:mt-6">
         <div className="grid grid-cols-1 gap-1.5 rounded-3xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-1">
           <div className={cn(FIELD_CLASS, "cursor-default")}>
             <MapPin className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
@@ -277,16 +285,16 @@ export function HomeBooking() {
             <span className="lg:sr-only">{t("bar.search")}</span>
           </Button>
         </div>
-      </div>
+      </Container>
 
       <section
         id="rooms"
-        className="relative z-20 scroll-mt-24 bg-background pb-16 pt-12 md:pb-20 md:pt-16"
+        className="relative z-20 scroll-mt-24 bg-background py-14 md:py-20 lg:py-24"
       >
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
+        <Container>
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+              <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
                 {tRooms("eyebrow")}
               </p>
               <h2 className="mt-2 font-display text-4xl font-semibold leading-tight md:text-5xl">
@@ -337,6 +345,7 @@ export function HomeBooking() {
                     >
                       <EditorialPhoto
                         imageKey={room.photoKeys[0] ?? "room-1"}
+                        usage="roomCard"
                         className="absolute inset-0 size-full"
                         imgClassName="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
@@ -347,7 +356,7 @@ export function HomeBooking() {
                             <p className="text-sm font-semibold leading-tight">
                               {tCommon("from")} {money(amount)}
                             </p>
-                            <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                               {tRooms("rates.unit")}
                             </p>
                           </>
@@ -390,7 +399,7 @@ export function HomeBooking() {
                       </span>
                     </div>
                     <div className="mt-4 border-t border-border/70 pt-3 text-sm">
-                      <p className="text-[0.7rem] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {tRooms(`rates.${currencyKey}`)}
                       </p>
                       <p className="mt-0.5 text-base font-semibold text-foreground">
@@ -405,7 +414,7 @@ export function HomeBooking() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-6 text-muted-foreground">
             {tRooms("rates.ownerNote")}
           </p>
-        </div>
+        </Container>
       </section>
     </>
   );

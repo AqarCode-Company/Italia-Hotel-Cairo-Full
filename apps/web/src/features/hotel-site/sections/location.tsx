@@ -66,15 +66,7 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
     }
   };
   return (
-    <Section
-      id="location"
-      reveal
-      exactClassName={cn(
-        "scroll-mt-24 bg-muted/50",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
-    >
+    <Section id="location" tone="muted" standalone={standalone}>
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tLocation("title")}
@@ -100,7 +92,7 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
           />
         </div>
         <div className="flex flex-col justify-center rounded-xl border border-border bg-card p-7 shadow-soft md:p-9">
-          <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold">
+          <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
             {tLocation("address")}
           </p>
           <p className="mt-3 font-display text-3xl font-semibold">{tHotel("address")}</p>

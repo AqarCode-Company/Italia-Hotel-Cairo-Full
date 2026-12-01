@@ -84,15 +84,7 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
     .filter((group) => group.items.length > 0);
 
   return (
-    <Section
-      id="amenities"
-      reveal
-      exactClassName={cn(
-        "scroll-mt-24 bg-muted/50",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
-      )}
-      containerClassName="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0"
-    >
+    <Section id="amenities" tone="muted" standalone={standalone}>
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tAmenities("title")}
