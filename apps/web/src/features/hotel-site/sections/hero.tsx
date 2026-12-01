@@ -303,14 +303,17 @@ export function HeroSection() {
                 <span className="h-px w-8 bg-brand-gold" />
                 {tHero("eyebrow")}
               </p>
-              <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.24] md:max-w-[58vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
+              <h1 className="mt-4 max-w-[82vw] font-display text-[clamp(2.85rem,10.4vw,9.5rem)] font-semibold uppercase leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.32] md:max-w-[58vw] md:text-[clamp(3.5rem,8.1vw,7.5rem)]">
                 {slide.titles.map((line, lineIndex) => (
-                  <span key={lineIndex} className="block overflow-hidden pb-[0.22em] pt-[0.06em]">
+                  <span
+                    key={lineIndex}
+                    className="block overflow-hidden pb-[0.24em] pt-[0.12em] rtl:-mt-[0.16em] rtl:pt-[0.3em]"
+                  >
                     {line.split(" ").map((word, wordIndex, words) => (
                       <motion.span
                         key={`${lineIndex}-${wordIndex}`}
                         className="inline-block align-top"
-                        initial={{ y: "110%" }}
+                        initial={{ y: "120%" }}
                         animate={{ y: 0 }}
                         transition={{
                           duration: reduceMotion ? 0.01 : 1.15,
