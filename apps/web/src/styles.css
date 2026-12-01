@@ -66,6 +66,8 @@
   --color-brand-gold: var(--brand-gold);
   --color-brand-gold-hover: var(--brand-gold-hover);
   --color-brand-teal: var(--brand-teal);
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5d;
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
 

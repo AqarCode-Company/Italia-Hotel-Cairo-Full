@@ -42,7 +42,7 @@ export function SiteFooter() {
   const { t, locale } = useSiteCopy();
   const whatsapp = publicValue(hotel.contact.whatsapp);
   return (
-    <footer className="bg-background pb-24 pt-12 md:pb-10">
+    <footer className="bg-background pb-40 pt-12 md:pb-24">
       <div className="hotel-container px-4 sm:px-6 lg:px-0">
         <div className="grid gap-10 border-b border-border pb-9 md:grid-cols-3">
           <div>

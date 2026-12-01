@@ -18,7 +18,7 @@ export function FloatingActions() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-24 z-40 md:bottom-8">
+    <div className="pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 flex items-end justify-between md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
       {showScrollToTop && (
         <button
           type="button"
@@ -26,7 +26,7 @@ export function FloatingActions() {
             const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
           }}
-          className="pointer-events-auto absolute start-0 top-0 inline-flex size-12 items-center justify-center rounded-full border border-border/70 bg-card/95 text-foreground shadow-lift backdrop-blur transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="pointer-events-auto inline-flex size-12 items-center justify-center rounded-full border border-border/70 bg-card/95 text-foreground shadow-lift backdrop-blur transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={t("aria.scrollToTop")}
           title={t("aria.scrollToTop")}
         >
@@ -39,11 +39,14 @@ export function FloatingActions() {
           href={buildWhatsAppLink(whatsapp, t("booking.whatsappPrefill"))}
           target="_blank"
           rel="noreferrer"
-          className="pointer-events-auto absolute end-0 top-0 inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="pointer-events-auto ms-auto inline-flex size-12 items-center justify-center rounded-full bg-whatsapp text-white shadow-lift transition-colors hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           aria-label={t("aria.openWhatsApp")}
           title={t("aria.openWhatsApp")}
         >
-          <span className="relative inline-flex size-6 items-center justify-center" aria-hidden="true">
+          <span
+            className="relative inline-flex size-6 items-center justify-center"
+            aria-hidden="true"
+          >
             <MessageCircle className="size-6" />
             <Phone className="absolute size-2.5 -rotate-45 stroke-[2.5]" />
           </span>
