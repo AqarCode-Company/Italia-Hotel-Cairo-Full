@@ -46,7 +46,7 @@ import { cn } from "@/lib/utils";
 
 import { useHotelSite, useSiteCopy } from "../site-context";
 
-import { Section, useReveal } from "../components/section";
+import { RevealItem, Section, useReveal } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
@@ -91,7 +91,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
       {...reveal}
       className={cn(
         "scroll-mt-24",
-        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "py-14 md:py-20 lg:py-24",
+        standalone ? "pt-28 pb-14 md:pb-20 lg:pb-24" : "bg-muted/50 py-14 md:py-20 lg:py-24",
       )}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
@@ -122,26 +122,27 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
         )}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {filtered.map((image, index) => (
-            <button
-              key={image.key}
-              type="button"
-              className="group relative overflow-hidden rounded-xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              onClick={() => setActiveIndex(index)}
-              aria-label={tGallery("openImage", { number: index + 1 })}
-            >
-              <img
-                src={image.url}
-                alt={tGallery(`items.${image.key}.alt`)}
-                width="960"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/75 to-transparent p-4 pt-12 text-xs font-medium text-background">
-                {tGallery(`items.${image.key}.alt`)}
-              </span>
-            </button>
+            <RevealItem key={image.key} index={index}>
+              <button
+                type="button"
+                className="group relative block w-full overflow-hidden rounded-xl bg-muted text-start shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => setActiveIndex(index)}
+                aria-label={tGallery("openImage", { number: index + 1 })}
+              >
+                <img
+                  src={image.url}
+                  alt={tGallery(`items.${image.key}.alt`)}
+                  width="960"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/75 to-transparent p-4 pt-12 text-xs font-medium text-background">
+                  {tGallery(`items.${image.key}.alt`)}
+                </span>
+              </button>
+            </RevealItem>
           ))}
         </div>
       </div>

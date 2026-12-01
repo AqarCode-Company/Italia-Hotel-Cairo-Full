@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { GallerySection } from "@/features/hotel-site/sections/gallery";
 import { HeroSection } from "@/features/hotel-site/sections/hero";
 import { HomeBooking } from "@/features/hotel-site/sections/home-booking";
 import { HomeOverview } from "@/features/hotel-site/sections/home-overview";
@@ -14,6 +15,7 @@ function Index() {
     <>
       <HeroSection />
       <HomeBooking />
+      <GallerySection />
       <HomeOverview />
     </>
   );

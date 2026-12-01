@@ -387,10 +387,10 @@ export function HeroSection() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[46%] bg-linear-to-b from-transparent via-background/45 to-background"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[38%] bg-linear-to-b from-transparent via-background/35 via-60% to-background"
       />
 
-      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-7xl px-4 pb-[27vh] sm:px-6 sm:pb-[25vh] lg:px-8 md:pb-[24vh]">
+      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
         <div className="flex flex-wrap items-center gap-3">
           <Button asChild size="lg" className="rounded-full px-6 shadow-gold">
             <a
@@ -530,7 +530,7 @@ export function HeroSection() {
       <Link
         to="/rooms"
         aria-label={tHero("scroll")}
-        className="absolute bottom-5 start-4 z-20 hidden items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.68rem] uppercase tracking-[0.12em] text-white/80 backdrop-blur-md transition-colors hover:bg-white/20 hover:text-white md:inline-flex lg:start-8"
+        className="absolute bottom-6 start-4 z-20 hidden items-center gap-2 rounded-full border border-border/60 bg-background/85 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-foreground/85 shadow-soft backdrop-blur-md transition-colors hover:bg-background hover:text-foreground md:inline-flex lg:start-8"
       >
         {tHero("scroll")}
         <ArrowDown className="size-3.5" aria-hidden="true" />

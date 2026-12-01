@@ -149,8 +149,8 @@ export function HomeBooking() {
 
   return (
     <>
-      <div className="relative z-30 mx-auto -mt-20 w-full max-w-6xl px-4 sm:px-6 md:-mt-[16vh] lg:px-0">
-        <div className="grid grid-cols-2 gap-1 rounded-3xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md lg:flex lg:items-stretch">
+      <div className="relative z-30 mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 md:mt-6 lg:px-0">
+        <div className="grid grid-cols-1 gap-1.5 rounded-3xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-1">
           <div className={cn(FIELD_CLASS, "cursor-default")}>
             <MapPin className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
@@ -259,7 +259,7 @@ export function HomeBooking() {
             type="button"
             size="lg"
             onClick={showRooms}
-            className="col-span-2 mt-1 rounded-2xl px-5 lg:col-auto lg:ms-1 lg:mt-0 lg:self-stretch"
+            className="mt-1 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:self-stretch"
           >
             <Search className="size-4" aria-hidden="true" />
             <span className="lg:sr-only">{t("bar.search")}</span>
@@ -302,7 +302,7 @@ export function HomeBooking() {
               </Button>
             </div>
           ) : (
-            <div id="rooms-grid" className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
+            <div id="rooms-grid" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {visibleRooms.map((room, index) => {
                 const rate = rates.find((plan) => plan.id === room.ratePlanId);
                 const egp = rate ? publicValue(rate.egp) : undefined;
@@ -312,7 +312,7 @@ export function HomeBooking() {
                     <Link
                       to="/rooms/$slug"
                       params={{ slug: room.id }}
-                      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <EditorialPhoto
                         imageKey={room.photoKeys[0] ?? "room-1"}
