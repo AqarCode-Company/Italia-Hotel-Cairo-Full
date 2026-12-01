@@ -15,9 +15,6 @@ function Index() {
   return (
     <>
       <HeroSection />
-      <div className="relative z-10 -mt-12 text-background">
-        <SectionDivider />
-      </div>
       <HomeBooking />
       <div className="relative z-20 -mt-12 text-background">
         <SectionDivider />

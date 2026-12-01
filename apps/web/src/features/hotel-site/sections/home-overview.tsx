@@ -221,10 +221,6 @@ export function HomeOverview() {
           </div>
         </div>
       </section>
-
-      <div className="relative z-10 -mt-12 text-background">
-        <SectionDivider />
-      </div>
     </>
   );
 }

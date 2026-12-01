@@ -31,8 +31,12 @@ export function NotFoundView() {
         className="relative z-10 w-full max-w-lg rounded-3xl border border-border/80 bg-card/80 p-8 text-center shadow-lift backdrop-blur-md sm:p-12"
       >
         <motion.div
-          animate={reduceMotion ? undefined : { y: [-3, 3, -3] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+          animate={reduceMotion ? { y: 0 } : { y: [-3, 3, -3] }}
+          transition={{
+            duration: reduceMotion ? 0 : 4.2,
+            repeat: reduceMotion ? 0 : Infinity,
+            ease: "easeInOut",
+          }}
           className="mx-auto mb-5 grid size-14 place-items-center rounded-full border border-brand-gold/35 bg-brand-gold/10 text-brand-gold shadow-soft"
         >
           <Compass className="size-6" aria-hidden="true" />
