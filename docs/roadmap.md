@@ -17,9 +17,11 @@
 
 ## Later: Supabase backend
 
-- [ ] Define the data model, authentication needs, and row-level access rules with the project owner.
-- [ ] Keep schema changes and secrets out of this repository until backend requirements and access rules are defined.
+- [x] Define the data model, authentication needs, and row-level access rules with the project owner.
+- [x] Add the inquiry schema, RLS policies, the `submit_inquiry` RPC, and seed data in `supabase/` (see [Supabase setup](supabase-setup.md) and [Booking data model](booking-data-model.md)).
+- [ ] The owner applies the migrations manually in the Supabase SQL Editor (project `italia-hotel`, West EU / Ireland); no automatic deploy from GitHub.
 - [ ] Connect the dashboard and public website only to the data each needs, through server-side access where appropriate.
 - [ ] Verify authorization and public-content verification gates before enabling live data.
+- Secrets never live in this repository; only empty `.env.example` files.
 
-> This repository currently implements only the public website (`apps/web/`). Keep it focused on that scope until dashboard workflows and backend policies are defined.
+> This repository implements the public website (`apps/web/`) plus the Supabase inquiry schema in `supabase/`; the staff dashboard in `apps/dashboard/` is under construction. No secrets live in this repository.

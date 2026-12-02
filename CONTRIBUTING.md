@@ -1,6 +1,6 @@
 # Contributing
 
-The public website in `apps/web/` is the only implemented application. Keep changes within the existing app structure and do not describe or add unimplemented dashboard or backend behavior.
+The public website in `apps/web/` is the implemented application. The staff dashboard in `apps/dashboard/` is under construction, and the Supabase schema lives in `supabase/migrations/` (applied manually by the owner; never add credentials there). Keep changes within the existing app structure.
 
 ## Setup
 

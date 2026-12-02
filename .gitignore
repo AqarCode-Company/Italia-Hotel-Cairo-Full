@@ -21,6 +21,9 @@ apps/web/image-library/
 .env
 .env.*
 !.env.example
+supabase/.temp/
+supabase/.branches/
+.env*.local
 
 # Wrangler / Cloudflare
 .wrangler/

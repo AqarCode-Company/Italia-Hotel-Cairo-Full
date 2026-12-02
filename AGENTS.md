@@ -1,6 +1,6 @@
 ## Project architecture
 
-- Keep app-specific source and configuration under `apps/web/`; root package scripts forward to that app. `apps/dashboard/` and `backend/` are placeholders until their workflows and access rules are defined.
+- Keep app-specific source and configuration under `apps/web/`; root package scripts forward to that app. The staff dashboard in `apps/dashboard/` is under construction. Supabase migrations live in `supabase/migrations/` (applied manually by the owner); `backend/` stays a placeholder while Supabase covers the workflow.
 - Keep guest pages as TanStack file routes and shared presentation in `apps/web/src/features/hotel-site`, so direct URLs and shared navigation remain consistent.
 - Keep bilingual hotel facts in `apps/web/src/data/` and gate visitor-facing output by verification status, so unconfirmed claims never become public facts.
 - Resolve the visitor locale on the server from `?lang`, then the `italia-locale` cookie, and keep that cookie in sync from the client. Always pass `{ lng: locale }` to `useTranslation`/`useSiteCopy`; the i18next singleton is initialized once and cannot follow per-request SSR locales.
