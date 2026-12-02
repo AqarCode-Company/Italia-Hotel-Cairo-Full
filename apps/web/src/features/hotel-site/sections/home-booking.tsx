@@ -2,8 +2,6 @@ import { useState } from "react";
 
 import { Link } from "@tanstack/react-router";
 
-import { useReducedMotion } from "framer-motion";
-
 import { MapPin, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -40,7 +38,6 @@ export function HomeBooking() {
   const { t: tHome } = useSiteCopy("home");
   const { t: tCommon } = useSiteCopy("common");
   const { t: tHotel } = useSiteCopy("hotel");
-  const reduceMotion = useReducedMotion() ?? false;
 
   const today = hotelToday();
   const [checkIn, setCheckIn] = useState("");
@@ -70,10 +67,20 @@ export function HomeBooking() {
 
   const { currencyKey, money, priceForRoom } = useRoomPrice(locale);
 
-  const showRooms = () => {
-    document
-      .getElementById("rooms")
-      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  /**
+   * The bar's room filter is a category; a room id can only be preselected
+   * when a published room maps to that category through its rate plan.
+   */
+  const roomForFilter = (filter: RoomFilter): string | undefined => {
+    if (filter === "any" || filter === "double") return undefined;
+    return publishedRooms.find((room) => room.ratePlanId === filter)?.id;
+  };
+  const preselectedRoom = roomForFilter(roomFilter);
+  const contactSearch = {
+    ...(checkIn ? { checkin: checkIn } : {}),
+    ...(checkOut ? { checkout: checkOut } : {}),
+    guests,
+    ...(preselectedRoom ? { room: preselectedRoom } : {}),
   };
 
   return (
@@ -131,13 +138,14 @@ export function HomeBooking() {
           />
 
           <Button
-            type="button"
+            asChild
             size="lg"
-            onClick={showRooms}
             className="mt-1 h-11 gap-2 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:size-12 lg:shrink-0 lg:self-center lg:rounded-full lg:px-0"
           >
-            <Search className="size-4" aria-hidden="true" />
-            <span className="lg:sr-only">{t("bar.search")}</span>
+            <Link to="/contact" search={contactSearch}>
+              <Search className="size-4" aria-hidden="true" />
+              <span className="lg:sr-only">{t("bar.search")}</span>
+            </Link>
           </Button>
         </div>
       </Container>

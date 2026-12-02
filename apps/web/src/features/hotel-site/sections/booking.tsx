@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 
+import { Link } from "@tanstack/react-router";
+
 import { ArrowRight, Minus, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -32,9 +34,13 @@ import {
   startOfLocalDay,
 } from "@/lib/booking-dates";
 
+import { runBookingFlow, type BookingFlowResult } from "@/lib/booking-flow";
+
+import type { InquiryField, InquiryIssue, NationalityGroup } from "@/lib/inquiry";
+
 import { getPublishedRooms } from "@/lib/published";
 
-import { bookingUrl } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
 
@@ -43,18 +49,20 @@ import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
 import { ContactDetails } from "./booking/contact-details";
 
-type FieldErrors = {
-  checkIn?: string | undefined;
-  checkOut?: string | undefined;
-  guests?: string | undefined;
-};
+type FieldErrors = Partial<Record<InquiryField, string>>;
 
 export function BookingSection({
   standalone = false,
   initialRoom,
+  initialCheckIn,
+  initialCheckOut,
+  initialGuests,
 }: {
   standalone?: boolean;
   initialRoom?: string;
+  initialCheckIn?: string;
+  initialCheckOut?: string;
+  initialGuests?: number;
 }) {
   const { t, locale } = useSiteCopy("booking");
   const { t: tContact } = useSiteCopy("contact");
@@ -68,15 +76,25 @@ export function BookingSection({
     bookingRules.maxAdvanceDays !== null
       ? addDaysLocal(today, bookingRules.maxAdvanceDays)
       : undefined;
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState(1);
+  const [checkIn, setCheckIn] = useState(initialCheckIn ?? "");
+  const [checkOut, setCheckOut] = useState(initialCheckOut ?? "");
+  const [guests, setGuests] = useState(
+    initialGuests !== undefined ? Math.max(1, Math.min(initialGuests, 20)) : 1,
+  );
   const [roomId, setRoomId] = useState(
     publishedRooms.some((room) => room.id === initialRoom) ? (initialRoom ?? "any") : "any",
   );
+  const [guestName, setGuestName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [nationalityGroup, setNationalityGroup] = useState<NationalityGroup | "any">("any");
+  const [arrivalTime, setArrivalTime] = useState("");
   const [notes, setNotes] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [confirm, setConfirm] = useState<BookingFlowResult | null>(null);
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
@@ -85,49 +103,88 @@ export function BookingSection({
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
   const checkOutDate = checkOut ? parseIsoDate(checkOut) : undefined;
   const nights = checkInDate && checkOutDate ? nightsBetween(checkInDate, checkOutDate) : 0;
+  const requiredCheckOut = minCheckOut(checkInDate, today);
 
-  const validate = (): FieldErrors => {
-    const next: FieldErrors = {};
-    const requiredCheckOut = minCheckOut(checkInDate, today);
-    if (!checkIn) next.checkIn = t("dateRequired");
-    else if (checkInDate && startOfLocalDay(checkInDate) < today) next.checkIn = t("checkInPast");
-    else if (maxDate && checkInDate && startOfLocalDay(checkInDate) > maxDate)
-      next.checkIn = t("dateRequired");
-
-    if (!checkOut) next.checkOut = t("dateRequired");
-    else if (checkOutDate && startOfLocalDay(checkOutDate) < requiredCheckOut)
-      next.checkOut = t("checkOutAfter");
-    else if (
-      bookingRules.maxStayNights !== null &&
-      checkInDate &&
-      checkOutDate &&
-      nightsBetween(checkInDate, checkOutDate) > bookingRules.maxStayNights
-    )
-      next.checkOut = t("checkOutAfter");
-
-    if (guests < 1) next.guests = t("required");
-    return next;
+  /** Maps an issue code from lib/inquiry to the translated error message. */
+  const translateIssue = (issue: InquiryIssue): string => {
+    switch (issue) {
+      case "nameShort":
+        return t("errors.nameShort");
+      case "nameLong":
+        return t("errors.nameLong");
+      case "contactRequired":
+        return t("errors.contactRequired");
+      case "phoneInvalid":
+        return t("errors.phoneInvalid");
+      case "emailInvalid":
+        return t("errors.emailInvalid");
+      case "dateRequired":
+        return t("dateRequired");
+      case "datePast":
+        return t("checkInPast");
+      case "dateOrder":
+        return t("checkOutAfter");
+      case "stayTooLong":
+        return t("errors.stayTooLong");
+      case "guestsRange":
+        return t("errors.guestsRange");
+      case "nationalityInvalid":
+        return t("errors.nationalityInvalid");
+      case "arrivalTooLong":
+        return t("errors.arrivalTooLong");
+      case "notesTooLong":
+        return t("errors.notesTooLong");
+      case "consentRequired":
+        return t("errors.consentRequired");
+    }
   };
 
-  const submitInquiry = (event: FormEvent<HTMLFormElement>) => {
+  const submitInquiry = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-    if (!whatsapp) return;
-    const room = publishedRooms.find((item) => item.id === roomId);
-    const url = bookingUrl(locale, {
-      checkIn,
-      checkOut,
-      guests,
-      roomName: room ? tRoom(`items.${room.id}.name`) : undefined,
-      notes,
-      nights: nights > 0 ? nights : undefined,
-    });
-    if (!url) return;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSubmitted(true);
+    if (!whatsapp || pending) return;
+    setPending(true);
+    const result = await runBookingFlow(
+      locale,
+      {
+        guestName,
+        contactPhone,
+        contactEmail,
+        checkIn,
+        checkOut,
+        guests,
+        language: locale,
+        roomId: roomId === "any" ? null : roomId,
+        nationalityGroup: nationalityGroup === "any" ? null : nationalityGroup,
+        arrivalTime,
+        notes,
+        consent,
+        roomName: selectedRoomData ? tRoom(`items.${selectedRoomData.id}.name`) : undefined,
+        nights: nights > 0 ? nights : undefined,
+      },
+      honeypot,
+    );
+    setPending(false);
+    if (Object.keys(result.issues).length > 0) {
+      const nextErrors: FieldErrors = {};
+      for (const field of Object.keys(result.issues) as InquiryField[]) {
+        const issue = result.issues[field];
+        if (issue) nextErrors[field] = translateIssue(issue);
+      }
+      setErrors(nextErrors);
+      setConfirm(null);
+      return;
+    }
+    setErrors({});
+    setConfirm(result);
+    // The awaited call may break the user-gesture chain on iOS Safari, so the
+    // confirmation card always carries an explicit "Open WhatsApp" button.
+    if (result.whatsappUrl) {
+      window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+    }
   };
+
+  const inputInvalid = (error: string | undefined) =>
+    cn("h-11", error && "border-destructive focus-visible:ring-destructive");
 
   return (
     <Section id="contact" tone="secondary" standalone={standalone}>
@@ -148,22 +205,91 @@ export function BookingSection({
               <CardTitle className="font-display text-3xl">{t("title")}</CardTitle>
             </CardHeader>
             <CardContent className="px-6 pb-7 sm:px-8 sm:pb-8">
-              {submitted ? (
+              {confirm ? (
                 <BookingConfirmation
                   checkIn={checkIn}
                   checkOut={checkOut}
                   guests={guests}
+                  locale={locale}
                   roomName={
                     selectedRoomData ? tRoom(`items.${selectedRoomData.id}.name`) : t("anyRoom")
                   }
-                  onReset={() => setSubmitted(false)}
+                  referenceCode={confirm.referenceCode}
+                  whatsappUrl={confirm.whatsappUrl}
+                  rateLimited={confirm.rateLimited}
+                  onReset={() => {
+                    setConfirm(null);
+                    setConsent(false);
+                  }}
                 />
               ) : (
                 <form
-                  className="grid gap-x-5 gap-y-5 sm:grid-cols-2"
+                  className="relative grid gap-x-5 gap-y-5 sm:grid-cols-2"
                   onSubmit={submitInquiry}
                   noValidate
                 >
+                  <FormField id="guest-name" label={t("form.name")} error={errors.guestName}>
+                    <Input
+                      id="guest-name"
+                      value={guestName}
+                      autoComplete="name"
+                      placeholder={t("form.namePlaceholder")}
+                      onChange={(event) => setGuestName(event.target.value)}
+                      aria-invalid={Boolean(errors.guestName)}
+                      aria-describedby={errors.guestName ? "guest-name-error" : undefined}
+                      className={inputInvalid(errors.guestName)}
+                    />
+                  </FormField>
+                  <FormField id="nationality-group" label={t("form.nationality")}>
+                    <ListboxSelect
+                      id="nationality-group"
+                      value={nationalityGroup}
+                      onChange={(next) => setNationalityGroup(next as NationalityGroup | "any")}
+                      ariaLabelledBy="nationality-group-label"
+                      options={[
+                        { value: "any", label: t("form.nationalityAny") },
+                        { value: "egyptian", label: t("form.nationalityEgyptian") },
+                        { value: "foreign", label: t("form.nationalityForeign") },
+                      ]}
+                    />
+                  </FormField>
+                  <FormField
+                    id="contact-phone"
+                    label={t("form.phone")}
+                    error={errors.contactPhone}
+                    hint={errors.contact ? undefined : t("form.contactEither")}
+                  >
+                    <Input
+                      id="contact-phone"
+                      type="tel"
+                      value={contactPhone}
+                      autoComplete="tel"
+                      placeholder={t("form.phonePlaceholder")}
+                      onChange={(event) => setContactPhone(event.target.value)}
+                      aria-invalid={Boolean(errors.contactPhone)}
+                      aria-describedby={
+                        errors.contactPhone
+                          ? "contact-phone-error"
+                          : errors.contact
+                            ? undefined
+                            : "contact-phone-hint"
+                      }
+                      className={inputInvalid(errors.contactPhone)}
+                    />
+                  </FormField>
+                  <FormField id="contact-email" label={t("form.email")} error={errors.contactEmail}>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      value={contactEmail}
+                      autoComplete="email"
+                      placeholder={t("form.emailPlaceholder")}
+                      onChange={(event) => setContactEmail(event.target.value)}
+                      aria-invalid={Boolean(errors.contactEmail)}
+                      aria-describedby={errors.contactEmail ? "contact-email-error" : undefined}
+                      className={inputInvalid(errors.contactEmail)}
+                    />
+                  </FormField>
                   <FormField id="check-in" label={t("checkIn")} error={errors.checkIn}>
                     <DatePicker
                       id="check-in"
@@ -171,11 +297,12 @@ export function BookingSection({
                       onChange={(value) => {
                         setCheckIn(value);
                         if (checkOut && value && checkOut <= value) setCheckOut("");
-                        setErrors((current) => ({
-                          ...current,
-                          checkIn: undefined,
-                          checkOut: undefined,
-                        }));
+                        setErrors((current) => {
+                          const next = { ...current };
+                          delete next.checkIn;
+                          delete next.checkOut;
+                          return next;
+                        });
                       }}
                       locale={locale}
                       placeholder={t("datePlaceholder")}
@@ -202,16 +329,16 @@ export function BookingSection({
                       value={checkOut}
                       onChange={(value) => {
                         setCheckOut(value);
-                        setErrors((current) => ({ ...current, checkOut: undefined }));
+                        setErrors((current) => {
+                          const next = { ...current };
+                          delete next.checkOut;
+                          return next;
+                        });
                       }}
                       locale={locale}
                       placeholder={t("datePlaceholder")}
                       invalid={Boolean(errors.checkOut)}
-                      minDate={
-                        checkInDate
-                          ? addDaysLocal(startOfLocalDay(checkInDate), 1)
-                          : addDaysLocal(today, 1)
-                      }
+                      minDate={requiredCheckOut}
                       maxDate={
                         checkInDate && bookingRules.maxStayNights !== null
                           ? addDaysLocal(startOfLocalDay(checkInDate), bookingRules.maxStayNights)
@@ -283,6 +410,17 @@ export function BookingSection({
                       ]}
                     />
                   </FormField>
+                  <FormField id="arrival-time" label={t("form.arrival")} error={errors.arrivalTime}>
+                    <Input
+                      id="arrival-time"
+                      value={arrivalTime}
+                      placeholder={t("form.arrivalPlaceholder")}
+                      onChange={(event) => setArrivalTime(event.target.value)}
+                      aria-invalid={Boolean(errors.arrivalTime)}
+                      aria-describedby={errors.arrivalTime ? "arrival-time-error" : undefined}
+                      className={inputInvalid(errors.arrivalTime)}
+                    />
+                  </FormField>
                   <div className="grid gap-2 sm:col-span-2">
                     <label htmlFor="notes" className="text-sm font-medium leading-none">
                       {t("notes")}
@@ -293,18 +431,82 @@ export function BookingSection({
                       value={notes}
                       onChange={(event) => setNotes(event.target.value)}
                       className="min-h-28"
+                      aria-invalid={Boolean(errors.notes)}
                     />
+                    {errors.notes ? (
+                      <p role="alert" className="text-sm text-destructive">
+                        {errors.notes}
+                      </p>
+                    ) : null}
                   </div>
                   {selectedRoomData && (
                     <p className="sm:col-span-2 text-xs text-muted-foreground">
                       {t("roomChoice")}: {tRoom(`items.${selectedRoomData.id}.name`)}
                     </p>
                   )}
+                  {errors.contact ? (
+                    <p role="alert" className="text-sm text-destructive sm:col-span-2">
+                      {errors.contact}
+                    </p>
+                  ) : null}
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="consent"
+                      className="flex cursor-pointer items-start gap-2.5 text-sm leading-6 text-foreground"
+                    >
+                      <input
+                        id="consent"
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(event) => setConsent(event.target.checked)}
+                        aria-describedby={errors.consent ? "consent-error" : undefined}
+                        className="mt-1 size-4 shrink-0 accent-primary"
+                      />
+                      <span>
+                        {t("form.consent")}{" "}
+                        <Link
+                          to="/privacy"
+                          className="font-medium underline underline-offset-4 hover:text-primary"
+                        >
+                          {t("form.privacyLink")}
+                        </Link>
+                      </span>
+                    </label>
+                    {errors.consent ? (
+                      <p
+                        id="consent-error"
+                        role="alert"
+                        className="mt-1.5 text-sm text-destructive"
+                      >
+                        {errors.consent}
+                      </p>
+                    ) : null}
+                  </div>
+                  {/* Honeypot: invisible to humans and screen readers; only bots fill it. */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -start-[9999px] top-auto h-px w-px overflow-hidden"
+                  >
+                    <label htmlFor="website">{t("form.honeypotLabel")}</label>
+                    <input
+                      id="website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(event) => setHoneypot(event.target.value)}
+                    />
+                  </div>
                   <div className="sm:col-span-2">
                     {whatsapp ? (
-                      <Button type="submit" size="lg" className="h-11 w-full rounded-full">
-                        {t("submit")}
-                        <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
+                      <Button
+                        type="submit"
+                        size="lg"
+                        disabled={pending}
+                        className="h-11 w-full rounded-full"
+                      >
+                        {pending ? t("form.sending") : t("submit")}
+                        {!pending && <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />}
                       </Button>
                     ) : (
                       <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm">

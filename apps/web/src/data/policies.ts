@@ -74,12 +74,12 @@ export const policyPages: readonly PolicyPageContent[] = [
     status: "confirmed",
     related: [googlePrivacy],
     sections: [
-      section("inquiry", true, []),
+      section("inquiry", true, [draft("retention")]),
       section("local", true, []),
       section("map", true, []),
       section("hosting", true, []),
       section("rights", true, []),
-      section("missing", true, [draft("controller"), draft("retention"), draft("privacy-email")]),
+      section("missing", true, [draft("controller"), draft("privacy-email")]),
     ],
   },
   {

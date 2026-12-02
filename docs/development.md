@@ -28,6 +28,15 @@ Root scripts forward to `apps/web/`; the lockfile is `apps/web/pnpm-lock.yaml`.
 
 Additional app-level scripts inside `apps/web/package.json` include `build:dev`, `test:watch`, and `knip`. ESLint enforces `@typescript-eslint/no-unused-vars` as an error.
 
+## Environment variables (apps/web)
+
+`apps/web/.env.example` lists the Supabase variables with empty values. Copy it to `apps/web/.env.local` (git-ignored) and fill the values from the Supabase dashboard (Settings > API Keys):
+
+- `VITE_SUPABASE_URL` — the project URL.
+- `VITE_SUPABASE_PUBLISHABLE_KEY` — the `sb_publishable_...` key; safe for the browser because every table is behind RLS.
+
+Only `VITE_`-prefixed variables reach client code (`import.meta.env`). The secret key is never a `VITE_*` variable and never appears in this app. The site must build and work with both variables unset: the booking form then falls back to the WhatsApp-only flow. See [Supabase setup](supabase-setup.md).
+
 ## Tests
 
 Tests live in `apps/web/src/test/` and cover:

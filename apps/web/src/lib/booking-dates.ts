@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+import { getDirection } from "@/i18n/config";
 import { rates } from "@/data/rates";
 import { publicValue } from "@/data/types";
 import { getPublishedRooms } from "./published";
@@ -38,6 +40,24 @@ export function nightsBetween(checkIn: Date, checkOut: Date): number {
 
 export function minCheckOut(checkIn: Date | undefined, today: Date): Date {
   return checkIn ? addDaysLocal(checkIn, 1) : addDaysLocal(today, 1);
+}
+
+/**
+ * Human-readable date for guest-facing text (WhatsApp message, confirmation
+ * card). Date-only ISO strings are anchored to UTC so no timezone shifts the
+ * day: "2026-12-05" is always "5 Dec 2026" (or the Arabic equivalent),
+ * never the 4th or 6th. Dates sent to the database stay ISO `YYYY-MM-DD`.
+ */
+export function formatDateForMessage(isoDate: string, locale: Locale): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  const intlLocale = getDirection(locale) === "rtl" ? "ar-EG" : "en-GB";
+  return new Intl.DateTimeFormat(intlLocale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export function maxGuestsFor(roomOrRateId: string): number {

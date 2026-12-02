@@ -1,19 +1,30 @@
 import { m, useReducedMotion } from "framer-motion";
-import { CalendarDays, RotateCcw, Users } from "lucide-react";
+import { CalendarDays, Copy, Hash, RotateCcw, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import type { Locale } from "@/i18n/config";
+import { formatDateForMessage } from "@/lib/booking-dates";
 import { useSiteCopy } from "../site-context-hooks";
 
 export function BookingConfirmation({
   checkIn,
   checkOut,
   guests,
+  locale,
   roomName,
+  referenceCode,
+  whatsappUrl,
+  rateLimited,
   onReset,
 }: {
   checkIn: string;
   checkOut: string;
   guests: number;
+  locale: Locale;
   roomName: string;
+  referenceCode: string | undefined;
+  whatsappUrl: string | undefined;
+  rateLimited: boolean;
   onReset: () => void;
 }) {
   const { t } = useSiteCopy("booking");
@@ -22,6 +33,16 @@ export function BookingConfirmation({
     guests === 1
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
+
+  const copyCode = async () => {
+    if (!referenceCode) return;
+    try {
+      await navigator.clipboard.writeText(referenceCode);
+      toast.success(t("form.codeCopied"));
+    } catch {
+      /* Clipboard unavailable; the code is still visible for manual copy. */
+    }
+  };
 
   return (
     <m.div
@@ -62,17 +83,33 @@ export function BookingConfirmation({
       </m.div>
 
       <h3 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
-        {t("thankYou")}
+        {referenceCode ? t("thankYou") : t("thankYouNoCode")}
       </h3>
       <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">
-        {t("thankYouBody")}
+        {referenceCode ? t("thankYouBody") : t("thankYouNoCodeBody")}
       </p>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground/85">
+        {referenceCode && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 font-semibold text-primary">
+            <Hash className="size-3.5" aria-hidden="true" />
+            <span>
+              {t("referenceLabel")}: {referenceCode}
+            </span>
+            <button
+              type="button"
+              onClick={copyCode}
+              aria-label={t("form.copyCode")}
+              className="ms-1 inline-flex items-center rounded-full p-1 text-primary/80 transition-colors hover:bg-primary/15 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Copy className="size-3.5" aria-hidden="true" />
+            </button>
+          </span>
+        )}
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5">
           <CalendarDays className="size-3.5 text-brand-gold" aria-hidden="true" />
           <span>
-            {checkIn} → {checkOut}
+            {formatDateForMessage(checkIn, locale)} → {formatDateForMessage(checkOut, locale)}
           </span>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5">
@@ -84,16 +121,31 @@ export function BookingConfirmation({
         </span>
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={onReset}
-        className="mt-6 rounded-full"
-      >
-        <RotateCcw className="size-3.5" aria-hidden="true" />
-        {t("submit")}
-      </Button>
+      {rateLimited && (
+        <p role="status" className="mx-auto mt-4 max-w-md text-sm leading-6 text-muted-foreground">
+          {t("errors.rateLimited")}
+        </p>
+      )}
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        {whatsappUrl && (
+          <Button asChild size="lg" className="rounded-full shadow-gold">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              {t("form.openWhatsapp")}
+            </a>
+          </Button>
+        )}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onReset}
+          className="rounded-full"
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          {t("form.reset")}
+        </Button>
+      </div>
     </m.div>
   );
 }

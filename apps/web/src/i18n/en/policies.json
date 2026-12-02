@@ -21,7 +21,12 @@
       "sections": {
         "inquiry": {
           "title": "Booking inquiry form",
-          "body": "The inquiry form on the contact page does not send data to this website's server. When you choose Send via WhatsApp, the site prepares a message with your check-in and check-out dates, guest count, room preference and notes, then opens WhatsApp so you can send it yourself. Sending the message is subject to WhatsApp's own privacy policy."
+          "body": "When you send the booking inquiry form, the site saves your inquiry: your name, your phone number and/or email address, the check-in and check-out dates, the number of guests, your room preference, your guest category, your arrival time, your notes and your language. The inquiry is saved so hotel staff can review it and reply through the hotel's confirmed contact channels. The saved data is hosted by Supabase, the site's hosting provider for inquiry data, and can be seen by hotel staff only. The site also prepares a WhatsApp message that you send yourself. Retention period: [retention period: owner decision pending]. You can ask for your data to be deleted at any time by contacting the hotel through the contact details published on this site.",
+          "items": {
+            "retention": {
+              "label": "Retention period for inquiry data"
+            }
+          }
         },
         "local": {
           "title": "Local storage",
@@ -45,9 +50,6 @@
           "items": {
             "controller": {
               "label": "Name of the data controller"
-            },
-            "retention": {
-              "label": "Retention period for inquiry messages"
             },
             "privacy-email": {
               "label": "Dedicated privacy contact email"

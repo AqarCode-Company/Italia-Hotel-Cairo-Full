@@ -54,6 +54,17 @@ Enforced by RLS policies using `is_staff()` / `is_admin()` (SECURITY DEFINER hel
 
 Consent: the form has a mandatory privacy checkbox (A8); `consent_at` and the consent text version (≤ 20 chars identifier) are stored with each inquiry.
 
+## Web integration (Stage 2)
+
+The public site calls the RPC through `@supabase/supabase-js` with the publishable key only:
+
+- `apps/web/src/lib/supabase.ts` — lazy client from `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`; returns `null` when either is missing; no session persistence (the site has no login); every RPC gets an 8-second abort timeout.
+- `apps/web/src/lib/inquiry.ts` — the payload contract (mirror of the SQL), client-side validation, `submitInquiry` with error mapping (`rate_limited`, `invalid_payload:<field>`, network) to a result type.
+- `apps/web/src/lib/booking-flow.ts` — the single entry point: validate, submit, build the WhatsApp URL (reference code and readable dates included, guest contact details never included).
+- Fallback rule: Supabase missing, slow, rate limited, or failing for any reason still gives the visitor the WhatsApp message without a code and no raw error text.
+- The WhatsApp message keeps the existing prefix and adds: reference code (when issued), guest name, readable dates (`Intl.DateTimeFormat` on UTC-anchored date-only strings), room, guests, nights, guest category and arrival time. Phone/email are never in the message.
+- Entry points: the contact form, the home booking bar (navigates to `/contact` with prefilled query params), and the room "ask" buttons (`/contact?room=<id>`). Plain WhatsApp buttons that carry no booking data stay plain links.
+
 ## Deliberately NOT stored
 
 - Payment data of any kind (card numbers, transaction ids). The site does not accept payments.
