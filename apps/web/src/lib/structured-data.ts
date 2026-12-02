@@ -20,7 +20,8 @@ export function buildHotelJsonLd(locale: Locale): JsonLd {
   const country = publicValue(hotel.address.country);
   const countryCode = publicValue(hotel.address.countryCode);
   const postalCode = publicValue(hotel.address.postalCode);
-  if (street) address["streetAddress"] = `${street}, ${hotel.address.floor.value}`;
+  const floor = publicValue(hotel.address.floor);
+  if (street && floor) address["streetAddress"] = `${street}, ${floor}`;
   if (district) address["addressLocality"] = district;
   if (city) address["addressRegion"] = city;
   if (country) address["addressCountry"] = countryCode ?? country;

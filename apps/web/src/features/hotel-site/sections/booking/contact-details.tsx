@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { ArrowRight, Copy, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hotel } from "@/data/hotel";
-import { publicValue } from "@/data/types";
+import { publicFact, publicValue } from "@/data/types";
 import { LtrValue } from "../../components/ltr-value";
 import { useSiteCopy } from "../../site-context-hooks";
 
@@ -11,7 +11,7 @@ export function ContactDetails() {
   const { t } = useSiteCopy("booking");
   const { t: tHotel } = useSiteCopy("hotel");
   const [copied, setCopied] = useState(false);
-  const phone = hotel.contact.landline;
+  const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
 
   const copyAddress = async () => {

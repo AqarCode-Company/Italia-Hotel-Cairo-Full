@@ -20,7 +20,7 @@ import { bookingRules } from "@/data/booking-rules";
 
 import { hotel } from "@/data/hotel";
 
-import { publicValue } from "@/data/types";
+import { publicFact, publicValue } from "@/data/types";
 
 import {
   addDaysLocal,
@@ -78,7 +78,7 @@ export function BookingSection({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const whatsapp = publicValue(hotel.contact.whatsapp);
-  const phone = hotel.contact.landline;
+  const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
   const selectedRoomData = publishedRooms.find((room) => room.id === roomId);
   const maxGuests = maxGuestsFor(roomId);
