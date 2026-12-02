@@ -1,12 +1,26 @@
-import { getSessionProfile, isAdmin } from "@/lib/session";
 import { redirect } from "next/navigation";
-import { PlaceholderClient } from "@/components/placeholder-client";
+import { getSessionProfile, isAdmin } from "@/lib/session";
+import { createClient } from "@/lib/supabase/server";
+import { fetchAuditLog, parseAuditFilters } from "@/lib/admin-queries";
+import { DEFAULT_LOCALE, getDict } from "@/i18n";
+import { AuditClient } from "./audit-client";
 
 export const metadata = { title: "Audit log — Italia Hotel Dashboard" };
 
-export default async function AuditPage() {
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function AuditPage({ searchParams }: PageProps) {
   const session = await getSessionProfile();
   if (!session) redirect("/login");
   if (!isAdmin(session.role)) redirect("/overview");
-  return <PlaceholderClient pageKey="audit" />;
+
+  const params = await searchParams;
+  const filters = parseAuditFilters(params);
+  const supabase = await createClient();
+  const result = await fetchAuditLog(supabase, filters);
+  const dict = getDict(DEFAULT_LOCALE);
+
+  return <AuditClient result={result} filters={filters} dict={dict} />;
 }

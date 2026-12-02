@@ -9,12 +9,14 @@ import {
   DollarSign,
   Users,
   ClipboardList,
+  PieChart,
   ChevronRight,
   Hotel,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "./sidebar-provider";
 import { useLocale } from "./locale-provider";
+import { useRealtime } from "./realtime-provider";
 import type { StaffRole } from "@/lib/session";
 
 import type { NavDict } from "@/i18n/types/nav";
@@ -31,6 +33,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { key: "overview", href: "/overview", icon: BarChart3, adminOnly: false },
   { key: "inquiries", href: "/inquiries", icon: BookOpen, adminOnly: false },
+  { key: "reports", href: "/reports", icon: PieChart, adminOnly: false },
   { key: "rooms", href: "/rooms", icon: BedDouble, adminOnly: true },
   { key: "rates", href: "/rates", icon: DollarSign, adminOnly: true },
   { key: "users", href: "/users", icon: Users, adminOnly: true },
@@ -48,16 +51,21 @@ function NavLink({
 }) {
   const pathname = usePathname();
   const { dict } = useLocale();
+  const { newCount, clearCount } = useRealtime();
   const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
   const Icon = item.icon;
+  const showBadge = item.key === "inquiries" && newCount > 0;
 
   return (
     <Link
       href={item.href}
-      onClick={onClick}
+      onClick={() => {
+        if (item.key === "inquiries") clearCount();
+        onClick?.();
+      }}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
+        "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
           ? "bg-primary/10 text-primary"
@@ -75,6 +83,14 @@ function NavLink({
       />
       {!collapsed && (
         <span className="truncate">{dict.nav[item.key as NavKey]}</span>
+      )}
+      {showBadge && (
+        <span
+          aria-label={`${newCount} new`}
+          className="ms-auto inline-flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
+        >
+          {newCount > 9 ? "9+" : newCount}
+        </span>
       )}
     </Link>
   );

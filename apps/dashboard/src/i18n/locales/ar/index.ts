@@ -3,6 +3,7 @@ import { auth } from "./auth";
 import { nav } from "./nav";
 import { overview } from "./overview";
 import { statuses, inquiryList, inquiryDetail, newInquiry } from "./inquiries";
+import { rooms, rates, users, audit, reports, realtime } from "./admin";
 
 export const ar: Dict = {
   locale: "ar",
@@ -14,4 +15,10 @@ export const ar: Dict = {
   ...inquiryList,
   ...inquiryDetail,
   ...newInquiry,
+  ...rooms,
+  ...rates,
+  ...users,
+  ...audit,
+  ...reports,
+  ...realtime,
 };

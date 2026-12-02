@@ -7,6 +7,7 @@ import { LocaleProvider } from "@/components/locale-provider";
 import { SidebarProvider } from "@/components/sidebar-provider";
 import { Sidebar, MobileDrawer } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
+import { RealtimeProvider } from "@/components/realtime-provider";
 
 export default async function ShellLayout({ children }: { children: React.ReactNode }) {
   const session = await getSessionProfile();
@@ -25,26 +26,28 @@ export default async function ShellLayout({ children }: { children: React.ReactN
   return (
     <LocaleProvider initialLocale={locale}>
       <SidebarProvider initialCollapsed={initialCollapsed}>
-        <div className="flex h-dvh overflow-hidden bg-background">
-          {/* Desktop sidebar — sticky, never scrolls */}
-          <div className="hidden lg:flex lg:shrink-0">
-            <Sidebar role={session.role} />
-          </div>
+        <RealtimeProvider currentUserId={session.userId}>
+          <div className="flex h-dvh overflow-hidden bg-background">
+            {/* Desktop sidebar — sticky, never scrolls */}
+            <div className="hidden lg:flex lg:shrink-0">
+              <Sidebar role={session.role} />
+            </div>
 
-          {/* Mobile drawer */}
-          <MobileDrawer role={session.role} />
+            {/* Mobile drawer */}
+            <MobileDrawer role={session.role} />
 
-          {/* Main column */}
-          <div className="flex min-w-0 flex-1 flex-col">
-            <Topbar fullName={session.fullName} role={session.role} />
-            <main
-              id="main-content"
-              className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6 lg:p-8"
-            >
-              {children}
-            </main>
+            {/* Main column */}
+            <div className="flex min-w-0 flex-1 flex-col">
+              <Topbar fullName={session.fullName} role={session.role} />
+              <main
+                id="main-content"
+                className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6 lg:p-8"
+              >
+                {children}
+              </main>
+            </div>
           </div>
-        </div>
+        </RealtimeProvider>
       </SidebarProvider>
     </LocaleProvider>
   );

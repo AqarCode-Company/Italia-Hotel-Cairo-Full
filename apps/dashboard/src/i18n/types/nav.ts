@@ -2,6 +2,7 @@ export interface NavDict {
   nav: {
     overview: string;
     inquiries: string;
+    reports: string;
     rooms: string;
     rates: string;
     users: string;

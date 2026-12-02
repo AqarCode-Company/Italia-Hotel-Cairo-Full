@@ -4,6 +4,7 @@ export const nav: NavDict = {
   nav: {
     overview: "نظرة عامة",
     inquiries: "الاستفسارات",
+    reports: "التقارير",
     rooms: "الغرف",
     rates: "الأسعار",
     users: "الموظفون",
