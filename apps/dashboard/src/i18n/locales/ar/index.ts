@@ -1,0 +1,17 @@
+import type { Dict } from "@/i18n/types";
+import { auth } from "./auth";
+import { nav } from "./nav";
+import { overview } from "./overview";
+import { statuses, inquiryList, inquiryDetail, newInquiry } from "./inquiries";
+
+export const ar: Dict = {
+  locale: "ar",
+  dir: "rtl",
+  ...auth,
+  ...nav,
+  ...overview,
+  ...statuses,
+  ...inquiryList,
+  ...inquiryDetail,
+  ...newInquiry,
+};

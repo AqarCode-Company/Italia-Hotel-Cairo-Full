@@ -1,25 +1,12 @@
-import { ar } from "./ar";
-import { en } from "./en";
-
-export type Locale = "ar" | "en";
-export type { Dict } from "./ar";
-
-export const DEFAULT_LOCALE: Locale = "ar";
-export const LOCALE_COOKIE = "dashboard-locale";
-
-export function getDict(locale: Locale) {
-  return locale === "en" ? en : ar;
-}
-
 /**
- * Simple interpolation: replaces {{key}} placeholders.
- * Example: t("greeting", { name: "Ahmed" }) on "أهلاً، {{name}}!"
+ * Public API for the dashboard i18n system.
+ *
+ * Import from "@/i18n" everywhere — never import locale or type files directly.
+ * Adding a new language: create locales/<lang>/index.ts, add to getDict().
+ * Adding new keys: add to types/<slice>.ts, implement in locales/ar/<slice>.ts
+ *   and locales/en/<slice>.ts, merge in locales/<lang>/index.ts.
  */
-export function interpolate(
-  template: string,
-  vars: Record<string, string | number> = {},
-): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, key) =>
-    key in vars ? String(vars[key]) : `{{${key}}}`,
-  );
-}
+
+export type { Dict } from "./types";
+export type { Locale } from "./locale";
+export { DEFAULT_LOCALE, LOCALE_COOKIE, getDict, interpolate } from "./locale";

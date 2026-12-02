@@ -17,8 +17,12 @@ import { useSidebar } from "./sidebar-provider";
 import { useLocale } from "./locale-provider";
 import type { StaffRole } from "@/lib/session";
 
+import type { NavDict } from "@/i18n/types/nav";
+
+type NavKey = keyof NavDict["nav"];
+
 interface NavItem {
-  key: keyof typeof import("@/i18n/ar").ar.nav;
+  key: NavKey;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   adminOnly: boolean;
@@ -60,7 +64,7 @@ function NavLink({
           : "text-sidebar-foreground hover:bg-muted hover:text-foreground",
         collapsed && "justify-center px-0",
       )}
-      title={collapsed ? dict.nav[item.key] : undefined}
+      title={collapsed ? dict.nav[item.key as NavKey] : undefined}
     >
       <Icon
         className={cn(
@@ -70,7 +74,7 @@ function NavLink({
         aria-hidden="true"
       />
       {!collapsed && (
-        <span className="truncate">{dict.nav[item.key]}</span>
+        <span className="truncate">{dict.nav[item.key as NavKey]}</span>
       )}
     </Link>
   );
