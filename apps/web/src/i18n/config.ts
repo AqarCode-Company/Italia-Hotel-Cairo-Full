@@ -41,6 +41,21 @@ export function localeFromSearch(search: string | URLSearchParams | null | undef
   return isLocale(lang) ? lang : defaultLocale;
 }
 
+/**
+ * Resolves the locale to render on the very first client paint.
+ * Reads the `?lang` query, then the visitor's saved choice, then falls back
+ * to the default. Safe to call during module initialization on the client
+ * (window is available); on the server it returns `defaultLocale` so the
+ * rendered HTML matches the client's initial render.
+ */
+export function getInitialLocale(): Locale {
+  if (typeof window === "undefined") return defaultLocale;
+  const query = localeFromSearch(window.location.search);
+  if (isLocale(query)) return query;
+  const saved = window.localStorage.getItem("italia-locale");
+  return isLocale(saved) ? saved : defaultLocale;
+}
+
 export function getDirection(locale: Locale): "rtl" | "ltr" {
   return locale === "ar" ? "rtl" : "ltr";
 }

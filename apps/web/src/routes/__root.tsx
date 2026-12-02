@@ -17,7 +17,13 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import i18n, { getT } from "@/i18n";
-import { getDirection, getFontPreloadsForLocale, isLocale, localeFromSearch } from "@/i18n/config";
+import {
+  getDirection,
+  getFontPreloadsForLocale,
+  getInitialLocale,
+  isLocale,
+  localeFromSearch,
+} from "@/i18n/config";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
@@ -40,6 +46,10 @@ import {
 } from "@/lib/structured-data";
 
 const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
+
+// Sets <html lang> and dir before React paints so a visitor's saved language
+// (or ?lang) is applied immediately instead of flashing the default first.
+const localeInitScript = `try{var p=new URLSearchParams(window.location.search);var l=p.get('lang');var s;if(l==='ar'||l==='en'){s=l;}else{s=localStorage.getItem('italia-locale');if(s!=='ar'&&s!=='en'){s='ar';}}document.documentElement.lang=s;document.documentElement.dir=s==='ar'?'rtl':'ltr';}catch(e){}`;
 
 function NotFoundComponent() {
   return <NotFoundView />;
@@ -121,11 +131,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
-  const locale = localeFromSearch(searchStr);
+  // Match the inline localeInitScript and i18n initial language so the first
+  // paint and hydration always use the same language (no flash/hydration mismatch).
+  const locale = typeof window === "undefined" ? localeFromSearch(searchStr) : getInitialLocale();
   return (
     <html lang={locale} dir={getDirection(locale)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: localeInitScript }} />
         <HeadContent />
       </head>
       <body>
