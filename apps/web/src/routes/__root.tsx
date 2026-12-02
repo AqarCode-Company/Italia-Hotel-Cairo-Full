@@ -42,10 +42,11 @@ import {
 
 const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
 
-// Sets <html lang> and dir before React paints so a visitor's saved language
-// (or ?lang) is applied immediately instead of flashing the default first.
-// Mirrors resolveInitialLocale: query, then cookie, then localStorage.
-const localeInitScript = `try{var p=new URLSearchParams(window.location.search);var l=p.get('lang');var s;if(l==='ar'||l==='en'){s=l;}else{var c=document.cookie.match(/(?:^|;\\s*)italia-locale=(ar|en)(?:;|$)/);if(c){s=c[1];}else{s=localStorage.getItem('italia-locale');if(s!=='ar'&&s!=='en'){s='ar';}}}document.documentElement.lang=s;document.documentElement.dir=s==='ar'?'rtl':'ltr';document.cookie='italia-locale='+s+'; Path=/; Max-Age=31536000; SameSite=Lax';}catch(e){}`;
+// Runs in <head> before any body content is painted. The server only knows the
+// ?lang query and the italia-locale cookie. When a visitor has a saved language
+// (cookie or localStorage) that the server did not render, reload once with an
+// explicit ?lang so the first paint is already in the right language.
+const localeInitScript = `try{var u=new URL(window.location.href);var q=u.searchParams.get('lang');if(q!=='ar'&&q!=='en'){var c=document.cookie.match(/(?:^|;\\s*)italia-locale=(ar|en)(?:;|$)/);var s=c?c[1]:localStorage.getItem('italia-locale');if(s==='ar'||s==='en'){document.cookie='italia-locale='+s+'; Path=/; Max-Age=31536000; SameSite=Lax';if(s!==document.documentElement.lang){u.searchParams.set('lang',s);window.location.replace(u.toString());}}}}catch(e){}`;
 
 function NotFoundComponent() {
   return <NotFoundView />;

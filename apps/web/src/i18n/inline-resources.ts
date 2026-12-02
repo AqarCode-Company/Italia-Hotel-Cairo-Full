@@ -5,6 +5,10 @@ import enTheme from "./en/theme.json";
 import enFooter from "./en/footer.json";
 import enHero from "./en/hero.json";
 import enHome from "./en/home.json";
+import enHotel from "./en/hotel.json";
+import enBooking from "./en/booking.json";
+import enReviews from "./en/reviews.json";
+import enGallery from "./en/gallery.json";
 
 import arCommon from "./ar/common.json";
 import arNav from "./ar/nav.json";
@@ -13,6 +17,10 @@ import arTheme from "./ar/theme.json";
 import arFooter from "./ar/footer.json";
 import arHero from "./ar/hero.json";
 import arHome from "./ar/home.json";
+import arHotel from "./ar/hotel.json";
+import arBooking from "./ar/booking.json";
+import arReviews from "./ar/reviews.json";
+import arGallery from "./ar/gallery.json";
 
 export const inlineResources = {
   en: {
@@ -23,6 +31,10 @@ export const inlineResources = {
     footer: enFooter,
     hero: enHero,
     home: enHome,
+    hotel: enHotel,
+    booking: enBooking,
+    reviews: enReviews,
+    gallery: enGallery,
   },
   ar: {
     common: arCommon,
@@ -32,5 +44,9 @@ export const inlineResources = {
     footer: arFooter,
     hero: arHero,
     home: arHome,
+    hotel: arHotel,
+    booking: arBooking,
+    reviews: arReviews,
+    gallery: arGallery,
   },
 } as const;

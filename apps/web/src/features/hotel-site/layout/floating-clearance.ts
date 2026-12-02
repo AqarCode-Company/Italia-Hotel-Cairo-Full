@@ -5,5 +5,3 @@
  */
 export const FLOATING_SAFE_PADDING_BOTTOM =
   "pb-[calc(9.5rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]";
-
-export const HERO_SCROLL_PILL_BOTTOM = "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]";
