@@ -1,4 +1,4 @@
-import type { Dict } from "@/i18n/types";
+import type { Dict } from "@/i18n/types/index";
 import { auth } from "./auth";
 import { nav } from "./nav";
 import { overview } from "./overview";

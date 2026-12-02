@@ -1,6 +1,6 @@
 import { ar } from "./locales/ar";
 import { en } from "./locales/en";
-import type { Dict } from "./types";
+import type { Dict } from "./types/index";
 
 export type Locale = "ar" | "en";
 

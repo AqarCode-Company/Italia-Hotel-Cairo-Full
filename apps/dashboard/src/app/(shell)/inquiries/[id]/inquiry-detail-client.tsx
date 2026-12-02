@@ -286,11 +286,14 @@ export function InquiryDetailClient({ inquiry, notes, history, currentUserId: _u
         </div>
 
         {/* Guest notes */}
-        {inquiry.notes && (
-          <Section title={dict.inquiry.fieldNotes}>
-            <p className="py-2 text-sm leading-6 text-foreground whitespace-pre-wrap">{inquiry.notes}</p>
-          </Section>
-        )}
+        <section className="rounded-xl border border-border bg-card p-5 shadow-soft">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            {dict.inquiry.fieldNotes}
+          </h2>
+          <p className="py-2 text-sm leading-6 text-foreground whitespace-pre-wrap">
+            {inquiry.notes ?? "—"}
+          </p>
+        </section>
 
         {/* Internal notes */}
         <section className="rounded-xl border border-border bg-card p-5 shadow-soft">

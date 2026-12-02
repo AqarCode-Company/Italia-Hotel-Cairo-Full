@@ -3,23 +3,24 @@
 import { useTheme } from "next-themes";
 import { Menu, Sun, Moon, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "./sidebar-provider";
 import { useLocale } from "./locale-provider";
 import type { StaffRole } from "@/lib/session";
 
-export function Topbar({
-  fullName,
-  role,
-}: {
-  fullName: string;
-  role: StaffRole;
-}) {
+export function Topbar({ fullName, role }: { fullName: string; role: StaffRole }) {
   const { openMobile } = useSidebar();
   const { dict, locale, setLocale } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter();
+
+  /* Avoid hydration mismatch: next-themes resolvedTheme is undefined on the
+     server and during the first client render. Render a neutral icon until
+     mounted, then switch to the real one. */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -27,11 +28,9 @@ export function Topbar({
     router.push("/login");
   };
 
-  const roleBadge = dict.roles[role];
-
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-4">
-      {/* Left: hamburger (mobile) */}
+      {/* Hamburger — mobile only */}
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -43,7 +42,7 @@ export function Topbar({
         </button>
       </div>
 
-      {/* Right: controls */}
+      {/* Controls */}
       <div className="flex items-center gap-2">
         {/* Locale toggle */}
         <button
@@ -55,14 +54,15 @@ export function Topbar({
           {locale === "ar" ? "EN" : "ع"}
         </button>
 
-        {/* Theme toggle */}
+        {/* Theme toggle — deferred until mount to avoid SSR/client mismatch */}
         <button
           type="button"
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           aria-label={dict.topbar.toggleTheme}
+          suppressHydrationWarning
           className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {resolvedTheme === "dark" ? (
+          {mounted && resolvedTheme === "dark" ? (
             <Sun className="size-4" aria-hidden="true" />
           ) : (
             <Moon className="size-4" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function Topbar({
                 : "bg-muted text-muted-foreground",
             )}
           >
-            {roleBadge}
+            {dict.roles[role]}
           </span>
         </div>
 

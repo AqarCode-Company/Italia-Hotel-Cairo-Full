@@ -73,6 +73,7 @@ export async function updateQuoteAction(
 /** Create a manual inquiry. Only these fields are accepted; source is forced. */
 export async function createInquiryAction(formData: FormData): Promise<{
   ok: boolean;
+  id?: string;
   referenceCode?: string;
   error?: string;
   fieldErrors?: Record<string, string>;
@@ -117,6 +118,18 @@ export async function createInquiryAction(formData: FormData): Promise<{
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   const supabase = await createClient();
+
+  // Resolve room_label from the selected room (read under RLS; null if no room chosen)
+  let roomLabel: string | null = null;
+  if (roomId) {
+    const { data: room } = await supabase
+      .from("rooms")
+      .select("name_en, name_ar")
+      .eq("id", roomId)
+      .single();
+    if (room) roomLabel = room.name_en ?? room.name_ar ?? null;
+  }
+
   const { data, error } = await supabase
     .from("inquiries")
     .insert({
@@ -128,6 +141,7 @@ export async function createInquiryAction(formData: FormData): Promise<{
       check_out: checkOut,
       guests: guests ?? null,
       room_id: roomId,
+      room_label: roomLabel,
       language: language || null,
       nationality_group: nationalityGroup || null,
       arrival_time: arrivalTime,
@@ -140,5 +154,5 @@ export async function createInquiryAction(formData: FormData): Promise<{
   if (error || !data) return { ok: false, error: "db" };
   revalidatePath("/inquiries");
   revalidatePath("/overview");
-  return { ok: true, referenceCode: data.reference_code as string };
+  return { ok: true, id: data.id as string, referenceCode: data.reference_code as string };
 }

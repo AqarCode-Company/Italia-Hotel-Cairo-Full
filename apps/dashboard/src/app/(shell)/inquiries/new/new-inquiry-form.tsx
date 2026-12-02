@@ -42,11 +42,9 @@ export function NewInquiryForm({ rooms, dict: _dict }: Props) {
     const formData = new FormData(e.currentTarget);
     startTransition(async () => {
       const res = await createInquiryAction(formData);
-      if (res.ok && res.referenceCode) {
+      if (res.ok && res.id) {
         toast.success(dict.newInquiry.success);
-        // redirect to the new inquiry — we need the id, not just the reference code
-        // We redirect to the list; the new row will be at the top
-        router.push("/inquiries?status=new");
+        router.push(`/inquiries/${res.id}`);
       } else if (res.fieldErrors) {
         setFieldErrors(res.fieldErrors);
       } else {
