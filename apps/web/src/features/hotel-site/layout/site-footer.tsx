@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { logo } from "@/data/gallery";
 import { FACEBOOK_URL, hotel } from "@/data/hotel";
 import { policyMode } from "@/data/policies";
-import { publicValue } from "@/data/types";
+import { publicFact, publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -80,6 +80,7 @@ export function SiteFooter() {
   const { t: tHotel } = useSiteCopy("hotel");
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const email = publicValue(hotel.contact.email);
+  const landline = publicFact(hotel.contact.landline);
   const bottomLinks = legalNavItems.filter(
     (item) => item.id === "privacy" || item.id === "terms" || item.id === "cookies",
   );
@@ -129,18 +130,20 @@ export function SiteFooter() {
                     <TooltipContent>{tFooter("facebook")}</TooltipContent>
                   </Tooltip>
                 )}
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href={`tel:${hotel.contact.landline.value}`}
-                      aria-label={hotel.contact.landline.display}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-border/80 bg-card text-muted-foreground shadow-xs transition-all duration-200 hover:border-brand-gold/50 hover:text-brand-gold hover:shadow-soft"
-                    >
-                      <Phone className="size-4" aria-hidden="true" />
-                    </a>
-                  </TooltipTrigger>
-                  <TooltipContent dir="ltr">{hotel.contact.landline.display}</TooltipContent>
-                </Tooltip>
+                {landline && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <a
+                        href={`tel:${landline.value}`}
+                        aria-label={landline.display}
+                        className="inline-flex size-10 items-center justify-center rounded-full border border-border/80 bg-card text-muted-foreground shadow-xs transition-all duration-200 hover:border-brand-gold/50 hover:text-brand-gold hover:shadow-soft"
+                      >
+                        <Phone className="size-4" aria-hidden="true" />
+                      </a>
+                    </TooltipTrigger>
+                    <TooltipContent dir="ltr">{landline.display}</TooltipContent>
+                  </Tooltip>
+                )}
                 {email && (
                   <Tooltip>
                     <TooltipTrigger asChild>

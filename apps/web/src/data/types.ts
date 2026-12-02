@@ -13,3 +13,13 @@ function isPublishable(status: Verification): status is Exclude<Verification, "u
 export function publicValue<T>(fact: Fact<T>): T | undefined {
   return isPublishable(fact.status) ? fact.value : undefined;
 }
+
+/**
+ * Returns the fact only when it is publishable (verified or owner), so
+ * visitor-facing output never leaks unconfirmed claims. Unlike publicValue,
+ * this keeps the whole fact (and any extra properties such as `display`)
+ * intact so components can render `value`, `display`, etc. safely.
+ */
+export function publicFact<T extends { status: Verification }>(fact: T): T | undefined {
+  return isPublishable(fact.status) ? fact : undefined;
+}
