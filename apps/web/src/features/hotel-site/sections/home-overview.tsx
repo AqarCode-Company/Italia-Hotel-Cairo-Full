@@ -23,7 +23,7 @@ import { hotel } from "@/data/hotel";
 
 import { featuredReviews, ratings } from "@/data/reviews";
 
-import { publicValue } from "@/data/types";
+import { publicFact, publicValue } from "@/data/types";
 
 import { getConfirmedAmenities } from "@/data/amenities";
 
@@ -63,6 +63,7 @@ export function HomeOverview() {
   const google = ratings.find((r) => r.platform === "Google" && r.status === "verified");
   const booking = ratings.find((r) => r.platform === "Booking.com" && r.status === "verified");
   const whatsapp = publicValue(hotel.contact.whatsapp);
+  const landline = publicFact(hotel.contact.landline);
 
   return (
     <>
@@ -142,14 +143,14 @@ export function HomeOverview() {
               {tHero("ctaPrimary")}
             </a>
           </Button>
-          {hotel.contact.landline && (
+          {landline && (
             <Button
               asChild
               size="lg"
               variant="outline"
               className="rounded-full border-secondary-foreground/30 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10"
             >
-              <a href={`tel:${hotel.contact.landline.value}`}>{tBooking("callUs")}</a>
+              <a href={`tel:${landline.value}`}>{tBooking("callUs")}</a>
             </Button>
           )}
         </div>
