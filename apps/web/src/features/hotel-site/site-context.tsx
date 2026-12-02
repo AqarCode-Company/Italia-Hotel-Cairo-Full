@@ -2,29 +2,38 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { useRouterState } from "@tanstack/react-router";
 import type { Locale } from "@/i18n/config";
 import i18n from "@/i18n";
-import { getDirection, getInitialLocale, isLocale, localeFromSearch } from "@/i18n/config";
+import {
+  LOCALE_STORAGE_KEY,
+  defaultLocale,
+  explicitLocaleFromSearch,
+  getDirection,
+  isLocale,
+  readLocaleCookie,
+  writeLocaleCookie,
+} from "@/i18n/config";
+import { resolveInitialLocale } from "@/i18n/initial-locale";
 import { HotelSiteContext, type ResolvedTheme, type ThemeChoice } from "./site-context-hooks";
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
   // Resolve the locale before the first paint so i18next and the HTML
-  // `lang`/`dir` attributes match from the start (no ar→en flash).
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    if (typeof window === "undefined") return localeFromSearch(searchStr);
-    return getInitialLocale();
-  });
+  // `lang`/`dir` attributes match from the start (no ar→en flash). The server
+  // reads the locale cookie so it renders the same language as the client.
+  const [locale, setLocaleState] = useState<Locale>(() => resolveInitialLocale(searchStr));
   const [theme, setThemeState] = useState<ThemeChoice>("system");
   const [systemPrefersDark, setSystemPrefersDark] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
   useEffect(() => {
-    const queryLocale = new URLSearchParams(window.location.search).get("lang");
-    const savedLocale = window.localStorage.getItem("italia-locale");
-    if (isLocale(queryLocale)) {
+    const queryLocale = explicitLocaleFromSearch(window.location.search);
+    const savedLocale = readLocaleCookie() ?? window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (queryLocale) {
       setLocaleState(queryLocale);
     } else if (isLocale(savedLocale)) {
       setLocaleState(savedLocale);
     }
+    // Keep the cookie in sync so the next server render uses the same locale.
+    writeLocaleCookie(queryLocale ?? (isLocale(savedLocale) ? savedLocale : defaultLocale));
     const savedTheme = window.localStorage.getItem("italia-theme");
     if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") {
       setThemeState(savedTheme);
@@ -58,7 +67,8 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (nextLocale: Locale) => {
     setLocaleState(nextLocale);
-    window.localStorage.setItem("italia-locale", nextLocale);
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+    writeLocaleCookie(nextLocale);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", nextLocale);
     window.history.replaceState(

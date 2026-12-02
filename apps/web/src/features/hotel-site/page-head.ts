@@ -1,5 +1,6 @@
 import type { PublishedRoom, Room } from "@/data/rooms";
-import { defaultLocale, isLocale, localeFromSearch, type Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { resolveLocaleFromMatch } from "@/i18n/initial-locale";
 import { getPublishedRooms } from "@/lib/published";
 import { getPageSeo } from "./seo";
 import { type HotelPageKey } from "./site-routes";
@@ -18,9 +19,7 @@ function roomPath(room: Room): string {
 export function localeFromHeadContext(ctx: {
   match: { search?: unknown; searchStr?: string };
 }): Locale {
-  const search = ctx.match.search as { lang?: unknown } | undefined;
-  if (isLocale(search?.lang)) return search.lang;
-  return localeFromSearch(ctx.match.searchStr);
+  return resolveLocaleFromMatch(ctx.match);
 }
 
 function pageHead(title: string, description: string, canonicalPath: string, noindex: boolean) {
