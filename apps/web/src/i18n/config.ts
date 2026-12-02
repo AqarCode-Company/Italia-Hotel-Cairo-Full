@@ -32,27 +32,66 @@ export function isLocale(value: unknown): value is Locale {
   return value === "ar" || value === "en";
 }
 
-export function localeFromSearch(search: string | URLSearchParams | null | undefined): Locale {
+export const LOCALE_STORAGE_KEY = "italia-locale";
+export const LOCALE_COOKIE_NAME = "italia-locale";
+export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+/** Returns the `?lang` locale only when the visitor asked for one explicitly. */
+export function explicitLocaleFromSearch(
+  search: string | URLSearchParams | null | undefined,
+): Locale | null {
   const params =
     search instanceof URLSearchParams
       ? search
       : new URLSearchParams(search?.replace(/^\?/, "") ?? "");
   const lang = params.get("lang");
-  return isLocale(lang) ? lang : defaultLocale;
+  return isLocale(lang) ? lang : null;
+}
+
+export function localeFromSearch(search: string | URLSearchParams | null | undefined): Locale {
+  return explicitLocaleFromSearch(search) ?? defaultLocale;
+}
+
+/** Parses the saved locale from a raw `Cookie` request header. */
+export function parseLocaleCookie(cookieHeader: string | null | undefined): Locale | null {
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(";")) {
+    const separator = part.indexOf("=");
+    if (separator === -1) continue;
+    if (part.slice(0, separator).trim() !== LOCALE_COOKIE_NAME) continue;
+    let value: string;
+    try {
+      value = decodeURIComponent(part.slice(separator + 1).trim());
+    } catch {
+      continue;
+    }
+    if (isLocale(value)) return value;
+  }
+  return null;
+}
+
+export function readLocaleCookie(): Locale | null {
+  if (typeof document === "undefined") return null;
+  return parseLocaleCookie(document.cookie);
+}
+
+export function writeLocaleCookie(locale: Locale): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${LOCALE_COOKIE_NAME}=${locale}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 
 /**
  * Resolves the locale to render on the very first client paint.
- * Reads the `?lang` query, then the visitor's saved choice, then falls back
- * to the default. Safe to call during module initialization on the client
- * (window is available); on the server it returns `defaultLocale` so the
- * rendered HTML matches the client's initial render.
+ * Reads the `?lang` query, then the persisted choice (cookie first so the
+ * server and client agree), then falls back to the default.
  */
 export function getInitialLocale(): Locale {
   if (typeof window === "undefined") return defaultLocale;
-  const query = localeFromSearch(window.location.search);
-  if (isLocale(query)) return query;
-  const saved = window.localStorage.getItem("italia-locale");
+  const query = explicitLocaleFromSearch(window.location.search);
+  if (query) return query;
+  const cookie = readLocaleCookie();
+  if (cookie) return cookie;
+  const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
   return isLocale(saved) ? saved : defaultLocale;
 }
 

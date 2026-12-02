@@ -25,6 +25,8 @@ export function useHotelSite(): HotelSiteContextValue {
 
 export function useSiteCopy<N extends Namespace>(namespace: N) {
   const { locale } = useHotelSite();
-  const { t } = useTranslation(namespace);
+  // Pass `lng` explicitly: the i18next singleton is initialized once, so on the
+  // server it cannot follow the request locale on its own.
+  const { t } = useTranslation(namespace, { lng: locale });
   return { t, locale };
 }

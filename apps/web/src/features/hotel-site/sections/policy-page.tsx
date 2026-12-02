@@ -19,7 +19,7 @@ export function PolicyPage({ pageKey }: { pageKey: PolicyPageKey }) {
   const { t: tChrome, locale } = useSiteCopy("policies");
   const { t: tA11y } = useSiteCopy("a11y");
   const page = getPolicyPage(policyMode, pageKey);
-  const { t: tPage } = useTranslation(page?.namespace ?? "policies");
+  const { t: tPage } = useTranslation(page?.namespace ?? "policies", { lng: locale });
   if (!page) return null;
 
   const publishedPaths = new Set(getPublishedPolicies(policyMode).map((item) => item.path));

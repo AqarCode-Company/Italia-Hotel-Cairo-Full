@@ -17,13 +17,8 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import i18n, { getT } from "@/i18n";
-import {
-  getDirection,
-  getFontPreloadsForLocale,
-  getInitialLocale,
-  isLocale,
-  localeFromSearch,
-} from "@/i18n/config";
+import { getDirection, getFontPreloadsForLocale } from "@/i18n/config";
+import { resolveInitialLocale, resolveLocaleFromMatch } from "@/i18n/initial-locale";
 import { hotel } from "@/data/hotel";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
@@ -49,7 +44,8 @@ const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t=
 
 // Sets <html lang> and dir before React paints so a visitor's saved language
 // (or ?lang) is applied immediately instead of flashing the default first.
-const localeInitScript = `try{var p=new URLSearchParams(window.location.search);var l=p.get('lang');var s;if(l==='ar'||l==='en'){s=l;}else{s=localStorage.getItem('italia-locale');if(s!=='ar'&&s!=='en'){s='ar';}}document.documentElement.lang=s;document.documentElement.dir=s==='ar'?'rtl':'ltr';}catch(e){}`;
+// Mirrors resolveInitialLocale: query, then cookie, then localStorage.
+const localeInitScript = `try{var p=new URLSearchParams(window.location.search);var l=p.get('lang');var s;if(l==='ar'||l==='en'){s=l;}else{var c=document.cookie.match(/(?:^|;\\s*)italia-locale=(ar|en)(?:;|$)/);if(c){s=c[1];}else{s=localStorage.getItem('italia-locale');if(s!=='ar'&&s!=='en'){s='ar';}}}document.documentElement.lang=s;document.documentElement.dir=s==='ar'?'rtl':'ltr';document.cookie='italia-locale='+s+'; Path=/; Max-Age=31536000; SameSite=Lax';}catch(e){}`;
 
 function NotFoundComponent() {
   return <NotFoundView />;
@@ -57,7 +53,7 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
-  const { t } = useTranslation("notfound");
+  const { t } = useTranslation("notfound", { lng: resolveInitialLocale() });
   const router = useRouter();
   return (
     <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
@@ -89,9 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       search?: { lang?: unknown };
       searchStr?: string;
     };
-    const locale = isLocale(match.search?.lang)
-      ? match.search.lang
-      : localeFromSearch(match.searchStr);
+    const locale = resolveLocaleFromMatch(match);
     const meta = getT(locale, "meta");
     const fontPreloads = getFontPreloadsForLocale(locale);
     return {
@@ -133,7 +127,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
   // Match the inline localeInitScript and i18n initial language so the first
   // paint and hydration always use the same language (no flash/hydration mismatch).
-  const locale = typeof window === "undefined" ? localeFromSearch(searchStr) : getInitialLocale();
+  const locale = resolveInitialLocale(searchStr);
   return (
     <html lang={locale} dir={getDirection(locale)}>
       <head>

@@ -1,13 +1,20 @@
+import { useContext } from "react";
 import { Link } from "@tanstack/react-router";
 import { m, useReducedMotion } from "framer-motion";
 import { BedDouble, Compass, Home, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { resolveInitialLocale } from "@/i18n/initial-locale";
+import { HotelSiteContext } from "../site-context-hooks";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function NotFoundView() {
-  const { t } = useTranslation("notfound");
+  // The root not-found component can render outside HotelSiteProvider.
+  const site = useContext(HotelSiteContext);
+  const { t } = useTranslation("notfound", {
+    lng: site?.locale ?? resolveInitialLocale(),
+  });
   const reduceMotion = useReducedMotion() ?? false;
 
   const fadeUp = (delay = 0) =>

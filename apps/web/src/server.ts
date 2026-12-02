@@ -44,6 +44,20 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// The HTML depends on the `italia-locale` cookie, so shared caches must key on
+// it. Without this, a cached English page can be served to an Arabic visitor
+// (and the reverse), which looks like a language flash on first load.
+function varyOnCookie(response: Response): Response {
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+  const vary = response.headers.get("vary");
+  const values = vary?.split(",").map((value) => value.trim().toLowerCase()) ?? [];
+  if (!values.includes("cookie")) {
+    response.headers.set("vary", vary ? `${vary}, Cookie` : "Cookie");
+  }
+  return response;
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
@@ -52,7 +66,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return varyOnCookie(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
