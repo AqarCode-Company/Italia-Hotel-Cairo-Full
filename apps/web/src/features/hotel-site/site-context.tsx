@@ -2,12 +2,17 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { useRouterState } from "@tanstack/react-router";
 import type { Locale } from "@/i18n/config";
 import i18n from "@/i18n";
-import { getDirection, isLocale, localeFromSearch } from "@/i18n/config";
+import { getDirection, getInitialLocale, isLocale, localeFromSearch } from "@/i18n/config";
 import { HotelSiteContext, type ResolvedTheme, type ThemeChoice } from "./site-context-hooks";
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
-  const [locale, setLocaleState] = useState<Locale>(() => localeFromSearch(searchStr));
+  // Resolve the locale before the first paint so i18next and the HTML
+  // `lang`/`dir` attributes match from the start (no ar→en flash).
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    if (typeof window === "undefined") return localeFromSearch(searchStr);
+    return getInitialLocale();
+  });
   const [theme, setThemeState] = useState<ThemeChoice>("system");
   const [systemPrefersDark, setSystemPrefersDark] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);

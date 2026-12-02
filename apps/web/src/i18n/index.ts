@@ -1,6 +1,12 @@
 import i18n, { type BackendModule } from "i18next";
 import { initReactI18next } from "react-i18next";
-import { defaultLocale, fallbackLocale, namespaces, type Locale, type Namespace } from "./config";
+import {
+  fallbackLocale,
+  getInitialLocale,
+  namespaces,
+  type Locale,
+  type Namespace,
+} from "./config";
 import { inlineResources } from "./inline-resources";
 import { resources } from "./resources";
 
@@ -76,7 +82,7 @@ if (!i18n.isInitialized) {
   if (import.meta.env.SSR || import.meta.env.MODE === "test") {
     void i18n.use(initReactI18next).init({
       resources,
-      lng: defaultLocale,
+      lng: getInitialLocale(),
       fallbackLng: fallbackLocale,
       defaultNS: "common",
       ns: [...namespaces],
@@ -90,7 +96,7 @@ if (!i18n.isInitialized) {
       .init({
         resources: inlineResources,
         partialBundledLanguages: true,
-        lng: defaultLocale,
+        lng: getInitialLocale(),
         fallbackLng: fallbackLocale,
         defaultNS: "common",
         ns: Object.keys(inlineResources.en),
