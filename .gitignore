@@ -12,6 +12,7 @@ dist
 dist-ssr
 .output
 .vercel/
+.next/
 apps/web/image-library/
 .vinxi
 .tanstack/**

@@ -6,9 +6,12 @@
   "scripts": {
     "setup": "pnpm --dir apps/web install",
     "dev": "pnpm --dir apps/web run dev",
+    "dev:dashboard": "pnpm --dir apps/dashboard run dev",
     "build": "pnpm --dir apps/web run build",
+    "build:dashboard": "pnpm --dir apps/dashboard run build",
     "preview": "pnpm --dir apps/web run preview",
     "lint": "pnpm --dir apps/web run lint",
+    "lint:dashboard": "pnpm --dir apps/dashboard run lint",
     "format": "pnpm --dir apps/web run format",
     "test": "pnpm --dir apps/web run test",
     "verify": "pnpm run lint && pnpm --dir apps/web run typecheck && pnpm run test && pnpm run build"
