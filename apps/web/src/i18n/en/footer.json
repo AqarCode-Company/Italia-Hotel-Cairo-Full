@@ -7,6 +7,10 @@
   "facebook": "Facebook",
   "whatsapp": "WhatsApp",
   "cookiePreferences": "Cookie settings",
-  "paymentMethods": "Accepted payment methods",
-  "paymentCash": "Cash"
+  "paymentMethods": "Payment methods accepted at the hotel",
+  "paymentCash": "Cash",
+  "stayInTouch": "Stay in touch",
+  "bookAndContact": "Booking and contact",
+  "instagram": "Instagram",
+  "x": "X"
 }

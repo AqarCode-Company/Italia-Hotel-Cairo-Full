@@ -7,6 +7,10 @@
   "facebook": "فيسبوك",
   "whatsapp": "واتساب",
   "cookiePreferences": "إعدادات الكوكيز",
-  "paymentMethods": "طرق الدفع المتاحة",
-  "paymentCash": "نقداً"
+  "paymentMethods": "طرق الدفع المقبولة في الفندق",
+  "paymentCash": "نقداً",
+  "stayInTouch": "ابقى على تواصل",
+  "bookAndContact": "الحجز والتواصل",
+  "instagram": "إنستجرام",
+  "x": "إكس"
 }
