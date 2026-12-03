@@ -1,6 +1,6 @@
 # Contributing
 
-The public website in `apps/web/` is the implemented application. The staff dashboard in `apps/dashboard/` is under construction, and the Supabase schema lives in `supabase/migrations/` (applied manually by the owner; never add credentials there). Keep changes within the existing app structure.
+The public website in `apps/web/` is the implemented application. The staff dashboard in `apps/dashboard/` has its Next.js scaffold (auth, shell, placeholder pages) and receives inquiry features in later stages. The Supabase schema lives in `supabase/migrations/` (applied manually by the owner; never add credentials there). Keep changes within the existing app structure.
 
 ## Setup
 
