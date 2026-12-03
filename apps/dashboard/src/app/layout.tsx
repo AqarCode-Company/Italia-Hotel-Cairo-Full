@@ -6,6 +6,8 @@ import { envConfigured, getMissingEnvVars } from "@/lib/env";
 import { SetupPage } from "./setup/page";
 import { DEFAULT_LOCALE, getDict } from "@/i18n";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Italia Hotel Cairo — Dashboard",
   robots: { index: false, follow: false },
