@@ -10,29 +10,13 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Select } from "@/components/select";
 import { formatTimestamp } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import type { Dict } from "@/i18n";
+import {
+  BUCKET_NAME,
+  MEDIA_FOLDERS,
+  type MediaFileItem,
+  type MediaFolder,
+} from "./media-constants";
 
-export const MEDIA_FOLDERS = [
-  "hero",
-  "rooms",
-  "common-areas",
-  "food",
-  "city",
-  "team",
-  "brand",
-] as const;
-
-export type MediaFolder = (typeof MEDIA_FOLDERS)[number];
-
-export interface MediaFileItem {
-  name: string;
-  path: string;
-  publicUrl: string;
-  size: number | null;
-  updatedAt: string | null;
-}
-
-const BUCKET_NAME = "hotel-media";
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
@@ -57,10 +41,9 @@ interface Props {
   initialItems: MediaFileItem[];
   activeFolder: MediaFolder;
   bucketMissing: boolean;
-  dict: Dict;
 }
 
-export function MediaClient({ initialItems, activeFolder, bucketMissing, dict: _dict }: Props) {
+export function MediaClient({ initialItems, activeFolder, bucketMissing }: Props) {
   const { dict, locale } = useLocale();
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);

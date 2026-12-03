@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSessionProfile } from "@/lib/session";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/i18n";
-import { SIDEBAR_COOKIE } from "@/components/sidebar-provider";
+import { SIDEBAR_COOKIE } from "@/components/sidebar-constants";
 import { LocaleProvider } from "@/components/locale-provider";
 import { SidebarProvider } from "@/components/sidebar-provider";
 import { Sidebar, MobileDrawer } from "@/components/sidebar";

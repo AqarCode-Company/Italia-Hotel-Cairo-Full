@@ -1,12 +1,15 @@
 import { redirect } from "next/navigation";
 import { getSessionProfile, isAdmin } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
-import { DEFAULT_LOCALE, getDict } from "@/i18n";
-import { MediaClient, MEDIA_FOLDERS, type MediaFileItem, type MediaFolder } from "./media-client";
+import { MediaClient } from "./media-client";
+import {
+  BUCKET_NAME,
+  MEDIA_FOLDERS,
+  type MediaFileItem,
+  type MediaFolder,
+} from "./media-constants";
 
 export const metadata = { title: "Media — Italia Hotel Dashboard" };
-
-const BUCKET_NAME = "hotel-media";
 
 export default async function MediaPage({
   searchParams,
@@ -18,11 +21,11 @@ export default async function MediaPage({
   if (!isAdmin(session.role)) redirect("/overview");
 
   const params = await searchParams;
-  const activeFolder: MediaFolder = MEDIA_FOLDERS.includes(params.folder as MediaFolder)
-    ? (params.folder as MediaFolder)
+  const folderParam = params.folder ?? "";
+  const activeFolder: MediaFolder = (MEDIA_FOLDERS as readonly string[]).includes(folderParam)
+    ? (folderParam as MediaFolder)
     : "hero";
 
-  const dict = getDict(DEFAULT_LOCALE);
   const supabase = await createClient();
 
   let items: MediaFileItem[] = [];
@@ -64,7 +67,6 @@ export default async function MediaPage({
       initialItems={items}
       activeFolder={activeFolder}
       bucketMissing={bucketMissing}
-      dict={dict}
     />
   );
 }

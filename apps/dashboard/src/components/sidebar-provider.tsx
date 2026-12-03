@@ -9,8 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-export const SIDEBAR_COOKIE = "dashboard-sidebar";
+import { SIDEBAR_COOKIE } from "./sidebar-constants";
 
 interface SidebarCtx {
   collapsed: boolean;
