@@ -3,11 +3,15 @@
  * Never logs or exposes the values themselves.
  */
 export function getMissingEnvVars(): string[] {
-  const required = [
-    "NEXT_PUBLIC_SUPABASE_URL",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
-  ] as const;
-  return required.filter((key) => !process.env[key]);
+  /* Static property access is required so Next.js/Turbopack inlines NEXT_PUBLIC_* vars. */
+  const checks: ReadonlyArray<readonly [string, string | undefined]> = [
+    ["NEXT_PUBLIC_SUPABASE_URL", process.env["NEXT_PUBLIC_SUPABASE_URL"]],
+    [
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      process.env["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"],
+    ],
+  ];
+  return checks.filter(([, value]) => !value).map(([name]) => name);
 }
 
 export function envConfigured(): boolean {
