@@ -25,31 +25,39 @@ export default async function MediaPage({
   const dict = getDict(DEFAULT_LOCALE);
   const supabase = await createClient();
 
-  const { data, error } = await supabase.storage.from(BUCKET_NAME).list(activeFolder, {
-    limit: 100,
-    offset: 0,
-    sortBy: { column: "updated_at", order: "desc" },
-  });
+  let items: MediaFileItem[] = [];
+  let bucketMissing = false;
 
-  const bucketMissing = Boolean(
-    error &&
-      (error.message?.toLowerCase().includes("bucket") ||
-        error.message?.toLowerCase().includes("not found")),
-  );
-
-  const items: MediaFileItem[] = (data ?? [])
-    .filter((file) => file.id !== null && !file.name.startsWith("."))
-    .map((file) => {
-      const path = `${activeFolder}/${file.name}`;
-      const { data: urlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
-      return {
-        name: file.name,
-        path,
-        publicUrl: urlData.publicUrl,
-        size: (file.metadata as { size?: number } | null)?.size ?? null,
-        updatedAt: file.updated_at ?? file.created_at ?? null,
-      };
+  try {
+    const { data, error } = await supabase.storage.from(BUCKET_NAME).list(activeFolder, {
+      limit: 100,
+      offset: 0,
+      sortBy: { column: "updated_at", order: "desc" },
     });
+
+    if (error) {
+      const msg = error.message?.toLowerCase() ?? "";
+      bucketMissing = msg.includes("bucket") || msg.includes("not found");
+      console.error("[media] storage list error:", error.message);
+    } else {
+      items = (data ?? [])
+        .filter((file) => file && file.id !== null && typeof file.name === "string" && !file.name.startsWith("."))
+        .map((file) => {
+          const path = `${activeFolder}/${file.name}`;
+          const { data: urlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
+          return {
+            name: file.name,
+            path,
+            publicUrl: urlData.publicUrl,
+            size: (file.metadata as { size?: number } | null)?.size ?? null,
+            updatedAt: file.updated_at ?? file.created_at ?? null,
+          };
+        });
+    }
+  } catch (err) {
+    console.error("[media] unexpected storage error:", err);
+    bucketMissing = true;
+  }
 
   return (
     <MediaClient

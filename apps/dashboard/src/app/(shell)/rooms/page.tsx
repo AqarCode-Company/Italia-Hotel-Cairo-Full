@@ -15,22 +15,27 @@ export default async function RoomsPage() {
   if (!isAdmin(session.role)) redirect("/overview");
 
   const supabase = await createClient();
-  const [rooms, storageList] = await Promise.all([
-    fetchRooms(supabase),
-    supabase.storage.from(BUCKET_NAME).list("rooms", {
+  const rooms = await fetchRooms(supabase);
+
+  let storageImages: StorageRoomImage[] = [];
+  try {
+    const { data, error } = await supabase.storage.from(BUCKET_NAME).list("rooms", {
       limit: 100,
       offset: 0,
       sortBy: { column: "updated_at", order: "desc" },
-    }),
-  ]);
-
-  const storageImages: StorageRoomImage[] = (storageList.data ?? [])
-    .filter((file) => file.id !== null && !file.name.startsWith("."))
-    .map((file) => {
-      const path = `rooms/${file.name}`;
-      const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
-      return { name: file.name, url: data.publicUrl };
     });
+    if (!error && data) {
+      storageImages = data
+        .filter((file) => file && file.id !== null && typeof file.name === "string" && !file.name.startsWith("."))
+        .map((file) => {
+          const path = `rooms/${file.name}`;
+          const { data: urlData } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
+          return { name: file.name, url: urlData.publicUrl };
+        });
+    }
+  } catch (err) {
+    console.error("[rooms] unexpected storage list error:", err);
+  }
 
   const dict = getDict(DEFAULT_LOCALE);
 
