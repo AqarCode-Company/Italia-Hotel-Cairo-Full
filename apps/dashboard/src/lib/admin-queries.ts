@@ -9,10 +9,13 @@ export interface RoomAdminRow {
   id: string;
   name_en: string | null;
   name_ar: string | null;
+  category: string | null;
   status: string;
   is_bookable: boolean;
+  availability: string;
   rate_plan_id: string | null;
   sort_order: number;
+  image_urls: string[];
   updated_at: string;
 }
 
@@ -49,9 +52,15 @@ export const AUDIT_PAGE_SIZE = 25;
 export async function fetchRooms(supabase: SupabaseClient): Promise<RoomAdminRow[]> {
   const { data } = await supabase
     .from("rooms")
-    .select("id,name_en,name_ar,status,is_bookable,rate_plan_id,sort_order,updated_at")
+    .select("id,name_en,name_ar,category,status,is_bookable,availability,rate_plan_id,sort_order,image_urls,updated_at")
     .order("sort_order");
-  return (data ?? []) as RoomAdminRow[];
+  return (data ?? []).map((r) => ({
+    ...(r as Omit<RoomAdminRow, "image_urls" | "availability">),
+    availability: (r as { availability?: string }).availability ?? "unknown",
+    image_urls: Array.isArray((r as { image_urls?: unknown }).image_urls)
+      ? ((r as { image_urls: string[] }).image_urls)
+      : [],
+  }));
 }
 
 export async function fetchRatePlans(supabase: SupabaseClient): Promise<RatePlanRow[]> {

@@ -46,3 +46,7 @@ create policy hotel_media_admin_delete
   for delete
   to authenticated
   using (bucket_id = 'hotel-media' and (select public.is_admin()));
+
+-- Link related storage images to rooms
+alter table public.rooms
+  add column if not exists image_urls text[] not null default '{}';

@@ -36,3 +36,50 @@ export async function updateRoomBookableAction(
   revalidatePath("/rooms");
   return { ok: true };
 }
+
+const VALID_AVAILABILITY = new Set(["available", "unavailable", "unknown"]);
+
+/** Update informational availability on a room. */
+export async function updateRoomAvailabilityAction(
+  roomId: string,
+  availability: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const session = await getSessionProfile();
+  if (!session || !isAdmin(session.role)) return { ok: false, error: "auth" };
+  if (!/^[a-z0-9_-]{1,80}$/.test(roomId)) return { ok: false, error: "invalid" };
+  if (!VALID_AVAILABILITY.has(availability)) return { ok: false, error: "invalid" };
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("rooms")
+    .update({ availability })
+    .eq("id", roomId);
+
+  if (error) return { ok: false, error: "db" };
+  revalidatePath("/rooms");
+  return { ok: true };
+}
+
+/** Update related image URLs linked to a room. */
+export async function updateRoomImagesAction(
+  roomId: string,
+  imageUrls: string[],
+): Promise<{ ok: boolean; error?: string }> {
+  const session = await getSessionProfile();
+  if (!session || !isAdmin(session.role)) return { ok: false, error: "auth" };
+  if (!/^[a-z0-9_-]{1,80}$/.test(roomId)) return { ok: false, error: "invalid" };
+
+  const sanitized = imageUrls
+    .filter((u): u is string => typeof u === "string" && u.startsWith("https://") && u.length <= 1024)
+    .slice(0, 20);
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("rooms")
+    .update({ image_urls: sanitized })
+    .eq("id", roomId);
+
+  if (error) return { ok: false, error: "db" };
+  revalidatePath("/rooms");
+  return { ok: true };
+}
