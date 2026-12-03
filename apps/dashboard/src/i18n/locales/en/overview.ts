@@ -21,4 +21,9 @@ export const overview: OverviewDict = {
     viewLast7Days: "View last 7 days",
   },
   placeholder: { title: "{{page}} — Coming soon", body: "This page is under construction." },
+  errorState: {
+    title: "Something went wrong",
+    body: "Could not load this page. Please try again.",
+    retry: "Try again",
+  },
 };

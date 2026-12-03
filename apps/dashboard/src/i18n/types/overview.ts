@@ -11,6 +11,7 @@ export interface OverviewDict {
     viewLast7Days: string;
   };
   placeholder: { title: string; body: string };
+  errorState: { title: string; body: string; retry: string };
   appName: string;
   loading: string;
   saving: string;

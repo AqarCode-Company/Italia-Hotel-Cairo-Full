@@ -21,4 +21,9 @@ export const overview: OverviewDict = {
     viewLast7Days: "عرض آخر 7 أيام",
   },
   placeholder: { title: "{{page}} — قريباً", body: "الصفحة دي تحت الإنشاء." },
+  errorState: {
+    title: "حدث خطأ غير متوقع",
+    body: "تعذّر تحميل هذه الصفحة. حاول مرة أخرى.",
+    retry: "إعادة المحاولة",
+  },
 };
