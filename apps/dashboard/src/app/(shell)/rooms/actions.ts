@@ -12,12 +12,10 @@ export async function updateRoomBookableAction(
   const session = await getSessionProfile();
   if (!session || !isAdmin(session.role)) return { ok: false, error: "auth" };
 
-  // Guard: strip anything that isn't a reasonable id character
   if (!/^[a-z0-9_-]{1,80}$/.test(roomId)) return { ok: false, error: "invalid" };
 
   const supabase = await createClient();
 
-  // If enabling bookable, verify the room is confirmed first
   if (isBookable) {
     const { data: room } = await supabase
       .from("rooms")
@@ -82,4 +80,33 @@ export async function updateRoomImagesAction(
   if (error) return { ok: false, error: "db" };
   revalidatePath("/rooms");
   return { ok: true };
+}
+
+/** Load available images from the hotel-media/rooms storage folder on demand (admin only). */
+export async function fetchRoomStorageImagesAction(): Promise<{
+  ok: boolean;
+  images: Array<{ name: string; url: string }>;
+}> {
+  const session = await getSessionProfile();
+  if (!session || !isAdmin(session.role)) return { ok: false, images: [] };
+
+  const supabase = await createClient();
+  try {
+    const { data, error } = await supabase.storage.from("hotel-media").list("rooms", {
+      limit: 100,
+      offset: 0,
+      sortBy: { column: "updated_at", order: "desc" },
+    });
+    if (error || !data) return { ok: false, images: [] };
+    const images = data
+      .filter((file) => file && file.id !== null && typeof file.name === "string" && !file.name.startsWith("."))
+      .map((file) => {
+        const path = `rooms/${file.name}`;
+        const { data: urlData } = supabase.storage.from("hotel-media").getPublicUrl(path);
+        return { name: file.name, url: urlData.publicUrl };
+      });
+    return { ok: true, images };
+  } catch {
+    return { ok: false, images: [] };
+  }
 }

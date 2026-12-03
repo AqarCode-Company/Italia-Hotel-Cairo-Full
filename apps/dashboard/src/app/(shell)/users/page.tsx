@@ -33,18 +33,12 @@ export default async function UsersPage() {
   const dict = getDict(DEFAULT_LOCALE);
   const configured = isAdminClientConfigured();
 
-  // Read profiles under the admin's own session (RLS allows admin to read all)
+  // Read profiles under the admin's own session and fetch auth users in parallel
   const supabase = await createClient();
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id,full_name,role,is_active,created_at")
-    .order("created_at");
 
-  const profileList = (profiles ?? []) as ProfileRow[];
-
-  // Fetch auth users through Admin client for email + last_sign_in when configured
-  const authUsers: Array<{ id: string; email?: string; last_sign_in_at?: string }> = [];
-  if (configured) {
+  const fetchAllAuthUsers = async () => {
+    const users: Array<{ id: string; email?: string; last_sign_in_at?: string }> = [];
+    if (!configured) return users;
     const adminClient = createAdminClient()!;
     let page = 1;
     const perPage = 50;
@@ -52,11 +46,22 @@ export default async function UsersPage() {
     while (fetching) {
       const { data, error } = await adminClient.auth.admin.listUsers({ page, perPage });
       if (error || !data) break;
-      authUsers.push(...data.users);
+      users.push(...data.users);
       fetching = data.users.length === perPage;
       page++;
     }
-  }
+    return users;
+  };
+
+  const [{ data: profiles }, authUsers] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id,full_name,role,is_active,created_at")
+      .order("created_at"),
+    fetchAllAuthUsers(),
+  ]);
+
+  const profileList = (profiles ?? []) as ProfileRow[];
 
   const authMap = new Map(
     authUsers.map((u) => [u.id, { email: u.email ?? null, last_sign_in_at: u.last_sign_in_at ?? null }]),

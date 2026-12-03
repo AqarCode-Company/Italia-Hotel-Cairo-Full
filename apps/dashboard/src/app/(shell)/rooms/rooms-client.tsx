@@ -9,6 +9,7 @@ import { Select } from "@/components/select";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import {
+  fetchRoomStorageImagesAction,
   updateRoomAvailabilityAction,
   updateRoomBookableAction,
   updateRoomImagesAction,
@@ -23,7 +24,6 @@ export interface StorageRoomImage {
 
 interface Props {
   rooms: RoomAdminRow[];
-  storageImages: StorageRoomImage[];
   dict: Dict;
 }
 
@@ -42,13 +42,15 @@ function sanitizeFileName(name: string): string {
   return `${base}-${Date.now()}${ext}`;
 }
 
-export function RoomsClient({ rooms, storageImages: initialStorageImages, dict: _dict }: Props) {
+export function RoomsClient({ rooms, dict: _dict }: Props) {
   const { dict, locale } = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [pendingId, setPendingId] = useState<string | null>(null);
 
-  const [storageImages, setStorageImages] = useState<StorageRoomImage[]>(initialStorageImages);
+  const [storageImages, setStorageImages] = useState<StorageRoomImage[]>([]);
+  const [storageLoaded, setStorageLoaded] = useState(false);
+  const [loadingStorage, setLoadingStorage] = useState(false);
   const [editingRoom, setEditingRoom] = useState<RoomAdminRow | null>(null);
   const [selectedUrls, setSelectedUrls] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -102,6 +104,14 @@ export function RoomsClient({ rooms, storageImages: initialStorageImages, dict: 
   const openImagesModal = (room: RoomAdminRow) => {
     setEditingRoom(room);
     setSelectedUrls(room.image_urls ?? []);
+    if (!storageLoaded && !loadingStorage) {
+      setLoadingStorage(true);
+      void fetchRoomStorageImagesAction().then((res) => {
+        if (res.ok) setStorageImages(res.images);
+        setStorageLoaded(true);
+        setLoadingStorage(false);
+      });
+    }
   };
 
   const toggleImageSelection = (url: string) => {
@@ -418,7 +428,13 @@ export function RoomsClient({ rooms, storageImages: initialStorageImages, dict: 
                 </div>
               </div>
 
-              {storageImages.length === 0 ? (
+              {loadingStorage ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <div className="aspect-[4/3] animate-pulse rounded-xl bg-muted" />
+                  <div className="aspect-[4/3] animate-pulse rounded-xl bg-muted" />
+                  <div className="aspect-[4/3] animate-pulse rounded-xl bg-muted" />
+                </div>
+              ) : storageImages.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
                   {dict.rooms.noStorageRoomImages}
                 </p>
