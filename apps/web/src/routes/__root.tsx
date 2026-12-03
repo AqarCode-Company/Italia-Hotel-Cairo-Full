@@ -20,6 +20,7 @@ import i18n, { getT } from "@/i18n";
 import { getDirection, getFontPreloadsForLocale } from "@/i18n/config";
 import { resolveInitialLocale, resolveLocaleFromMatch } from "@/i18n/initial-locale";
 import { hotel } from "@/data/hotel";
+import { THEME_COLOR } from "@/lib/theme-color";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
@@ -40,7 +41,7 @@ import {
   buildRoomJsonLd,
 } from "@/lib/structured-data";
 
-const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}`;
+const themeInitScript = `try{var t=localStorage.getItem('italia-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var c=d?'#04130F':'#FCF8F0';var m=document.head.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].content=c;}}catch(e){}`;
 
 // Runs in <head> before any body content is painted. The server only knows the
 // ?lang query and the italia-locale cookie. When a visitor has a saved language
@@ -132,9 +133,17 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang={locale} dir={getDirection(locale)}>
       <head>
+        {/* `head()` de-duplicates meta entries by name, so the two media
+            defaults live here; the theme script then syncs both. */}
+        <meta
+          name="theme-color"
+          content={THEME_COLOR.light}
+          media="(prefers-color-scheme: light)"
+        />
+        <meta name="theme-color" content={THEME_COLOR.dark} media="(prefers-color-scheme: dark)" />
+        <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: localeInitScript }} />
-        <HeadContent />
       </head>
       <body>
         {children}

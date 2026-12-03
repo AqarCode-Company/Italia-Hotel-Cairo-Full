@@ -12,10 +12,12 @@ import {
   writeLocaleCookie,
 } from "@/i18n/config";
 import { resolveInitialLocale } from "@/i18n/initial-locale";
+import { applyThemeColor } from "@/lib/theme-color";
 import { HotelSiteContext, type ResolvedTheme, type ThemeChoice } from "./site-context-hooks";
 
 export function HotelSiteProvider({ children }: { children: ReactNode }) {
   const searchStr = useRouterState({ select: (state) => state.location.searchStr });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Resolve the locale before the first paint so i18next and the HTML
   // `lang`/`dir` attributes match from the start (no ar→en flash). The server
   // reads the locale cookie so it renders the same language as the client.
@@ -59,9 +61,16 @@ export function HotelSiteProvider({ children }: { children: ReactNode }) {
     theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme;
 
   useEffect(() => {
+    // Re-apply after route changes in case the head manager restores the
+    // server-rendered media defaults.
+    applyThemeColor(resolvedTheme);
+  }, [pathname, resolvedTheme]);
+
+  useEffect(() => {
     // Always reflect the resolved palette so Tailwind's dark variant and CSS
     // tokens match the toggle, including when the visitor chose "system".
     document.documentElement.dataset["theme"] = resolvedTheme;
+    applyThemeColor(resolvedTheme);
     window.localStorage.setItem("italia-theme", theme);
   }, [resolvedTheme, theme]);
 

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Cookie, Mail, Phone } from "lucide-react";
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { policyMode } from "@/data/policies";
@@ -42,8 +43,7 @@ const SOCIAL_LINK_CLASS =
 const SOCIAL_STATIC_CLASS =
   "inline-flex size-10 cursor-default items-center justify-center rounded-full border border-border/60 bg-background/60 text-muted-foreground/60";
 
-const PAYMENT_CHIP_CLASS =
-  "inline-flex h-9 items-center gap-2 rounded-xl border border-border bg-white px-3 text-xs font-medium text-neutral-700 shadow-xs";
+const PAYMENT_ITEM_CLASS = "inline-flex h-10 items-center justify-center";
 
 function LogoLockup({ compact = false }: { compact?: boolean }) {
   const { t: tA11y } = useSiteCopy("a11y");
@@ -104,25 +104,22 @@ function FooterColumn({
   );
 }
 
-export function PaymentChip({ method, label }: { method: PaymentMethod; label: string }) {
+export function PaymentIcon({ method, label }: { method: PaymentMethod; label: string }) {
   return (
-    <li role="listitem" className={PAYMENT_CHIP_CLASS}>
-      {method.logoSrc ? (
-        <img
-          src={method.logoSrc}
-          alt={label}
-          width={80}
-          height={20}
-          loading="lazy"
-          decoding="async"
-          className="h-5 w-auto object-contain"
-        />
-      ) : (
-        <>
-          {method.Icon ? <method.Icon className="size-4 text-brand-gold" /> : null}
-          <span>{label}</span>
-        </>
-      )}
+    <li role="listitem" className={PAYMENT_ITEM_CLASS}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <img
+            src={method.logoSrc}
+            alt={label}
+            loading="lazy"
+            decoding="async"
+            tabIndex={0}
+            className="max-h-6 w-auto max-w-12 object-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+          />
+        </TooltipTrigger>
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
     </li>
   );
 }
@@ -272,20 +269,15 @@ export function SiteFooter() {
                 </button>
               </nav>
 
-              <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
-                <span className="text-xs font-medium text-muted-foreground">
-                  {tFooter("paymentMethods")}
-                </span>
-                <ul
-                  role="list"
-                  aria-label={tFooter("paymentMethods")}
-                  className="flex flex-wrap items-center justify-center gap-2"
-                >
-                  {PAYMENT_METHODS.map((method) => (
-                    <PaymentChip key={method.id} method={method} label={methodLabels[method.id]} />
-                  ))}
-                </ul>
-              </div>
+              <ul
+                role="list"
+                aria-label={tFooter("paymentMethods")}
+                className="flex flex-wrap items-center justify-center gap-2"
+              >
+                {PAYMENT_METHODS.map((method) => (
+                  <PaymentIcon key={method.id} method={method} label={methodLabels[method.id]} />
+                ))}
+              </ul>
 
               <p className="text-center text-xs text-muted-foreground sm:text-end">
                 {tFooter("copyright", { year: COPYRIGHT_YEAR })} · {tFooter("rights")}

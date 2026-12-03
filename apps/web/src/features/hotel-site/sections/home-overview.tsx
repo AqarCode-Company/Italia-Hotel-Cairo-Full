@@ -148,7 +148,7 @@ export function HomeOverview() {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-secondary-foreground/30 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10"
+              className="rounded-full border-foreground/30 bg-transparent text-foreground hover:bg-foreground/10"
             >
               <a href={`tel:${landline.value}`}>{tBooking("callUs")}</a>
             </Button>

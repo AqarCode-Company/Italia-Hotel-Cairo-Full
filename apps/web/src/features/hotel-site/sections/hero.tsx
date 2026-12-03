@@ -79,7 +79,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate -mt-header h-[100svh] min-h-[680px] overflow-hidden bg-brand-teal"
+      className="relative isolate -mt-header h-[100svh] min-h-[680px] overflow-hidden bg-brand-teal dark:bg-background"
     >
       <div ref={slidesRef} className="absolute inset-0 will-change-transform">
         {slides.map((slide, index) => (
@@ -239,7 +239,7 @@ export function HeroSection() {
                     aria-pressed={isActive}
                     onClick={() => goTo(index)}
                     className={cn(
-                      "block size-14 overflow-hidden rounded-full border-2 border-white/80 bg-muted shadow-[0_10px_26px_rgba(0,0,0,0.28)] transition-[opacity,box-shadow] duration-500 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal",
+                      "block size-14 overflow-hidden rounded-full border-2 border-white/80 bg-muted shadow-[0_10px_26px_rgba(0,0,0,0.28)] transition-[opacity,box-shadow] duration-500 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal dark:focus-visible:ring-offset-background",
                       isActive
                         ? "opacity-100 ring-2 ring-white/50 ring-offset-2 ring-offset-transparent"
                         : "opacity-70",

@@ -43,7 +43,7 @@ import {
   footerLegalItems,
   footerLinkColumns,
 } from "@/features/hotel-site/layout/footer-config";
-import { PaymentChip, SiteFooter } from "@/features/hotel-site/layout/site-footer";
+import { PaymentIcon, SiteFooter } from "@/features/hotel-site/layout/site-footer";
 
 afterEach(() => {
   vi.mocked(isVisiblePagePath).mockImplementation(() => true);
@@ -103,13 +103,13 @@ describe("footer social config", () => {
 });
 
 describe("footer payment config", () => {
-  it("lists exactly cash, InstaPay and Paymob in order", () => {
+  it("lists exactly cash, InstaPay and Paymob in order with their logos", () => {
     expect(PAYMENT_METHODS.map((method) => method.id)).toEqual(["cash", "instapay", "paymob"]);
-    expect(
-      PAYMENT_METHODS.filter((method) => method.id !== "cash").every(
-        (method) => method.logoSrc === undefined,
-      ),
-    ).toBe(true);
+    expect(PAYMENT_METHODS.map((method) => method.logoSrc)).toEqual([
+      "/images/payments/cash-logo.png",
+      "/images/payments/instapay-logo.png",
+      "/images/payments/paymob-logo.png",
+    ]);
     for (const method of PAYMENT_METHODS) {
       expect(method.label).not.toMatch(/visa|mastercard|apple pay|mada/i);
     }
@@ -149,14 +149,17 @@ describe("SiteFooter rendering", () => {
     expect(x).not.toHaveAttribute("tabindex");
   });
 
-  it("renders only the confirmed payment chips in order", () => {
+  it("renders only the confirmed payment logos in order", () => {
     render(<SiteFooter />);
     const list = screen.getByRole("list", { name: "طرق الدفع المقبولة في الفندق" });
-    expect(
-      within(list)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(["نقداً", "InstaPay", "Paymob"]);
+    const logos = within(list).getAllByRole("img");
+    expect(logos.map((logo) => logo.getAttribute("alt"))).toEqual(["نقداً", "InstaPay", "Paymob"]);
+    expect(logos.map((logo) => logo.getAttribute("src"))).toEqual([
+      "/images/payments/cash-logo.png",
+      "/images/payments/instapay-logo.png",
+      "/images/payments/paymob-logo.png",
+    ]);
+    expect(screen.queryByText("طرق الدفع المقبولة في الفندق")).not.toBeInTheDocument();
     expect(screen.queryByText(/visa|mastercard|apple pay/i)).not.toBeInTheDocument();
   });
 
@@ -184,33 +187,26 @@ describe("SiteFooter rendering", () => {
     );
     render(<SiteFooter />);
     expect(screen.queryByText("استكشف")).not.toBeInTheDocument();
-    expect(screen.getByText("الحجز والتواصل")).toBeInTheDocument();
+    expect(screen.getByText("المساعدة")).toBeInTheDocument();
   });
 });
 
-describe("PaymentChip", () => {
-  it("renders a text chip when no logo is configured", () => {
+describe("PaymentIcon", () => {
+  it("renders the logo with an accessible payment name and keyboard focus", () => {
     render(
       <ul>
-        <PaymentChip method={{ id: "instapay", label: "InstaPay" }} label="InstaPay" />
-      </ul>,
-    );
-    expect(screen.getByText("InstaPay")).toBeInTheDocument();
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
-  });
-
-  it("renders an image with alt text when a logo is configured", () => {
-    render(
-      <ul>
-        <PaymentChip
-          method={{ id: "paymob", label: "Paymob", logoSrc: "/images/payments/paymob.svg" }}
-          label="Paymob"
+        <PaymentIcon
+          method={{
+            id: "instapay",
+            label: "InstaPay",
+            logoSrc: "/images/payments/instapay-logo.png",
+          }}
+          label="InstaPay"
         />
       </ul>,
     );
-    expect(screen.getByRole("img", { name: "Paymob" })).toHaveAttribute(
-      "src",
-      "/images/payments/paymob.svg",
-    );
+    const logo = screen.getByRole("img", { name: "InstaPay" });
+    expect(logo).toHaveAttribute("src", "/images/payments/instapay-logo.png");
+    expect(logo).toHaveAttribute("tabindex", "0");
   });
 });

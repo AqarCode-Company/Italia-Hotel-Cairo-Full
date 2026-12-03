@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import { Banknote } from "lucide-react";
 
 import { FACEBOOK_URL, INSTAGRAM_URL, X_URL, hotel } from "@/data/hotel";
 import { publicValue } from "@/data/types";
@@ -99,17 +98,16 @@ export type PaymentMethodId = "cash" | "instapay" | "paymob";
 export interface PaymentMethod {
   id: PaymentMethodId;
   label: string;
-  /** Set only when an official, licensed logo file is supplied. */
-  logoSrc?: string;
-  Icon?: ComponentType<FooterIconProps>;
+  /** Official, licensed logo supplied by the owner. */
+  logoSrc: string;
 }
 
 /**
- * Confirmed methods only. Cash keeps a neutral icon; InstaPay and Paymob stay
- * text chips until the owner supplies the official licensed logo files.
+ * Confirmed methods only, each with the owner-supplied official logo. The
+ * footer shows the logos as icon tiles with the payment name on hover/focus.
  */
 export const PAYMENT_METHODS: readonly PaymentMethod[] = [
-  { id: "cash", label: "Cash", Icon: Banknote },
-  { id: "instapay", label: "InstaPay" },
-  { id: "paymob", label: "Paymob" },
+  { id: "cash", label: "Cash", logoSrc: "/images/payments/cash-logo.png" },
+  { id: "instapay", label: "InstaPay", logoSrc: "/images/payments/instapay-logo.png" },
+  { id: "paymob", label: "Paymob", logoSrc: "/images/payments/paymob-logo.png" },
 ];
