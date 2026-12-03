@@ -11,46 +11,61 @@ import { type NextRequest, NextResponse } from "next/server";
  * signs the user out on the next request.
  *
  * Uses getClaims() — not getSession() — to verify the token signature.
+ *
+ * If Supabase env vars are missing, skip auth logic so RootLayout can render
+ * the SetupPage instead of throwing an Internal Server Error.
  */
 export async function proxy(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
-
-  const supabase = createServerClient(
-    process.env["NEXT_PUBLIC_SUPABASE_URL"]!,
-    process.env["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          for (const { name, value } of cookiesToSet) {
-            request.cookies.set(name, value);
-          }
-          supabaseResponse = NextResponse.next({ request });
-          for (const { name, value, options } of cookiesToSet) {
-            supabaseResponse.cookies.set(name, value, options);
-          }
-          /* Apply cache headers so CDNs never cache a response with session cookies. */
-          for (const header of ["cache-control", "expires", "pragma"] as const) {
-            const value = supabaseResponse.headers.get(header);
-            if (value) supabaseResponse.headers.set(header, value);
-          }
-        },
-      },
-    },
-  );
-
-  /* Refresh session — getClaims() verifies the token signature. */
-  const { data: claimsData } = await supabase.auth.getClaims();
-
   const { pathname } = request.nextUrl;
+
   const isPublicPath =
     pathname === "/login" ||
     pathname === "/no-access" ||
     pathname === "/setup" ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api");
+
+  const supabaseUrl = process.env["NEXT_PUBLIC_SUPABASE_URL"];
+  const supabaseKey = process.env["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"];
+
+  /* Missing env → let the request through. RootLayout shows SetupPage. */
+  if (!supabaseUrl || !supabaseKey) {
+    return NextResponse.next({ request });
+  }
+
+  let supabaseResponse = NextResponse.next({ request });
+
+  const supabase = createServerClient(supabaseUrl, supabaseKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        for (const { name, value } of cookiesToSet) {
+          request.cookies.set(name, value);
+        }
+        supabaseResponse = NextResponse.next({ request });
+        for (const { name, value, options } of cookiesToSet) {
+          supabaseResponse.cookies.set(name, value, options);
+        }
+        /* Apply cache headers so CDNs never cache a response with session cookies. */
+        for (const header of ["cache-control", "expires", "pragma"] as const) {
+          const value = supabaseResponse.headers.get(header);
+          if (value) supabaseResponse.headers.set(header, value);
+        }
+      },
+    },
+  });
+
+  /* Refresh session — getClaims() verifies the token signature. */
+  let claimsData = null;
+  try {
+    const result = await supabase.auth.getClaims();
+    claimsData = result.data;
+  } catch {
+    /* Network / invalid key / etc. Treat as unauthenticated; do not 500. */
+    claimsData = null;
+  }
 
   if (!claimsData && !isPublicPath) {
     const loginUrl = request.nextUrl.clone();
