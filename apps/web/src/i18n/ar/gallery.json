@@ -55,6 +55,27 @@
     },
     "lounge-1": {
       "alt": "جلسة في صالة الفندق"
+    },
+    "guest-center": {
+      "alt": "ضيف يستمتع بإقامته في الفندق"
+    },
+    "guest-left-single": {
+      "alt": "تفاصيل غرفة فندقية من منظور ضيف"
+    },
+    "guest-left-stack-top": {
+      "alt": "تجربة ضيف في الفندق"
+    },
+    "guest-left-stack-bottom": {
+      "alt": "لحظة من لحظات الضيف في الفندق"
+    },
+    "guest-right-stack-top": {
+      "alt": "أجواء الفندق من عدسة ضيف"
+    },
+    "guest-right-stack-bottom": {
+      "alt": "ضيف يستمتع بمرافق الفندق"
+    },
+    "guest-right-single": {
+      "alt": "إطلالة غرفة من منظور ضيف"
     }
   }
 }

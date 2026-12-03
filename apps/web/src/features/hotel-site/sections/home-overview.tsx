@@ -17,11 +17,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-import { Card, CardContent } from "@/components/ui/card";
-
 import { hotel } from "@/data/hotel";
-
-import { featuredReviews, ratings } from "@/data/reviews";
 
 import { publicFact, publicValue } from "@/data/types";
 
@@ -31,10 +27,10 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { useSiteCopy } from "../site-context-hooks";
 
-import { LtrValue } from "../components/ltr-value";
 import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
+import { GuestGallery } from "./guest-gallery";
 
 const iconByName = {
   Wifi,
@@ -59,9 +55,6 @@ export function HomeOverview() {
   const { t: tHero } = useSiteCopy("hero");
   const { t: tBooking } = useSiteCopy("booking");
   const highlights = getConfirmedAmenities().slice(0, 6);
-  const reviews = featuredReviews.filter((r) => r.rating.status === "verified").slice(0, 2);
-  const google = ratings.find((r) => r.platform === "Google" && r.status === "verified");
-  const booking = ratings.find((r) => r.platform === "Booking.com" && r.status === "verified");
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const landline = publicFact(hotel.contact.landline);
 
@@ -90,40 +83,7 @@ export function HomeOverview() {
           title={tHome("reviewsTeaser")}
           subtitle={tReviews("subtitle")}
         />
-        <div className="mb-8 flex flex-wrap justify-center gap-4">
-          {google && (
-            <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <LtrValue className="font-display text-2xl font-semibold text-brand-gold rtl:font-body">
-                {google.score.toFixed(1)}/5
-              </LtrValue>
-              <p className="text-xs text-muted-foreground">
-                Google · {tReviews("reviewCount", { count: google.reviewCount ?? 0 })}
-              </p>
-            </div>
-          )}
-          {booking && (
-            <div className="rounded-xl border border-border bg-card px-5 py-4 shadow-soft">
-              <LtrValue className="font-display text-2xl font-semibold text-brand-gold rtl:font-body">
-                {booking.score.toFixed(1)}/10
-              </LtrValue>
-              <p className="text-xs text-muted-foreground">Booking.com · {tReviews("award")}</p>
-            </div>
-          )}
-        </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          {reviews.map((review, i) => (
-            <Card key={i} className="shadow-soft">
-              <CardContent className="p-6">
-                <p className="text-sm leading-7 text-muted-foreground">
-                  “{tReviews(`items.${review.id}.quote`)}”
-                </p>
-                <p className="mt-4 text-xs font-medium text-primary">
-                  {review.platform} · {review.date}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <GuestGallery />
       </Section>
 
       <Section

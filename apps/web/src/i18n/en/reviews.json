@@ -2,6 +2,11 @@
   "eyebrow": "From our guests",
   "title": "Guest reviews",
   "subtitle": "What guests say about their stay.",
+  "gallery": {
+    "label": "Guest impressions gallery",
+    "swapTo": "Show this photo in the center",
+    "centerNow": "Now showing in the center"
+  },
 
   "reviewCount": "{{count}} guest ratings",
   "award": "Traveller Review Award 2026",

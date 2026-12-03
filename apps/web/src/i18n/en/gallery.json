@@ -55,6 +55,27 @@
     },
     "lounge-1": {
       "alt": "Hotel lounge seating area"
+    },
+    "guest-center": {
+      "alt": "Guest enjoying their stay at the hotel"
+    },
+    "guest-left-single": {
+      "alt": "Hotel room detail with guest"
+    },
+    "guest-left-stack-top": {
+      "alt": "Guest experience at the hotel"
+    },
+    "guest-left-stack-bottom": {
+      "alt": "Guest moment at the hotel"
+    },
+    "guest-right-stack-top": {
+      "alt": "Hotel ambiance captured by a guest"
+    },
+    "guest-right-stack-bottom": {
+      "alt": "Guest enjoying the hotel facilities"
+    },
+    "guest-right-single": {
+      "alt": "Guest room view from a guest's perspective"
     }
   }
 }

@@ -1,5 +1,5 @@
 export type GalleryKind =
-  "exterior" | "room" | "beds" | "food" | "facilities" | "details" | "skyline";
+  "exterior" | "room" | "beds" | "food" | "facilities" | "details" | "skyline" | "guest";
 
 export interface GalleryImage {
   key: string;
@@ -99,6 +99,55 @@ export const gallery: GalleryImage[] = [
     url: "/images/city/downtown-building.webp",
     kind: "exterior",
     maxWidth: 1920,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-center",
+    url: "/images/impressions/guest-center.webp",
+    kind: "guest",
+    maxWidth: 1200,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-left-single",
+    url: "/images/impressions/guest-left-single.webp",
+    kind: "guest",
+    maxWidth: 1600,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-left-stack-top",
+    url: "/images/impressions/guest-left-stack-top.webp",
+    kind: "guest",
+    maxWidth: 900,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-left-stack-bottom",
+    url: "/images/impressions/guest-left-stack-bottom.webp",
+    kind: "guest",
+    maxWidth: 900,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-right-stack-top",
+    url: "/images/impressions/guest-right-stack-top.webp",
+    kind: "guest",
+    maxWidth: 1600,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-right-stack-bottom",
+    url: "/images/impressions/guest-right-stack-bottom.webp",
+    kind: "guest",
+    maxWidth: 1200,
+    rights: "unconfirmed",
+  },
+  {
+    key: "guest-right-single",
+    url: "/images/impressions/guest-right-single.webp",
+    kind: "guest",
+    maxWidth: 900,
     rights: "unconfirmed",
   },
 ];
