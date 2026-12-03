@@ -176,7 +176,7 @@ export function SiteFooter() {
     <footer className={cn("relative bg-background pt-8 md:pt-10", FLOATING_SAFE_PADDING_BOTTOM)}>
       <Container>
         <div className="flex flex-col gap-4">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-stretch">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-stretch">
             <RevealItem index={0} className="h-full">
               <div className={cn(CARD_CLASS, "flex h-full flex-col")}>
                 <LogoLockup />
@@ -233,7 +233,7 @@ export function SiteFooter() {
             </RevealItem>
 
             <RevealItem index={1} className="h-full">
-              <div className={cn(CARD_CLASS, "h-full")}>
+              <div className={cn(CARD_CLASS, "h-full flex justify-center")}>
                 <div className={columnsGridClass}>
                   {renderedColumns.map((column) => (
                     <FooterColumn
