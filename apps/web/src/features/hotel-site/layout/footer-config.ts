@@ -4,7 +4,7 @@ import { FACEBOOK_URL, INSTAGRAM_URL, X_URL, hotel } from "@/data/hotel";
 import { publicValue } from "@/data/types";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-import { footerExploreItems, legalNavItems, type SiteNavItem } from "../header/nav-items";
+import { allPageRoutes, legalNavItems, type SiteNavItem } from "../header/nav-items";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -41,7 +41,7 @@ export function buildFooterSocials(whatsappPrefix: string): readonly FooterSocia
   ];
 }
 
-export type FooterLinkTitleKey = "quickLinks" | "bookAndContact";
+export type FooterLinkTitleKey = "quickLinks" | "bookAndContact" | "more";
 
 export interface FooterLinkColumn {
   id: string;
@@ -50,14 +50,7 @@ export interface FooterLinkColumn {
 }
 
 /** Pages that are already listed in the secondary-page sidebar or header. */
-export const FOOTER_EXCLUDED_PATHS = [
-  "/about",
-  "/how-to-book",
-  "/hotel-policies",
-  "/cookies",
-  "/accessibility",
-  "/legal-notice",
-] as const;
+export const FOOTER_EXCLUDED_PATHS = [] as const;
 
 function pickByPath(items: readonly SiteNavItem[], paths: readonly string[]): SiteNavItem[] {
   const byPath = new Map<string, SiteNavItem>(items.map((item) => [item.to, item]));
@@ -67,20 +60,42 @@ function pickByPath(items: readonly SiteNavItem[], paths: readonly string[]): Si
   });
 }
 
+const allItems = [...allPageRoutes] as SiteNavItem[];
+
 /**
- * Essential links only. No page appears twice, and every path also exists in
- * `allPageRoutes` so the sitemap stays the source of truth.
+ * Three columns, max 5 links each, no duplicates.
+ *
+ * Col 1 Explore : Home → Rooms → Booking → About → Contact
+ * Col 2 Helps   : How to Book → Hotel Policies → Terms → Cancellation → Legal Notice
+ * Col 3 More    : Reviews → FAQ → Location → Cookies → Accessibility
  */
 export const footerLinkColumns: readonly FooterLinkColumn[] = [
   {
-    id: "hotel",
+    id: "explore",
     titleKey: "quickLinks",
-    items: pickByPath(footerExploreItems, ["/rooms", "/amenities", "/location", "/reviews"]),
+    items: pickByPath(allItems, ["/", "/rooms", "/booking", "/about", "/contact"]),
   },
   {
-    id: "booking",
+    id: "helps",
     titleKey: "bookAndContact",
-    items: pickByPath(footerExploreItems, ["/booking", "/contact", "/faq"]),
+    items: pickByPath(allItems, [
+      "/how-to-book",
+      "/hotel-policies",
+      "/terms",
+      "/cancellation",
+      "/legal-notice",
+    ]),
+  },
+  {
+    id: "more",
+    titleKey: "more",
+    items: pickByPath(allItems, [
+      "/reviews",
+      "/faq",
+      "/location",
+      "/cookies",
+      "/accessibility",
+    ]),
   },
 ];
 

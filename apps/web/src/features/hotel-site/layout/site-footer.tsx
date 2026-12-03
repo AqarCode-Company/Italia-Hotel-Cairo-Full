@@ -145,6 +145,7 @@ export function SiteFooter() {
   const columnTitles: Record<FooterLinkTitleKey, string> = {
     quickLinks: tFooter("quickLinks"),
     bookAndContact: tFooter("bookAndContact"),
+    more: tFooter("more"),
   };
 
   const methodLabels: Record<PaymentMethodId, string> = {
@@ -165,15 +166,17 @@ export function SiteFooter() {
   );
 
   const columnsGridClass =
-    renderedColumns.length === 2
-      ? "grid h-full grid-cols-2 content-center gap-x-6 gap-y-8"
-      : "grid h-full grid-cols-1 content-center gap-y-8";
+    renderedColumns.length === 3
+      ? "grid w-full grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-2xl sm:mx-auto"
+      : renderedColumns.length === 2
+        ? "grid h-full grid-cols-2 content-center gap-x-6 gap-y-8"
+        : "grid h-full grid-cols-1 content-center gap-y-8";
 
   return (
     <footer className={cn("relative bg-background pt-8 md:pt-10", FLOATING_SAFE_PADDING_BOTTOM)}>
       <Container>
         <div className="flex flex-col gap-4">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-stretch">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-stretch">
             <RevealItem index={0} className="h-full">
               <div className={cn(CARD_CLASS, "flex h-full flex-col")}>
                 <LogoLockup />
