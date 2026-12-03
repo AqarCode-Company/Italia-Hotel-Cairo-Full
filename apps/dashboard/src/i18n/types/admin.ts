@@ -137,3 +137,37 @@ export interface RealtimeDict {
     newInquiry: string;
   };
 }
+
+export interface MediaDict {
+  media: {
+    pageTitle: string;
+    subtitle: string;
+    bucketMissing: string;
+    bucketMissingHint: string;
+    folderLabel: string;
+    uploadLabel: string;
+    uploadHint: string;
+    uploading: string;
+    uploadSuccess: string;
+    uploadError: string;
+    invalidFile: string;
+    emptyFolder: string;
+    copyUrl: string;
+    copiedUrl: string;
+    openFile: string;
+    deleteFile: string;
+    confirmDelete: string;
+    deleteSuccess: string;
+    deleteError: string;
+    refresh: string;
+    folders: {
+      hero: string;
+      rooms: string;
+      "common-areas": string;
+      food: string;
+      city: string;
+      team: string;
+      brand: string;
+    };
+  };
+}

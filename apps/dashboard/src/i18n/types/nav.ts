@@ -5,6 +5,7 @@ export interface NavDict {
     reports: string;
     rooms: string;
     rates: string;
+    media: string;
     users: string;
     audit: string;
   };

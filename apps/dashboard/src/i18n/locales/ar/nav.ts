@@ -7,6 +7,7 @@ export const nav: NavDict = {
     reports: "التقارير",
     rooms: "الغرف",
     rates: "الأسعار",
+    media: "الصور والوسائط",
     users: "الموظفون",
     audit: "سجل التدقيق",
   },

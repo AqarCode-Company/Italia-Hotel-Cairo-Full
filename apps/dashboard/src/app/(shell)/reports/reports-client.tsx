@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
+import { DatePicker } from "@/components/date-picker";
 import { formatDateOnly } from "@/lib/dates";
 import type { ReportData } from "@/lib/report-queries";
 import type { Dict } from "@/i18n";
@@ -92,26 +93,28 @@ export function ReportsClient({ data, range, rangeError, dict: _dict }: Props) {
           <label htmlFor="report-from" className="mb-1 block text-xs font-medium text-muted-foreground">
             {dict.reports.dateFrom}
           </label>
-          <input
+          <DatePicker
             id="report-from"
-            type="date"
+            size="sm"
             value={draftFrom}
-            onChange={(e) => setDraftFrom(e.target.value)}
-            dir="ltr"
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onChange={setDraftFrom}
+            max={draftTo || undefined}
+            ariaLabel={dict.reports.dateFrom}
+            className="min-w-[10.5rem]"
           />
         </div>
         <div>
           <label htmlFor="report-to" className="mb-1 block text-xs font-medium text-muted-foreground">
             {dict.reports.dateTo}
           </label>
-          <input
+          <DatePicker
             id="report-to"
-            type="date"
+            size="sm"
             value={draftTo}
-            onChange={(e) => setDraftTo(e.target.value)}
-            dir="ltr"
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onChange={setDraftTo}
+            min={draftFrom || undefined}
+            ariaLabel={dict.reports.dateTo}
+            className="min-w-[10.5rem]"
           />
         </div>
         <button

@@ -1,4 +1,4 @@
-import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict } from "@/i18n/types/admin";
+import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
 
 export const rooms: RoomsDict = {
   rooms: {
@@ -137,5 +137,39 @@ export const reports: ReportsDict = {
 export const realtime: RealtimeDict = {
   realtime: {
     newInquiry: "استفسار جديد: {{ref}}",
+  },
+};
+
+export const media: MediaDict = {
+  media: {
+    pageTitle: "إدارة الصور والوسائط",
+    subtitle: "تخزين وإدارة صور الفندق في Supabase Storage مقسّمة حسب المجلدات.",
+    bucketMissing: "حاوية التخزين (hotel-media) غير مهيأة بعد.",
+    bucketMissingHint: "نفّذ ملف الهجرة 20261203000300_storage_hotel_media.sql في Supabase SQL Editor ثم أعد المحاولة.",
+    folderLabel: "المجلد",
+    uploadLabel: "رفع صور",
+    uploadHint: "JPG, PNG, WebP, AVIF — بحد أقصى 5 ميجابايت للصورة.",
+    uploading: "جاري الرفع...",
+    uploadSuccess: "تم رفع الصورة بنجاح.",
+    uploadError: "تعذّر رفع الصورة. تأكد من صلاحيات التخزين.",
+    invalidFile: "نوع أو حجم الملف غير مدعوم (الحد الأقصى 5MB).",
+    emptyFolder: "لا توجد صور في هذا المجلد بعد.",
+    copyUrl: "نسخ الرابط",
+    copiedUrl: "تم نسخ الرابط.",
+    openFile: "فتح",
+    deleteFile: "حذف",
+    confirmDelete: "هل تريد حذف هذه الصورة نهائيًا من التخزين؟",
+    deleteSuccess: "تم حذف الصورة.",
+    deleteError: "تعذّر حذف الصورة.",
+    refresh: "تحديث",
+    folders: {
+      hero: "الواجهة الرئيسية (hero)",
+      rooms: "الغرف (rooms)",
+      "common-areas": "المرافق المشتركة (common-areas)",
+      food: "الطعام والإفطار (food)",
+      city: "القاهرة والمعالم (city)",
+      team: "الفريق (team)",
+      brand: "الشعار والهوية (brand)",
+    },
   },
 };

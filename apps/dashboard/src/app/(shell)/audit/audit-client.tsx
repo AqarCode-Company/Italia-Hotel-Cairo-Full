@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { Select } from "@/components/select";
+import { DatePicker } from "@/components/date-picker";
 import { interpolate } from "@/i18n";
 import { formatTimestamp } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -207,21 +208,25 @@ export function AuditClient({ result, filters, dict: _dict }: Props) {
           ]}
         />
 
-        <input
-          type="date"
+        <DatePicker
+          size="sm"
+          clearable
           value={filters.dateFrom ?? ""}
-          onChange={(e) => navigate({ dateFrom: e.target.value || null })}
-          aria-label={dict.audit.filterFrom}
-          dir="ltr"
-          className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onChange={(val) => navigate({ dateFrom: val || null })}
+          placeholder={dict.audit.filterFrom}
+          ariaLabel={dict.audit.filterFrom}
+          max={filters.dateTo || undefined}
+          className="min-w-[10rem]"
         />
-        <input
-          type="date"
+        <DatePicker
+          size="sm"
+          clearable
           value={filters.dateTo ?? ""}
-          onChange={(e) => navigate({ dateTo: e.target.value || null })}
-          aria-label={dict.audit.filterTo}
-          dir="ltr"
-          className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onChange={(val) => navigate({ dateTo: val || null })}
+          placeholder={dict.audit.filterTo}
+          ariaLabel={dict.audit.filterTo}
+          min={filters.dateFrom || undefined}
+          className="min-w-[10rem]"
         />
 
         <button

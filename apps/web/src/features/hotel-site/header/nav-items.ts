@@ -1,13 +1,15 @@
 /** Header links: exactly 3 primary items — the site-menu test asserts this count. */
 export const primaryNavItems = [
   { id: "rooms", key: "rooms", to: "/rooms" },
-  { id: "amenities", key: "amenities", to: "/amenities" },
-  { id: "location", key: "location", to: "/location" },
+  { id: "about", key: "about", to: "/about" },
+  { id: "contact", key: "contact", to: "/contact" },
 ] as const;
 
 /** Reference pages in the footer's Explore column. */
 export const footerExploreItems = [
-  ...primaryNavItems,
+  { id: "rooms", key: "rooms", to: "/rooms" },
+  { id: "amenities", key: "amenities", to: "/amenities" },
+  { id: "location", key: "location", to: "/location" },
   { id: "reviews", key: "reviews", to: "/reviews" },
   { id: "faq", key: "faq", to: "/faq" },
   { id: "booking", key: "booking", to: "/booking" },

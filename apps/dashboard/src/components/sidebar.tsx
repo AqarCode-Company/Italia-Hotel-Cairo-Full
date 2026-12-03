@@ -10,6 +10,7 @@ import {
   Users,
   ClipboardList,
   PieChart,
+  Image as ImageIcon,
   ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: "reports", href: "/reports", icon: PieChart, adminOnly: false },
   { key: "rooms", href: "/rooms", icon: BedDouble, adminOnly: true },
   { key: "rates", href: "/rates", icon: DollarSign, adminOnly: true },
+  { key: "media", href: "/media", icon: ImageIcon, adminOnly: true },
   { key: "users", href: "/users", icon: Users, adminOnly: true },
   { key: "audit", href: "/audit", icon: ClipboardList, adminOnly: true },
 ];

@@ -24,7 +24,13 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
     );
   });
   return (
-    <Section id="faq" tone="muted" standalone={standalone} containerClassName="max-w-4xl">
+    <Section
+      id="faq"
+      tone={standalone ? "default" : "muted"}
+      standalone={standalone}
+      className={standalone ? "!py-0" : ""}
+      containerClassName="max-w-4xl"
+    >
       <SectionHeading
         level={standalone ? 1 : 2}
         title={tFaq("title")}

@@ -38,7 +38,6 @@ const PAGE_SIDE_IMAGES: Readonly<Record<string, string>> = {
 const ALL_SECONDARY_PATHS = [
   "/faq",
   "/reviews",
-  "/about",
   "/how-to-book",
   "/hotel-policies",
   "/privacy",
@@ -54,7 +53,6 @@ type SecondaryPath = (typeof ALL_SECONDARY_PATHS)[number];
 const NAV_KEY_MAP: Readonly<Record<SecondaryPath, string>> = {
   "/faq": "faq",
   "/reviews": "reviews",
-  "/about": "about",
   "/how-to-book": "howToBook",
   "/hotel-policies": "hotelPolicies",
   "/privacy": "privacy",
@@ -149,14 +147,14 @@ export function SecondaryLayout({ pageKey, children }: Props) {
         {/* Decorative image — lg+ only. Hidden at md, not rendered at sm. */}
         {sideImage && (
           <aside className="hidden lg:block" aria-hidden="true">
-            <div className="sticky top-24 self-start overflow-hidden rounded-xl bg-muted shadow-soft">
+            <div className="relative sticky top-24 aspect-[3/4] self-start overflow-hidden rounded-xl bg-muted shadow-soft">
               <SkeletonImage
                 url={sideImage.url}
                 usage="editorial"
                 alt=""
                 width="400"
                 height="533"
-                className="aspect-[3/4] w-full object-cover"
+                className="size-full object-cover"
               />
             </div>
           </aside>

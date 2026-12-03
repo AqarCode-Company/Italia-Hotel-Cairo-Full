@@ -60,7 +60,7 @@ export async function proxy(request: NextRequest) {
   });
 
   /* Refresh session — getClaims() verifies the token signature. */
-  let claimsData = null;
+  let claimsData;
   try {
     const result = await supabase.auth.getClaims();
     claimsData = result.data;

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale } from "@/components/locale-provider";
 import { Select } from "@/components/select";
+import { DatePicker } from "@/components/date-picker";
 import { cn } from "@/lib/utils";
 import { createInquiryAction } from "../actions";
 import type { RoomRow } from "@/lib/inquiry-types";
@@ -104,12 +105,12 @@ export function NewInquiryForm({ rooms, dict: _dict }: Props) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="check_in" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldCheckIn}</label>
-            <input id="check_in" name="check_in" type="date" dir="ltr" className={inputClass} />
+            <DatePicker id="check_in" name="check_in" clearable ariaLabel={dict.newInquiry.fieldCheckIn} />
             <FieldError msg={getError("check_in")} />
           </div>
           <div>
             <label htmlFor="check_out" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldCheckOut}</label>
-            <input id="check_out" name="check_out" type="date" dir="ltr" className={inputClass} />
+            <DatePicker id="check_out" name="check_out" clearable ariaLabel={dict.newInquiry.fieldCheckOut} />
             <FieldError msg={getError("check_out")} />
           </div>
         </div>

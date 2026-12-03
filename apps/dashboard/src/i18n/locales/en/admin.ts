@@ -1,4 +1,4 @@
-import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict } from "@/i18n/types/admin";
+import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
 
 export const rooms: RoomsDict = {
   rooms: {
@@ -137,5 +137,39 @@ export const reports: ReportsDict = {
 export const realtime: RealtimeDict = {
   realtime: {
     newInquiry: "New inquiry: {{ref}}",
+  },
+};
+
+export const media: MediaDict = {
+  media: {
+    pageTitle: "Media & Storage",
+    subtitle: "Manage hotel images in Supabase Storage organized by split folders.",
+    bucketMissing: "Storage bucket (hotel-media) is not configured yet.",
+    bucketMissingHint: "Run migration 20261203000300_storage_hotel_media.sql in Supabase SQL Editor and retry.",
+    folderLabel: "Folder",
+    uploadLabel: "Upload images",
+    uploadHint: "JPG, PNG, WebP, AVIF — up to 5 MB per image.",
+    uploading: "Uploading...",
+    uploadSuccess: "Image uploaded.",
+    uploadError: "Failed to upload image. Check storage permissions.",
+    invalidFile: "Unsupported file type or size exceeds 5 MB.",
+    emptyFolder: "No images in this folder yet.",
+    copyUrl: "Copy URL",
+    copiedUrl: "URL copied.",
+    openFile: "Open",
+    deleteFile: "Delete",
+    confirmDelete: "Permanently delete this image from storage?",
+    deleteSuccess: "Image deleted.",
+    deleteError: "Failed to delete image.",
+    refresh: "Refresh",
+    folders: {
+      hero: "Hero (hero)",
+      rooms: "Rooms (rooms)",
+      "common-areas": "Common Areas (common-areas)",
+      food: "Dining (food)",
+      city: "Cairo & City (city)",
+      team: "Team (team)",
+      brand: "Brand & Logo (brand)",
+    },
   },
 };
