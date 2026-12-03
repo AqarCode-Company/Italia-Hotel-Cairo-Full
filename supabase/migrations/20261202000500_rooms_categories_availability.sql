@@ -32,6 +32,14 @@ alter table public.inquiries
   add constraint inquiries_source_check
     check (source in ('web_form', 'whatsapp', 'phone', 'walk_in', 'manual', 'contact_form'));
 
+-- ── 2b. Ensure rate_plans exist (required by rooms.rate_plan_id FK) ─────────
+-- Same values as supabase/seed.sql. Safe if seed already ran (ON CONFLICT).
+insert into public.rate_plans (id, guests, price_egp, price_usd, status) values
+  ('single', 1, 1500.00, 25.00, 'owner'),
+  ('double', 2, 1800.00, 35.00, 'owner'),
+  ('triple', 3, 2100.00, 50.00, 'owner')
+on conflict (id) do nothing;
+
 -- ── 3. Insert the 5 physical rooms ──────────────────────────────────────────
 -- OWNER TO CONFIRM: room names are proposed, not final.
 -- The four old rows (economy-single, superior-room, city-double-balcony,
