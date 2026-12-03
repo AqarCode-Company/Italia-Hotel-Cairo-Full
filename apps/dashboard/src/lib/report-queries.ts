@@ -53,11 +53,48 @@ export interface ReportData {
   error: string | null;
 }
 
+function isMissingRpcError(error: { code?: string; message?: string }): boolean {
+  const code = error.code ?? "";
+  const msg = error.message?.toLowerCase() ?? "";
+  return (
+    code === "PGRST202" ||
+    code === "42883" ||
+    msg.includes("could not find the function") ||
+    msg.includes("does not exist")
+  );
+}
+
 export async function fetchReportData(
   supabase: SupabaseClient,
   range: ReportRange,
 ): Promise<ReportData> {
-  // Fetch the rows we need for aggregation. We select only the columns
+  // Prefer single-round-trip SQL aggregation (SECURITY INVOKER, RLS enforced).
+  // Fall back to paginated row fetch if the RPC migration hasn't been applied yet.
+  if (typeof supabase.rpc === "function") {
+    const { data: rpcData, error: rpcError } = await supabase.rpc(
+      "get_inquiry_report_summary",
+      { p_from: range.from, p_to: range.to },
+    );
+
+    if (!rpcError && rpcData && typeof rpcData === "object") {
+      const payload = rpcData as Partial<ReportData>;
+      return {
+        byStatus: Array.isArray(payload.byStatus) ? payload.byStatus : [],
+        bySource: Array.isArray(payload.bySource) ? payload.bySource : [],
+        byDay: Array.isArray(payload.byDay) ? payload.byDay : [],
+        byNationality: Array.isArray(payload.byNationality) ? payload.byNationality : [],
+        totalNights: typeof payload.totalNights === "number" ? payload.totalNights : 0,
+        totalInquiries: typeof payload.totalInquiries === "number" ? payload.totalInquiries : 0,
+        error: null,
+      };
+    }
+
+    if (rpcError && !isMissingRpcError(rpcError)) {
+      return emptyReport(rpcError.message);
+    }
+  }
+
+  // Fallback: fetch rows in pages and aggregate in JS.
   // required; RLS limits results to what this staff user may read.
   // The API default row limit is 1000; we page through to avoid truncation.
   const rows: Array<{
