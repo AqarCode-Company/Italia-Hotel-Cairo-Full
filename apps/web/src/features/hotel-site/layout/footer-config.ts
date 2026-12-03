@@ -1,0 +1,115 @@
+import type { ComponentType } from "react";
+import { Banknote } from "lucide-react";
+
+import { FACEBOOK_URL, INSTAGRAM_URL, X_URL, hotel } from "@/data/hotel";
+import { publicValue } from "@/data/types";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+
+import { footerExploreItems, legalNavItems, type SiteNavItem } from "../header/nav-items";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  WhatsAppIcon,
+  XIcon,
+  type FooterIconProps,
+} from "./footer-icons";
+
+export type FooterSocialId = "facebook" | "instagram" | "x" | "whatsapp";
+
+export interface FooterSocialEntry {
+  id: FooterSocialId;
+  href: string | null;
+  Icon: ComponentType<FooterIconProps>;
+}
+
+/**
+ * One config place for the four social entries. A null `href` renders as a
+ * non-clickable, non-focusable icon. Order matches the prompt: facebook,
+ * whatsapp, instagram, x.
+ */
+export function buildFooterSocials(whatsappPrefix: string): readonly FooterSocialEntry[] {
+  const facebook = publicValue(hotel.social.facebook);
+  const whatsapp = publicValue(hotel.contact.whatsapp);
+  return [
+    { id: "facebook", href: facebook ? FACEBOOK_URL : null, Icon: FacebookIcon },
+    {
+      id: "whatsapp",
+      href: whatsapp ? buildWhatsAppLink(whatsapp, whatsappPrefix) : null,
+      Icon: WhatsAppIcon,
+    },
+    { id: "instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
+    { id: "x", href: X_URL, Icon: XIcon },
+  ];
+}
+
+export type FooterLinkTitleKey = "quickLinks" | "bookAndContact";
+
+export interface FooterLinkColumn {
+  id: string;
+  titleKey: FooterLinkTitleKey;
+  items: readonly SiteNavItem[];
+}
+
+/** Pages that are already listed in the secondary-page sidebar or header. */
+export const FOOTER_EXCLUDED_PATHS = [
+  "/about",
+  "/how-to-book",
+  "/hotel-policies",
+  "/cookies",
+  "/accessibility",
+  "/legal-notice",
+] as const;
+
+function pickByPath(items: readonly SiteNavItem[], paths: readonly string[]): SiteNavItem[] {
+  const byPath = new Map<string, SiteNavItem>(items.map((item) => [item.to, item]));
+  return paths.flatMap((path) => {
+    const item = byPath.get(path);
+    return item ? [item] : [];
+  });
+}
+
+/**
+ * Essential links only. No page appears twice, and every path also exists in
+ * `allPageRoutes` so the sitemap stays the source of truth.
+ */
+export const footerLinkColumns: readonly FooterLinkColumn[] = [
+  {
+    id: "hotel",
+    titleKey: "quickLinks",
+    items: pickByPath(footerExploreItems, ["/rooms", "/amenities", "/location", "/reviews"]),
+  },
+  {
+    id: "booking",
+    titleKey: "bookAndContact",
+    items: pickByPath(footerExploreItems, ["/booking", "/contact", "/faq"]),
+  },
+];
+
+/**
+ * Legal links shown in the slim bottom bar. The cookies *page* is intentionally
+ * absent; the consent settings open from a button instead.
+ */
+export const footerLegalItems: readonly SiteNavItem[] = pickByPath(legalNavItems, [
+  "/privacy",
+  "/terms",
+]);
+
+export type PaymentMethodId = "cash" | "instapay" | "paymob";
+
+export interface PaymentMethod {
+  id: PaymentMethodId;
+  label: string;
+  /** Set only when an official, licensed logo file is supplied. */
+  logoSrc?: string;
+  Icon?: ComponentType<FooterIconProps>;
+}
+
+/**
+ * Confirmed methods only. Cash keeps a neutral icon; InstaPay and Paymob stay
+ * text chips until the owner supplies the official licensed logo files.
+ */
+export const PAYMENT_METHODS: readonly PaymentMethod[] = [
+  { id: "cash", label: "Cash", Icon: Banknote },
+  { id: "instapay", label: "InstaPay" },
+  { id: "paymob", label: "Paymob" },
+];

@@ -3,6 +3,10 @@ import type { Fact } from "./types";
 export const FACEBOOK_URL =
   "https://www.facebook.com/profile.php?id=61576867114795&mibextid=wwXIfr&rdid=cVWoz9RkdlhFmlrh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Z4D5LfkgN%2F%3Fmibextid%3DwwXIfr#";
 
+// Set when the official page exists; icon stays non-clickable while null.
+export const INSTAGRAM_URL: string | null = null;
+export const X_URL: string | null = null;
+
 export const hotel = {
   name: "Italia Hotel Cairo",
   alternateNames: ["Italia House Hotel", "Italia House Hotel Cairo"],
