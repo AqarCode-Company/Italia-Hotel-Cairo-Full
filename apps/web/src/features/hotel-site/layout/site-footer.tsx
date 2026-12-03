@@ -234,14 +234,16 @@ export function SiteFooter() {
 
             <RevealItem index={1} className="h-full">
               <div className={cn(CARD_CLASS, "h-full flex justify-center")}>
-                <div className={columnsGridClass}>
-                  {renderedColumns.map((column) => (
-                    <FooterColumn
-                      key={column.id}
-                      title={columnTitles[column.titleKey]}
-                      items={column.visibleItems}
-                    />
-                  ))}
+                <div className="w-full max-w-sm lg:max-w-2xl">
+                  <div className={columnsGridClass}>
+                    {renderedColumns.map((column) => (
+                      <FooterColumn
+                        key={column.id}
+                        title={columnTitles[column.titleKey]}
+                        items={column.visibleItems}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </RevealItem>
