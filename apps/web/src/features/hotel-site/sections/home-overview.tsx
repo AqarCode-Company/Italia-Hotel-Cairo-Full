@@ -126,13 +126,25 @@ export function HomeOverview() {
         </div>
       </Section>
 
-      <Section tone="secondary" divider containerClassName="text-center">
-        <h2 className="font-display text-4xl font-semibold md:text-5xl">{tHome("finalCta")}</h2>
-        <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-secondary-foreground/80">
+      <Section
+        tone="secondary"
+        divider
+        dividerClassName="text-brand-gold"
+        containerClassName="text-center"
+        className="bg-brand-gold"
+      >
+        <h2 className="font-display text-4xl font-semibold text-white md:text-5xl">
+          {tHome("finalCta")}
+        </h2>
+        <p className="mx-auto mt-4 max-w-prose text-sm leading-7 text-white/80">
           {tHome("finalCtaBody")}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg" className="rounded-full px-6">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-full bg-foreground px-6 text-background hover:bg-foreground/90"
+          >
             <a
               href={
                 whatsapp ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix")) : "/contact"
@@ -148,7 +160,7 @@ export function HomeOverview() {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-foreground/30 bg-transparent text-foreground hover:bg-foreground/10"
+              className="rounded-full border-white/50 bg-transparent text-white hover:bg-white/15"
             >
               <a href={`tel:${landline.value}`}>{tBooking("callUs")}</a>
             </Button>

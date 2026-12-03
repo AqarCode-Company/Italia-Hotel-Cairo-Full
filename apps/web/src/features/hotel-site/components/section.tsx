@@ -22,6 +22,7 @@ export function Section({
   children,
   className = "",
   containerClassName = "",
+  dividerClassName,
   muted = false,
   tone,
   size = "default",
@@ -33,6 +34,7 @@ export function Section({
   children: ReactNode;
   className?: string;
   containerClassName?: string;
+  dividerClassName?: string;
   muted?: boolean;
   tone?: "default" | "muted" | "secondary";
   size?: keyof typeof SECTION_SIZE;
@@ -67,7 +69,7 @@ export function Section({
           className={cn(
             "pointer-events-none absolute inset-x-0 bottom-full z-20",
             resolvedTone === "muted" ? "mb-0" : "mb-[-2px]",
-            dividerToneClass,
+            dividerClassName ?? dividerToneClass,
           )}
         />
       )}
