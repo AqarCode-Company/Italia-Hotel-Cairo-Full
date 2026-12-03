@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale } from "@/components/locale-provider";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { Select } from "@/components/select";
 import { cn } from "@/lib/utils";
 import { formatTimestamp } from "@/lib/dates";
 import { inviteStaffAction, changeRoleAction, setActiveAction } from "./actions";
@@ -77,18 +78,6 @@ export function UsersClient({ staff, currentUserId, configured, dict: _dict }: P
       ? dict.users.confirmDeactivate
       : dict.users.confirmDemote;
 
-  if (!configured) {
-    return (
-      <div className="max-w-lg space-y-4">
-        <h1 className="text-2xl font-semibold text-foreground">{dict.users.pageTitle}</h1>
-        <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5">
-          <p className="font-medium text-destructive">{dict.users.notConfigured}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{dict.users.notConfiguredHint}</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <>
       <ConfirmDialog
@@ -116,40 +105,48 @@ export function UsersClient({ staff, currentUserId, configured, dict: _dict }: P
       <div className="space-y-6">
         <h1 className="text-2xl font-semibold text-foreground">{dict.users.pageTitle}</h1>
 
-        {/* Invite form */}
-        <section className="rounded-xl border border-border bg-card p-5 shadow-soft">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            {dict.users.inviteTitle}
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            <input
-              type="email"
-              value={inviteEmail}
-              onChange={(e) => { setInviteEmail(e.target.value); setInviteError(null); }}
-              placeholder={dict.users.inviteEmail}
-              dir="ltr"
-              className="h-10 min-w-[16rem] flex-1 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-            <select
-              value={inviteRole}
-              onChange={(e) => setInviteRole(e.target.value as "reception" | "admin")}
-              className="h-10 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <option value="reception">{dict.users.roleReception}</option>
-              <option value="admin">{dict.users.roleAdmin}</option>
-            </select>
-            <button
-              type="button"
-              disabled={isPending || !inviteEmail}
-              onClick={handleInvite}
-              className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-gold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {isPending ? dict.users.inviting : dict.users.inviteSubmit}
-            </button>
+        {/* Invite form (requires SUPABASE_SECRET_KEY) */}
+        {!configured ? (
+          <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5">
+            <p className="font-medium text-destructive">{dict.users.notConfigured}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{dict.users.notConfiguredHint}</p>
           </div>
-          {inviteError && <p className="mt-2 text-sm text-destructive">{inviteError}</p>}
-          <p className="mt-2 text-xs text-muted-foreground">{dict.users.inviteSmtpHint}</p>
-        </section>
+        ) : (
+          <section className="rounded-xl border border-border bg-card p-5 shadow-soft">
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              {dict.users.inviteTitle}
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              <input
+                type="email"
+                value={inviteEmail}
+                onChange={(e) => { setInviteEmail(e.target.value); setInviteError(null); }}
+                placeholder={dict.users.inviteEmail}
+                dir="ltr"
+                className="h-10 min-w-[16rem] flex-1 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+              <Select
+                value={inviteRole}
+                onChange={(val) => setInviteRole(val as "reception" | "admin")}
+                className="min-w-[9rem]"
+                options={[
+                  { value: "reception", label: dict.users.roleReception },
+                  { value: "admin", label: dict.users.roleAdmin },
+                ]}
+              />
+              <button
+                type="button"
+                disabled={isPending || !inviteEmail}
+                onClick={handleInvite}
+                className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-gold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {isPending ? dict.users.inviting : dict.users.inviteSubmit}
+              </button>
+            </div>
+            {inviteError && <p className="mt-2 text-sm text-destructive">{inviteError}</p>}
+            <p className="mt-2 text-xs text-muted-foreground">{dict.users.inviteSmtpHint}</p>
+          </section>
+        )}
 
         {/* Staff table */}
         {staff.length === 0 ? (
@@ -172,7 +169,7 @@ export function UsersClient({ staff, currentUserId, configured, dict: _dict }: P
                 <tbody className="divide-y divide-border">
                   {staff.map((u) => (
                     <tr key={u.id} className="hover:bg-muted/30">
-                      <td className="px-4 py-3 font-medium" dir="ltr">{u.email ?? "—"}</td>
+                      <td className="px-4 py-3 font-medium" dir="ltr">{u.email ?? (u.full_name || "—")}</td>
                       <td className="px-4 py-3">
                         <span className={cn(
                           "rounded-full px-2 py-0.5 text-xs font-semibold",

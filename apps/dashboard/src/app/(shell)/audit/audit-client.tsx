@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
+import { Select } from "@/components/select";
 import { interpolate } from "@/i18n";
 import { formatTimestamp } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -173,34 +174,38 @@ export function AuditClient({ result, filters, dict: _dict }: Props) {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-3">
-        <select
+        <Select
+          size="sm"
           value={filters.table}
-          onChange={(e) => navigate({ table: e.target.value })}
-          aria-label={dict.audit.filterTable}
-          className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <option value="">{dict.audit.filterTable}</option>
-          {TABLES.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
+          onChange={(val) => navigate({ table: val })}
+          ariaLabel={dict.audit.filterTable}
+          className="min-w-[10rem]"
+          options={[
+            { value: "", label: dict.audit.filterTable },
+            ...TABLES.map((t) => ({ value: t, label: t })),
+          ]}
+        />
 
-        <select
+        <Select
+          size="sm"
           value={filters.action}
-          onChange={(e) => navigate({ action: e.target.value })}
-          aria-label={dict.audit.filterAction}
-          className="h-9 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <option value="">{dict.audit.filterAction}</option>
-          {ACTIONS.map((a) => (
-            <option key={a} value={a}>
-              {dict.audit[
-                `action${a.charAt(0)}${a.slice(1).toLowerCase()}` as
-                  | "actionInsert"
-                  | "actionUpdate"
-                  | "actionDelete"
-              ]}
-            </option>
-          ))}
-        </select>
+          onChange={(val) => navigate({ action: val })}
+          ariaLabel={dict.audit.filterAction}
+          className="min-w-[9rem]"
+          options={[
+            { value: "", label: dict.audit.filterAction },
+            ...ACTIONS.map((a) => ({
+              value: a,
+              label:
+                dict.audit[
+                  `action${a.charAt(0)}${a.slice(1).toLowerCase()}` as
+                    | "actionInsert"
+                    | "actionUpdate"
+                    | "actionDelete"
+                ],
+            })),
+          ]}
+        />
 
         <input
           type="date"

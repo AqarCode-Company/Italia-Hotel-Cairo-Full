@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale } from "@/components/locale-provider";
+import { Select } from "@/components/select";
 import { cn } from "@/lib/utils";
 import { createInquiryAction } from "../actions";
 import type { RoomRow } from "@/lib/inquiry-types";
@@ -20,7 +21,6 @@ function FieldError({ msg }: { msg?: string }) {
 }
 
 const inputClass = "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const selectClass = "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function NewInquiryForm({ rooms, dict: _dict }: Props) {
   const { dict, locale } = useLocale();
@@ -87,12 +87,17 @@ export function NewInquiryForm({ rooms, dict: _dict }: Props) {
         {/* Source */}
         <div>
           <label htmlFor="source" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldSource}</label>
-          <select id="source" name="source" defaultValue="phone" className={selectClass}>
-            <option value="phone">{dict.source.phone}</option>
-            <option value="whatsapp">{dict.source.whatsapp}</option>
-            <option value="walk_in">{dict.source.walk_in}</option>
-            <option value="manual">{dict.source.manual}</option>
-          </select>
+          <Select
+            id="source"
+            name="source"
+            defaultValue="phone"
+            options={[
+              { value: "phone", label: dict.source.phone },
+              { value: "whatsapp", label: dict.source.whatsapp },
+              { value: "walk_in", label: dict.source.walk_in },
+              { value: "manual", label: dict.source.manual },
+            ]}
+          />
         </div>
 
         {/* Dates */}
@@ -119,31 +124,48 @@ export function NewInquiryForm({ rooms, dict: _dict }: Props) {
         {/* Room */}
         <div>
           <label htmlFor="room_id" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldRoom}</label>
-          <select id="room_id" name="room_id" disabled={rooms.length === 0} className={selectClass}>
-            <option value="">{rooms.length === 0 ? dict.newInquiry.fieldNoRoomAvailable : dict.newInquiry.fieldNoRoom}</option>
-            {rooms.map((r) => (
-              <option key={r.id} value={r.id}>{roomName(r)}</option>
-            ))}
-          </select>
+          <Select
+            id="room_id"
+            name="room_id"
+            defaultValue=""
+            disabled={rooms.length === 0}
+            options={[
+              {
+                value: "",
+                label: rooms.length === 0 ? dict.newInquiry.fieldNoRoomAvailable : dict.newInquiry.fieldNoRoom,
+              },
+              ...rooms.map((r) => ({ value: r.id, label: roomName(r) })),
+            ]}
+          />
         </div>
 
         {/* Language */}
         <div>
           <label htmlFor="language" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldLanguage}</label>
-          <select id="language" name="language" defaultValue="ar" className={selectClass}>
-            <option value="ar">{dict.inquiry.langAr}</option>
-            <option value="en">{dict.inquiry.langEn}</option>
-          </select>
+          <Select
+            id="language"
+            name="language"
+            defaultValue="ar"
+            options={[
+              { value: "ar", label: dict.inquiry.langAr },
+              { value: "en", label: dict.inquiry.langEn },
+            ]}
+          />
         </div>
 
         {/* Nationality */}
         <div>
           <label htmlFor="nationality_group" className="mb-1.5 block text-sm font-medium">{dict.newInquiry.fieldNationality}</label>
-          <select id="nationality_group" name="nationality_group" defaultValue="" className={selectClass}>
-            <option value="">{dict.newInquiry.fieldNationalityAny}</option>
-            <option value="egyptian">{dict.inquiry.nationalityEgyptian}</option>
-            <option value="foreign">{dict.inquiry.nationalityForeign}</option>
-          </select>
+          <Select
+            id="nationality_group"
+            name="nationality_group"
+            defaultValue=""
+            options={[
+              { value: "", label: dict.newInquiry.fieldNationalityAny },
+              { value: "egyptian", label: dict.inquiry.nationalityEgyptian },
+              { value: "foreign", label: dict.inquiry.nationalityForeign },
+            ]}
+          />
         </div>
 
         {/* Arrival time */}

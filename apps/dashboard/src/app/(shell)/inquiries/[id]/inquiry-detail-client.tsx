@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useLocale } from "@/components/locale-provider";
 import { StatusBadge } from "@/components/status-badge";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { Select } from "@/components/select";
 import { cn } from "@/lib/utils";
 import { formatDateOnly, formatTimestamp, nightsBetween } from "@/lib/dates";
 import { normalizePhone, buildWhatsAppUrl } from "@/lib/phone";
@@ -264,14 +265,16 @@ export function InquiryDetailClient({ inquiry, notes, history, currentUserId: _u
                   placeholder={dict.inquiry.fieldQuotedAmount}
                   className="h-9 w-36 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
-                <select
+                <Select
+                  size="sm"
                   value={quoteCurrency}
-                  onChange={(e) => setQuoteCurrency(e.target.value as "EGP" | "USD")}
-                  className="h-9 rounded-lg border border-input bg-background px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <option value="EGP">EGP</option>
-                  <option value="USD">USD</option>
-                </select>
+                  onChange={(val) => setQuoteCurrency(val as "EGP" | "USD")}
+                  className="w-24"
+                  options={[
+                    { value: "EGP", label: "EGP" },
+                    { value: "USD", label: "USD" },
+                  ]}
+                />
                 <button
                   type="button"
                   disabled={isPending}

@@ -33,10 +33,6 @@ export default async function UsersPage() {
   const dict = getDict(DEFAULT_LOCALE);
   const configured = isAdminClientConfigured();
 
-  if (!configured) {
-    return <UsersClient staff={[]} currentUserId={session.userId} configured={false} dict={dict} />;
-  }
-
   // Read profiles under the admin's own session (RLS allows admin to read all)
   const supabase = await createClient();
   const { data: profiles } = await supabase
@@ -46,19 +42,20 @@ export default async function UsersPage() {
 
   const profileList = (profiles ?? []) as ProfileRow[];
 
-  // Fetch auth users through Admin client for email + last_sign_in
-  const adminClient = createAdminClient()!;
+  // Fetch auth users through Admin client for email + last_sign_in when configured
   const authUsers: Array<{ id: string; email?: string; last_sign_in_at?: string }> = [];
-
-  let page = 1;
-  const perPage = 50;
-  let fetching = true;
-  while (fetching) {
-    const { data, error } = await adminClient.auth.admin.listUsers({ page, perPage });
-    if (error || !data) break;
-    authUsers.push(...data.users);
-    fetching = data.users.length === perPage;
-    page++;
+  if (configured) {
+    const adminClient = createAdminClient()!;
+    let page = 1;
+    const perPage = 50;
+    let fetching = true;
+    while (fetching) {
+      const { data, error } = await adminClient.auth.admin.listUsers({ page, perPage });
+      if (error || !data) break;
+      authUsers.push(...data.users);
+      fetching = data.users.length === perPage;
+      page++;
+    }
   }
 
   const authMap = new Map(
@@ -75,7 +72,7 @@ export default async function UsersPage() {
     <UsersClient
       staff={staff}
       currentUserId={session.userId}
-      configured={true}
+      configured={configured}
       dict={dict}
     />
   );
