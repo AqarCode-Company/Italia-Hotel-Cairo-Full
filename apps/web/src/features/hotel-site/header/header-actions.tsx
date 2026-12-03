@@ -91,7 +91,7 @@ export function HeaderActions({ overHero = false }: { overHero?: boolean }) {
         asChild
         className="group h-10 w-10 shrink-0 rounded-full bg-brand-gold px-0 text-primary-foreground transition-all duration-300 hover:bg-brand-gold/90 hover:shadow-gold lg:w-auto lg:gap-2 lg:px-5"
       >
-        <Link to="/contact" aria-label={label} title={label}>
+        <Link to="/booking" aria-label={label} title={label}>
           <span className="hidden text-sm font-semibold lg:inline">{label}</span>
           <span className="inline-flex size-7 items-center justify-center rounded-full bg-foreground/90 text-background transition-transform duration-300 group-hover:scale-105">
             <CalendarDays className="size-3.5" aria-hidden="true" />

@@ -11,6 +11,16 @@
     "queen": "Queen bed"
   },
   "noResults": "No rooms match these filters.",
+  "totalUnits": "{{count}} rooms in total",
+  "roomCount": "{{count}} rooms in this category",
+  "unitsTitle": "Rooms in this category",
+  "units": {
+    "single-1": "Single Room 1",
+    "single-2": "Single Room 2",
+    "double-1": "Double Room 1",
+    "double-2": "Double Room 2",
+    "triple-1": "Triple Room"
+  },
   "rates": {
     "title": "Rates",
     "category": "Guest category",

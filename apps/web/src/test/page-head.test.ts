@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   hotelPageHead,
   hotelPaths,
-  roomPageHead,
+  categoryPageHead,
   type HotelPageKey,
 } from "@/features/hotel-site/page-head";
 
@@ -13,6 +13,7 @@ const pages: HotelPageKey[] = [
   "location",
   "reviews",
   "faq",
+  "booking",
   "contact",
 ];
 
@@ -43,15 +44,15 @@ describe("hotel page metadata", () => {
       "Italia Hotel Cairo | Boutique Stay in Downtown Cairo",
     );
     expect(hotelPageHead("rooms", "en").meta[0]?.title).toBe("Rooms | Italia Hotel Cairo");
-    expect(roomPageHead("superior-room", "en")?.meta[0]?.title).toBe(
-      "Superior Room | Italia Hotel Cairo",
+    expect(hotelPageHead("booking", "en").meta[0]?.title).toBe(
+      "Booking inquiry | Italia Hotel Cairo",
     );
   });
 
-  it("gives published room detail pages their own metadata and hides unpublished slugs", () => {
-    const head = roomPageHead("superior-room");
-    expect(head?.links[0]).toEqual({ rel: "canonical", href: "/rooms/superior-room" });
-    expect(head?.meta[0]?.title).toContain("غرفة سوبيريور");
-    expect(roomPageHead("economy-single")).toBeNull();
+  it("gives category detail pages their own canonical URL", () => {
+    for (const cat of ["single", "double", "triple"] as const) {
+      const head = categoryPageHead(cat, "en");
+      expect(head.links[0]).toEqual({ rel: "canonical", href: `/rooms/${cat}` });
+    }
   });
 });

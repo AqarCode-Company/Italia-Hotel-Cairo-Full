@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AmenitiesRouteImport } from './routes/amenities'
+import { Route as BookingRouteImport } from './routes/booking'
 import { Route as CancellationRouteImport } from './routes/cancellation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
@@ -48,6 +49,11 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
 const AmenitiesRoute = AmenitiesRouteImport.update({
   id: '/amenities',
   path: '/amenities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingRoute = BookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CancellationRoute = CancellationRouteImport.update({
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/amenities': typeof AmenitiesRoute
+  '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/amenities': typeof AmenitiesRoute
+  '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/amenities': typeof AmenitiesRoute
+  '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/amenities'
+    | '/booking'
     | '/cancellation'
     | '/contact'
     | '/cookies'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/amenities'
+    | '/booking'
     | '/cancellation'
     | '/contact'
     | '/cookies'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/amenities'
+    | '/booking'
     | '/cancellation'
     | '/contact'
     | '/cookies'
@@ -270,6 +282,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
   AmenitiesRoute: typeof AmenitiesRoute
+  BookingRoute: typeof BookingRoute
   CancellationRoute: typeof CancellationRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
@@ -314,6 +327,13 @@ declare module '@tanstack/react-router' {
       path: '/amenities'
       fullPath: '/amenities'
       preLoaderRoute: typeof AmenitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking': {
+      id: '/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof BookingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cancellation': {
@@ -448,6 +468,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
   AmenitiesRoute: AmenitiesRoute,
+  BookingRoute: BookingRoute,
   CancellationRoute: CancellationRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,

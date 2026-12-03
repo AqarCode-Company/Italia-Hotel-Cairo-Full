@@ -1,6 +1,7 @@
 import { policyMode, policyPages, type PolicyMode } from "@/data/policies";
 import { siteRoutes } from "@/features/hotel-site/site-routes";
-import { getPublishedPolicies, getPublishedRooms } from "@/lib/published";
+import { getPublishedPolicies } from "@/lib/published";
+import { ALL_CATEGORY_IDS } from "@/data/room-categories";
 
 const escapeXml = (value: string) =>
   value.replace(
@@ -27,7 +28,7 @@ export function buildSitemap(origin: string, mode: PolicyMode = policyMode): str
     ...siteRoutes
       .filter((route) => !allPolicyPaths.has(route.path) || indexablePolicyPaths.has(route.path))
       .map((route) => route.path),
-    ...getPublishedRooms().map((room) => `/rooms/${room.id}`),
+    ...ALL_CATEGORY_IDS.map((cat) => `/rooms/${cat}`),
   ];
 
   const urls = [...new Set(paths)]

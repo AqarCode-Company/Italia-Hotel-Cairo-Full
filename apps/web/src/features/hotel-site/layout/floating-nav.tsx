@@ -6,14 +6,14 @@ const floatingItems = [
   { id: "home", key: "home", to: "/", icon: Home },
   { id: "rooms", key: "rooms", to: "/rooms", icon: BedDouble },
   { id: "location", key: "location", to: "/location", icon: MapPin },
-  { id: "contact", key: "contact", to: "/contact", icon: MessageCircle },
+  { id: "booking", key: "booking", to: "/booking", icon: MessageCircle },
 ] as const;
 
 export function FloatingNavigation() {
   const { t: tNav } = useSiteCopy("nav");
   const { t: tA11y } = useSiteCopy("a11y");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (pathname === "/contact") return null;
+  if (pathname === "/booking") return null;
 
   return (
     <nav

@@ -1,18 +1,18 @@
-import type { PublishedRoom, Room } from "@/data/rooms";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { resolveLocaleFromMatch } from "@/i18n/initial-locale";
-import { getPublishedRooms } from "@/lib/published";
 import { getPageSeo } from "./seo";
 import { type HotelPageKey } from "./site-routes";
+import { type CategoryId } from "@/data/room-categories";
 
 export { hotelPaths, type HotelPageKey } from "./site-routes";
 
-export function findPublishedRoom(slug: string): PublishedRoom | undefined {
-  return getPublishedRooms().find((room) => room.id === slug);
+/** @deprecated Old room detail — now redirects to category page. Kept for backward compat. */
+export function findPublishedRoom(_slug: string): undefined {
+  return undefined;
 }
 
-function roomPath(room: Room): string {
-  return `/rooms/${room.id}`;
+function categoryPath(categoryId: CategoryId): string {
+  return `/rooms/${categoryId}`;
 }
 
 /** Resolve the visitor locale from a route head match without requiring validateSearch. */
@@ -49,9 +49,13 @@ export function hotelPageHead(page: HotelPageKey, locale: Locale = defaultLocale
   return pageHead(seo.title, seo.description, seo.canonicalPath, seo.noindex);
 }
 
-export function roomPageHead(slug: string, locale: Locale = defaultLocale) {
-  const room = findPublishedRoom(slug);
-  if (!room) return null;
-  const seo = getPageSeo(roomPath(room), locale);
+/** SEO for a category detail page. */
+export function categoryPageHead(categoryId: CategoryId, locale: Locale = defaultLocale) {
+  const seo = getPageSeo(categoryPath(categoryId), locale);
   return pageHead(seo.title, seo.description, seo.canonicalPath, seo.noindex);
+}
+
+/** @deprecated Returns null — old room slugs now redirect. */
+export function roomPageHead(_slug: string, _locale?: Locale): null {
+  return null;
 }

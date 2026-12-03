@@ -11,6 +11,16 @@
     "queen": "سرير كوين"
   },
   "noResults": "لا توجد غرف مطابقة لهذه الفلاتر.",
+  "totalUnits": "{{count}} غرف في المجموع",
+  "roomCount": "{{count}} غرفة في هذه الفئة",
+  "unitsTitle": "الغرف في هذه الفئة",
+  "units": {
+    "single-1": "مفرد 1",
+    "single-2": "مفرد 2",
+    "double-1": "دبل 1",
+    "double-2": "دبل 2",
+    "triple-1": "تربل"
+  },
   "rates": {
     "title": "الأسعار",
     "category": "فئة الضيوف",

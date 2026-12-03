@@ -7,28 +7,27 @@ import { MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { rates } from "@/data/rates";
-import type { PublishedRoom } from "@/data/rooms";
 import { publicValue } from "@/data/types";
 
 import { hotelToday, maxGuestsFor, minCheckOut, parseIsoDate } from "@/lib/booking-dates";
-import { getPublishedRooms } from "@/lib/published";
 import { cn } from "@/lib/utils";
+
+import { roomCategories } from "@/data/room-categories";
+import { photoByKey } from "@/data/gallery";
 
 import { useSiteCopy } from "../site-context-hooks";
 import { useRoomPrice } from "../use-room-price";
 
 import { Container } from "../components/container";
-import { EditorialPhoto } from "../components/editorial-photo";
 import { RevealItem } from "../components/reveal";
 import { DateField, HOME_BOOKING_FIELD_CLASS } from "./home-booking/date-field";
 import { GuestPicker, type RoomFilter } from "./home-booking/guest-picker";
 
-function matchesFilter(room: PublishedRoom, filter: RoomFilter): boolean {
+function matchesFilter(categoryId: string, filter: RoomFilter): boolean {
   if (filter === "any") return true;
-  if (filter === "single") return room.bedTypes.includes("single");
-  if (filter === "double")
-    return room.bedTypes.includes("double") || room.bedTypes.includes("queen");
-  return room.ratePlanId === "triple" || room.bedTypes.includes("queen");
+  if (filter === "single") return categoryId === "single";
+  if (filter === "double") return categoryId === "double";
+  return categoryId === "triple";
 }
 
 export function HomeBooking() {
@@ -37,7 +36,6 @@ export function HomeBooking() {
   const { t: tRoom } = useSiteCopy("room");
   const { t: tHome } = useSiteCopy("home");
   const { t: tCommon } = useSiteCopy("common");
-  const { t: tHotel } = useSiteCopy("hotel");
 
   const today = hotelToday();
   const [checkIn, setCheckIn] = useState("");
@@ -50,8 +48,7 @@ export function HomeBooking() {
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
   const checkInMin = minCheckOut(checkInDate, today);
 
-  const publishedRooms = getPublishedRooms();
-  const visibleRooms = publishedRooms.filter((room) => matchesFilter(room, roomFilter));
+  const visibleCategories = roomCategories.filter((cat) => matchesFilter(cat.id, roomFilter));
 
   const roomTypes: Array<{ id: RoomFilter; label: string }> = [
     { id: "any", label: t("anyRoom") },
@@ -65,22 +62,12 @@ export function HomeBooking() {
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
 
-  const { currencyKey, money, priceForRoom } = useRoomPrice(locale);
+  const { currencyKey, money } = useRoomPrice(locale);
 
-  /**
-   * The bar's room filter is a category; a room id can only be preselected
-   * when a published room maps to that category through its rate plan.
-   */
-  const roomForFilter = (filter: RoomFilter): string | undefined => {
-    if (filter === "any" || filter === "double") return undefined;
-    return publishedRooms.find((room) => room.ratePlanId === filter)?.id;
-  };
-  const preselectedRoom = roomForFilter(roomFilter);
-  const contactSearch = {
-    ...(checkIn ? { checkin: checkIn } : {}),
-    ...(checkOut ? { checkout: checkOut } : {}),
+  const bookingSearch = {
+    ...(checkIn ? { checkIn } : {}),
+    ...(checkOut ? { checkOut } : {}),
     guests,
-    ...(preselectedRoom ? { room: preselectedRoom } : {}),
   };
 
   return (
@@ -142,7 +129,7 @@ export function HomeBooking() {
             size="lg"
             className="mt-1 h-11 gap-2 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:size-12 lg:shrink-0 lg:self-center lg:rounded-full lg:px-0"
           >
-            <Link to="/contact" search={contactSearch}>
+            <Link to="/booking" search={bookingSearch}>
               <Search className="size-4" aria-hidden="true" />
               <span className="lg:sr-only">{t("bar.search")}</span>
             </Link>
@@ -172,7 +159,7 @@ export function HomeBooking() {
             {tRooms("subtitle")}
           </p>
 
-          {visibleRooms.length === 0 ? (
+          {visibleCategories.length === 0 ? (
             <div className="rounded-2xl border border-border bg-muted/40 p-6 text-center">
               <p className="text-sm text-muted-foreground">{tRooms("noResults")}</p>
               <Button
@@ -189,28 +176,34 @@ export function HomeBooking() {
               id="rooms-grid"
               className={cn(
                 "grid gap-5",
-                visibleRooms.length === 1
+                visibleCategories.length === 1
                   ? "mx-auto max-w-md grid-cols-1"
-                  : visibleRooms.length === 2
+                  : visibleCategories.length === 2
                     ? "grid-cols-1 sm:grid-cols-2"
-                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+                    : "grid-cols-1 sm:grid-cols-3",
               )}
             >
-              {visibleRooms.map((room, index) => {
-                const amount = priceForRoom(room);
+              {visibleCategories.map((cat, index) => {
+                const ratePlan = rates.find((r) => r.id === cat.ratePlanId);
+                const amount = ratePlan ? publicValue(ratePlan[currencyKey]) : undefined;
+                const photo = photoByKey(cat.photoKeys[0] ?? "");
+                const catName = tRooms(`rates.${cat.id}` as `rates.${typeof cat.id}`);
                 return (
-                  <RevealItem key={room.id} index={index} className="h-full">
+                  <RevealItem key={cat.id} index={index} className="h-full">
                     <Link
                       to="/rooms/$slug"
-                      params={{ slug: room.id }}
+                      params={{ slug: cat.id }}
                       className="group relative block h-72 overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-80 md:h-[22rem]"
                     >
-                      <EditorialPhoto
-                        imageKey={room.photoKeys[0] ?? "room-1"}
-                        usage="roomCard"
-                        className="absolute inset-0 size-full"
-                        imgClassName="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+                      {photo && (
+                        <img
+                          src={photo.url}
+                          alt=""
+                          className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
                       <div className="absolute start-3 top-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
                         {amount !== undefined ? (
@@ -228,11 +221,10 @@ export function HomeBooking() {
                       </div>
                       <div className="absolute inset-x-4 bottom-4 text-start text-white">
                         <h3 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                          {tRoom(`items.${room.id}.name`)}
+                          {catName}
                         </h3>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-white/85">
-                          <MapPin className="size-3.5" aria-hidden="true" />
-                          {tHotel("locationLabel")}
+                        <p className="mt-1.5 text-xs text-white/85">
+                          {tRooms("roomCount", { count: cat.roomIds.length })}
                         </p>
                       </div>
                     </Link>
@@ -249,7 +241,8 @@ export function HomeBooking() {
               return (
                 <RevealItem key={plan.id} index={index}>
                   <Link
-                    to="/contact"
+                    to="/booking"
+                    search={{ room: plan.id }}
                     className="flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="flex items-center justify-between gap-2">

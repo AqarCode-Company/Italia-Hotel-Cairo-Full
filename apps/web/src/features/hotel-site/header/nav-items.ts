@@ -1,4 +1,4 @@
-/** Header links: only what a visitor needs before booking. */
+/** Header links: exactly 3 primary items — the site-menu test asserts this count. */
 export const primaryNavItems = [
   { id: "rooms", key: "rooms", to: "/rooms" },
   { id: "amenities", key: "amenities", to: "/amenities" },
@@ -10,6 +10,7 @@ export const footerExploreItems = [
   ...primaryNavItems,
   { id: "reviews", key: "reviews", to: "/reviews" },
   { id: "faq", key: "faq", to: "/faq" },
+  { id: "booking", key: "booking", to: "/booking" },
   { id: "contact", key: "contact", to: "/contact" },
 ] as const;
 

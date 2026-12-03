@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ReviewsSection } from "@/features/hotel-site/sections/reviews";
+import { SecondaryLayout } from "@/features/hotel-site/layout/secondary-layout";
 import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
 
 export const Route = createFileRoute("/reviews")({
@@ -8,5 +9,9 @@ export const Route = createFileRoute("/reviews")({
 });
 
 function ReviewsPage() {
-  return <ReviewsSection standalone />;
+  return (
+    <SecondaryLayout pageKey="reviews">
+      <ReviewsSection standalone />
+    </SecondaryLayout>
+  );
 }

@@ -3,6 +3,7 @@ import { policyMode, type PolicyPageKey } from "@/data/policies";
 import { getPolicyPage } from "@/lib/published";
 import { hotelPageHead, localeFromHeadContext } from "./page-head";
 import { PolicyPage } from "./sections/policy-page";
+import { SecondaryLayout } from "./layout/secondary-layout";
 
 export function policyRoute(pageKey: PolicyPageKey) {
   return {
@@ -12,7 +13,11 @@ export function policyRoute(pageKey: PolicyPageKey) {
       if (!getPolicyPage(policyMode, pageKey)) throw notFound();
     },
     component: function PolicyRouteComponent() {
-      return <PolicyPage pageKey={pageKey} />;
+      return (
+        <SecondaryLayout pageKey={pageKey}>
+          <PolicyPage pageKey={pageKey} />
+        </SecondaryLayout>
+      );
     },
   };
 }

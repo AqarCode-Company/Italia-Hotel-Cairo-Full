@@ -4,6 +4,7 @@ import { policyMode, type PolicyMode } from "@/data/policies";
 import type { Locale, Namespace } from "@/i18n/config";
 import { getPolicyPage, getPublishedRooms } from "@/lib/published";
 import { hotelPaths, siteRouteForPath, siteRoutes, type HotelPageKey } from "./site-routes";
+import { ALL_CATEGORY_IDS } from "@/data/room-categories";
 
 export type PageSeo = {
   title: string;
@@ -18,6 +19,7 @@ const SECTION_NAMESPACE: Partial<Record<HotelPageKey, Namespace>> = {
   location: "location",
   reviews: "reviews",
   faq: "faq",
+  booking: "booking",
   contact: "contact",
 };
 
@@ -67,6 +69,19 @@ export function getPageSeo(
   }
 
   const slug = pageOrPath.startsWith("/rooms/") ? pageOrPath.slice("/rooms/".length) : null;
+
+  // Category detail pages (single, double, triple)
+  if (slug && (ALL_CATEGORY_IDS as readonly string[]).includes(slug)) {
+    const roomsT = getT(locale, "rooms");
+    const categoryName = roomsT(`rates.${slug}` as `rates.${typeof slug}`);
+    return {
+      title: `${categoryName} | ${hotel.name}`,
+      description: `${meta("pages.rooms.description")} ${categoryName}.`,
+      canonicalPath: `/rooms/${slug}`,
+      noindex: false,
+    };
+  }
+
   const room = slug ? getPublishedRooms().find((item) => item.id === slug) : undefined;
   if (room) {
     const roomT = getT(locale, "room");

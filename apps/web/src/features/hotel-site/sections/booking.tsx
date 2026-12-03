@@ -38,7 +38,7 @@ import { runBookingFlow, type BookingFlowResult } from "@/lib/booking-flow";
 
 import type { InquiryField, InquiryIssue, NationalityGroup } from "@/lib/inquiry";
 
-import { getPublishedRooms } from "@/lib/published";
+import { roomUnits, roomCategories, type CategoryId } from "@/data/room-categories";
 
 import { cn } from "@/lib/utils";
 
@@ -66,8 +66,7 @@ export function BookingSection({
 }) {
   const { t, locale } = useSiteCopy("booking");
   const { t: tContact } = useSiteCopy("contact");
-  const { t: tRoom } = useSiteCopy("room");
-  const publishedRooms = getPublishedRooms();
+  const { t: tRooms } = useSiteCopy("rooms");
   const [today, setToday] = useState<Date>(() => hotelToday());
   useEffect(() => {
     setToday(hotelToday());
@@ -82,7 +81,10 @@ export function BookingSection({
     initialGuests !== undefined ? Math.max(1, Math.min(initialGuests, 20)) : 1,
   );
   const [roomId, setRoomId] = useState(
-    publishedRooms.some((room) => room.id === initialRoom) ? (initialRoom ?? "any") : "any",
+    (roomUnits as readonly { id: string }[]).some((u) => u.id === initialRoom) ||
+      (roomCategories as readonly { id: string }[]).some((c) => c.id === initialRoom)
+      ? (initialRoom ?? "any")
+      : "any",
   );
   const [guestName, setGuestName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
@@ -98,12 +100,19 @@ export function BookingSection({
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
-  const selectedRoomData = publishedRooms.find((room) => room.id === roomId);
+  const selectedUnit = roomUnits.find((u) => u.id === roomId);
+  const selectedCategory = roomCategories.find((c) => c.id === roomId);
   const maxGuests = maxGuestsFor(roomId);
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
   const checkOutDate = checkOut ? parseIsoDate(checkOut) : undefined;
   const nights = checkInDate && checkOutDate ? nightsBetween(checkInDate, checkOutDate) : 0;
   const requiredCheckOut = minCheckOut(checkInDate, today);
+
+  const selectedRoomName = selectedUnit
+    ? tRooms(`units.${selectedUnit.id}` as `units.${string}`)
+    : selectedCategory
+      ? tRooms(`rates.${selectedCategory.id}` as `rates.${CategoryId}`)
+      : undefined;
 
   /** Maps an issue code from lib/inquiry to the translated error message. */
   const translateIssue = (issue: InquiryIssue): string => {
@@ -158,7 +167,7 @@ export function BookingSection({
         arrivalTime,
         notes,
         consent,
-        roomName: selectedRoomData ? tRoom(`items.${selectedRoomData.id}.name`) : undefined,
+        roomName: selectedRoomName,
         nights: nights > 0 ? nights : undefined,
       },
       honeypot,
@@ -211,9 +220,7 @@ export function BookingSection({
                   checkOut={checkOut}
                   guests={guests}
                   locale={locale}
-                  roomName={
-                    selectedRoomData ? tRoom(`items.${selectedRoomData.id}.name`) : t("anyRoom")
-                  }
+                  roomName={selectedRoomName ?? t("anyRoom")}
                   referenceCode={confirm.referenceCode}
                   whatsappUrl={confirm.whatsappUrl}
                   rateLimited={confirm.rateLimited}
@@ -403,10 +410,14 @@ export function BookingSection({
                       ariaLabelledBy="room-type-label"
                       options={[
                         { value: "any", label: t("anyRoom") },
-                        ...publishedRooms.map((room) => ({
-                          value: room.id,
-                          label: tRoom(`items.${room.id}.name`),
-                        })),
+                        ...roomCategories.flatMap((cat) => [
+                          ...roomUnits
+                            .filter((u) => u.categoryId === cat.id)
+                            .map((u) => ({
+                              value: u.id,
+                              label: tRooms(`units.${u.id}` as `units.${string}`) ?? u.id,
+                            })),
+                        ]),
                       ]}
                     />
                   </FormField>
@@ -439,9 +450,9 @@ export function BookingSection({
                       </p>
                     ) : null}
                   </div>
-                  {selectedRoomData && (
+                  {selectedRoomName && (
                     <p className="sm:col-span-2 text-xs text-muted-foreground">
-                      {t("roomChoice")}: {tRoom(`items.${selectedRoomData.id}.name`)}
+                      {t("roomChoice")}: {selectedRoomName}
                     </p>
                   )}
                   {errors.contact ? (
