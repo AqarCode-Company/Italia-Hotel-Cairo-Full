@@ -7,6 +7,7 @@
  * NOTE: This check is for navigation/UX only. Database RLS remains the
  * real security boundary — every admin-only table is protected there.
  */
+import { cache } from "react";
 import { createClient } from "./supabase/server";
 
 export type StaffRole = "reception" | "admin";
@@ -17,7 +18,7 @@ export interface SessionProfile {
   fullName: string;
 }
 
-export async function getSessionProfile(): Promise<SessionProfile | null> {
+export const getSessionProfile = cache(async (): Promise<SessionProfile | null> => {
   const supabase = await createClient();
 
   /* getClaims() verifies the token signature — never trust getSession() on the server. */
@@ -42,7 +43,7 @@ export async function getSessionProfile(): Promise<SessionProfile | null> {
     role: profile.role as StaffRole,
     fullName: profile.full_name ?? "",
   };
-}
+});
 
 /** Returns true only for the two confirmed role values from the Stage 1 schema. */
 export function isAdmin(role: StaffRole): boolean {

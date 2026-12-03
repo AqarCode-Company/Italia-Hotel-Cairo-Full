@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getSupabasePublicConfig } from "@/lib/env";
@@ -6,7 +7,7 @@ import { getSupabasePublicConfig } from "@/lib/env";
  * Server-only Supabase client. Create a new instance per request.
  * Never import this in client components.
  */
-export async function createClient() {
+export const createClient = cache(async () => {
   const cookieStore = await cookies();
   const { url, key } = getSupabasePublicConfig();
   return createServerClient(
@@ -30,4 +31,4 @@ export async function createClient() {
       },
     },
   );
-}
+});
