@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Italia Hotel Cairo — Dashboard",
+  icons: { icon: [{ url: "/images/logo-crest.webp", type: "image/webp" }] },
   robots: { index: false, follow: false },
 };
 

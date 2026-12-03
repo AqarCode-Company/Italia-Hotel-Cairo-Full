@@ -11,7 +11,6 @@ import {
   ClipboardList,
   PieChart,
   ChevronRight,
-  Hotel,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "./sidebar-provider";
@@ -116,9 +115,15 @@ export function Sidebar({ role }: { role: StaffRole }) {
           collapsed && "justify-center px-0",
         )}
       >
-        <Hotel className="size-6 shrink-0 text-brand-gold" aria-hidden="true" />
+        <img
+          src="/images/logo-crest.webp"
+          alt="Italia Hotel Cairo"
+          width={32}
+          height={32}
+          className="size-8 shrink-0 rounded-full object-cover ring-1 ring-border/60"
+        />
         {!collapsed && (
-          <span className="ms-2 truncate text-sm font-semibold text-foreground">
+          <span className="ms-2.5 truncate text-sm font-semibold text-foreground">
             Italia Hotel
           </span>
         )}
@@ -193,8 +198,14 @@ export function MobileDrawer({ role }: { role: StaffRole }) {
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-border px-4">
-          <div className="flex items-center gap-2">
-            <Hotel className="size-5 text-brand-gold" aria-hidden="true" />
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/images/logo-crest.webp"
+              alt="Italia Hotel Cairo"
+              width={28}
+              height={28}
+              className="size-7 rounded-full object-cover ring-1 ring-border/60"
+            />
             <span className="text-sm font-semibold">Italia Hotel</span>
           </div>
           <button
