@@ -64,13 +64,32 @@ export function parseFilters(params: Record<string, string | string[] | undefine
   };
 }
 
+export type InquiryListRow = Pick<
+  InquiryRow,
+  | "id"
+  | "reference_code"
+  | "status"
+  | "source"
+  | "room_label"
+  | "check_in"
+  | "check_out"
+  | "guest_name"
+  | "created_at"
+>;
+
 export interface InquiryListResult {
-  rows: InquiryRow[];
+  rows: InquiryListRow[];
   total: number;
   page: number;
   pageCount: number;
   error: string | null;
 }
+
+const INQUIRY_LIST_COLUMNS =
+  "id,reference_code,status,source,room_label,check_in,check_out,guest_name,created_at";
+
+const INQUIRY_DETAIL_COLUMNS =
+  "id,reference_code,status,source,room_id,room_label,check_in,check_out,guests,guest_name,contact_phone,contact_email,language,nationality_group,arrival_time,notes,consent_at,consent_version,quoted_amount,quoted_currency,assigned_to,created_by,created_at,updated_at";
 
 export async function fetchInquiryList(
   supabase: SupabaseClient,
@@ -81,10 +100,7 @@ export async function fetchInquiryList(
 
   let query = supabase
     .from("inquiries")
-    .select(
-      "id,reference_code,status,source,room_id,room_label,check_in,check_out,guests,guest_name,contact_phone,contact_email,language,nationality_group,arrival_time,notes,consent_at,consent_version,quoted_amount,quoted_currency,assigned_to,created_by,created_at,updated_at",
-      { count: "exact" },
-    )
+    .select(INQUIRY_LIST_COLUMNS, { count: "exact" })
     .order("created_at", { ascending: false });
 
   if (filters.statuses.length > 0) {
@@ -102,6 +118,8 @@ export async function fetchInquiryList(
     // sanitizeSearch already strips dangerous chars; we do NOT use ilike
     // because PostgREST ilike sends the pattern as-is. We use a plain
     // substring match via ilike but only after sanitisation.
+    // Trigram GIN indexes for these 4 columns are defined in migration
+    // 20261203000100_postgres_indexes_and_rls_perf.sql (verify applied in prod).
     const s = `%${filters.search}%`;
     query = query.or(
       `reference_code.ilike.${s},guest_name.ilike.${s},contact_phone.ilike.${s},contact_email.ilike.${s}`,
@@ -119,7 +137,7 @@ export async function fetchInquiryList(
   const clampedPage = Math.min(filters.page, pageCount);
 
   return {
-    rows: (data ?? []) as InquiryRow[],
+    rows: (data ?? []) as InquiryListRow[],
     total,
     page: clampedPage,
     pageCount,
@@ -133,7 +151,7 @@ export async function fetchInquiryById(
 ): Promise<InquiryRow | null> {
   const { data, error } = await supabase
     .from("inquiries")
-    .select("*")
+    .select(INQUIRY_DETAIL_COLUMNS)
     .eq("id", id)
     .single();
   if (error || !data) return null;
