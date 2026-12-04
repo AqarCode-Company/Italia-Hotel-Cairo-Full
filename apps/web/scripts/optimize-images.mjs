@@ -10,7 +10,7 @@ const VARIANT_WIDTHS = [
   { suffix: "-1920", width: 1920, quality: 82 },
 ];
 const VARIANT_REGEX = /-(thumb|640|1080|1920)\.webp$/i;
-const SOURCE_FOLDERS = ["hero", "rooms", "food", "common-areas", "city", "impressions"];
+const SOURCE_FOLDERS = ["hero", "rooms", "food", "common-areas", "city"];
 
 function collectSourceImages(dir) {
   const results = [];

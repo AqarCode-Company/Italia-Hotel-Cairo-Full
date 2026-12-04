@@ -56,26 +56,31 @@
     "lounge-1": {
       "alt": "Hotel lounge seating area"
     },
-    "guest-center": {
+    "guest-01": {
       "alt": "Guest enjoying their stay at the hotel"
     },
-    "guest-left-single": {
+    "guest-02": {
       "alt": "Hotel room detail with guest"
     },
-    "guest-left-stack-top": {
-      "alt": "Guest experience at the hotel"
-    },
-    "guest-left-stack-bottom": {
+    "guest-03": {
       "alt": "Guest moment at the hotel"
     },
-    "guest-right-stack-top": {
-      "alt": "Hotel ambiance captured by a guest"
+    "guest-04": {
+      "alt": "Guest experience at the hotel"
     },
-    "guest-right-stack-bottom": {
+    "guest-05": {
+      "alt": "Guest room view from a guest's perspective"
+    },
+    "guest-06": {
       "alt": "Guest enjoying the hotel facilities"
     },
-    "guest-right-single": {
-      "alt": "Guest room view from a guest's perspective"
+    "guest-07": {
+      "alt": "Hotel ambiance captured by a guest"
     }
+  },
+  "guestGallery": {
+    "label": "Guest impressions gallery",
+    "swapTo": "Show {{photo}} in the center",
+    "centerNow": "Now showing in the center"
   }
 }

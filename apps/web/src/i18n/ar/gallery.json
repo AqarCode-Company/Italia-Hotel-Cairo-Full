@@ -56,26 +56,31 @@
     "lounge-1": {
       "alt": "جلسة في صالة الفندق"
     },
-    "guest-center": {
+    "guest-01": {
       "alt": "ضيف يستمتع بإقامته في الفندق"
     },
-    "guest-left-single": {
+    "guest-02": {
       "alt": "تفاصيل غرفة فندقية من منظور ضيف"
     },
-    "guest-left-stack-top": {
-      "alt": "تجربة ضيف في الفندق"
-    },
-    "guest-left-stack-bottom": {
+    "guest-03": {
       "alt": "لحظة من لحظات الضيف في الفندق"
     },
-    "guest-right-stack-top": {
-      "alt": "أجواء الفندق من عدسة ضيف"
+    "guest-04": {
+      "alt": "تجربة ضيف في الفندق"
     },
-    "guest-right-stack-bottom": {
+    "guest-05": {
+      "alt": "إطلالة غرفة من منظور ضيف"
+    },
+    "guest-06": {
       "alt": "ضيف يستمتع بمرافق الفندق"
     },
-    "guest-right-single": {
-      "alt": "إطلالة غرفة من منظور ضيف"
+    "guest-07": {
+      "alt": "أجواء الفندق من عدسة ضيف"
     }
+  },
+  "guestGallery": {
+    "label": "صور وانطباعات النزلاء",
+    "swapTo": "اعرض {{photo}} في المنتصف",
+    "centerNow": "تُعرض الآن في المنتصف"
   }
 }
