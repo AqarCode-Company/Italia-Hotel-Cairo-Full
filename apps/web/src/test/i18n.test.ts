@@ -24,6 +24,23 @@ function flatten(obj: Record<string, unknown>, prefix = ""): string[] {
   return out;
 }
 
+function flattenStrings(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") {
+      out[fullKey] = value;
+    } else if (value && typeof value === "object" && !Array.isArray(value)) {
+      Object.assign(out, flattenStrings(value as Record<string, unknown>, fullKey));
+    }
+  }
+  return out;
+}
+
+function interpolationTokens(value: string): string[] {
+  return [...value.matchAll(/{{\s*-?\s*([^}\s]+)\s*}}/g)].map((match) => match[1]!).sort();
+}
+
 function allSourceFiles(): string[] {
   const result: string[] = [];
   function walk(dir: string) {
@@ -49,6 +66,16 @@ describe("i18n guards", () => {
       const arKeys = flatten(resources.ar[ns]).sort();
       expect(arKeys).toEqual(enKeys);
       expect(enKeys).toEqual(arKeys);
+    }
+  });
+
+  it("keeps interpolation variables aligned across locales", () => {
+    for (const ns of namespaces) {
+      const enStrings = flattenStrings(resources.en[ns]);
+      const arStrings = flattenStrings(resources.ar[ns]);
+      for (const key of Object.keys(enStrings)) {
+        expect(interpolationTokens(arStrings[key]!)).toEqual(interpolationTokens(enStrings[key]!));
+      }
     }
   });
 

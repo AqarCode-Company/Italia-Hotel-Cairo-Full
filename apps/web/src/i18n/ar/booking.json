@@ -15,7 +15,7 @@
   "dateRequired": "اختار تاريخ الدخول والخروج.",
   "checkOutAfter": "تاريخ الخروج لازم يكون بعد الدخول.",
   "checkInPast": "تاريخ الدخول ما ينفعش يكون في الماضي.",
-  "nights": "ليلة واحدة",
+  "nights": "{{count}} ليلة",
   "nightsPlural": "{{count}} ليالي",
   "whatsappUnavailable": "حجز واتساب غير متاح حالياً. كلمنا أو ابعتلنا إيميل.",
   "thankYou": "وصلنا طلبك.",
@@ -74,7 +74,7 @@
     "destinationHint": "القاهرة · وسط البلد",
     "addDate": "ضيف التاريخ",
     "search": "ابعت طلب الحجز",
-    "guestCount": "ضيف واحد",
+    "guestCount": "{{count}} ضيف",
     "guestCountPlural": "{{count}} ضيوف"
   },
   "whatsapp": {

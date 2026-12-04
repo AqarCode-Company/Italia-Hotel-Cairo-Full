@@ -22,7 +22,7 @@ export function FloatingActions() {
   return (
     <div
       dir="ltr"
-      className="pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 flex items-end justify-between md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
+      className="pointer-events-none fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-end justify-between md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
     >
       {showScrollToTop && (
         <Tooltip>

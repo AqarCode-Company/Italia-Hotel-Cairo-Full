@@ -17,7 +17,7 @@ export function FloatingNavigation() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-3 z-30 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full border border-border/80 bg-card/92 p-1 shadow-lift backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full border border-border/80 bg-card/92 p-1 shadow-lift backdrop-blur-xl md:hidden"
       aria-label={tA11y("mobileNavigation")}
     >
       {floatingItems.map((item) => {

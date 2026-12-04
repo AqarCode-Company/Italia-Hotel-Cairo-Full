@@ -4,6 +4,7 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
   const [dragging, setDragging] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const loopWidthRef = useRef(0);
   const inViewRef = useRef(false);
   const stateRef = useRef({
     off: 0,
@@ -20,10 +21,12 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
     if (reduceMotion) return;
     let rafId = 0;
     const speed = 0.8;
-    const getLoopWidth = (tr: HTMLDivElement) => {
+    const measureLoopWidth = () => {
+      const tr = trackRef.current;
+      if (!tr) return 0;
       const anchor = tr.children[itemCount] as HTMLElement | undefined;
-      if (anchor) return anchor.offsetLeft;
-      return tr.scrollWidth / 2;
+      loopWidthRef.current = anchor?.offsetLeft || tr.scrollWidth / 2;
+      return loopWidthRef.current;
     };
     const tick = () => {
       rafId = 0;
@@ -31,7 +34,7 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
       const tr = trackRef.current;
       const st = stateRef.current;
       if (tr) {
-        const loopWidth = getLoopWidth(tr);
+        const loopWidth = loopWidthRef.current || measureLoopWidth();
         if (!st.drag && loopWidth > 0) {
           if (Math.abs(st.vel) > 0.1) {
             st.off += st.vel;
@@ -60,6 +63,12 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
     };
 
     const target = sectionRef.current;
+    const track = trackRef.current;
+    const resizeObserver =
+      track && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureLoopWidth) : null;
+    if (track && resizeObserver) resizeObserver.observe(track);
+    else measureLoopWidth();
+
     const observer =
       target && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
@@ -85,6 +94,7 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
 
     return () => {
       stopLoop();
+      resizeObserver?.disconnect();
       observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
@@ -123,8 +133,7 @@ export function useGalleryMarquee(itemCount: number, reduceMotion: boolean) {
     st.lt = now;
     st.off = st.so + (event.clientX - st.sx);
     if (trackRef.current) {
-      const anchor = trackRef.current.children[itemCount] as HTMLElement | undefined;
-      const loopWidth = anchor ? anchor.offsetLeft : trackRef.current.scrollWidth / 2;
+      const loopWidth = loopWidthRef.current;
       if (loopWidth > 0) {
         while (st.off <= -loopWidth) st.off += loopWidth;
         while (st.off > 0) st.off -= loopWidth;
