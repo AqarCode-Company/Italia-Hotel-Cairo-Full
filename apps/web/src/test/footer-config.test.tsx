@@ -62,17 +62,26 @@ describe("footer link config", () => {
   });
 
   it("uses essential columns and excludes pages already in the sidebar", () => {
-    expect(footerLinkColumns.map((column) => column.id)).toEqual(["hotel", "booking"]);
+    expect(footerLinkColumns.map((column) => column.id)).toEqual(["explore", "helps", "more"]);
     expect(footerLinkColumns[0]?.items.map((item) => item.to)).toEqual([
+      "/",
       "/rooms",
-      "/amenities",
-      "/location",
-      "/reviews",
+      "/booking",
+      "/about",
+      "/contact",
     ]);
     expect(footerLinkColumns[1]?.items.map((item) => item.to)).toEqual([
-      "/booking",
-      "/contact",
+      "/how-to-book",
+      "/hotel-policies",
+      "/cancellation",
+      "/legal-notice",
+    ]);
+    expect(footerLinkColumns[2]?.items.map((item) => item.to)).toEqual([
+      "/reviews",
       "/faq",
+      "/location",
+      "/cookies",
+      "/accessibility",
     ]);
 
     for (const excluded of FOOTER_EXCLUDED_PATHS) {
@@ -183,7 +192,7 @@ describe("SiteFooter rendering", () => {
 
   it("does not render a column when every link in it is hidden", () => {
     vi.mocked(isVisiblePagePath).mockImplementation(
-      (path) => !["/rooms", "/amenities", "/location", "/reviews"].includes(path),
+      (path) => !["/", "/rooms", "/booking", "/about", "/contact"].includes(path),
     );
     render(<SiteFooter />);
     expect(screen.queryByText("استكشف")).not.toBeInTheDocument();

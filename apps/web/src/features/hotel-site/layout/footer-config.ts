@@ -66,7 +66,7 @@ const allItems = [...allPageRoutes] as SiteNavItem[];
  * Three columns, max 5 links each, no duplicates.
  *
  * Col 1 Explore : Home → Rooms → Booking → About → Contact
- * Col 2 Helps   : How to Book → Hotel Policies → Terms → Cancellation → Legal Notice
+ * Col 2 Helps   : How to Book → Hotel Policies → Cancellation → Legal Notice
  * Col 3 More    : Reviews → FAQ → Location → Cookies → Accessibility
  */
 export const footerLinkColumns: readonly FooterLinkColumn[] = [
@@ -81,7 +81,6 @@ export const footerLinkColumns: readonly FooterLinkColumn[] = [
     items: pickByPath(allItems, [
       "/how-to-book",
       "/hotel-policies",
-      "/terms",
       "/cancellation",
       "/legal-notice",
     ]),
