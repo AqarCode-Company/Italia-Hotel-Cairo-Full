@@ -17,7 +17,7 @@ export function FloatingNavigation() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-3 z-30 mx-auto flex w-fit items-center gap-1 rounded-full border border-border/80 bg-card/92 p-1.5 shadow-lift backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-3 z-30 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full border border-border/80 bg-card/92 p-1 shadow-lift backdrop-blur-xl md:hidden"
       aria-label={tA11y("mobileNavigation")}
     >
       {floatingItems.map((item) => {
@@ -26,16 +26,16 @@ export function FloatingNavigation() {
           <Link
             key={item.id}
             to={item.to}
-            className="flex min-h-11 min-w-16 flex-col items-center justify-center gap-0.5 rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
+            className="flex min-h-10 min-w-0 flex-row items-center justify-center gap-1 rounded-full px-1.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
             activeProps={{
               className:
-                "flex min-h-11 min-w-16 flex-col items-center justify-center gap-0.5 rounded-full bg-muted px-3 py-2 text-primary",
+                "flex min-h-10 min-w-0 flex-row items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-2 text-primary",
             }}
             activeOptions={{ exact: item.to === "/" }}
             aria-label={label}
           >
-            <item.icon className="size-5" aria-hidden="true" />
-            <span className="text-xs font-medium leading-none">{label}</span>
+            <item.icon className="size-4 shrink-0" aria-hidden="true" />
+            <span className="whitespace-nowrap text-[11px] font-medium leading-none">{label}</span>
           </Link>
         );
       })}
