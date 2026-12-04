@@ -5,7 +5,7 @@ import { LazyMotion, m, useReducedMotion } from "framer-motion";
 import { guestPhotos } from "@/data/guest-photos";
 import { cn } from "@/lib/utils";
 import { SkeletonImage } from "../components/skeleton-image";
-import { useReveal } from "../components/reveal";
+import { useReveal } from "../components/use-reveal";
 import { useSiteCopy } from "../site-context-hooks";
 
 const MOTION_EASE = [0.16, 1, 0.3, 1] as const;

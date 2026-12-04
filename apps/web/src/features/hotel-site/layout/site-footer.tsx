@@ -180,9 +180,7 @@ export function SiteFooter() {
             <RevealItem index={0} className="h-full">
               <div className={cn(CARD_CLASS, "flex h-full flex-col")}>
                 <LogoLockup />
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {tHotel("summary")}
-                </p>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">{tHotel("summary")}</p>
 
                 <div className="mt-5 grid gap-1">
                   {landline && (

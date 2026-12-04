@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
-import { useReveal } from "./reveal";
+import { useReveal } from "./use-reveal";
 import { SectionDivider } from "./section-divider";
 
 const SECTION_SIZE = {

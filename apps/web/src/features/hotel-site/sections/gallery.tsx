@@ -7,7 +7,7 @@ import { gallery } from "@/data/gallery";
 import { getDirection } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
-import { useReveal } from "../components/reveal";
+import { useReveal } from "../components/use-reveal";
 import { SectionDivider } from "../components/section-divider";
 import { SkeletonImage } from "../components/skeleton-image";
 import { useGalleryMarquee } from "./gallery/use-gallery-marquee";

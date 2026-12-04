@@ -4,7 +4,8 @@ import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
 import { useSiteCopy } from "../site-context-hooks";
-import { RevealItem, useReveal } from "../components/reveal";
+import { RevealItem } from "../components/reveal";
+import { useReveal } from "../components/use-reveal";
 import { Section } from "../components/section";
 import { SkeletonImage } from "../components/skeleton-image";
 

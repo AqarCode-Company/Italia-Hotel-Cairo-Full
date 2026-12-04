@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
 
-import { useReveal } from "../components/reveal";
+import { useReveal } from "../components/use-reveal";
 import { SkeletonImage } from "../components/skeleton-image";
 
 export function RoomDetailSection({ room }: { room: Room }) {

@@ -89,13 +89,7 @@ export const footerLinkColumns: readonly FooterLinkColumn[] = [
   {
     id: "more",
     titleKey: "more",
-    items: pickByPath(allItems, [
-      "/reviews",
-      "/faq",
-      "/location",
-      "/cookies",
-      "/accessibility",
-    ]),
+    items: pickByPath(allItems, ["/reviews", "/faq", "/location", "/cookies", "/accessibility"]),
   },
 ];
 

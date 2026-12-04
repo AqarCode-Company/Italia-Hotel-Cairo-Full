@@ -12,7 +12,7 @@ import { publicValue } from "@/data/types";
 import { getCategoryById, roomUnits, type CategoryId } from "@/data/room-categories";
 import { useSiteCopy } from "../site-context-hooks";
 import { useRoomPrice } from "../use-room-price";
-import { useReveal } from "../components/reveal";
+import { useReveal } from "../components/use-reveal";
 import { SkeletonImage } from "../components/skeleton-image";
 import { cn } from "@/lib/utils";
 

@@ -5,7 +5,8 @@ import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react
 import { DayButton, DayPicker, getDefaultClassNames, type DropdownProps } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { ListboxSelect } from "@/components/ui/listbox-select";
 
 function CalendarDropdown({
@@ -186,9 +187,10 @@ function CalendarDayButton({
   const defaultClassNames = getDefaultClassNames();
 
   const ref = React.useRef<HTMLButtonElement>(null);
+  const isFocused = modifiers["focused"];
   React.useEffect(() => {
-    if (modifiers["focused"]) ref.current?.focus();
-  }, [modifiers["focused"]]);
+    if (isFocused) ref.current?.focus();
+  }, [isFocused]);
 
   return (
     <Button
