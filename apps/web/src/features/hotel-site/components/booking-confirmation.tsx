@@ -1,10 +1,19 @@
+import { useEffect, useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { CalendarDays, Copy, Hash, RotateCcw, Users } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import type { Locale } from "@/i18n/config";
+import { useAuthSession } from "@/features/auth/session-hooks";
+import { getAuthBrowserClient } from "@/lib/auth/browser-client";
+import { requestMagicLink } from "@/lib/auth/magic-link";
 import { formatDateForMessage } from "@/lib/booking-dates";
 import { useSiteCopy } from "../site-context-hooks";
+
+const RESEND_COOLDOWN_SECONDS = 60;
+
+type LinkStatus = "idle" | "pending" | "sent" | "error";
 
 export function BookingConfirmation({
   checkIn,
@@ -15,6 +24,7 @@ export function BookingConfirmation({
   referenceCode,
   whatsappUrl,
   rateLimited,
+  contactEmail,
   onReset,
 }: {
   checkIn: string;
@@ -25,14 +35,49 @@ export function BookingConfirmation({
   referenceCode: string | undefined;
   whatsappUrl: string | undefined;
   rateLimited: boolean;
+  contactEmail: string;
   onReset: () => void;
 }) {
   const { t } = useSiteCopy("booking");
+  const { user } = useAuthSession();
   const reduceMotion = useReducedMotion() ?? false;
+  const [linkStatus, setLinkStatus] = useState<LinkStatus>("idle");
+  const [cooldown, setCooldown] = useState(0);
   const guestText =
     guests === 1
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setTimeout(() => setCooldown(cooldown - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
+
+  const sendAccountLink = async () => {
+    if (linkStatus === "pending" || cooldown > 0) return;
+    const client = getAuthBrowserClient();
+    if (!client) {
+      setLinkStatus("error");
+      return;
+    }
+    setLinkStatus("pending");
+    try {
+      const { error } = await requestMagicLink(client, {
+        email: contactEmail,
+        mode: "signup",
+        redirectTo: `${window.location.origin}/auth/callback?next=/account`,
+      });
+      if (error) {
+        setLinkStatus("error");
+        return;
+      }
+      setLinkStatus("sent");
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    } catch {
+      setLinkStatus("error");
+    }
+  };
 
   const copyCode = async () => {
     if (!referenceCode) return;
@@ -120,6 +165,44 @@ export function BookingConfirmation({
           {roomName}
         </span>
       </div>
+
+      {user ? (
+        <div className="mx-auto mt-5 max-w-md rounded-2xl border border-border bg-background/80 p-4 text-sm">
+          <p className="font-semibold text-foreground">{t("accountOffer.signedInTitle")}</p>
+          <p className="mt-1 leading-6 text-muted-foreground">{t("accountOffer.signedInBody")}</p>
+          <Button asChild variant="outline" size="sm" className="mt-3 rounded-full">
+            <Link to="/account">{t("accountOffer.openAccount")}</Link>
+          </Button>
+        </div>
+      ) : contactEmail ? (
+        <div className="mx-auto mt-5 max-w-md rounded-2xl border border-border bg-background/80 p-4 text-sm">
+          <p className="font-semibold text-foreground">{t("accountOffer.signedOutTitle")}</p>
+          <p className="mt-1 leading-6 text-muted-foreground">
+            {t("accountOffer.signedOutBody", { email: contactEmail })}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="mt-3 rounded-full"
+            disabled={linkStatus === "pending" || cooldown > 0}
+            onClick={() => void sendAccountLink()}
+          >
+            {linkStatus === "pending" ? t("accountOffer.sending") : t("accountOffer.sendLink")}
+          </Button>
+          {linkStatus === "sent" ? (
+            <p role="status" className="mt-2 leading-6 text-muted-foreground">
+              {t("accountOffer.sent", { email: contactEmail })}
+              {cooldown > 0 ? ` ${t("accountOffer.resendIn", { seconds: cooldown })}` : null}
+            </p>
+          ) : null}
+          {linkStatus === "error" ? (
+            <p role="alert" className="mt-2 leading-6 text-destructive">
+              {t("accountOffer.error")}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       {rateLimited && (
         <p role="status" className="mx-auto mt-4 max-w-md text-sm leading-6 text-muted-foreground">

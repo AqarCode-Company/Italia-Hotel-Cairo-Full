@@ -121,8 +121,10 @@ export function BookingSection({
         return t("errors.nameShort");
       case "nameLong":
         return t("errors.nameLong");
-      case "contactRequired":
-        return t("errors.contactRequired");
+      case "missingPhone":
+        return t("errors.missingPhone");
+      case "missingEmail":
+        return t("errors.missingEmail");
       case "phoneInvalid":
         return t("errors.phoneInvalid");
       case "emailInvalid":
@@ -224,6 +226,7 @@ export function BookingSection({
                   referenceCode={confirm.referenceCode}
                   whatsappUrl={confirm.whatsappUrl}
                   rateLimited={confirm.rateLimited}
+                  contactEmail={contactEmail.trim()}
                   onReset={() => {
                     setConfirm(null);
                     setConsent(false);
@@ -264,7 +267,7 @@ export function BookingSection({
                     id="contact-phone"
                     label={t("form.phone")}
                     error={errors.contactPhone}
-                    hint={errors.contact ? undefined : t("form.contactEither")}
+                    hint={t("form.contactBoth")}
                   >
                     <Input
                       id="contact-phone"
@@ -275,11 +278,7 @@ export function BookingSection({
                       onChange={(event) => setContactPhone(event.target.value)}
                       aria-invalid={Boolean(errors.contactPhone)}
                       aria-describedby={
-                        errors.contactPhone
-                          ? "contact-phone-error"
-                          : errors.contact
-                            ? undefined
-                            : "contact-phone-hint"
+                        errors.contactPhone ? "contact-phone-error" : "contact-phone-hint"
                       }
                       className={inputInvalid(errors.contactPhone)}
                     />
@@ -455,11 +454,6 @@ export function BookingSection({
                       {t("roomChoice")}: {selectedRoomName}
                     </p>
                   )}
-                  {errors.contact ? (
-                    <p role="alert" className="text-sm text-destructive sm:col-span-2">
-                      {errors.contact}
-                    </p>
-                  ) : null}
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="consent"
