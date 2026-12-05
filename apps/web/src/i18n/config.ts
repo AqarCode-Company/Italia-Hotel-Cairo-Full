@@ -20,6 +20,7 @@ export const namespaces = [
   "faq",
   "booking",
   "contact",
+  "auth",
   "notfound",
   "a11y",
   "hotel",
@@ -149,4 +150,5 @@ export const dynamicKeyPrefixes = [
   "meta:pages.",
   "home:story.",
   "home:facts.",
+  "auth:account.status.",
 ] as const;

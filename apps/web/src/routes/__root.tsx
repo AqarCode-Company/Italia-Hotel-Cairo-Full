@@ -23,6 +23,7 @@ import { hotel } from "@/data/hotel";
 import { THEME_COLOR } from "@/lib/theme-color";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
+import { AuthSessionProvider } from "@/features/auth/session-provider";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
 import { FloatingActions } from "@/features/hotel-site/layout/floating-actions";
 import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
@@ -34,6 +35,7 @@ import { SectionDivider } from "@/features/hotel-site/components/section-divider
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
 import { siteRouteForPath } from "@/features/hotel-site/site-routes";
+import { getSessionUser, type SessionUser } from "@/lib/auth/session";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -81,7 +83,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient;
+  user: SessionUser | null;
+}>()({
+  beforeLoad: async () => ({ user: await getSessionUser() }),
   head: (ctx) => {
     const match = ctx.match as unknown as {
       search?: { lang?: unknown };
@@ -256,32 +262,34 @@ function SiteToaster() {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, user } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <LazyMotion features={domAnimation} strict>
         <I18nextProvider i18n={i18n}>
-          <HotelSiteProvider>
-            <>
-              <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
-                <ScrollProgress />
-                <HotelDocument />
-                <SiteHeader />
-                <main id="main-content">
-                  <Outlet />
-                </main>
-                <div className="relative z-10 -mt-12 text-background">
-                  <SectionDivider />
+          <AuthSessionProvider initialUser={user}>
+            <HotelSiteProvider>
+              <>
+                <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
+                  <ScrollProgress />
+                  <HotelDocument />
+                  <SiteHeader />
+                  <main id="main-content">
+                    <Outlet />
+                  </main>
+                  <div className="relative z-10 -mt-12 text-background">
+                    <SectionDivider />
+                  </div>
+                  <SiteFooter />
+                  <FloatingNavigation />
                 </div>
-                <SiteFooter />
-                <FloatingNavigation />
-              </div>
-              <FloatingActions />
-              <CookieConsentBanner />
-              <SiteToaster />
-            </>
-          </HotelSiteProvider>
+                <FloatingActions />
+                <CookieConsentBanner />
+                <SiteToaster />
+              </>
+            </HotelSiteProvider>
+          </AuthSessionProvider>
         </I18nextProvider>
       </LazyMotion>
     </QueryClientProvider>

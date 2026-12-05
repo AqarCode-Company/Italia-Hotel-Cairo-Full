@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseClient } from "@/lib/supabase";
 import {
   buildInquiryPayload,
@@ -14,13 +15,18 @@ vi.mock("@/lib/supabase", () => ({
   getSupabaseClient: vi.fn(),
 }));
 
+const authClient = vi.hoisted(() => ({ current: null as unknown }));
+vi.mock("@/lib/auth/browser-client", () => ({
+  getAuthBrowserClient: () => authClient.current,
+}));
+
 const mockedGetClient = vi.mocked(getSupabaseClient);
 
 function validValues(overrides: Partial<InquiryFormValues> = {}): InquiryFormValues {
   return {
     guestName: "Test Guest",
     contactPhone: "+20 100 000 0000",
-    contactEmail: "",
+    contactEmail: "guest@example.com",
     checkIn: "2027-03-01",
     checkOut: "2027-03-03",
     guests: 2,
@@ -36,6 +42,7 @@ function validValues(overrides: Partial<InquiryFormValues> = {}): InquiryFormVal
 
 beforeEach(() => {
   mockedGetClient.mockReset();
+  authClient.current = null;
 });
 
 describe("formatDateForMessage", () => {
@@ -63,9 +70,11 @@ describe("validateInquiry", () => {
     expect(validateInquiry(validValues({ guestName: "A" })).guestName).toBe("nameShort");
   });
 
-  it("requires at least one contact channel", () => {
-    expect(validateInquiry(validValues({ contactPhone: "", contactEmail: "" })).contact).toBe(
-      "contactRequired",
+  it("requires both a phone number and an email address", () => {
+    expect(validateInquiry(validValues({ contactPhone: "" })).contactPhone).toBe("missingPhone");
+    expect(validateInquiry(validValues({ contactEmail: "" })).contactEmail).toBe("missingEmail");
+    expect(validateInquiry(validValues({ contactPhone: "", contactEmail: "" }))).toEqual(
+      expect.objectContaining({ contactPhone: "missingPhone", contactEmail: "missingEmail" }),
     );
   });
 
@@ -74,9 +83,7 @@ describe("validateInquiry", () => {
   });
 
   it("rejects a malformed email", () => {
-    expect(
-      validateInquiry(validValues({ contactPhone: "", contactEmail: "a@b" })).contactEmail,
-    ).toBe("emailInvalid");
+    expect(validateInquiry(validValues({ contactEmail: "a@b" })).contactEmail).toBe("emailInvalid");
   });
 
   it("rejects a check-in in the past", () => {
@@ -113,7 +120,7 @@ describe("buildInquiryPayload", () => {
     const payload = buildInquiryPayload(validValues(), "bot-spam");
     expect(payload.guest_name).toBe("Test Guest");
     expect(payload.contact_phone).toBe("+20 100 000 0000");
-    expect(payload.contact_email).toBeNull();
+    expect(payload.contact_email).toBe("guest@example.com");
     expect(payload.guests).toBe("2");
     expect(payload.consent).toBe("true");
     expect(payload.consent_version).toBe("v1");
@@ -160,6 +167,15 @@ describe("submitInquiry", () => {
     } as unknown as ReturnType<typeof getSupabaseClient>);
     const result = await submitInquiry(buildInquiryPayload(validValues(), ""));
     expect(result).toEqual({ ok: false, reason: "network" });
+  });
+
+  it("uses the provided client instead of the anonymous one", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: "IHC-270301-ABCD", error: null });
+    const result = await submitInquiry(buildInquiryPayload(validValues(), ""), {
+      rpc,
+    } as unknown as SupabaseClient);
+    expect(rpc).toHaveBeenCalledWith("submit_inquiry", expect.any(Object));
+    expect(result).toEqual({ ok: true, referenceCode: "IHC-270301-ABCD" });
   });
 });
 
@@ -232,5 +248,38 @@ describe("runBookingFlow", () => {
     );
     expect(result.referenceCode).toBeUndefined();
     expect(result.whatsappUrl).toContain("wa.me/201112227679");
+  });
+
+  it("submits with the signed-in client when auth is configured", async () => {
+    const authRpc = vi.fn().mockResolvedValue({ data: "IHC-270301-AAAA", error: null });
+    authClient.current = { rpc: authRpc };
+    mockedGetClient.mockReturnValue({
+      rpc: vi.fn(),
+    } as unknown as ReturnType<typeof getSupabaseClient>);
+    const result = await runBookingFlow(
+      "en",
+      { ...validValues(), roomName: "Superior Room", nights: 2 },
+      "",
+    );
+    expect(authRpc).toHaveBeenCalledTimes(1);
+    expect(mockedGetClient).not.toHaveBeenCalled();
+    expect(result.referenceCode).toBe("IHC-270301-AAAA");
+  });
+
+  it("retries once anonymously when the signed-in submission fails", async () => {
+    authClient.current = {
+      rpc: vi.fn().mockResolvedValue({ data: null, error: { message: "jwt expired" } }),
+    };
+    const anonRpc = vi.fn().mockResolvedValue({ data: "IHC-270301-BBBB", error: null });
+    mockedGetClient.mockReturnValue({
+      rpc: anonRpc,
+    } as unknown as ReturnType<typeof getSupabaseClient>);
+    const result = await runBookingFlow(
+      "en",
+      { ...validValues(), roomName: "Superior Room", nights: 2 },
+      "",
+    );
+    expect(anonRpc).toHaveBeenCalledTimes(1);
+    expect(result.referenceCode).toBe("IHC-270301-BBBB");
   });
 });

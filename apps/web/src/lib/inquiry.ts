@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseClient } from "./supabase";
 
 /**
@@ -52,7 +53,6 @@ export interface InquiryPayload {
 
 export type InquiryField =
   | "guestName"
-  | "contact"
   | "contactPhone"
   | "contactEmail"
   | "checkIn"
@@ -66,7 +66,8 @@ export type InquiryField =
 export type InquiryIssue =
   | "nameShort"
   | "nameLong"
-  | "contactRequired"
+  | "missingPhone"
+  | "missingEmail"
   | "phoneInvalid"
   | "emailInvalid"
   | "dateRequired"
@@ -89,11 +90,17 @@ export function validateInquiry(values: InquiryFormValues): InquiryIssues {
 
   const phone = values.contactPhone.trim();
   const email = values.contactEmail.trim();
-  if (phone === "" && email === "") {
-    issues.contact = "contactRequired";
-  } else {
-    if (phone !== "" && !new RegExp(PHONE_REGEX).test(phone)) issues.contactPhone = "phoneInvalid";
-    if (email !== "" && !new RegExp(EMAIL_REGEX).test(email)) issues.contactEmail = "emailInvalid";
+  // The public form requires both contact channels so the hotel can always
+  // reply by phone and by email. The staff dashboard form stays permissive.
+  if (phone === "") {
+    issues.contactPhone = "missingPhone";
+  } else if (!new RegExp(PHONE_REGEX).test(phone)) {
+    issues.contactPhone = "phoneInvalid";
+  }
+  if (email === "") {
+    issues.contactEmail = "missingEmail";
+  } else if (!new RegExp(EMAIL_REGEX).test(email)) {
+    issues.contactEmail = "emailInvalid";
   }
 
   const today = new Date();
@@ -170,8 +177,10 @@ export type InquirySubmitFailure = "unavailable" | "rate_limited" | "invalid_pay
 export type InquirySubmitResult =
   { ok: true; referenceCode: string } | { ok: false; reason: InquirySubmitFailure };
 
-export async function submitInquiry(payload: InquiryPayload): Promise<InquirySubmitResult> {
-  const client = getSupabaseClient();
+export async function submitInquiry(
+  payload: InquiryPayload,
+  client: SupabaseClient | null = getSupabaseClient(),
+): Promise<InquirySubmitResult> {
   if (!client) return { ok: false, reason: "unavailable" };
   try {
     const { data, error } = await client.rpc("submit_inquiry", { payload });

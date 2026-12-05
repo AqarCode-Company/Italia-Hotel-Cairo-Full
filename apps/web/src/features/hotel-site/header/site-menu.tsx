@@ -10,6 +10,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthHeaderLink } from "@/features/auth/header-entry";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 import { primaryNavItems } from "./nav-items";
@@ -136,6 +137,9 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
                 </m.div>
               ))}
             </nav>
+            <div className="mt-1 border-t border-border/60 pt-1">
+              <AuthHeaderLink mobile onNavigate={() => setOpen(false)} />
+            </div>
           </m.div>
         )}
       </AnimatePresence>

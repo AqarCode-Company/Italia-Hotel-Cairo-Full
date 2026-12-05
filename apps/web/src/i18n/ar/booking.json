@@ -23,6 +23,18 @@
   "thankYouNoCode": "رسالة واتساب جاهزة.",
   "thankYouNoCodeBody": "لو واتساب ما فتحش، ابعتها بالزر اللي تحت، أو كلمنا أو ابعتلنا إيميل.",
   "referenceLabel": "رقم الطلب",
+  "accountOffer": {
+    "signedOutTitle": "احفظ الحجز في حساب",
+    "signedOutBody": "نقدر نبعتلك رابط دخول على {{email}} علشان الحجز يظهر في حسابك.",
+    "sendLink": "ابعتلي رابط دخول",
+    "sending": "جاري إرسال الرابط...",
+    "sent": "شوف بريدك: بعتنا رابط على {{email}}.",
+    "resendIn": "تقدر تطلب رابط تاني خلال {{seconds}} ثانية.",
+    "error": "ما قدرناش نبعت الرابط. جرّب تاني.",
+    "signedInTitle": "محفوظ في حسابك",
+    "signedInBody": "أنت مسجّل الدخول، فالحجز ده موجود في حسابك.",
+    "openAccount": "افتح حسابي"
+  },
   "form": {
     "name": "اسمك",
     "namePlaceholder": "الاسم بالكامل",
@@ -30,7 +42,7 @@
     "phonePlaceholder": "٠١٠ ١٢٣٤ ٥٦٧٨",
     "email": "الإيميل",
     "emailPlaceholder": "name@example.com",
-    "contactEither": "تليفون أو إيميل، واحد منهم على الأقل، علشان نقدر نرد.",
+    "contactBoth": "تليفون وإيميل، علشان نقدر نرد ونحفظ الحجز في حسابك.",
     "nationality": "فئة الضيف",
     "nationalityAny": "اختياري",
     "nationalityEgyptian": "ضيف مصري",
@@ -49,7 +61,8 @@
   "errors": {
     "nameShort": "اكتب اسمك (من 2 إلى 120 حرف).",
     "nameLong": "الاسم طويل (الحد 120 حرف).",
-    "contactRequired": "اكتب رقم تليفون أو إيميل علشان نقدر نرد.",
+    "missingPhone": "اكتب رقم تليفون علشان نقدر نرد.",
+    "missingEmail": "اكتب إيميل علشان نقدر نبعتلك تأكيد الحجز.",
     "phoneInvalid": "اكتب رقم تليفون صحيح (أرقام، +، مسافات أو شرطات).",
     "emailInvalid": "اكتب إيميل صحيح.",
     "stayTooLong": "للإقامات أطول من 365 ليلة، كلّم الفندق مباشرة.",

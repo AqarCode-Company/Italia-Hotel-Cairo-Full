@@ -7,6 +7,7 @@ import enHero from "./en/hero.json";
 import enHome from "./en/home.json";
 import enHotel from "./en/hotel.json";
 import enBooking from "./en/booking.json";
+import enAuth from "./en/auth.json";
 import enReviews from "./en/reviews.json";
 import enGallery from "./en/gallery.json";
 
@@ -19,6 +20,7 @@ import arHero from "./ar/hero.json";
 import arHome from "./ar/home.json";
 import arHotel from "./ar/hotel.json";
 import arBooking from "./ar/booking.json";
+import arAuth from "./ar/auth.json";
 import arReviews from "./ar/reviews.json";
 import arGallery from "./ar/gallery.json";
 
@@ -33,6 +35,7 @@ export const inlineResources = {
     home: enHome,
     hotel: enHotel,
     booking: enBooking,
+    auth: enAuth,
     reviews: enReviews,
     gallery: enGallery,
   },
@@ -46,6 +49,7 @@ export const inlineResources = {
     home: arHome,
     hotel: arHotel,
     booking: arBooking,
+    auth: arAuth,
     reviews: arReviews,
     gallery: arGallery,
   },
