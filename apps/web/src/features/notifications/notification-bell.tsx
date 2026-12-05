@@ -97,8 +97,14 @@ export function NotificationBell({
 
   const onMarkAll = async () => {
     setMarking(true);
-    await markAllRead();
-    setMarking(false);
+    try {
+      await markAllRead();
+    } catch {
+      // The provider already restores state on failure; this only protects
+      // the pending indicator from an unexpected rejection.
+    } finally {
+      setMarking(false);
+    }
   };
 
   const trapFocus = (event: KeyboardEvent<HTMLDivElement>) => {

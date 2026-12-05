@@ -132,4 +132,17 @@ describe("NotificationBell", () => {
 
     await waitFor(() => expect(trigger).toHaveFocus());
   });
+
+  it("resets the mark-all pending state when the request rejects", async () => {
+    const markAllRead = vi.fn(() => Promise.reject(new Error("offline")));
+    renderBell(value({ unread: 2, markAllRead }));
+    fireEvent.click(screen.getByRole("button", { name: "Notifications, 2 unread" }));
+
+    fireEvent.click(await screen.findByRole("button", { name: "Mark all as read" }));
+
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Mark all as read" })).toBeEnabled(),
+    );
+    expect(markAllRead).toHaveBeenCalledTimes(1);
+  });
 });
