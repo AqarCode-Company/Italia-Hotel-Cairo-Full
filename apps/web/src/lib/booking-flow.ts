@@ -45,9 +45,7 @@ export async function runBookingFlow(
   // to the guest's account. A stale or expired session must never block a
   // booking, so a failed attempt retries once on the anonymous inquiry client.
   const authClient = getAuthBrowserClient();
-  let result = authClient
-    ? await submitInquiry(payload, authClient)
-    : await submitInquiry(payload);
+  let result = authClient ? await submitInquiry(payload, authClient) : await submitInquiry(payload);
   if (authClient && !result.ok) {
     result = await submitInquiry(payload);
   }
