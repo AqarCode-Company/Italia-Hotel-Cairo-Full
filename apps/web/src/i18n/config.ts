@@ -150,4 +150,5 @@ export const dynamicKeyPrefixes = [
   "meta:pages.",
   "home:story.",
   "home:facts.",
+  "auth:account.status.",
 ] as const;
