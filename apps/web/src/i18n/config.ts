@@ -20,6 +20,7 @@ export const namespaces = [
   "faq",
   "booking",
   "contact",
+  "auth",
   "notfound",
   "a11y",
   "hotel",
