@@ -18,6 +18,8 @@ Signed-out visitors to `/account` are redirected to `/login?next=%2Faccount`. Si
 
 `/account` is a real profile page. Everything is the signed-in guest's own data, read and written under their own session, so RLS is the boundary.
 
+The header also carries a notification bell for signed-in guests, and the notifications tab lists the same rows: see [Notifications](notifications.md).
+
 - **`public.guest_profiles`** is the guest table, keyed by `auth.users.id`, with owner-only select/insert/update policies and no staff policy. `ensure_guest_profile()` creates the default row on first visit (no trigger on `auth.users`). Guests never appear in `public.profiles`: that table is staff only, and nothing in the website can insert, update or delete a staff row.
 - **Avatar**: the private `avatars` bucket holds one folder per user (`avatars/<uid>/avatar.<ext>`), 2 MB, JPEG/PNG/WebP. Storage policies compare the first path segment with `auth.uid()`, so nobody can list or read another guest's folder. The page renders a short-lived signed URL created server-side.
 - **Personal data** edits display name, phone and country through a server function that trims, length-checks and writes only the visitor's own row.

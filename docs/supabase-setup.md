@@ -49,7 +49,8 @@ Keep the GitHub integration's **automatic migration deploy OFF**. Apply the SQL 
 9. `supabase/migrations/20261203000400_report_summary_rpc.sql`
 10. `supabase/migrations/20261205000100_guest_inquiry_accounts.sql` (Stage 2 guest booking accounts)
 11. `supabase/migrations/20261206000100_guest_profile.sql` (Stage 3 guest profile, avatars, export and deletion requests; the eleventh file)
-12. `supabase/seed.sql` (rooms and rate plans only; no guest data)
+12. `supabase/migrations/20261207000100_notifications.sql` (in-app notifications for guest accounts; the twelfth file)
+13. `supabase/seed.sql` (rooms and rate plans only; no guest data)
 
 Each run should end with "Success. No rows returned". If a run fails, stop and read the error — do not re-run partially applied files blindly (they are idempotent, but read the error first). Later you may switch to the Supabase CLI (`supabase db push`) if you prefer; then the same files are used.
 
