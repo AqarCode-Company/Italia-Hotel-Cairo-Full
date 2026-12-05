@@ -1,0 +1,48 @@
+# Guest authentication (public website)
+
+The public site (`apps/web`) supports guest sign-in with **Supabase Auth**, using the same project and account model as the staff dashboard. Only magic links and (optionally) Google are enabled: there is no email/password form and no second Supabase project.
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/login` | Sign in with a magic link or Google; includes a create-account tab. |
+| `/signup` | The same screen, opening on the create-account tab. |
+| `/auth/callback` | Exchanges the PKCE code once, then loads the safe `next` path. |
+| `/account` | Protected placeholder page showing the signed-in email and a sign-out button. |
+
+Signed-out visitors to `/account` are redirected to `/login?next=%2Faccount`. Signed-in visitors to `/login` or `/signup` are sent to their `next` target (default `/account`). Auth pages are `noindex, nofollow`.
+
+## Session model
+
+- `src/lib/auth/browser-client.ts` creates one cached `createBrowserClient` with PKCE, persisted sessions, and automatic refresh. It returns `null` when Supabase is not configured.
+- `src/lib/auth/server-client.ts` creates a **per-request** `createServerClient` from the TanStack Start cookie helpers and writes rotated cookies back to the response.
+- `src/start.ts` appends a request middleware that refreshes the session only when an `sb-` auth cookie exists and Supabase is configured. Anonymous requests never call Supabase.
+- The root route resolves the visitor in `beforeLoad` with `getSessionUser` (a `GET` server function using `getClaims()`), so the server render and first client paint agree. `AuthSessionProvider` seeds from that value and subscribes to `onAuthStateChange` for client-side changes and cross-tab sign-out.
+
+## Environment
+
+Add these to `apps/web/.env.local` (see `apps/web/.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Same project URL as the dashboard. |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable key only; never the secret key. |
+| `VITE_AUTH_GOOGLE_ENABLED` | Only controls button rendering. Set to `true` only after the Google provider is enabled. |
+
+The existing `src/lib/supabase.ts` inquiry client is intentionally unchanged: it keeps `persistSession: false` and is unrelated to auth.
+
+## Supabase owner settings
+
+Set the production Site URL and add the web callback URLs under **Authentication > URL Configuration**:
+
+- `https://<production-web-domain>/auth/callback`
+- `http://localhost:3000/auth/callback`
+- `http://localhost:5173/auth/callback` when using Vite's default dev port
+
+Keep sign-ups enabled for magic-link sign-up. Staff access is still gated by a `public.profiles` row; a guest auth account alone never grants dashboard access. Enable the Google provider before setting `VITE_AUTH_GOOGLE_ENABLED=true`.
+
+## Tests and verification
+
+- `src/test/auth.test.ts` covers `safeNextPath`, the account guard redirect, `googleAuthEnabled()`, and route resolution for `/login`, `/signup`, `/account`, `/auth/callback`.
+- The full flow still needs a manual check against the real Supabase project: signed-out redirect, magic-link return, session refresh on reload/hard navigation, cross-tab sign-out, Google callback, and both locales at 390px and 1280px.

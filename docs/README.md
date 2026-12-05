@@ -5,6 +5,7 @@
 - [Deployment](deployment.md) — repository deployment configuration and settings that still need owner verification.
 - [Content and verification](content-and-verification.md) — hotel fact status and photo usage guidance.
 - [Supabase setup](supabase-setup.md) — how the owner applies the `supabase/` migrations and manages keys and auth settings.
+- [Guest authentication](auth.md) — public sign-in routes, session model, and the Supabase redirect URLs the owner must set.
 - [Booking data model](booking-data-model.md) — inquiry tables, roles, the `submit_inquiry` RPC, and open decisions.
 - [Dashboard](dashboard.md) — running the Next.js staff dashboard, environment variables, creating staff users.
 - [Internationalization](i18n.md) — split namespaces, key counts, guards, and copy comparison.
