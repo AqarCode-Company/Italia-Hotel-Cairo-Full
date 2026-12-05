@@ -15,13 +15,24 @@ If a secret key ever leaks: rotate it immediately from **Settings > API Keys** (
 
 The legacy `anon` and `service_role` JWT keys (they start with `eyJ`) are deprecated and will be retired in early 2027. Any guide showing a key starting with `eyJ` is using the old keys — ignore it and use the publishable/secret key pair instead.
 
-## 2. Auth settings (before creating staff)
+## 2. Auth settings
 
-In **Authentication > Providers** and **Authentication > URL Configuration**:
+### Guest sign-in on the public website
 
-1. Turn **off** "Allow new users to sign up". Only you create staff accounts; nobody can self-register.
-2. Set the **Site URL** (the production URL) and allowed redirect URLs. For now only the dashboard URL will be relevant (a Vercel project on `apps/dashboard`, created in a later stage).
-3. Configure **custom SMTP** before production (Authentication > Emails). The built-in mail service is rate limited (about 2 messages per hour), which is not enough for password resets and invitations. Custom SMTP is an owner task; until then keep staff on passwords you set directly when adding users.
+The public site (`apps/web`) uses Supabase Auth with **magic links** (and optionally Google) only. There is no email/password form on the public site.
+
+1. Leave **Allow new users to sign up** **ON**. Magic-link sign-up needs it so a first-time guest can create an account by requesting a link. Do not disable it to lock the public site; staff are locked out of management data by the `public.profiles` row check, not by the sign-up switch.
+2. Set the **Site URL** to the production website URL and add these **Redirect URLs**:
+   - `https://<production-web-domain>/auth/callback`
+   - `http://localhost:3000/auth/callback` (and any other local dev port you use)
+   - `http://localhost:5173/auth/callback` if you run `vite dev` on its default port
+3. The dashboard uses the same Supabase project and account model. A guest account is not staff: dashboard access requires a matching row in `public.profiles` with an allowed role. Never treat "has a Supabase user" as "is staff".
+4. Google is optional. Enable the Google provider in **Authentication > Providers** first, then set `VITE_AUTH_GOOGLE_ENABLED=true` in `apps/web`. Until then the button stays hidden.
+
+### Staff accounts and email
+
+1. Create staff accounts as before (Authentication > Users, or the admin flow) and add their `public.profiles` row. Only an admin can insert further profiles, because of the `profiles_insert_admin` policy.
+2. Configure **custom SMTP** before production (Authentication > Emails). The built-in mail service is rate limited (about 2 messages per hour), which is not enough for magic links, password resets, and invitations. Custom SMTP is an owner task.
 
 ## 3. Apply the migrations
 
@@ -56,6 +67,7 @@ Empty `.env.example` files exist in both apps; copy to `.env.local` (never commi
 | --- | --- | --- |
 | `apps/web` | `VITE_SUPABASE_URL` | Project URL |
 | `apps/web` | `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` key |
+| `apps/web` | `VITE_AUTH_GOOGLE_ENABLED` | `true` only after the Google provider is enabled; hides the button otherwise |
 | `apps/dashboard` | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
 | `apps/dashboard` | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` key |
 | (Stage 5, server-only) | `SUPABASE_SECRET_KEY` | `sb_secret_...` key — deployment env, never the repo |

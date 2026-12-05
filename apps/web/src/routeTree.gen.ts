@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AmenitiesRouteImport } from './routes/amenities'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as CancellationRouteImport } from './routes/cancellation'
@@ -22,12 +23,15 @@ import { Route as HotelPoliciesRouteImport } from './routes/hotel-policies'
 import { Route as HowToBookRouteImport } from './routes/how-to-book'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as LocationRouteImport } from './routes/location'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RoomsRouteImport } from './routes/rooms'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as RoomsIndexRouteImport } from './routes/rooms/index'
 import { Route as RoomsSlugRouteImport } from './routes/rooms/$slug'
 
@@ -44,6 +48,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccessibilityRoute = AccessibilityRouteImport.update({
   id: '/accessibility',
   path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AmenitiesRoute = AmenitiesRouteImport.update({
@@ -96,6 +105,11 @@ const LocationRoute = LocationRouteImport.update({
   path: '/location',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -116,6 +130,11 @@ const RoomsRoute = RoomsRouteImport.update({
   path: '/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -124,6 +143,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoomsIndexRoute = RoomsIndexRouteImport.update({
@@ -141,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/amenities': typeof AmenitiesRoute
   '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
@@ -151,12 +176,15 @@ export interface FileRoutesByFullPath {
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/location': typeof LocationRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rooms': typeof RoomsRouteWithChildren
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/rooms/$slug': typeof RoomsSlugRoute
   '/rooms/': typeof RoomsIndexRoute
 }
@@ -164,6 +192,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/amenities': typeof AmenitiesRoute
   '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
@@ -174,11 +203,14 @@ export interface FileRoutesByTo {
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/location': typeof LocationRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/rooms/$slug': typeof RoomsSlugRoute
   '/rooms': typeof RoomsIndexRoute
 }
@@ -187,6 +219,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/amenities': typeof AmenitiesRoute
   '/booking': typeof BookingRoute
   '/cancellation': typeof CancellationRoute
@@ -197,12 +230,15 @@ export interface FileRoutesById {
   '/how-to-book': typeof HowToBookRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/location': typeof LocationRoute
+  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rooms': typeof RoomsRouteWithChildren
+  '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/rooms/$slug': typeof RoomsSlugRoute
   '/rooms/': typeof RoomsIndexRoute
 }
@@ -212,6 +248,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/amenities'
     | '/booking'
     | '/cancellation'
@@ -222,12 +259,15 @@ export interface FileRouteTypes {
     | '/how-to-book'
     | '/legal-notice'
     | '/location'
+    | '/login'
     | '/privacy'
     | '/reviews'
     | '/robots.txt'
     | '/rooms'
+    | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/auth/callback'
     | '/rooms/$slug'
     | '/rooms/'
   fileRoutesByTo: FileRoutesByTo
@@ -235,6 +275,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/amenities'
     | '/booking'
     | '/cancellation'
@@ -245,11 +286,14 @@ export interface FileRouteTypes {
     | '/how-to-book'
     | '/legal-notice'
     | '/location'
+    | '/login'
     | '/privacy'
     | '/reviews'
     | '/robots.txt'
+    | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/auth/callback'
     | '/rooms/$slug'
     | '/rooms'
   id:
@@ -257,6 +301,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/amenities'
     | '/booking'
     | '/cancellation'
@@ -267,12 +312,15 @@ export interface FileRouteTypes {
     | '/how-to-book'
     | '/legal-notice'
     | '/location'
+    | '/login'
     | '/privacy'
     | '/reviews'
     | '/robots.txt'
     | '/rooms'
+    | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/auth/callback'
     | '/rooms/$slug'
     | '/rooms/'
   fileRoutesById: FileRoutesById
@@ -281,6 +329,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
+  AccountRoute: typeof AccountRoute
   AmenitiesRoute: typeof AmenitiesRoute
   BookingRoute: typeof BookingRoute
   CancellationRoute: typeof CancellationRoute
@@ -291,12 +340,15 @@ export interface RootRouteChildren {
   HowToBookRoute: typeof HowToBookRoute
   LegalNoticeRoute: typeof LegalNoticeRoute
   LocationRoute: typeof LocationRoute
+  LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   ReviewsRoute: typeof ReviewsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RoomsRoute: typeof RoomsRouteWithChildren
+  SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -320,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/accessibility'
       fullPath: '/accessibility'
       preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/amenities': {
@@ -392,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -420,6 +486,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -432,6 +505,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rooms/': {
@@ -467,6 +547,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
+  AccountRoute: AccountRoute,
   AmenitiesRoute: AmenitiesRoute,
   BookingRoute: BookingRoute,
   CancellationRoute: CancellationRoute,
@@ -477,12 +558,15 @@ const rootRouteChildren: RootRouteChildren = {
   HowToBookRoute: HowToBookRoute,
   LegalNoticeRoute: LegalNoticeRoute,
   LocationRoute: LocationRoute,
+  LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   ReviewsRoute: ReviewsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RoomsRoute: RoomsRouteWithChildren,
+  SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

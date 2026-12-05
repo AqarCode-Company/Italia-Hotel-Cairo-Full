@@ -23,6 +23,12 @@ const SECTION_NAMESPACE: Partial<Record<HotelPageKey, Namespace>> = {
   contact: "contact",
 };
 
+const PRIVATE_AUTH_PATHS = ["/login", "/signup", "/account", "/auth/callback"] as const;
+
+function isPrivateAuthPath(path: string): boolean {
+  return PRIVATE_AUTH_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}
+
 /** Resolve server-head page keys and client pathname metadata from one source. */
 export function getPageSeo(
   pageOrPath: string,
@@ -30,6 +36,15 @@ export function getPageSeo(
   mode: PolicyMode = policyMode,
 ): PageSeo {
   const meta = getT(locale, "meta");
+  if (isPrivateAuthPath(pageOrPath)) {
+    const authT = getT(locale, "auth");
+    return {
+      title: `${authT("meta.title")} | ${hotel.name}`,
+      description: authT("meta.description"),
+      canonicalPath: pageOrPath,
+      noindex: true,
+    };
+  }
   const serverKey = siteRoutes.find((route) => route.id === pageOrPath);
   const pageKey = (serverKey ?? siteRouteForPath(pageOrPath))?.id;
 
