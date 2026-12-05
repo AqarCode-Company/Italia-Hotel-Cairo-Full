@@ -8,16 +8,23 @@ import {
 } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Bell, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthHeaderLink } from "@/features/auth/header-entry";
+import { useAuthSession } from "@/features/auth/session-hooks";
+import { useNotifications } from "@/features/notifications/notifications-context";
+import { badgeCount } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 import { primaryNavItems } from "./nav-items";
 
 export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
   const { t: tNav } = useSiteCopy("nav");
+  const { t: tAccount } = useSiteCopy("account");
   const { t: tA11y } = useSiteCopy("a11y");
+  const { user } = useAuthSession();
+  const { unread } = useNotifications();
+  const unreadBadge = badgeCount(unread);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -138,6 +145,22 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
               ))}
             </nav>
             <div className="mt-1 border-t border-border/60 pt-1">
+              {user ? (
+                <Link
+                  to="/account"
+                  search={{ tab: "notifications" }}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Bell className="size-5" aria-hidden="true" />
+                  <span>{tAccount("notifications.heading")}</span>
+                  {unreadBadge ? (
+                    <span className="rounded-full bg-brand-gold px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                      {unreadBadge}
+                    </span>
+                  ) : null}
+                </Link>
+              ) : null}
               <AuthHeaderLink mobile onNavigate={() => setOpen(false)} />
             </div>
           </m.div>
