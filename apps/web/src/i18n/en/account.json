@@ -98,7 +98,22 @@
   },
   "notifications": {
     "heading": "Notifications",
-    "soon": "Notifications arrive in a later stage. Nothing is sent or stored yet."
+    "empty": "There is nothing yet. Updates about your bookings will appear here.",
+    "markAll": "Mark all as read",
+    "markRead": "Mark as read",
+    "marking": "Marking...",
+    "unread": "Unread",
+    "viewAll": "View all notifications",
+    "error": "We could not load your notifications.",
+    "retry": "Try again",
+    "loading": "Loading notifications...",
+    "badgeLabel": "Notifications, {{count}} unread",
+    "kinds": {
+      "booking_created": "Your booking {{reference}} was received.",
+      "booking_linked": "Booking {{reference}} was linked to your account.",
+      "booking_status": "Your booking {{reference}} is now {{status}}.",
+      "unknown": "You have a new account update."
+    }
   },
   "privacy": {
     "exportTitle": "Download my data",

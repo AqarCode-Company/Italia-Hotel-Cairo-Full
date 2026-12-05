@@ -58,6 +58,10 @@ Enforced by RLS policies using `is_staff()` / `is_admin()` (SECURITY DEFINER hel
 - `public.claim_inquiries()` (SECURITY DEFINER, no parameter) runs when a guest opens `/account`. It reads the signed-in user's **confirmed** email from `auth.users`, then attaches unowned inquiries whose `contact_email` matches when trimmed and lowercased. It never overwrites an existing `user_id`, never claims on an unconfirmed address, and returns the number of claimed rows.
 - RLS is the boundary for every read: the web app uses the visitor's own session and never a service key. RLS itself is verified by hand in SQL, not faked in vitest.
 
+## Notifications observe, they do not change the booking flow
+
+The booking notification triggers only observe `public.inquiries` (after insert, after a claim sets `user_id`, after a status change). They change nothing in `submit_inquiry` or `claim_inquiries`, which keep their Stage 2 behavior and return values. See [Notifications](notifications.md).
+
 Consent: the form has a mandatory privacy checkbox (A8); `consent_at` and the consent text version (≤ 20 chars identifier) are stored with each inquiry.
 
 ## Web integration (Stage 2)

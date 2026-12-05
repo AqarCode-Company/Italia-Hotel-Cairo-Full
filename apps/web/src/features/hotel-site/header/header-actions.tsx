@@ -3,6 +3,7 @@ import { CalendarDays, Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { AuthHeaderLink } from "@/features/auth/header-entry";
+import { NotificationBell } from "@/features/notifications/notification-bell";
 import { cn } from "@/lib/utils";
 import { useHotelSite, useSiteCopy } from "../site-context-hooks";
 import { toggleLocale } from "@/i18n/config";
@@ -88,6 +89,7 @@ export function HeaderActions({ overHero = false }: { overHero?: boolean }) {
     <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
       <LanguageButton overHero={overHero} />
       <ThemeButton overHero={overHero} />
+      <NotificationBell overHero={overHero} />
       <AuthHeaderLink overHero={overHero} />
       <Button
         asChild

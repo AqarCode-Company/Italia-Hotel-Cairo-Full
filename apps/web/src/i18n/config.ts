@@ -153,4 +153,5 @@ export const dynamicKeyPrefixes = [
   "home:facts.",
   "account:tabs.",
   "account:status.",
+  "account:notifications.kinds.",
 ] as const;
