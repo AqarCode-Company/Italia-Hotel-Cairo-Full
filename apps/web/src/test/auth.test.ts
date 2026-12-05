@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { googleAuthEnabled } from "@/lib/auth/env";
-import { requestMagicLink } from "@/lib/auth/magic-link";
+import { isExpectedSignInOutcome, requestMagicLink } from "@/lib/auth/magic-link";
 import { requireSessionUser, safeNextPath } from "@/lib/auth/session";
 import { signOutAuthSession } from "@/lib/auth/sign-out";
 
@@ -106,6 +106,21 @@ describe("requestMagicLink", () => {
       email: "guest@example.com",
       options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
     });
+  });
+});
+
+describe("isExpectedSignInOutcome", () => {
+  it("treats a resolved sign-in error as the expected no-account outcome", () => {
+    expect(isExpectedSignInOutcome("signin", { name: "AuthApiError" })).toBe(true);
+  });
+
+  it("does not treat sign-up errors as the expected outcome", () => {
+    expect(isExpectedSignInOutcome("signup", { name: "AuthApiError" })).toBe(false);
+  });
+
+  it("only qualifies sign-in requests and requires a resolved error", () => {
+    expect(isExpectedSignInOutcome("signin", null)).toBe(false);
+    expect(isExpectedSignInOutcome("signup", null)).toBe(false);
   });
 });
 

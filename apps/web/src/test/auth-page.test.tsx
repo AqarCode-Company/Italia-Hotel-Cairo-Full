@@ -66,6 +66,8 @@ vi.mock("@/features/hotel-site/site-context-hooks", () => ({
         "magicLink.submit": "Send magic link",
         "magicLink.sentTitle": "Check your email",
         "magicLink.sentBody": "We sent a link to {email}.",
+        "magicLink.sentBodyNeutral":
+          "If an account exists for this email, we have sent you a sign-in link.",
         "magicLink.resend": "Resend",
         "magicLink.resendIn": "Resend in {seconds}s",
         "magicLink.changeEmail": "Change email",
@@ -128,6 +130,45 @@ describe("AuthPage auth request failures", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Continue with Google" })).toBeEnabled(),
+    );
+  });
+
+  it("keeps the sign-in response neutral when the email has no account", async () => {
+    mocks.signInWithOtp.mockResolvedValueOnce({
+      data: { user: null, session: null },
+      error: { name: "AuthApiError" },
+    });
+    const { container } = renderAuthPage("signin");
+
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "guest@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() =>
+      expect(
+        screen.getByText("If an account exists for this email, we have sent you a sign-in link."),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText("Check your email")).toBeInTheDocument();
+  });
+
+  it("shows the generic error when create-account submission fails", async () => {
+    mocks.signInWithOtp.mockResolvedValueOnce({
+      data: { user: null, session: null },
+      error: { name: "AuthApiError" },
+    });
+    const { container } = renderAuthPage("signup");
+
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "guest@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Send magic link" })).toBeEnabled(),
     );
   });
 });

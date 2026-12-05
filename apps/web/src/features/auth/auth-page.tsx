@@ -10,7 +10,7 @@ import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
 import { authConfigured, googleAuthEnabled } from "@/lib/auth/env";
-import { requestMagicLink, type AuthMode } from "@/lib/auth/magic-link";
+import { isExpectedSignInOutcome, requestMagicLink, type AuthMode } from "@/lib/auth/magic-link";
 import { cn } from "@/lib/utils";
 
 export type { AuthMode };
@@ -77,6 +77,17 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
         redirectTo: callbackUrl(next),
       });
       if (error) {
+        // A sign-in attempt (`shouldCreateUser: false`) that answers with an error is the
+        // expected outcome when the email has no eligible account; keep the same neutral
+        // confirmation instead of a visible failure so the response cannot be used to
+        // enumerate registered emails. Real failures (transport, settings) still land here
+        // only when Supabase reports them for the create-account flow.
+        if (isExpectedSignInOutcome(mode, error)) {
+          setSentTo(address);
+          setStatus("sent");
+          setCooldown(RESEND_COOLDOWN_SECONDS);
+          return;
+        }
         setStatus("idle");
         // Deliberately generic: never reveal whether an account already exists.
         setFormError(t("errors.generic"));
@@ -156,7 +167,9 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                   {t("magicLink.sentTitle")}
                 </h1>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  {t("magicLink.sentBody", { email: sentTo })}
+                  {mode === "signin"
+                    ? t("magicLink.sentBodyNeutral")
+                    : t("magicLink.sentBody", { email: sentTo })}
                 </p>
                 <Button
                   type="button"
