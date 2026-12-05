@@ -70,20 +70,26 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
     setStatus("pending");
     setEmailError(null);
     setFormError(null);
-    const { error } = await requestMagicLink(client, {
-      email: address,
-      mode,
-      redirectTo: callbackUrl(next),
-    });
-    if (error) {
+    try {
+      const { error } = await requestMagicLink(client, {
+        email: address,
+        mode,
+        redirectTo: callbackUrl(next),
+      });
+      if (error) {
+        setStatus("idle");
+        // Deliberately generic: never reveal whether an account already exists.
+        setFormError(t("errors.generic"));
+        return;
+      }
+      setSentTo(address);
+      setStatus("sent");
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    } catch {
+      // The request can reject outright (timeout, offline); never strand the form in pending.
       setStatus("idle");
-      // Deliberately generic: never reveal whether an account already exists.
       setFormError(t("errors.generic"));
-      return;
     }
-    setSentTo(address);
-    setStatus("sent");
-    setCooldown(RESEND_COOLDOWN_SECONDS);
   };
 
   const submitEmail = (event: FormEvent<HTMLFormElement>) => {
@@ -110,11 +116,17 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
     setStatus("pending");
     setEmailError(null);
     setFormError(null);
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: callbackUrl(next) },
-    });
-    if (error) {
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: callbackUrl(next) },
+      });
+      if (error) {
+        setStatus("idle");
+        setFormError(t("errors.generic"));
+      }
+    } catch {
+      // The redirect can fail (timeout, offline); never strand the form in pending.
       setStatus("idle");
       setFormError(t("errors.generic"));
     }
