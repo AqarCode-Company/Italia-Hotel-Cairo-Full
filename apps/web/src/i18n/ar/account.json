@@ -1,0 +1,117 @@
+{
+  "loading": "جاري تحميل حسابك...",
+  "pageError": {
+    "title": "ما قدرناش نحمّل حسابك",
+    "body": "اتأكد من الاتصال وجرّب تاني.",
+    "retry": "جرّب تاني"
+  },
+  "header": {
+    "guest": "ضيف",
+    "memberSince": "عضو منذ {{date}}",
+    "bookingCount": "{{count}} حجز",
+    "bookingCountPlural": "{{count}} حجوزات"
+  },
+  "tabs": {
+    "label": "أقسام الحساب",
+    "bookings": "حجوزاتي",
+    "personal": "بياناتي الشخصية",
+    "security": "الأمان",
+    "notifications": "الإشعارات",
+    "privacy": "الخصوصية"
+  },
+  "status": {
+    "new": "جديد",
+    "contacted": "تم التواصل",
+    "confirmed": "مؤكد",
+    "cancelled": "ملغي",
+    "no_show": "لم يحضر"
+  },
+  "bookings": {
+    "error": "ما قدرناش نحمّل حجوزاتك.",
+    "retry": "جرّب تاني",
+    "empty": "ما فيش حجوزات لسه.",
+    "emptyCta": "ابعت طلب حجز",
+    "dateUnknown": "التاريخ قيد التأكيد",
+    "guestCount": "{{count}} ضيف",
+    "guestCountPlural": "{{count}} ضيوف",
+    "viewDetails": "اعرض التفاصيل",
+    "detail": {
+      "back": "العودة إلى حجوزاتي",
+      "heading": "الحجز {{reference}}",
+      "notFoundTitle": "الحجز غير موجود",
+      "notFoundBody": "الحجز ده غير موجود أو مش مرتبط بحسابك.",
+      "room": "الغرفة",
+      "checkIn": "تاريخ الدخول",
+      "checkOut": "تاريخ الخروج",
+      "guests": "عدد الضيوف",
+      "name": "اسم الضيف",
+      "phone": "التليفون",
+      "email": "الإيميل",
+      "arrival": "وقت الوصول",
+      "nationality": "فئة الضيف",
+      "egyptian": "ضيف مصري",
+      "foreign": "ضيف أجنبي",
+      "notes": "ملاحظات",
+      "quote": "السعر المقترح",
+      "createdAt": "تاريخ الطلب"
+    }
+  },
+  "personal": {
+    "heading": "بياناتي الشخصية",
+    "displayName": "الاسم المعروض",
+    "displayNamePlaceholder": "الاسم اللي الفندق يناديك بيه",
+    "phone": "التليفون",
+    "phonePlaceholder": "٠١٠ ١٢٣٤ ٥٦٧٨",
+    "country": "البلد",
+    "countryPlaceholder": "مصر",
+    "save": "حفظ التغييرات",
+    "saving": "جاري الحفظ...",
+    "saved": "تم حفظ بياناتك.",
+    "error": "ما قدرناش نحفظ بياناتك. جرّب تاني.",
+    "tooLong": "القيمة دي طويلة أوي.",
+    "avatar": "الصورة الشخصية",
+    "avatarEmpty": "ما فيش صورة",
+    "avatarHint": "JPEG أو PNG أو WebP، بحد أقصى 2 ميجا.",
+    "avatarChoose": "اختار صورة",
+    "avatarUploading": "جاري الرفع...",
+    "avatarSaved": "تم تحديث صورتك.",
+    "avatarType": "اختار صورة JPEG أو PNG أو WebP.",
+    "avatarSize": "الصورة لازم تكون 2 ميجا أو أقل.",
+    "avatarError": "ما قدرناش نرفع الصورة. جرّب تاني."
+  },
+  "security": {
+    "heading": "الأمان",
+    "noPassword": "الحساب ده ملهوش كلمة مرور: بتسجّل الدخول برابط سحري أو Google.",
+    "signInOptions": "إدارة طرق الدخول",
+    "emailHeading": "تغيير الإيميل",
+    "emailBody": "بنبعت رابط تأكيد على العنوان الجديد. التغيير بيحصل بس بعد ما تفتح الرابط ده.",
+    "emailLabel": "الإيميل الجديد",
+    "emailPlaceholder": "بريدك الإلكتروني",
+    "emailSave": "ابعت رابط التأكيد",
+    "emailSending": "جاري الإرسال...",
+    "emailSent": "تم إرسال رابط التأكيد. افتحه لإتمام التغيير.",
+    "emailInvalid": "اكتب إيميل صحيح.",
+    "emailError": "ما قدرناش نبعت الرابط. جرّب تاني.",
+    "signOutAll": "تسجيل الخروج من كل الأجهزة",
+    "signingOutAll": "جاري تسجيل الخروج...",
+    "signOutAllError": "تعذّر تسجيل خروجك. يرجى المحاولة مرة أخرى."
+  },
+  "notifications": {
+    "heading": "الإشعارات",
+    "soon": "الإشعارات هتجي في مرحلة لاحقة. مش بيتم إرسال أو حفظ أي حاجة دلوقتي."
+  },
+  "privacy": {
+    "exportTitle": "تحميل بياناتي",
+    "exportBody": "احصل على ملف JSON فيه بياناتك وحجوزاتك.",
+    "export": "تحميل بياناتي",
+    "exporting": "جاري التحضير...",
+    "exportError": "ما قدرناش نجهّز بياناتك. جرّب تاني.",
+    "deleteTitle": "طلب حذف الحساب",
+    "deleteBody": "ده بيبعت طلب للفندق يتخذ إجراء بشأنه. حسابك لسه ماتحذفش.",
+    "delete": "طلب حذف الحساب",
+    "deleting": "جاري الإرسال...",
+    "deleteError": "ما قدرناش نبعت الطلب. جرّب تاني.",
+    "deleteRequested": "تم استلام الطلب بتاريخ {{date}}.",
+    "deleteNext": "الفندق هيراجع الطلب ويتواصل معاك بالإيميل قبل ما يتم حذف أي حاجة."
+  }
+}
