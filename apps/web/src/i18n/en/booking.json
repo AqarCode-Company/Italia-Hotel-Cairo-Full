@@ -22,6 +22,18 @@
   "thankYouNoCode": "Your WhatsApp message is ready.",
   "thankYouNoCodeBody": "If WhatsApp did not open, send the message with the button below, or contact us by phone or email.",
   "referenceLabel": "Inquiry reference",
+  "accountOffer": {
+    "signedOutTitle": "Keep this booking in an account",
+    "signedOutBody": "We can email a sign-in link to {{email}} so this booking appears in your account.",
+    "sendLink": "Email me a sign-in link",
+    "sending": "Sending link...",
+    "sent": "Check your inbox: we sent a link to {{email}}.",
+    "resendIn": "You can ask for another link in {{seconds}}s.",
+    "error": "We could not send the link. Please try again.",
+    "signedInTitle": "Saved to your account",
+    "signedInBody": "You are signed in, so this booking is in your account.",
+    "openAccount": "Open my account"
+  },
   "form": {
     "name": "Your name",
     "namePlaceholder": "Full name",
@@ -29,7 +41,7 @@
     "phonePlaceholder": "+20 1X XXXX XXXX",
     "email": "Email",
     "emailPlaceholder": "name@example.com",
-    "contactEither": "Phone or email, at least one, so we can reply.",
+    "contactBoth": "Phone and email, so we can reply and keep this booking in your account.",
     "nationality": "Guest category",
     "nationalityAny": "Optional",
     "nationalityEgyptian": "Egyptian guest",
@@ -48,7 +60,8 @@
   "errors": {
     "nameShort": "Enter your name (2 to 120 characters).",
     "nameLong": "The name is too long (up to 120 characters).",
-    "contactRequired": "Enter a phone number or an email address so we can reply.",
+    "missingPhone": "Enter a phone number so we can reply.",
+    "missingEmail": "Enter an email address so we can send your booking confirmation.",
     "phoneInvalid": "Enter a valid phone number (digits, +, spaces or hyphens).",
     "emailInvalid": "Enter a valid email address.",
     "stayTooLong": "For stays over 365 nights, contact the hotel directly.",

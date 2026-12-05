@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { getAuthBrowserClient } from "./auth/browser-client";
 import {
   buildInquiryPayload,
   submitInquiry,
@@ -40,7 +41,16 @@ export async function runBookingFlow(
   }
 
   const payload = buildInquiryPayload(input, honeypotValue);
-  const result = await submitInquiry(payload);
+  // Use the signed-in client when auth is configured so the inquiry is linked
+  // to the guest's account. A stale or expired session must never block a
+  // booking, so a failed attempt retries once on the anonymous inquiry client.
+  const authClient = getAuthBrowserClient();
+  let result = authClient
+    ? await submitInquiry(payload, authClient)
+    : await submitInquiry(payload);
+  if (authClient && !result.ok) {
+    result = await submitInquiry(payload);
+  }
   const referenceCode = result.ok ? result.referenceCode : undefined;
 
   const inquiry: BookingInquiry = {
