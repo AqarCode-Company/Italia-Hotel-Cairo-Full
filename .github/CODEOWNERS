@@ -1,0 +1,56 @@
+# Italia Hotel Cairo: review ownership
+# Teams are in the AqarCode-Company org. The last matching line wins,
+# so keep the general rules above the specific ones. Every line names two
+# teams, so no path depends on a single person being able to approve.
+
+*                                          @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
+
+# Repo plumbing
+/.github/                                  @AqarCode-Company/devops @AqarCode-Company/leads
+/.github/workflows/                        @AqarCode-Company/devops @AqarCode-Company/leads
+/vercel.json                               @AqarCode-Company/devops @AqarCode-Company/leads
+/package.json                              @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
+/AGENTS.md                                 @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
+/CONTRIBUTING.md                           @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
+/SECURITY.md                               @AqarCode-Company/devops @AqarCode-Company/leads
+/README.md                                 @AqarCode-Company/content @AqarCode-Company/leads
+
+# Public site, apps/web
+/apps/web/                                 @AqarCode-Company/frontend
+/apps/web/src/features/hotel-site/         @AqarCode-Company/frontend @AqarCode-Company/design
+/apps/web/src/features/hotel-site/seo.ts   @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/components/ui/               @AqarCode-Company/design
+/apps/web/src/*.css                        @AqarCode-Company/design
+/apps/web/src/assets/                      @AqarCode-Company/design
+/apps/web/src/routes/                      @AqarCode-Company/frontend
+/apps/web/src/routes/sitemap*              @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/routes/robots*               @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/lib/                         @AqarCode-Company/frontend
+/apps/web/src/lib/sitemap.ts               @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/data/                        @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/i18n/                        @AqarCode-Company/content @AqarCode-Company/leads
+/apps/web/src/test/                        @AqarCode-Company/qa @AqarCode-Company/leads
+/apps/web/public/images/                   @AqarCode-Company/media @AqarCode-Company/leads
+/apps/web/public/fonts/                    @AqarCode-Company/design
+/apps/web/scripts/                         @AqarCode-Company/frontend
+/apps/web/vite.config.ts                   @AqarCode-Company/frontend @AqarCode-Company/devops
+/apps/web/vitest.config.ts                 @AqarCode-Company/qa @AqarCode-Company/leads
+/apps/web/eslint.config.js                 @AqarCode-Company/frontend
+/apps/web/pnpm-lock.yaml                   @AqarCode-Company/frontend @AqarCode-Company/devops
+
+# Staff dashboard, apps/dashboard
+/apps/dashboard/                           @AqarCode-Company/frontend @AqarCode-Company/backend
+/apps/dashboard/src/components/            @AqarCode-Company/frontend
+/apps/dashboard/src/lib/                   @AqarCode-Company/backend
+/apps/dashboard/src/i18n/                  @AqarCode-Company/content @AqarCode-Company/leads
+/apps/dashboard/public/images/             @AqarCode-Company/media @AqarCode-Company/leads
+/apps/dashboard/vercel.json                @AqarCode-Company/devops @AqarCode-Company/leads
+/apps/dashboard/pnpm-lock.yaml             @AqarCode-Company/frontend @AqarCode-Company/devops
+
+# Schema and backend
+/supabase/                                 @AqarCode-Company/backend
+/backend/                                  @AqarCode-Company/backend
+
+# Documentation
+/docs/                                     @AqarCode-Company/product @AqarCode-Company/content @AqarCode-Company/leads
+/docs/architecture.md                      @AqarCode-Company/product @AqarCode-Company/leads

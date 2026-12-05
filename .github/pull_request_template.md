@@ -2,13 +2,13 @@
 
 <!-- What changed and why? -->
 
-## Type of change
+## Area
 
-- [ ] Feature
-- [ ] Fix
-- [ ] Refactor
+- [ ] Guest site (`apps/web`)
+- [ ] Dashboard (`apps/dashboard`)
+- [ ] Backend / Supabase
+- [ ] CI / tooling
 - [ ] Documentation
-- [ ] Other:
 
 ## Verification
 
@@ -16,6 +16,10 @@
 - [ ] `pnpm --dir apps/web exec tsc --noEmit`
 - [ ] `pnpm run test`
 - [ ] `pnpm run build`
+- [ ] `pnpm run lint:dashboard`
+- [ ] `pnpm --dir apps/dashboard exec tsc --noEmit`
+- [ ] `pnpm --dir apps/dashboard run test`
+- [ ] `pnpm run build:dashboard`
 
 Hotel content changed: **No / Yes**
 
@@ -26,3 +30,7 @@ If yes, list the facts changed, their verification status, and source or owner c
 ## Screenshots
 
 <!-- Add screenshots for visible changes. -->
+
+## Reviewer notes
+
+<!-- Risks, follow-ups, or anything reviewers should focus on. -->
