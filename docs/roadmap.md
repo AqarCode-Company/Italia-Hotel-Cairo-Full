@@ -7,6 +7,7 @@
 - [x] Provide the current contact and WhatsApp booking inquiry flows.
 - [ ] Continue polishing and verifying the public experience before adding private management workflows.
 - [x] Add guest sign-in on the public website with Supabase magic links (and optional Google), plus a protected `/account` placeholder; see [Guest authentication](auth.md).
+- [x] Link booking inquiries to guest accounts: `inquiries.user_id`, the `claim_inquiries` function, and the bookings list on `/account`; see [Booking data model](booking-data-model.md).
 - [ ] Replace preview images and logo with hotel-owned originals when supplied; usage rights for current photos are unconfirmed.
 - [ ] Review public hotel facts and publish only items whose verification status permits visitor-facing display.
 
