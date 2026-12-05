@@ -4,7 +4,8 @@ import type { SessionUser } from "@/lib/auth/session";
 
 export interface AuthSessionValue {
   user: SessionUser | null;
-  signOut: () => Promise<void>;
+  /** Resolves true only when the persisted session was actually cleared. */
+  signOut: () => Promise<boolean>;
 }
 
 /**
@@ -13,7 +14,7 @@ export interface AuthSessionValue {
  */
 export const AuthSessionContext = createContext<AuthSessionValue>({
   user: null,
-  signOut: async () => {},
+  signOut: async () => false,
 });
 
 export function useAuthSession(): AuthSessionValue {

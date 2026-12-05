@@ -24,10 +24,18 @@ function AccountPage() {
   const { signOut } = useAuthSession();
   const { t } = useSiteCopy("auth");
   const [pending, setPending] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
 
   const handleSignOut = async () => {
     setPending(true);
-    await signOut();
+    setSignOutFailed(false);
+    const signedOut = await signOut();
+    if (!signedOut) {
+      // Keep the page as-is: the persisted session is still valid.
+      setPending(false);
+      setSignOutFailed(true);
+      return;
+    }
     // Full navigation ensures the server-rendered header is signed out too.
     window.location.assign("/");
   };
@@ -50,6 +58,11 @@ function AccountPage() {
               </p>
             </div>
             <p className="text-sm leading-6 text-muted-foreground">{t("account.placeholder")}</p>
+            {signOutFailed ? (
+              <p role="alert" className="text-sm text-destructive">
+                {t("account.signOutError")}
+              </p>
+            ) : null}
             <Button
               type="button"
               variant="outline"

@@ -11,7 +11,7 @@ The public site (`apps/web`) supports guest sign-in with **Supabase Auth**, usin
 | `/auth/callback` | Exchanges the PKCE code once, then loads the safe `next` path. |
 | `/account` | Protected placeholder page showing the signed-in email and a sign-out button. |
 
-Signed-out visitors to `/account` are redirected to `/login?next=%2Faccount`. Signed-in visitors to `/login` or `/signup` are sent to their `next` target (default `/account`). Auth pages are `noindex, nofollow`.
+Signed-out visitors to `/account` are redirected to `/login?next=%2Faccount`. Signed-in visitors to `/login` or `/signup` are sent to their `next` target (default `/account`). Auth pages are `noindex, nofollow`. The sign-in tab never creates a user (`shouldCreateUser: false`); only the create-account tab does.
 
 ## Session model
 

@@ -1,10 +1,13 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { googleAuthEnabled } from "@/lib/auth/env";
+import { requestMagicLink } from "@/lib/auth/magic-link";
 import { requireSessionUser, safeNextPath } from "@/lib/auth/session";
+import { signOutAuthSession } from "@/lib/auth/sign-out";
 
 describe("safeNextPath", () => {
   it("accepts same-origin absolute paths", () => {
@@ -67,6 +70,70 @@ describe("googleAuthEnabled", () => {
 
     vi.stubEnv("VITE_AUTH_GOOGLE_ENABLED", "true");
     expect(googleAuthEnabled()).toBe(true);
+  });
+});
+
+describe("requestMagicLink", () => {
+  const redirectTo = "https://hotel.example/auth/callback?next=%2Faccount";
+
+  it("does not create an account from the sign-in tab", async () => {
+    const signInWithOtp = vi.fn().mockResolvedValue({ data: {}, error: null });
+    const client = { auth: { signInWithOtp } } as unknown as SupabaseClient;
+
+    await requestMagicLink(client, {
+      email: "guest@example.com",
+      mode: "signin",
+      redirectTo,
+    });
+
+    expect(signInWithOtp).toHaveBeenCalledWith({
+      email: "guest@example.com",
+      options: { emailRedirectTo: redirectTo, shouldCreateUser: false },
+    });
+  });
+
+  it("creates an account from the create-account tab", async () => {
+    const signInWithOtp = vi.fn().mockResolvedValue({ data: {}, error: null });
+    const client = { auth: { signInWithOtp } } as unknown as SupabaseClient;
+
+    await requestMagicLink(client, {
+      email: "guest@example.com",
+      mode: "signup",
+      redirectTo,
+    });
+
+    expect(signInWithOtp).toHaveBeenCalledWith({
+      email: "guest@example.com",
+      options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
+    });
+  });
+});
+
+describe("signOutAuthSession", () => {
+  function clientWith(signOut: () => Promise<{ error: unknown }>) {
+    return { auth: { signOut } } as unknown as SupabaseClient;
+  }
+
+  it("reports success only when Supabase returns no error", async () => {
+    const result = await signOutAuthSession(clientWith(async () => ({ error: null })));
+    expect(result).toBe(true);
+  });
+
+  it("reports failure when Supabase resolves with an error", async () => {
+    await expect(
+      signOutAuthSession(clientWith(async () => ({ error: { message: "unavailable" } }))),
+    ).resolves.toBe(false);
+  });
+
+  it("reports failure on a thrown request or a missing client", async () => {
+    await expect(
+      signOutAuthSession(
+        clientWith(async () => {
+          throw new Error("offline");
+        }),
+      ),
+    ).resolves.toBe(false);
+    await expect(signOutAuthSession(null)).resolves.toBe(false);
   });
 });
 

@@ -10,9 +10,10 @@ import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
 import { authConfigured, googleAuthEnabled } from "@/lib/auth/env";
+import { requestMagicLink, type AuthMode } from "@/lib/auth/magic-link";
 import { cn } from "@/lib/utils";
 
-export type AuthMode = "signin" | "signup";
+export type { AuthMode };
 type Status = "idle" | "pending" | "sent";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -69,12 +70,10 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
     setStatus("pending");
     setEmailError(null);
     setFormError(null);
-    const { error } = await client.auth.signInWithOtp({
+    const { error } = await requestMagicLink(client, {
       email: address,
-      options: {
-        emailRedirectTo: callbackUrl(next),
-        shouldCreateUser: true,
-      },
+      mode,
+      redirectTo: callbackUrl(next),
     });
     if (error) {
       setStatus("idle");

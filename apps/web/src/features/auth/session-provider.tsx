@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
 import type { SessionUser } from "@/lib/auth/session";
+import { signOutAuthSession } from "@/lib/auth/sign-out";
 import { AuthSessionContext } from "./session-hooks";
 
 function userFromSession(session: { user: { id: string; email?: string | null } } | null) {
@@ -33,15 +34,9 @@ export function AuthSessionProvider({
   }, []);
 
   const signOut = useCallback(async () => {
-    const client = getAuthBrowserClient();
-    if (client) {
-      try {
-        await client.auth.signOut();
-      } catch {
-        // A failed network sign-out still clears local state below.
-      }
-    }
-    setUser(null);
+    const signedOut = await signOutAuthSession(getAuthBrowserClient());
+    if (signedOut) setUser(null);
+    return signedOut;
   }, []);
 
   const value = useMemo(() => ({ user, signOut }), [signOut, user]);
