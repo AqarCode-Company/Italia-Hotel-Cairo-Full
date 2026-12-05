@@ -9,9 +9,23 @@ The public site (`apps/web`) supports guest sign-in with **Supabase Auth**, usin
 | `/login` | Sign in with a magic link or Google; includes a create-account tab. |
 | `/signup` | The same screen, opening on the create-account tab. |
 | `/auth/callback` | Exchanges the PKCE code once, then loads the safe `next` path. |
-| `/account` | Protected account page: signed-in email, sign-out, and the guest's bookings list. |
+| `/account` | Protected profile page: header (avatar, name, email, member since, booking count) and five tabs (bookings, personal data, security, notifications, privacy). The open tab is `?tab=`. |
+| `/account/bookings/$reference` | One booking, filtered by reference under the owner's session. A reference that is not the guest's shows the same not-found state as a missing one. |
 
 Signed-out visitors to `/account` are redirected to `/login?next=%2Faccount`. Signed-in visitors to `/login` or `/signup` are sent to their `next` target (default `/account`). Auth pages are `noindex, nofollow`. The sign-in tab never creates a user (`shouldCreateUser: false`); only the create-account tab does.
+
+## Account profile (Stage 3)
+
+`/account` is a real profile page. Everything is the signed-in guest's own data, read and written under their own session, so RLS is the boundary.
+
+The header also carries a notification bell for signed-in guests, and the notifications tab lists the same rows: see [Notifications](notifications.md).
+
+- **`public.guest_profiles`** is the guest table, keyed by `auth.users.id`, with owner-only select/insert/update policies and no staff policy. `ensure_guest_profile()` creates the default row on first visit (no trigger on `auth.users`). Guests never appear in `public.profiles`: that table is staff only, and nothing in the website can insert, update or delete a staff row.
+- **Avatar**: the private `avatars` bucket holds one folder per user (`avatars/<uid>/avatar.<ext>`), 2 MB, JPEG/PNG/WebP. Storage policies compare the first path segment with `auth.uid()`, so nobody can list or read another guest's folder. The page renders a short-lived signed URL created server-side.
+- **Personal data** edits display name, phone and country through a server function that trims, length-checks and writes only the visitor's own row.
+- **Security**: changing the email calls `supabase.auth.updateUser({ email })` under the visitor's session, which sends a confirmation link to the new address; the address changes only after that link is opened. Sign out of all devices uses `signOut({ scope: "global" })` through the browser client, then a full navigation. The account has no password (magic link or Google only).
+- **Export**: `export_my_account()` takes no parameter, so it cannot be pointed at another user. It returns the guest's profile, bookings (from `inquiries.user_id`, newest first) and open deletion request; the page saves it as `italia-hotel-account-<yyyy-mm-dd>.json`.
+- **Deletion request**: `request_account_deletion()` is idempotent and returns the open request's timestamp. A partial unique index allows one open request per guest. It is a request for the hotel to action; the account is not deleted by the client, and no email is sent from the client.
 
 ## Session model
 
@@ -57,4 +71,6 @@ RLS is the boundary and is verified by hand in SQL (see the manual script in [bo
 
 - `src/test/auth.test.ts` covers `safeNextPath`, the account guard redirect, `googleAuthEnabled()`, and route resolution for `/login`, `/signup`, `/account`, `/auth/callback`.
 - `src/test/bookings.test.ts` covers the allowed booking columns, the per-user query key, and the claim eligibility/comparison helpers.
+- `src/test/account-profile.test.ts` covers the tab key reducer (including the RTL flip), the `?tab=` validator, the avatar file check, the export filename builder and the profile normalizer.
+- `src/test/account-tabs.test.tsx` renders the tab strip: five tabs, exactly one selected, and an arrow key moves the selection into the panel.
 - The full flow still needs a manual check against the real Supabase project: signed-out redirect, magic-link return, session refresh on reload/hard navigation, cross-tab sign-out, Google callback, booking claim, and both locales at 390px and 1280px.

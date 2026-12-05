@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getAuthServerClient } from "./auth/server-client";
-
 /**
  * Guest bookings live in public.inquiries and are owned through user_id.
  * Every helper here runs on the visitor's own session: RLS (inquiries_select_own)
@@ -79,26 +78,70 @@ export function emailsMatchForClaim(
   return left !== "" && left === right;
 }
 
-export interface MyBookingsData {
-  claimed: number;
-  bookings: BookingSummary[];
+export interface BookingDetail {
+  reference_code: string;
+  status: BookingStatus;
+  room_label: string | null;
+  check_in: string | null;
+  check_out: string | null;
+  guests: number | null;
+  guest_name: string;
+  contact_phone: string | null;
+  contact_email: string | null;
+  language: string | null;
+  nationality_group: string | null;
+  arrival_time: string | null;
+  notes: string | null;
+  quoted_amount: number | null;
+  quoted_currency: string | null;
+  created_at: string;
+}
+
+export const BOOKING_DETAIL_COLUMNS =
+  "reference_code, status, room_label, check_in, check_out, guests, guest_name, contact_phone, contact_email, language, nationality_group, arrival_time, notes, quoted_amount, quoted_currency, created_at" as const;
+
+/**
+ * Filters by reference under the owner's session. A reference that belongs to
+ * another guest and a reference that does not exist both return null, so the
+ * page cannot reveal which references exist.
+ */
+export async function getMyBookingByReference(
+  client: SupabaseClient,
+  referenceCode: string,
+): Promise<BookingDetail | null> {
+  const { data, error } = await client
+    .from("inquiries")
+    .select(BOOKING_DETAIL_COLUMNS)
+    .eq("reference_code", referenceCode)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    ...data,
+    status: isBookingStatus(data.status) ? data.status : "new",
+    guests: data.guests ?? null,
+  } as BookingDetail;
+}
+
+export interface BookingDetailData {
+  booking: BookingDetail | null;
   failed: boolean;
 }
 
-/**
- * Claims matching inquiries and lists the guest's bookings in one server round
- * trip, under the request's own Supabase session.
- */
-export const loadMyBookings = createServerFn({ method: "GET" }).handler(
-  async (): Promise<MyBookingsData> => {
+function referenceInput(input: unknown): { reference: string } {
+  const record = (input ?? {}) as Record<string, unknown>;
+  return { reference: typeof record["reference"] === "string" ? record["reference"] : "" };
+}
+
+export const loadBookingDetail = createServerFn({ method: "GET" })
+  .validator(referenceInput)
+  .handler(async ({ data }): Promise<BookingDetailData> => {
     const client = getAuthServerClient();
-    if (!client) return { claimed: 0, bookings: [], failed: false };
+    if (!client) return { booking: null, failed: true };
     try {
-      const claimed = await claimMyInquiries(client);
-      const bookings = await listMyBookings(client);
-      return { claimed, bookings, failed: false };
+      const booking = await getMyBookingByReference(client, data.reference);
+      return { booking, failed: false };
     } catch {
-      return { claimed: 0, bookings: [], failed: true };
+      return { booking: null, failed: true };
     }
-  },
-);
+  });
