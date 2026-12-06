@@ -83,11 +83,11 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
       if (ensureError) throw ensureError;
       const profile = (Array.isArray(ensured) ? ensured[0] : ensured) as GuestProfile;
 
-      let claimed = 0;
       let bookings: BookingSummary[] = [];
       let bookingsFailed = false;
       try {
-        claimed = await claimMyInquiries(client);
+        // The inquiry claim is a POST action (claimGuestInquiries); this GET
+        // load only reads, so it never runs claim_inquiries or its triggers.
         bookings = await listMyBookings(client);
       } catch {
         bookingsFailed = true;
@@ -116,7 +116,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
       return {
         header: { profile, email, bookingCount: count ?? 0, avatarUrl },
         bookings,
-        claimed,
+        claimed: 0,
         bookingsFailed,
         deletionRequest: (deletion as DeletionRequestSummary | null) ?? null,
         failed: false,
@@ -130,6 +130,26 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
         deletionRequest: null,
         failed: true,
       };
+    }
+  },
+);
+
+export type ClaimInquiriesResult = { ok: true; claimed: number } | { ok: false };
+
+/**
+ * POST-only: attaches unowned inquiries to the signed-in guest. Kept out of
+ * loadAccount because the RPC mutates rows and fires the inquiry notification
+ * triggers; the client calls it once per session after authentication.
+ */
+export const claimGuestInquiries = createServerFn({ method: "POST" }).handler(
+  async (): Promise<ClaimInquiriesResult> => {
+    const client = getAuthServerClient();
+    if (!client) return { ok: false };
+    try {
+      const claimed = await claimMyInquiries(client);
+      return { ok: true, claimed };
+    } catch {
+      return { ok: false };
     }
   },
 );
@@ -169,7 +189,6 @@ export const saveGuestProfile = createServerFn({ method: "POST" })
         display_name: value.displayName,
         phone: value.phone,
         country: value.country,
-        updated_at: new Date().toISOString(),
       })
       .eq("user_id", userId);
     if (error) return { ok: false, reason: "failed" };
@@ -199,7 +218,7 @@ export const saveAvatarPath = createServerFn({ method: "POST" })
     if (!data.avatarPath.startsWith(prefix)) return { ok: false, reason: "invalid" };
     const { error } = await client
       .from("guest_profiles")
-      .update({ avatar_path: data.avatarPath, updated_at: new Date().toISOString() })
+      .update({ avatar_path: data.avatarPath })
       .eq("user_id", userId);
     if (error) return { ok: false, reason: "failed" };
     const { data: signed } = await client.storage

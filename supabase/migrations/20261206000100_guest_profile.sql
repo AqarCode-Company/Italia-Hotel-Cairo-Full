@@ -32,7 +32,8 @@ create table if not exists public.guest_profiles (
 alter table public.guest_profiles enable row level security;
 
 revoke all on public.guest_profiles from anon;
-grant select, insert, update on public.guest_profiles to authenticated;
+grant select on public.guest_profiles to authenticated;
+grant update (display_name, phone, country, avatar_path) on public.guest_profiles to authenticated;
 
 drop policy if exists guest_profiles_select_own on public.guest_profiles;
 create policy guest_profiles_select_own
@@ -108,7 +109,7 @@ create unique index if not exists account_deletion_requests_open_unique
 alter table public.account_deletion_requests enable row level security;
 
 revoke all on public.account_deletion_requests from anon;
-grant select, insert on public.account_deletion_requests to authenticated;
+grant select on public.account_deletion_requests to authenticated;
 
 drop policy if exists account_deletion_requests_select_own on public.account_deletion_requests;
 create policy account_deletion_requests_select_own

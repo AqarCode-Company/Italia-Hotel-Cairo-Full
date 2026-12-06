@@ -75,10 +75,6 @@ export function PersonalPanel({
     setAvatarPending(true);
     try {
       const avatarPath = `${profile.user_id}/avatar.${check.extension}`;
-      if (profile.avatar_path && profile.avatar_path !== avatarPath) {
-        // One avatar per folder: drop the old object when the extension changes.
-        await client.storage.from("avatars").remove([profile.avatar_path]);
-      }
       const { error } = await client.storage
         .from("avatars")
         .upload(avatarPath, file, { upsert: true, contentType: file.type });
@@ -87,6 +83,15 @@ export function PersonalPanel({
       if (!savedPath.ok) throw new Error(savedPath.reason);
       onAvatarSaved(savedPath.avatarPath, savedPath.avatarUrl);
       setAvatarMessage(t("personal.avatarSaved"));
+      if (profile.avatar_path && profile.avatar_path !== avatarPath) {
+        // The new avatar is saved; removing the old object is best-effort so a
+        // cleanup failure can never roll back a successful replacement.
+        try {
+          await client.storage.from("avatars").remove([profile.avatar_path]);
+        } catch {
+          // Leave the old object for a later cleanup.
+        }
+      }
     } catch {
       setAvatarFailed(true);
       setAvatarMessage(t("personal.avatarError"));

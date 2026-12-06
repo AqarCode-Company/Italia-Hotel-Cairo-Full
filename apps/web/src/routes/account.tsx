@@ -18,9 +18,14 @@ import { PrivacyPanel } from "@/features/account/privacy-panel";
 import { SecurityPanel } from "@/features/account/security-panel";
 import { localeFromHeadContext } from "@/features/hotel-site/page-head";
 import { getDirection } from "@/i18n/config";
-import { loadAccount, type AccountHeaderData } from "@/lib/account-data";
+import { loadAccount, claimGuestInquiries, type AccountHeaderData } from "@/lib/account-data";
 import { parseAccountTab, type AccountTab } from "@/lib/account-profile";
 import { getSessionUser, requireSessionUser } from "@/lib/auth/session";
+
+// One claim per signed-in guest per app session: claim_inquiries is idempotent,
+// but it fires notification triggers, so the client must not repeat it on every
+// account load.
+const claimedUsers = new Set<string>();
 
 export const Route = createFileRoute("/account")({
   validateSearch: (search: Record<string, unknown>): { tab?: AccountTab } => {
@@ -29,8 +34,8 @@ export const Route = createFileRoute("/account")({
   },
   beforeLoad: async ({ context }) => {
     const user = requireSessionUser(context.user ?? (await getSessionUser()));
-    // ensure_guest_profile, the claim and every tab read run under this
-    // visitor's own session inside loadAccount.
+    // ensure_guest_profile and every tab read run under this visitor's own
+    // session inside loadAccount; the inquiry claim is a separate POST.
     const account = await loadAccount();
     return { user, account };
   },
@@ -80,6 +85,20 @@ function AccountPage() {
     queryClient.clear();
     window.location.assign("/");
   }, [queryClient, sessionUser]);
+
+  // First authenticated load: claim the guest's matching inquiries once, then
+  // refresh so the bookings list includes anything just attached.
+  useEffect(() => {
+    if (!sessionUser || claimedUsers.has(sessionUser.id)) return;
+    claimedUsers.add(sessionUser.id);
+    void claimGuestInquiries()
+      .then((result) => {
+        if (result.ok && result.claimed > 0) void router.invalidate();
+      })
+      .catch(() => {
+        // The guard stays set: the claim is retried on the next app session.
+      });
+  }, [router, sessionUser]);
 
   const selectTab = (next: AccountTab) => {
     void navigate({ to: "/account", search: { tab: next }, replace: true });
