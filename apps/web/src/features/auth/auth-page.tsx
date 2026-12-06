@@ -10,7 +10,7 @@ import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
 import { authConfigured, googleAuthEnabled } from "@/lib/auth/env";
-import { isExpectedSignInOutcome, requestMagicLink, type AuthMode } from "@/lib/auth/magic-link";
+import { classifyMagicLinkError, requestMagicLink, type AuthMode } from "@/lib/auth/magic-link";
 import { cn } from "@/lib/utils";
 
 export type { AuthMode };
@@ -80,17 +80,23 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
         // A sign-in attempt (`shouldCreateUser: false`) that answers with an error is the
         // expected outcome when the email has no eligible account; keep the same neutral
         // confirmation instead of a visible failure so the response cannot be used to
-        // enumerate registered emails. Real failures (transport, settings) still land here
-        // only when Supabase reports them for the create-account flow.
-        if (isExpectedSignInOutcome(mode, error)) {
+        // enumerate registered emails. Rate limits and mail-delivery failures are
+        // independent of the address, so they stay visible and actionable.
+        const failure = classifyMagicLinkError(mode, error);
+        if (failure === "neutral") {
           setSentTo(address);
           setStatus("sent");
           setCooldown(RESEND_COOLDOWN_SECONDS);
           return;
         }
         setStatus("idle");
-        // Deliberately generic: never reveal whether an account already exists.
-        setFormError(t("errors.generic"));
+        setFormError(
+          failure === "rateLimited"
+            ? t("errors.rateLimited")
+            : failure === "emailFailed"
+              ? t("errors.sendFailed")
+              : t("errors.generic"),
+        );
         return;
       }
       setSentTo(address);

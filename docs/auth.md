@@ -54,7 +54,7 @@ Set the production Site URL and add the web callback URLs under **Authentication
 - `http://localhost:3000/auth/callback`
 - `http://localhost:5173/auth/callback` when using Vite's default dev port
 
-Keep sign-ups enabled for magic-link sign-up. Staff access is still gated by a `public.profiles` row; a guest auth account alone never grants dashboard access. Enable the Google provider before setting `VITE_AUTH_GOOGLE_ENABLED=true`.
+Keep sign-ups enabled for magic-link sign-up. Staff access is still gated by a `public.profiles` row; a guest auth account alone never grants dashboard access. Enable the Google provider before setting `VITE_AUTH_GOOGLE_ENABLED=true`. Email delivery (SMTP) is documented in [Email setup](email-setup.md).
 
 ## Account bookings
 

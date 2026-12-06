@@ -6,6 +6,7 @@
 - [Content and verification](content-and-verification.md) — hotel fact status and photo usage guidance.
 - [Supabase setup](supabase-setup.md) — how the owner applies the `supabase/` migrations and manages keys and auth settings.
 - [Guest authentication](auth.md) — public sign-in routes, session model, and the Supabase redirect URLs the owner must set.
+- [Email setup](email-setup.md) — Resend SMTP, Supabase auth email settings, redirect URLs, and sending limits.
 - [Booking data model](booking-data-model.md) — inquiry tables, roles, the `submit_inquiry` RPC, and open decisions.
 - [Notifications](notifications.md) — the in-app notifications table, triggers, Realtime delivery, and the email seam.
 - [Dashboard](dashboard.md) — running the Next.js staff dashboard, environment variables, creating staff users.

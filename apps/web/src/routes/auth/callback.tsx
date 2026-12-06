@@ -8,6 +8,13 @@ import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { authPageHead } from "@/features/auth/auth-head";
 import { localeFromHeadContext } from "@/features/hotel-site/page-head";
+import {
+  callbackFailureFor,
+  callbackTarget,
+  createExchangeGuard,
+  exchangeFailureReason,
+  type CallbackFailure,
+} from "@/lib/auth/callback";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
 import { safeNextPath } from "@/lib/auth/session";
 
@@ -18,10 +25,7 @@ interface AuthCallbackSearch {
   error_description?: string;
 }
 
-type FailureReason = "failed" | "missingCode" | "missingVerifier";
-
-// The callback can mount twice in development StrictMode; exchange each code once.
-const exchangedCodes = new Set<string>();
+const shouldExchange = createExchangeGuard();
 
 export const Route = createFileRoute("/auth/callback")({
   validateSearch: (search: Record<string, unknown>): AuthCallbackSearch => {
@@ -40,38 +44,29 @@ export const Route = createFileRoute("/auth/callback")({
 
 function AuthCallbackPage() {
   const { code, next, error } = Route.useSearch();
-  const target = next ?? "/account";
+  const target = callbackTarget(next);
   const { t } = useSiteCopy("auth");
-  const [failure, setFailure] = useState<FailureReason | null>(null);
+  const [failure, setFailure] = useState<CallbackFailure | null>(null);
 
   useEffect(() => {
-    if (error) {
-      setFailure("failed");
-      return;
-    }
-    if (!code) {
-      setFailure("missingCode");
-      return;
-    }
-    if (exchangedCodes.has(code)) return;
-    exchangedCodes.add(code);
-
     const client = getAuthBrowserClient();
-    if (!client) {
-      setFailure("missingVerifier");
+    const blocked = callbackFailureFor({ code, error, hasClient: Boolean(client) });
+    if (blocked) {
+      setFailure(blocked);
       return;
     }
+    if (!code || !client) return;
+    if (!shouldExchange(code)) return;
 
     void client.auth
       .exchangeCodeForSession(code)
       .then(({ error: exchangeError }) => {
         if (exchangeError) {
-          const missingVerifier = /verifier|storage/i.test(exchangeError.message);
-          setFailure(missingVerifier ? "missingVerifier" : "failed");
+          setFailure(exchangeFailureReason(exchangeError));
           return;
         }
         // Full page load so the root session loader sees the fresh cookies.
-        window.location.replace(safeNextPath(target));
+        window.location.replace(target);
       })
       .catch(() => setFailure("failed"));
   }, [code, error, target]);
