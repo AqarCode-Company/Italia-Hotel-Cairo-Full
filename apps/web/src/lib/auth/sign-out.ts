@@ -15,3 +15,17 @@ export async function signOutAuthSession(client: SupabaseClient | null): Promise
     return false;
   }
 }
+
+/**
+ * Revokes the refresh tokens on every device for this account. Same contract:
+ * a resolved `{ error }` is a failure, never a silent success.
+ */
+export async function signOutEverywhere(client: SupabaseClient | null): Promise<boolean> {
+  if (!client) return false;
+  try {
+    const { error } = await client.auth.signOut({ scope: "global" });
+    return error === null;
+  } catch {
+    return false;
+  }
+}

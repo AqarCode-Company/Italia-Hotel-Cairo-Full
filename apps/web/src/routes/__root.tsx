@@ -24,6 +24,7 @@ import { THEME_COLOR } from "@/lib/theme-color";
 import { HotelSiteProvider } from "@/features/hotel-site/site-context";
 import { useHotelSite } from "@/features/hotel-site/site-context-hooks";
 import { AuthSessionProvider } from "@/features/auth/session-provider";
+import { NotificationsProvider } from "@/features/notifications/notifications-provider";
 import { FloatingNavigation } from "@/features/hotel-site/layout/floating-nav";
 import { FloatingActions } from "@/features/hotel-site/layout/floating-actions";
 import { SiteFooter } from "@/features/hotel-site/layout/site-footer";
@@ -269,26 +270,28 @@ function RootComponent() {
       <LazyMotion features={domAnimation} strict>
         <I18nextProvider i18n={i18n}>
           <AuthSessionProvider initialUser={user}>
-            <HotelSiteProvider>
-              <>
-                <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
-                  <ScrollProgress />
-                  <HotelDocument />
-                  <SiteHeader />
-                  <main id="main-content">
-                    <Outlet />
-                  </main>
-                  <div className="relative z-10 -mt-12 text-background">
-                    <SectionDivider />
+            <NotificationsProvider>
+              <HotelSiteProvider>
+                <>
+                  <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
+                    <ScrollProgress />
+                    <HotelDocument />
+                    <SiteHeader />
+                    <main id="main-content">
+                      <Outlet />
+                    </main>
+                    <div className="relative z-10 -mt-12 text-background">
+                      <SectionDivider />
+                    </div>
+                    <SiteFooter />
+                    <FloatingNavigation />
                   </div>
-                  <SiteFooter />
-                  <FloatingNavigation />
-                </div>
-                <FloatingActions />
-                <CookieConsentBanner />
-                <SiteToaster />
-              </>
-            </HotelSiteProvider>
+                  <FloatingActions />
+                  <CookieConsentBanner />
+                  <SiteToaster />
+                </>
+              </HotelSiteProvider>
+            </NotificationsProvider>
           </AuthSessionProvider>
         </I18nextProvider>
       </LazyMotion>

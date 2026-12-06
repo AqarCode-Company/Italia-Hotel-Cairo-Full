@@ -15,6 +15,7 @@ import enFaq from "./en/faq.json";
 import enBooking from "./en/booking.json";
 import enContact from "./en/contact.json";
 import enAuth from "./en/auth.json";
+import enAccount from "./en/account.json";
 import enNotfound from "./en/notfound.json";
 import enA11y from "./en/a11y.json";
 import enHotel from "./en/hotel.json";
@@ -38,6 +39,7 @@ import arFaq from "./ar/faq.json";
 import arBooking from "./ar/booking.json";
 import arContact from "./ar/contact.json";
 import arAuth from "./ar/auth.json";
+import arAccount from "./ar/account.json";
 import arNotfound from "./ar/notfound.json";
 import arA11y from "./ar/a11y.json";
 import arHotel from "./ar/hotel.json";
@@ -63,6 +65,7 @@ export const resources = {
     booking: enBooking,
     contact: enContact,
     auth: enAuth,
+    account: enAccount,
     notfound: enNotfound,
     a11y: enA11y,
     hotel: enHotel,
@@ -87,6 +90,7 @@ export const resources = {
     booking: arBooking,
     contact: arContact,
     auth: arAuth,
+    account: arAccount,
     notfound: arNotfound,
     a11y: arA11y,
     hotel: arHotel,
