@@ -68,9 +68,9 @@ Never commit `.env` or paste the access token, Resend key or SMTP password into 
 
 ## 4. Sending limits
 
-Custom SMTP starts at **30 emails per hour**. Raise it in the Supabase dashboard under **Authentication → Rate Limits** (the email-sent limit), within what your Supabase plan allows. Resend has its own daily/monthly quota and rate limit on the API key, so check both dashboards if delivery stops.
+The built-in mailer is capped at **2 emails per hour**, which is not enough for magic links in normal use. With a custom SMTP provider the email rate limit becomes configurable in the Supabase dashboard under **Authentication → Rate Limits** (the email-sent limit), within what your Supabase plan allows. Resend has its own daily/monthly quota and rate limit on the API key, so check both dashboards if delivery stops.
 
-The built-in mailer is far stricter and is not suitable for production; custom SMTP is what removes the `Error sending confirmation email` failure.
+Custom SMTP is what removes the `Error sending confirmation email` failure; the built-in mailer is not suitable for production.
 
 ## 5. Verify
 
