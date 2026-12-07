@@ -5,7 +5,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { googleAuthEnabled } from "@/lib/auth/env";
-import { isExpectedSignInOutcome, requestMagicLink } from "@/lib/auth/magic-link";
+import {
+  classifyMagicLinkError,
+  isExpectedSignInOutcome,
+  requestMagicLink,
+} from "@/lib/auth/magic-link";
 import { requireSessionUser, safeNextPath } from "@/lib/auth/session";
 import { signOutAuthSession } from "@/lib/auth/sign-out";
 
@@ -121,6 +125,53 @@ describe("isExpectedSignInOutcome", () => {
   it("only qualifies sign-in requests and requires a resolved error", () => {
     expect(isExpectedSignInOutcome("signin", null)).toBe(false);
     expect(isExpectedSignInOutcome("signup", null)).toBe(false);
+  });
+});
+
+describe("classifyMagicLinkError", () => {
+  it("keeps unknown-address sign-in neutral", () => {
+    expect(classifyMagicLinkError("signin", { name: "AuthApiError", status: 400 })).toBe("neutral");
+  });
+
+  it("surfaces mail delivery failures instead of the neutral state", () => {
+    const error = {
+      name: "AuthApiError",
+      status: 500,
+      code: "unexpected_failure",
+      message: "Error sending confirmation email",
+    };
+    expect(classifyMagicLinkError("signin", error)).toBe("emailFailed");
+    expect(classifyMagicLinkError("signup", error)).toBe("emailFailed");
+    expect(classifyMagicLinkError("signin", "SMTP connection refused")).toBe("emailFailed");
+  });
+
+  it("surfaces rate limits on both tabs", () => {
+    const error = {
+      name: "AuthApiError",
+      status: 429,
+      code: "over_email_send_rate_limit",
+      message: "Email rate limit exceeded",
+    };
+    expect(classifyMagicLinkError("signin", error)).toBe("rateLimited");
+    expect(classifyMagicLinkError("signup", error)).toBe("rateLimited");
+    expect(classifyMagicLinkError("signin", "only request this after 60 seconds")).toBe(
+      "rateLimited",
+    );
+  });
+
+  it("prefers the rate limit when an error carries both signals", () => {
+    expect(
+      classifyMagicLinkError("signin", {
+        status: 429,
+        message: "Error sending confirmation email: rate limit",
+      }),
+    ).toBe("rateLimited");
+  });
+
+  it("uses the generic failure for other sign-up errors", () => {
+    expect(classifyMagicLinkError("signup", { status: 400, message: "invalid email" })).toBe(
+      "generic",
+    );
   });
 });
 

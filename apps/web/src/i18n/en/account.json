@@ -1,0 +1,132 @@
+{
+  "loading": "Loading your account...",
+  "pageError": {
+    "title": "We could not load your account",
+    "body": "Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "header": {
+    "guest": "Guest",
+    "memberSince": "Member since {{date}}",
+    "bookingCount": "{{count}} booking",
+    "bookingCountPlural": "{{count}} bookings"
+  },
+  "tabs": {
+    "label": "Account sections",
+    "bookings": "My bookings",
+    "personal": "Personal data",
+    "security": "Security",
+    "notifications": "Notifications",
+    "privacy": "Privacy"
+  },
+  "status": {
+    "new": "New",
+    "contacted": "Contacted",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "no_show": "No show"
+  },
+  "bookings": {
+    "error": "We could not load your bookings.",
+    "retry": "Try again",
+    "empty": "You have no bookings yet.",
+    "emptyCta": "Send a booking inquiry",
+    "dateUnknown": "Date to confirm",
+    "guestCount": "{{count}} guest",
+    "guestCountPlural": "{{count}} guests",
+    "viewDetails": "View details",
+    "detail": {
+      "back": "Back to my bookings",
+      "heading": "Booking {{reference}}",
+      "notFoundTitle": "Booking not found",
+      "notFoundBody": "This booking does not exist or is not linked to your account.",
+      "room": "Room",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "guests": "Guests",
+      "name": "Guest name",
+      "phone": "Phone",
+      "email": "Email",
+      "arrival": "Arrival time",
+      "nationality": "Guest category",
+      "egyptian": "Egyptian guest",
+      "foreign": "Foreign guest",
+      "notes": "Notes",
+      "quote": "Quoted rate",
+      "createdAt": "Requested on"
+    }
+  },
+  "personal": {
+    "heading": "Personal data",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "How the hotel should address you",
+    "phone": "Phone",
+    "phonePlaceholder": "+20 1X XXXX XXXX",
+    "country": "Country",
+    "countryPlaceholder": "Egypt",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "saved": "Your details were saved.",
+    "error": "We could not save your details. Please try again.",
+    "tooLong": "This value is too long.",
+    "avatar": "Profile photo",
+    "avatarEmpty": "No photo",
+    "avatarHint": "JPEG, PNG or WebP, up to 2 MB.",
+    "avatarChoose": "Choose a photo",
+    "avatarUploading": "Uploading...",
+    "avatarSaved": "Your photo was updated.",
+    "avatarType": "Choose a JPEG, PNG or WebP image.",
+    "avatarSize": "The image must be 2 MB or smaller.",
+    "avatarError": "We could not upload the photo. Please try again."
+  },
+  "security": {
+    "heading": "Security",
+    "noPassword": "This account has no password: you sign in with a magic link or Google.",
+    "signInOptions": "Manage sign-in options",
+    "emailHeading": "Change email address",
+    "emailBody": "We send a confirmation link to the new address. The change happens only after you open that link.",
+    "emailLabel": "New email address",
+    "emailPlaceholder": "name@example.com",
+    "emailSave": "Send confirmation link",
+    "emailSending": "Sending...",
+    "emailSent": "Confirmation link sent. Open it to finish the change.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailError": "We could not send the link. Please try again.",
+    "signOutAll": "Sign out of all devices",
+    "signingOutAll": "Signing out...",
+    "signOutAllError": "We could not sign you out. Please try again."
+  },
+  "notifications": {
+    "heading": "Notifications",
+    "empty": "There is nothing yet. Updates about your bookings will appear here.",
+    "markAll": "Mark all as read",
+    "markRead": "Mark as read",
+    "marking": "Marking...",
+    "unread": "Unread",
+    "viewAll": "View all notifications",
+    "error": "We could not load your notifications.",
+    "retry": "Try again",
+    "loading": "Loading notifications...",
+    "badgeLabel": "Notifications, {{count}} unread",
+    "kinds": {
+      "booking_created": "Your booking {{reference}} was received.",
+      "booking_linked": "Booking {{reference}} was linked to your account.",
+      "booking_status": "Your booking {{reference}} is now {{status}}.",
+      "unknown": "You have a new account update."
+    }
+  },
+  "privacy": {
+    "exportTitle": "Download my data",
+    "exportBody": "Get a JSON file with your profile and bookings.",
+    "export": "Download my data",
+    "exporting": "Preparing...",
+    "exportError": "We could not prepare your data. Please try again.",
+    "deleteTitle": "Request account deletion",
+    "deleteBody": "This sends a request for the hotel to action. Your account is not deleted yet.",
+    "delete": "Request account deletion",
+    "deleting": "Sending...",
+    "deleteError": "We could not send the request. Please try again.",
+    "deleteRequested": "Request received on {{date}}.",
+    "deleteNext": "The hotel reviews the request and contacts you by email before anything is deleted."
+  }
+}

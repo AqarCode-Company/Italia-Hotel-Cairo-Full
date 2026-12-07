@@ -62,6 +62,9 @@ vi.mock("@/features/hotel-site/site-context-hooks", () => ({
         "email.placeholder": "you@example.com",
         "errors.unavailable": "Sign-in is not available right now.",
         "errors.generic": "We could not send the magic link. Please try again.",
+        "errors.sendFailed": "We could not send the sign-in email. Please try again in a moment.",
+        "errors.rateLimited":
+          "Too many sign-in emails were requested. Please wait a minute and try again.",
         "magicLink.pending": "Sending link...",
         "magicLink.submit": "Send magic link",
         "magicLink.sentTitle": "Check your email",
@@ -152,6 +155,56 @@ describe("AuthPage auth request failures", () => {
     );
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByText("Check your email")).toBeInTheDocument();
+  });
+
+  it("shows the mail-delivery error instead of the neutral state", async () => {
+    mocks.signInWithOtp.mockResolvedValueOnce({
+      data: { user: null, session: null },
+      error: {
+        name: "AuthApiError",
+        status: 500,
+        code: "unexpected_failure",
+        message: "Error sending confirmation email",
+      },
+    });
+    const { container } = renderAuthPage("signin");
+
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "guest@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "We could not send the sign-in email. Please try again in a moment.",
+      ),
+    );
+    expect(screen.queryByText("Check your email")).not.toBeInTheDocument();
+  });
+
+  it("shows the rate-limit error instead of the neutral state", async () => {
+    mocks.signInWithOtp.mockResolvedValueOnce({
+      data: { user: null, session: null },
+      error: {
+        name: "AuthApiError",
+        status: 429,
+        code: "over_email_send_rate_limit",
+        message: "Email rate limit exceeded",
+      },
+    });
+    const { container } = renderAuthPage("signin");
+
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "guest@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Too many sign-in emails were requested. Please wait a minute and try again.",
+      ),
+    );
+    expect(screen.queryByText("Check your email")).not.toBeInTheDocument();
   });
 
   it("shows the generic error when create-account submission fails", async () => {

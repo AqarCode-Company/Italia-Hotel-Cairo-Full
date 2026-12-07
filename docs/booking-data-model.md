@@ -58,6 +58,10 @@ Enforced by RLS policies using `is_staff()` / `is_admin()` (SECURITY DEFINER hel
 - `public.claim_inquiries()` (SECURITY DEFINER, no parameter) runs when a guest opens `/account`. It reads the signed-in user's **confirmed** email from `auth.users`, then attaches unowned inquiries whose `contact_email` matches when trimmed and lowercased. It never overwrites an existing `user_id`, never claims on an unconfirmed address, and returns the number of claimed rows.
 - RLS is the boundary for every read: the web app uses the visitor's own session and never a service key. RLS itself is verified by hand in SQL, not faked in vitest.
 
+## Notifications observe, they do not change the booking flow
+
+The booking notification triggers only observe `public.inquiries` (after insert, after a claim sets `user_id`, after a status change). They change nothing in `submit_inquiry` or `claim_inquiries`, which keep their Stage 2 behavior and return values. See [Notifications](notifications.md).
+
 Consent: the form has a mandatory privacy checkbox (A8); `consent_at` and the consent text version (≤ 20 chars identifier) are stored with each inquiry.
 
 ## Web integration (Stage 2)
@@ -67,8 +71,8 @@ The public site calls the RPC through `@supabase/supabase-js` with the publishab
 - `apps/web/src/lib/supabase.ts` — lazy anonymous client from `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`; returns `null` when either is missing; no session persistence; every RPC gets an 8-second abort timeout.
 - `apps/web/src/lib/inquiry.ts` — the payload contract (mirror of the SQL), client-side validation (both phone and email required), `submitInquiry(payload, client?)` with error mapping (`rate_limited`, `invalid_payload:<field>`, network) to a result type.
 - `apps/web/src/lib/booking-flow.ts` — the single entry point: validate, submit, build the WhatsApp URL (reference code and readable dates included, guest contact details never included). When Auth is configured it submits through the signed-in client so the inquiry carries `user_id`; a failed attempt (expired session, auth or network error) retries once on the anonymous client so a booking is never blocked.
-- `apps/web/src/lib/bookings.ts` — `listMyBookings(client)` (only reference code, room, dates, guests, status, created_at; newest first), `claimMyInquiries(client)`, and the `/account` server function that claims then lists under the visitor's session.
-- `/account` lists the guest's bookings with translated statuses. The list is read under the visitor's session, so RLS decides what is returned; the TanStack Query key includes the user id and sign-out clears the client cache.
+- `apps/web/src/lib/bookings.ts` — `listMyBookings(client)` (only reference code, room, dates, guests, status, created_at; newest first), `claimMyInquiries(client)`, the booking detail lookup by reference, and the `/account` server functions that claim then list under the visitor's session.
+- `/account` has five tabs. The bookings tab lists the guest's bookings with translated statuses and links to `/account/bookings/$reference`; the detail route filters by reference under the owner's session, so another guest's reference and a missing reference show the same not-found state. The privacy tab exports the same `inquiries.user_id` rows through `export_my_account()`. The list is read under the visitor's session, so RLS decides what is returned; the TanStack Query key includes the user id and sign-out clears the client cache.
 - Fallback rule: Supabase missing, slow, rate limited, or failing for any reason still gives the visitor the WhatsApp message without a code and no raw error text.
 - The WhatsApp message keeps the existing prefix and adds: reference code (when issued), guest name, readable dates (`Intl.DateTimeFormat` on UTC-anchored date-only strings), room, guests, nights, guest category and arrival time. Phone/email are never in the message.
 - Entry points: the contact form, the home booking bar (navigates to `/contact` with prefilled query params), and the room "ask" buttons (`/contact?room=<id>`). Plain WhatsApp buttons that carry no booking data stay plain links.
