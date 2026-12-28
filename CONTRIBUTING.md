@@ -1,6 +1,6 @@
 # Contributing
 
-The public website in `apps/web/` is the implemented application. The staff dashboard in `apps/dashboard/` has its Next.js scaffold (auth, shell, placeholder pages) and receives inquiry features in later stages. The Supabase schema lives in `supabase/migrations/` (applied manually by the owner; never add credentials there). Keep changes within the existing app structure.
+The public website is in `apps/web/` and the staff dashboard in `apps/dashboard/`. The Supabase schema lives in `supabase/migrations/` (applied manually by the owner; never add credentials there). Keep changes within the existing app structure.
 
 ## Setup
 
@@ -20,6 +20,10 @@ pnpm --dir apps/web exec tsc --noEmit
 pnpm run test
 pnpm run build
 ```
+
+For dashboard changes also run `pnpm run lint:dashboard`, `pnpm --dir apps/dashboard exec tsc --noEmit`, `pnpm --dir apps/dashboard run test` and `pnpm run build:dashboard`.
+
+Add a line to [the changelog](CHANGELOG.md) for a change that visitors, staff or the owner would notice. Follow [Design](docs/design.md) for spacing and [Images](docs/images.md) for photos.
 
 Include screenshots for visible layout or interaction changes, and never commit secrets, credentials, or local environment files.
 

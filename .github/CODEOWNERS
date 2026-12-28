@@ -8,7 +8,6 @@
 # Repo plumbing
 /.github/                                  @AqarCode-Company/devops @AqarCode-Company/leads
 /.github/workflows/                        @AqarCode-Company/devops @AqarCode-Company/leads
-/vercel.json                               @AqarCode-Company/devops @AqarCode-Company/leads
 /package.json                              @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
 /AGENTS.md                                 @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
 /CONTRIBUTING.md                           @AqarCode-Company/leads @AqarCode-Company/admin @AqarCode-Company/frontend
@@ -21,7 +20,6 @@
 /apps/web/src/features/hotel-site/seo.ts   @AqarCode-Company/content @AqarCode-Company/leads
 /apps/web/src/components/ui/               @AqarCode-Company/design
 /apps/web/src/*.css                        @AqarCode-Company/design
-/apps/web/src/assets/                      @AqarCode-Company/design
 /apps/web/src/routes/                      @AqarCode-Company/frontend
 /apps/web/src/routes/sitemap*              @AqarCode-Company/content @AqarCode-Company/leads
 /apps/web/src/routes/robots*               @AqarCode-Company/content @AqarCode-Company/leads
@@ -33,6 +31,7 @@
 /apps/web/public/images/                   @AqarCode-Company/media @AqarCode-Company/leads
 /apps/web/public/fonts/                    @AqarCode-Company/design
 /apps/web/scripts/                         @AqarCode-Company/frontend
+/apps/web/vercel.json                      @AqarCode-Company/devops @AqarCode-Company/leads
 /apps/web/vite.config.ts                   @AqarCode-Company/frontend @AqarCode-Company/devops
 /apps/web/vitest.config.ts                 @AqarCode-Company/qa @AqarCode-Company/leads
 /apps/web/eslint.config.js                 @AqarCode-Company/frontend

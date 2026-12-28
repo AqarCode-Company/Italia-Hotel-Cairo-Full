@@ -25,6 +25,8 @@ Root scripts forward to `apps/web/`; the lockfile is `apps/web/pnpm-lock.yaml`.
 | `pnpm run preview` | Preview the production build locally |
 | `pnpm --dir apps/web exec tsc --noEmit` | Run TypeScript typechecking (`noUnusedLocals` / `noUnusedParameters` enabled) |
 | `pnpm --dir apps/web run knip` | Check for unused files, exports, and dependencies |
+| `pnpm --dir apps/web run images` | Make the smaller sizes of each photo; see [Images](images.md) |
+| `pnpm --dir apps/web run fonts` | Download the fonts and rewrite `src/fonts.css` |
 
 Additional app-level scripts inside `apps/web/package.json` include `build:dev`, `test:watch`, and `knip`. ESLint enforces `@typescript-eslint/no-unused-vars` as an error.
 

@@ -2,7 +2,7 @@
 
 # Italia Hotel Cairo
 
-**Bilingual (Arabic & English) public website for Italia Hotel Cairo — built with TanStack Start, React 19, and Tailwind CSS v4.**
+**The bilingual (Arabic & English) website, staff dashboard and database schema of Italia Hotel Cairo.**
 
 ![TanStack Start](https://img.shields.io/badge/TanStack_Start-1.168-0ea5e9?style=flat-square)
 ![React](https://img.shields.io/badge/React-19.2-61dafb?style=flat-square&logo=react&logoColor=black)
@@ -17,8 +17,11 @@
 
 ## Overview
 
-This repository currently implements the **public hotel website** in `apps/web/`.  
-`apps/dashboard/` and `backend/` are intentionally reserved placeholders (README only) until staff workflows, schemas, and access rules are defined.
+- **Public website** (`apps/web/`): rooms, prices, booking requests, guest accounts and notifications.
+- **Staff dashboard** (`apps/dashboard/`): inquiries, rooms, rates, reports, media, Wi-Fi, staff and the audit log.
+- **Database** (`supabase/`): schema, access rules and functions, applied by hand by the owner.
+
+`backend/` is reserved and holds no code.
 
 ### Highlights
 
@@ -52,7 +55,7 @@ pnpm run dev
 
 ### Root Scripts
 
-All root scripts forward to `apps/web/`:
+Scripts without `:dashboard` run in `apps/web/`:
 
 | Command | Description |
 | --- | --- |
@@ -64,6 +67,9 @@ All root scripts forward to `apps/web/`:
 | `pnpm run build` | Build client and Nitro SSR output |
 | `pnpm run preview` | Preview the production build locally |
 | `pnpm --dir apps/web exec tsc --noEmit` | Run TypeScript typechecking |
+| `pnpm run verify` | Lint, typecheck, test and build `apps/web` |
+| `pnpm run dev:dashboard` | Start the dashboard on port 3001 |
+| `pnpm run lint:dashboard`, `build:dashboard` | Lint or build the dashboard |
 
 ---
 
@@ -73,13 +79,17 @@ All root scripts forward to `apps/web/`:
 .
 ├── apps/
 │   ├── web/               # Public hotel website (TanStack Start + Vite + Nitro)
-│   └── dashboard/         # Future management dashboard (placeholder README)
-├── backend/               # Future Supabase backend (placeholder README)
+│   └── dashboard/         # Staff dashboard (Next.js)
+├── supabase/              # Database schema, access rules and seed data
+├── backend/               # Reserved; no code
 ├── docs/                  # Canonical project documentation
-├── .github/               # CI workflow and PR template
+├── .github/               # CI, code owners, issue forms and PR template
 ├── AGENTS.md              # Repository engineering guardrails
+├── CHANGELOG.md           # Notable changes
+├── CODE_OF_CONDUCT.md     # Rules for taking part
 ├── CONTRIBUTING.md        # Branch, commit, and PR workflow
 ├── SECURITY.md            # Vulnerability reporting policy
+├── SUPPORT.md             # Where to ask for what
 ├── package.json           # Root workspace scripts forwarded to apps/web
 └── pnpm-workspace.yaml    # App list, so Vercel deploys only what changed
 ```
@@ -92,12 +102,15 @@ The [documentation index](docs/README.md) is the canonical map for all project g
 
 | Document | Focus |
 | --- | --- |
-| [Architecture](docs/architecture.md) | App structure, file routes, SSR entry, and future boundaries |
+| [Architecture](docs/architecture.md) | App structure, file routes, SSR entry, and app boundaries |
 | [Development](docs/development.md) | Environment setup, test suites, and troubleshooting |
 | [Content & Verification](docs/content-and-verification.md) | Fact verification statuses (`verified`, `owner`, `unconfirmed`) and photo rights |
-| [Internationalization](docs/i18n.md) | Split i18next namespaces, key counts, and parity guards |
+| [Internationalization](docs/i18n.md) | Split i18next namespaces and parity guards |
 | [Deployment](docs/deployment.md) | Vercel + Nitro build setup and owner-verified settings |
-| [Roadmap](docs/roadmap.md) | Current public site milestones and future dashboard/backend phases |
+| [Design](docs/design.md) | Spacing scale, shared surfaces, RTL and motion |
+| [Images](docs/images.md) | Photo files and how to add or remove one |
+| [Operations](docs/operations.md) | Failed Supabase checks, rollback, Wi-Fi changes |
+| [Roadmap](docs/roadmap.md) | What is done and what is left |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit prefixes, and PR checklist |
 | [Security](SECURITY.md) | Private vulnerability reporting guidance |
 | [Agent Rules](AGENTS.md) | Engineering constraints and pre-proposal verification |

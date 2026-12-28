@@ -1,6 +1,6 @@
 # Italia Hotel Cairo — Staff Dashboard
 
-Private Next.js 16 dashboard for managing booking inquiries.
+Private Next.js 16 dashboard for managing bookings, rooms, rates and guest Wi-Fi.
 
 ## Quick start
 
@@ -23,8 +23,8 @@ The secret key is **not** needed here and must never appear in a `NEXT_PUBLIC_*`
 
 | Role | Access |
 |---|---|
-| `reception` | Overview, Inquiries |
-| `admin` | Everything: Overview, Inquiries, Rooms, Rates, Staff, Audit log |
+| `reception` | Overview, Inquiries, Reports |
+| `admin` | Everything above, plus Rooms, Rates, Wi-Fi, Media, Staff, Audit log |
 
 ## Creating a staff user
 
@@ -47,4 +47,4 @@ Separate Vercel project from the same repo:
 
 After deploying, add the Vercel domain to Supabase Auth → URL Configuration → Redirect URLs.
 
-> **Note on CI:** A GitHub Actions job for the dashboard does not exist yet. Add `pnpm --dir apps/dashboard run build` to the workflow when the dashboard is ready for CI.
+CI lints, type-checks, tests and builds the dashboard on every pull request.

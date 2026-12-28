@@ -36,7 +36,7 @@ The public site (`apps/web`) uses Supabase Auth with **magic links** (and option
 
 ## 3. Apply the migrations
 
-Keep the GitHub integration's **automatic migration deploy OFF**. Apply the SQL manually, in order, in **SQL Editor**:
+Keep the GitHub integration's **automatic migration deploy OFF** (if its check fails on GitHub, see [Operations](operations.md)). Apply the SQL manually, in order, in **SQL Editor**:
 
 1. `supabase/migrations/20261202000100_core_schema.sql`
 2. `supabase/migrations/20261202000200_rls_policies.sql`
