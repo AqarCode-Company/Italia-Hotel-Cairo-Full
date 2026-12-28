@@ -29,4 +29,6 @@ Include screenshots for visible layout or interaction changes, and never commit 
 
 ## Hotel content
 
+GitHub adds labels to a pull request from the files it changes, and `bug` or `enhancement` from a `fix/` or `feat/` branch name. The rules are in `.github/labeler.yml`.
+
 Keep hotel facts in `apps/web/src/data/` and preserve their verification status as documented in [Content and verification](docs/content-and-verification.md). Facts marked `unconfirmed` must not appear in visitor-facing output. Include the source or owner confirmation context in the pull request when updating public hotel facts.

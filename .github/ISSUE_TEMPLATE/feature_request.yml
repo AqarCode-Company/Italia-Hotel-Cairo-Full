@@ -1,7 +1,7 @@
 name: Feature request
 description: Suggest an improvement to the website or the dashboard.
 title: "feat: "
-labels: []
+labels: ["enhancement"]
 assignees: []
 body:
   - type: dropdown

@@ -7,6 +7,7 @@ Notable changes to the website, the dashboard and the database, newest first. Me
 ### Added
 
 - Wi-Fi card on a guest's account page, shown only during a confirmed stay, and a dashboard page where an admin enters the network. Needs the migration `20261228000100_guest_wifi.sql`.
+- Automatic labels on pull requests and on issues opened from a form.
 - Supabase MCP server settings in `.mcp.json`; each developer signs in with their own account.
 - Guides for design and spacing, images, and operations; a web app README, a support page, a code of conduct and a feature request form.
 

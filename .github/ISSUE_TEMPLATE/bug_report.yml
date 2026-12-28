@@ -1,7 +1,7 @@
 name: Bug report
 description: Report a problem with the public hotel website.
 title: "bug: "
-labels: []
+labels: ["bug"]
 assignees: []
 body:
   - type: input
