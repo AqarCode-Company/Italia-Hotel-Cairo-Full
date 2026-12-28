@@ -268,7 +268,6 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                       aria-invalid={emailError ? true : undefined}
                       onChange={(event) => setEmail(event.target.value)}
                       disabled={status === "pending"}
-                      className="min-h-11 rounded-xl"
                     />
                   </FormField>
                   <Button

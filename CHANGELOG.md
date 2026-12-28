@@ -23,6 +23,8 @@ The first numbered version.
 - The Wi-Fi QR code visible in a guest photo is covered.
 - Guest photos now tell the browser their real width.
 - A booking started from a room type page is saved again. The database refused it, so it reached WhatsApp only.
+- Booking and contact forms accept phone numbers typed with Arabic digits. Before, the form showed such a number as its example and then refused it.
+- Form fields share one look and line up, errors clear while typing, and sending an incomplete form moves to the first problem.
 - The guest limit in the booking form follows the chosen room: one for a single, two for a double.
 - Staff see the hotel's five rooms once; four duplicate room types are gone. Signed-in guests hold only the database permissions they need. Needs the migration `20261228000200_cleanup_rooms_and_grants.sql`.
 

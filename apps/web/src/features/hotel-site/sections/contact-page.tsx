@@ -17,7 +17,7 @@ import {
 } from "@/lib/contact-flow";
 import { useSiteCopy } from "../site-context-hooks";
 import { FormPage } from "../components/form-page";
-import { cn } from "@/lib/utils";
+import { focusFirstInvalid } from "@/lib/forms";
 
 type FieldErrors = Partial<Record<ContactField, string>>;
 
@@ -36,6 +36,14 @@ export function ContactPageSection() {
   const [referenceCode, setReferenceCode] = useState<string | undefined>();
   const [rateLimited, setRateLimited] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const clearErrors = (...fields: ContactField[]) =>
+    setErrors((current) => {
+      if (!fields.some((field) => current[field])) return current;
+      const next = { ...current };
+      for (const field of fields) delete next[field];
+      return next;
+    });
 
   const translateIssue = (issue: ContactIssue): string => {
     const map: Record<ContactIssue, string> = {
@@ -59,6 +67,7 @@ export function ContactPageSection() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (pending) return;
+    const form = event.currentTarget;
     setPending(true);
     const values: ContactFormValues = {
       guestName,
@@ -77,6 +86,7 @@ export function ContactPageSection() {
       }
       setErrors(nextErrors);
       setPending(false);
+      focusFirstInvalid(form);
       return;
     }
     setErrors({});
@@ -103,9 +113,6 @@ export function ContactPageSection() {
     setConsent(false);
     setMessage("");
   };
-
-  const inputInvalid = (err: string | undefined) =>
-    cn("h-11", err && "border-destructive focus-visible:ring-destructive");
 
   return (
     <FormPage
@@ -148,9 +155,12 @@ export function ContactPageSection() {
               value={guestName}
               autoComplete="name"
               placeholder={t("form.namePlaceholder")}
-              onChange={(e) => setGuestName(e.target.value)}
+              onChange={(e) => {
+                setGuestName(e.target.value);
+                clearErrors("guestName");
+              }}
               aria-invalid={Boolean(errors.guestName)}
-              className={inputInvalid(errors.guestName)}
+              aria-describedby={errors.guestName ? "c-guest-name-error" : undefined}
             />
           </FormField>
           <FormField
@@ -165,9 +175,18 @@ export function ContactPageSection() {
               value={contactPhone}
               autoComplete="tel"
               placeholder={t("form.phonePlaceholder")}
-              onChange={(e) => setContactPhone(e.target.value)}
-              aria-invalid={Boolean(errors.contactPhone)}
-              className={inputInvalid(errors.contactPhone)}
+              onChange={(e) => {
+                setContactPhone(e.target.value);
+                clearErrors("contactPhone", "contact");
+              }}
+              aria-invalid={Boolean(errors.contactPhone || errors.contact)}
+              aria-describedby={
+                errors.contactPhone
+                  ? "c-phone-error"
+                  : errors.contact
+                    ? "c-contact-error"
+                    : "c-phone-hint"
+              }
             />
           </FormField>
           <FormField id="c-email" label={t("form.email")} error={errors.contactEmail}>
@@ -177,35 +196,38 @@ export function ContactPageSection() {
               value={contactEmail}
               autoComplete="email"
               placeholder={t("form.emailPlaceholder")}
-              onChange={(e) => setContactEmail(e.target.value)}
+              onChange={(e) => {
+                setContactEmail(e.target.value);
+                clearErrors("contactEmail", "contact");
+              }}
               aria-invalid={Boolean(errors.contactEmail)}
-              className={inputInvalid(errors.contactEmail)}
+              aria-describedby={errors.contactEmail ? "c-email-error" : undefined}
             />
           </FormField>
           {errors.contact && (
-            <p role="alert" className="text-sm text-destructive sm:col-span-2">
+            <p id="c-contact-error" role="alert" className="text-sm text-destructive sm:col-span-2">
               {errors.contact}
             </p>
           )}
-          <div className="sm:col-span-2">
-            <label htmlFor="c-message" className="mb-1.5 block text-sm font-medium leading-none">
-              {t("form.message")}
-            </label>
+          <FormField
+            id="c-message"
+            label={t("form.message")}
+            error={errors.message}
+            className="sm:col-span-2"
+          >
             <Textarea
               id="c-message"
               rows={5}
               value={message}
               placeholder={t("form.messagePlaceholder")}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                clearErrors("message");
+              }}
               aria-invalid={Boolean(errors.message)}
-              className="min-h-28"
+              aria-describedby={errors.message ? "c-message-error" : undefined}
             />
-            {errors.message && (
-              <p role="alert" className="mt-1 text-sm text-destructive">
-                {errors.message}
-              </p>
-            )}
-          </div>
+          </FormField>
           <div className="sm:col-span-2">
             <label
               htmlFor="c-consent"
@@ -215,7 +237,11 @@ export function ContactPageSection() {
                 id="c-consent"
                 type="checkbox"
                 checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  clearErrors("consent");
+                }}
+                aria-invalid={Boolean(errors.consent)}
                 aria-describedby={errors.consent ? "c-consent-error" : undefined}
                 className="mt-1 size-4 shrink-0 accent-primary"
               />

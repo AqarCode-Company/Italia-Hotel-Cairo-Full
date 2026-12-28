@@ -76,7 +76,6 @@ export function SecurityPanel() {
             value={email}
             placeholder={t("security.emailPlaceholder")}
             onChange={(event) => setEmail(event.target.value)}
-            className="min-h-11 rounded-xl"
           />
         </FormField>
         {emailResult === "sent" ? (

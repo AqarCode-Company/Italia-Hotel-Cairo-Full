@@ -1,3 +1,4 @@
+import { toLatinDigits } from "@/lib/forms";
 import { getDirection, type Locale } from "@/i18n/config";
 
 /**
@@ -137,7 +138,7 @@ export function normalizeProfileInput(input: ProfileInput): {
   errors: ProfileErrors;
 } {
   const displayName = input.displayName.trim();
-  const phone = input.phone.trim();
+  const phone = toLatinDigits(input.phone).trim();
   const country = input.country.trim();
   const errors: ProfileErrors = {};
   if (displayName.length > PROFILE_LIMITS.displayName) errors.displayName = "tooLong";

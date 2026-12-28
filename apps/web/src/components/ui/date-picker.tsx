@@ -25,6 +25,7 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { fieldControl } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 
@@ -128,7 +129,9 @@ export function DatePicker({
           id={id}
           type="button"
           variant="outline"
+          aria-labelledby={`${id}-label ${id}`}
           aria-describedby={ariaDescribedBy}
+          aria-invalid={invalid || undefined}
           aria-expanded={open}
           aria-haspopup="dialog"
           onClick={() => {
@@ -136,9 +139,9 @@ export function DatePicker({
             setOpen(true);
           }}
           className={cn(
-            "h-11 w-full justify-start gap-2 rounded-md px-3 text-start font-normal",
+            fieldControl,
+            "h-11 justify-start gap-2 px-3 text-start font-normal",
             !selected && "text-muted-foreground",
-            invalid && "border-destructive text-destructive focus-visible:ring-destructive",
           )}
         >
           <CalendarDays className="size-4 shrink-0 opacity-70" aria-hidden="true" />
@@ -180,12 +183,14 @@ export function DatePicker({
           id={id}
           type="button"
           variant="outline"
+          aria-labelledby={`${id}-label ${id}`}
           aria-describedby={ariaDescribedBy}
+          aria-invalid={invalid || undefined}
           aria-expanded={open}
           className={cn(
-            "h-11 w-full justify-start gap-2 rounded-md px-3 text-start font-normal",
+            fieldControl,
+            "h-11 justify-start gap-2 px-3 text-start font-normal",
             !selected && "text-muted-foreground",
-            invalid && "border-destructive text-destructive focus-visible:ring-destructive",
           )}
         >
           <CalendarDays className="size-4 shrink-0 opacity-70" aria-hidden="true" />

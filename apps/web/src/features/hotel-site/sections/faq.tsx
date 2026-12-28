@@ -46,7 +46,7 @@ export function FaqSection() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={tFaq("search")}
-            className="h-11 bg-background ps-9"
+            className="ps-9"
           />
         </div>
       </div>

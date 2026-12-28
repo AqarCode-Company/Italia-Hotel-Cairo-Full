@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 @import "./fonts.css";
 @import "./scrollbar.css";
+@import "./autofill.css";
 
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
 @custom-variant tall (@media (min-height: 54rem));
