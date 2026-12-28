@@ -7,6 +7,7 @@ Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded
 - Cancellation, initial wording: “للالغاء الحجز قبل الوصول ب 48 ساعه الحجز غير مسترد”.
 - Cancellation, clarification: “الحجز لو اتلغى قبل الوصول بـ48 ساعة يُسترد، غير كده لا”. Applied as refundable when cancelled at least 48 hours before arrival; later cancellations are non-refundable.
 - The supplied Facebook URL is temporary and is stored in one `FACEBOOK_URL` constant, without its tracking parameters. Replace it with the official clean page URL when provided; do not add it to JSON-LD `sameAs` meanwhile.
+- Check-out, confirmed 2026-12-28: “الخروج 12 الظهر”. The site already says 12:00. Booking.com, Agoda and Skyscanner say 13:00 and need correcting.
 - English transliterations for team names are provisional and need owner confirmation. Team display is disabled in live mode until permission to publish names is confirmed.
 
 ## Listing data checked on 2026-12-28
@@ -39,7 +40,6 @@ Removed or hidden until confirmed:
 
 Listings disagree, so nothing changed for these. The owner should confirm them and correct the listings:
 
-- Check-out: 13:00 on Booking.com, Agoda and Skyscanner; 12:00 from Trip.com, Expedia and the owner.
 - Check-in: from 14:00 on Booking.com, Agoda and Trip.com; Expedia says 12:00 to 14:00, with a late fee.
 - Children: welcome on Booking.com, Agoda and Expedia; not permitted on Trip.com.
 - Parking: free on Booking.com and Agoda, paid on Expedia.
