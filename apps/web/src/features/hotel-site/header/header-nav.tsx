@@ -9,6 +9,7 @@ const LINK_CLASS =
 /**
  * Primary links inside a notch that hangs from the top edge. Once the page
  * scrolls (`docked`), the notch gives way to a plain pill in the compact bar.
+ * `-top-px` covers the bar's transparent border, which would show as a thin line.
  */
 export function HeaderNav({ docked = false }: { docked?: boolean }) {
   const { t: tA11y } = useSiteCopy("a11y");
@@ -17,7 +18,7 @@ export function HeaderNav({ docked = false }: { docked?: boolean }) {
     <nav
       className={cn(
         "absolute start-1/2 hidden -translate-x-1/2 items-center gap-1.5 rtl:translate-x-1/2 md:flex",
-        docked ? "top-1/2 -translate-y-1/2 rounded-full bg-foreground p-1" : "top-0 h-16 px-14",
+        docked ? "top-1/2 -translate-y-1/2 rounded-full bg-foreground p-1" : "-top-px h-16 px-14",
       )}
       aria-label={tA11y("mainNavigation")}
     >
