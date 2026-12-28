@@ -10,6 +10,7 @@ Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded
 - Check-out, confirmed 2026-12-28: “الخروج 12 الظهر”. The site already says 12:00. Booking.com, Agoda and Skyscanner say 13:00 and need correcting.
 - Children, stated 2026-12-28: “الأطفال ممنوع”. Published in the FAQ and hotel policies. Trip.com agrees; Booking.com, Agoda and Expedia welcome children and need correcting.
 - Parking, 2026-12-28: the hotel has no documentation for it, so every mention was removed from the site. Do not add it back from the listings; Booking.com and Agoda say free, Expedia says paid.
+- Breakfast, stated 2026-12-28: “الفطار داخل في السعر”. Published in the FAQ, policies and amenities. Expedia and Trip.com list it as paid and need correcting.
 - English transliterations for team names are provisional and need owner confirmation. Team display is disabled in live mode until permission to publish names is confirmed.
 
 ## Listing data checked on 2026-12-28
@@ -43,7 +44,7 @@ Removed or hidden until confirmed:
 Listings disagree, so nothing changed for these. The owner should confirm them and correct the listings:
 
 - Check-in: from 14:00 on Booking.com, Agoda and Trip.com; Expedia says 12:00 to 14:00, with a late fee.
-- Breakfast: paid on Expedia and Trip.com, unclear on Booking.com. Trip.com gives both 08:00–10:30 and 07:00–11:00.
+- Breakfast hours: Trip.com gives both 08:00–10:30 and 07:00–11:00.
 - Star class: 3 on Expedia and trivago, 2 on Trip.com.
 - Postal code: 11757 on the booking sites, 11552 on Google.
 - Rooms: 5 from the owner and a guest review; Trip.com also says 8.
@@ -59,13 +60,13 @@ Needs the owner's action:
 
 - Cancellation: Is the refund full? When and how is it delivered? What is the no-show rule?
 - Is an advance payment required, and what is its amount?
-- Rates: Are they per night or per stay? Do they include tax, service, or breakfast? Which rate applies to `superior-room`? How are the five rooms distributed among types?
+- Rates: Are they per night or per stay? Do they include tax or service? Which rate applies to `superior-room`? How are the five rooms distributed among types?
 - Arrival: late arrival and early check-in rules.
 - Up to what age is a guest a child? Extra beds and maximum occupancy.
 - Identification required for Egyptian and foreign guests.
 - Legal name, commercial registration, tourism license, and tax number.
 - Dedicated privacy email.
-- Breakfast end time and price; airport transfer price.
+- Breakfast end time; airport transfer price.
 - Owner permission to publish staff names and confirmation of English spelling.
 - For “online” payment, is there a payment link or actual Paymop integration? The website does not accept payments.
 - Is `0103 090 9222` still an active contact phone number after the WhatsApp number changed? Trip.com and the Facebook page still show it.
@@ -74,6 +75,6 @@ Needs the owner's action:
 ## Assumptions not represented as confirmed facts
 
 - “Per night” is an unconfirmed display assumption for the owner-provided rate table; it is isolated in the `rooms.rates.unit` translation key for easy revision.
-- It is unknown whether the rates include tax, service, or breakfast. No such inclusion is claimed.
+- It is unknown whether the rates include tax or service. No such inclusion is claimed.
 - Rates are not mapped to room types. There are four listed room types, three rate categories, and no confirmed allocation of the five rooms.
 - Refund timing/method, no-show charges, deposit amount, date changes, and force majeure remain draft.

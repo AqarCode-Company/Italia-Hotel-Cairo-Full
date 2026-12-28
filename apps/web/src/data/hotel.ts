@@ -34,10 +34,7 @@ export const hotel = {
   checkOut: { value: "12:00", status: "owner" } satisfies Fact<string>,
   petsAllowed: { value: false, status: "verified" } satisfies Fact<boolean>,
   policies: {
-    breakfast: {
-      value: "available_paid_or_included_by_rate",
-      status: "verified",
-    } satisfies Fact<string>,
+    breakfast: { value: "included", status: "owner" } satisfies Fact<string>,
     airportTransfer: { value: "available_paid", status: "verified" } satisfies Fact<string>,
     children: { value: "not_allowed", status: "owner" } satisfies Fact<string>,
   },
