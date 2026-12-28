@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { pageSpacing } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { authPageHead } from "@/features/auth/auth-head";
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/account")({
 function AccountPending() {
   const { t } = useSiteCopy("account");
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-3xl">
         <Card className="rounded-3xl border-border bg-card shadow-soft">
           <CardContent className="grid gap-3 p-6 sm:p-8" aria-busy="true">
@@ -111,7 +112,7 @@ function AccountPage() {
 
   if (account.failed || !header) {
     return (
-      <Container className="py-16 sm:py-20">
+      <Container className={pageSpacing}>
         <div className="mx-auto grid w-full max-w-md gap-4 rounded-3xl border border-border bg-card p-6 text-center sm:p-8">
           <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
             {t("pageError.title")}
@@ -126,7 +127,7 @@ function AccountPage() {
   }
 
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-8">
         <AccountHeader header={header} />
 

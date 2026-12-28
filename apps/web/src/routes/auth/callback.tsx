@@ -4,6 +4,7 @@ import { LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { pageSpacing } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { authPageHead } from "@/features/auth/auth-head";
@@ -72,7 +73,7 @@ function AuthCallbackPage() {
   }, [code, error, target]);
 
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-md">
         <Card className="rounded-3xl border-border bg-card shadow-soft">
           <CardContent className="grid gap-3 p-6 text-center sm:p-8">

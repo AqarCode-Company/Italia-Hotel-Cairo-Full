@@ -9,5 +9,15 @@ export const surfaceHover = "transition-all duration-300 hover:-translate-y-1 ho
 
 export const photoSurface = "relative overflow-hidden rounded-2xl bg-muted shadow-soft";
 
+/**
+ * One vertical rhythm for the whole site. Every block carries half of the gap
+ * above and below it, so two neighbours always sit 64 px apart on phones and
+ * 96 px from tablets up. The footer follows the same rule.
+ */
+export const sectionSpacing = "py-8 md:py-12";
+
+/** One top offset for every page, so the title does not jump between pages. */
+export const pageSpacing = "pt-10 pb-8 md:pt-20 md:pb-12";
+
 export const eyebrow =
   "text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal";

@@ -170,7 +170,7 @@ export function SiteFooter() {
         : "grid h-full grid-cols-1 content-center gap-y-8";
 
   return (
-    <footer className={cn("relative bg-background pt-8 md:pt-10", FLOATING_SAFE_PADDING_BOTTOM)}>
+    <footer className={cn("relative bg-background pt-8 md:pt-12", FLOATING_SAFE_PADDING_BOTTOM)}>
       <Container>
         <div className="flex flex-col gap-4">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-stretch">
@@ -279,7 +279,7 @@ export function SiteFooter() {
                 ))}
               </ul>
 
-              <p className="text-center text-xs text-muted-foreground sm:text-end">
+              <p className="px-7 text-center text-xs text-muted-foreground sm:px-0 sm:text-end">
                 {tFooter("copyright", { year: COPYRIGHT_YEAR })} · {tFooter("rights")}
               </p>
             </div>
