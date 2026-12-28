@@ -100,7 +100,8 @@ describe("public hotel content", () => {
     expect(
       getPublishedFaq().some((item) => item.id === "smoking" && item.status === "verified"),
     ).toBe(true);
-    for (const id of ["check-out", "payment", "smoking", "cancellation"])
+    expect(hotel.policies.children).toEqual({ value: "not_allowed", status: "owner" });
+    for (const id of ["children", "check-out", "payment", "smoking", "cancellation"])
       expect(getPublishedFaq().some((item) => item.id === id && item.status === "verified")).toBe(
         true,
       );

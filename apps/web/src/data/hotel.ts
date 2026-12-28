@@ -40,7 +40,7 @@ export const hotel = {
       status: "verified",
     } satisfies Fact<string>,
     airportTransfer: { value: "available_paid", status: "verified" } satisfies Fact<string>,
-    children: { value: "unconfirmed", status: "unconfirmed" } satisfies Fact<string>,
+    children: { value: "not_allowed", status: "owner" } satisfies Fact<string>,
   },
   contact: {
     phone: {

@@ -203,7 +203,8 @@
           "title": "Guests",
           "items": {
             "children": {
-              "label": "Children policy"
+              "label": "Children policy",
+              "value": "Children are not accepted."
             },
             "extra-bed": {
               "label": "Extra bed"

@@ -21,6 +21,10 @@
       "q": "What time is check-in?",
       "a": "Check-in begins at 14:00."
     },
+    "children": {
+      "q": "Can I bring children?",
+      "a": "No, the hotel does not accept children."
+    },
     "pets": {
       "q": "Are pets allowed?",
       "a": "No, pets are not allowed."

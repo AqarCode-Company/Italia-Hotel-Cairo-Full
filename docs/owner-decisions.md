@@ -8,6 +8,7 @@ Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded
 - Cancellation, clarification: “الحجز لو اتلغى قبل الوصول بـ48 ساعة يُسترد، غير كده لا”. Applied as refundable when cancelled at least 48 hours before arrival; later cancellations are non-refundable.
 - The supplied Facebook URL is temporary and is stored in one `FACEBOOK_URL` constant, without its tracking parameters. Replace it with the official clean page URL when provided; do not add it to JSON-LD `sameAs` meanwhile.
 - Check-out, confirmed 2026-12-28: “الخروج 12 الظهر”. The site already says 12:00. Booking.com, Agoda and Skyscanner say 13:00 and need correcting.
+- Children, stated 2026-12-28: “الأطفال ممنوع”. Published in the FAQ and hotel policies. Trip.com agrees; Booking.com, Agoda and Expedia welcome children and need correcting.
 - English transliterations for team names are provisional and need owner confirmation. Team display is disabled in live mode until permission to publish names is confirmed.
 
 ## Listing data checked on 2026-12-28
@@ -41,7 +42,6 @@ Removed or hidden until confirmed:
 Listings disagree, so nothing changed for these. The owner should confirm them and correct the listings:
 
 - Check-in: from 14:00 on Booking.com, Agoda and Trip.com; Expedia says 12:00 to 14:00, with a late fee.
-- Children: welcome on Booking.com, Agoda and Expedia; not permitted on Trip.com.
 - Parking: free on Booking.com and Agoda, paid on Expedia.
 - Breakfast: paid on Expedia and Trip.com, unclear on Booking.com. Trip.com gives both 08:00–10:30 and 07:00–11:00.
 - Star class: 3 on Expedia and trivago, 2 on Trip.com.
@@ -61,7 +61,7 @@ Needs the owner's action:
 - Is an advance payment required, and what is its amount?
 - Rates: Are they per night or per stay? Do they include tax, service, or breakfast? Which rate applies to `superior-room`? How are the five rooms distributed among types?
 - Arrival: late arrival and early check-in rules.
-- Children, extra beds, and maximum occupancy.
+- Up to what age is a guest a child? Extra beds and maximum occupancy.
 - Parking availability and terms.
 - Identification required for Egyptian and foreign guests.
 - Legal name, commercial registration, tourism license, and tax number.

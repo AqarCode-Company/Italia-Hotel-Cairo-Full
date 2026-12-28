@@ -128,7 +128,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("departure", false, [
         confirmed("check-out", { kind: "literal", text: hotel.checkOut.value }),
       ]),
-      section("guests", false, [draft("children"), draft("extra-bed"), draft("max-occupancy")]),
+      section("guests", false, [confirmed("children"), draft("extra-bed"), draft("max-occupancy")]),
       section("pets", false, [
         confirmed("pets", {
           kind: "i18n",
