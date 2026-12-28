@@ -61,7 +61,7 @@ Needs the owner's action:
 
 - Cancellation: Is the refund full? When and how is it delivered? What is the no-show rule?
 - Is an advance payment required, and what is its amount?
-- Rates: Are they per night or per stay? Do they include tax or service? Which rate applies to `superior-room`? How are the five rooms distributed among types?
+- Rates: Are they per night or per stay? Do they include tax or service?
 - Arrival: late arrival and early check-in rules.
 - Up to what age is a guest a child? Extra beds and maximum occupancy.
 - Identification required for Egyptian and foreign guests.
@@ -77,5 +77,5 @@ Needs the owner's action:
 
 - “Per night” is an unconfirmed display assumption for the owner-provided rate table; it is isolated in the `rooms.rates.unit` translation key for easy revision.
 - It is unknown whether the rates include tax or service. No such inclusion is claimed.
-- Rates are not mapped to room types. There are four listed room types, three rate categories, and no confirmed allocation of the five rooms.
+- The five rooms are two singles, two doubles and one triple, each on the rate of its category. Which physical double is number 1, and the room names, are not confirmed.
 - Refund timing/method, no-show charges, deposit amount, date changes, and force majeure remain draft and hidden.

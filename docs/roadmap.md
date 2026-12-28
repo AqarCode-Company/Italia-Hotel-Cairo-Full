@@ -23,9 +23,11 @@
 
 - [x] Define the data model, authentication needs, and row-level access rules with the project owner.
 - [x] Add the inquiry schema, RLS policies, the `submit_inquiry` RPC, and seed data in `supabase/` (see [Supabase setup](supabase-setup.md) and [Booking data model](booking-data-model.md)).
-- [ ] The owner applies the migrations manually in the Supabase SQL Editor (project `italia-hotel`, West EU / Ireland); no automatic deploy from GitHub.
-- [ ] Connect the dashboard and public website only to the data each needs, through server-side access where appropriate.
-- [ ] Verify authorization and public-content verification gates before enabling live data.
+- [x] Apply every migration up to `20261228000200` to the hosted project (`italia-hotel`, West EU / Ireland). Later ones are applied by hand; no automatic deploy from GitHub.
+- [x] Connect the dashboard and public website only to the data each needs, through server-side access where appropriate.
+- [x] Verify authorization and public-content verification gates before enabling live data.
+- [ ] Send one real staff invitation and sign in with the new account.
+- [ ] Set up custom SMTP, so that emails reach people outside the Supabase organization; see [Email setup](email-setup.md).
 - Secrets never live in this repository; only empty `.env.example` files.
 
 > This repository implements the public website (`apps/web/`) plus the Supabase inquiry schema in `supabase/` and the staff dashboard (`apps/dashboard/`). No secrets live in this repository.

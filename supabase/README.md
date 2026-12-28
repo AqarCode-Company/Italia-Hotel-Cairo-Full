@@ -19,6 +19,6 @@ Keep automatic migration deploy from the GitHub integration **off** unless you c
 ## Rules
 
 - No secrets in this repository: no project URL with credentials, no API keys, no `.env` files. Only the empty `.env.example` files in `apps/web` and `apps/dashboard` exist.
-- The secret key is needed only in Stage 5 and is used server-side only; never in `VITE_*` or `NEXT_PUBLIC_*` variables.
+- The secret key is needed only by the dashboard, for staff invitations, and is used server-side only; never in `VITE_*` or `NEXT_PUBLIC_*` variables.
 - Every further schema change lands here as a new timestamped migration file, never as a dashboard-table-editor change.
 - See `docs/supabase-setup.md` for the full owner walkthrough and `docs/booking-data-model.md` for the data model.

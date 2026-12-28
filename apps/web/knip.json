@@ -3,6 +3,5 @@
   "entry": ["src/server.ts", "src/routes/**", "scripts/*.mjs"],
   "project": ["src/**/*.{ts,tsx}", "scripts/*.mjs"],
   "ignoreDependencies": ["tailwindcss", "tw-animate-css"],
-  "ignoreBinaries": ["knip"],
   "ignoreExportsUsedInFile": true
 }

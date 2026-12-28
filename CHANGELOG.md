@@ -2,7 +2,9 @@
 
 Notable changes to the website, the dashboard and the database, newest first. Merged pull requests hold the full detail.
 
-## Unreleased
+## 1.0.0 - 2026-12-28
+
+The first numbered version.
 
 ### Added
 
