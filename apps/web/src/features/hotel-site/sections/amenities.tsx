@@ -7,9 +7,11 @@ import {
   Clock3,
   Coffee,
   CookingPot,
+  Map,
   ShieldCheck,
   Shirt,
   Snowflake,
+  Sparkles,
   Tv,
   UtensilsCrossed,
   Wifi,
@@ -40,6 +42,8 @@ const iconByName = {
   Briefcase,
   Shirt,
   Banknote,
+  Map,
+  Sparkles,
 } as const;
 
 export function AmenitiesSection({ standalone = false }: { standalone?: boolean }) {
@@ -52,7 +56,15 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
     },
     {
       title: tAmenities("groups.services"),
-      ids: ["front-desk-24", "security-24", "luggage-storage", "laundry", "currency-exchange"],
+      ids: [
+        "front-desk-24",
+        "security-24",
+        "luggage-storage",
+        "housekeeping",
+        "laundry",
+        "tours-tickets",
+        "currency-exchange",
+      ],
     },
     {
       title: tAmenities("groups.diningFacilities"),

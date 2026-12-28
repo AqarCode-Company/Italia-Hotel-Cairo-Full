@@ -20,13 +20,21 @@
       "beds": "1 large single bed",
       "features": {
         "airConditioning": "Air conditioning",
-        "satelliteTv": "Satellite TV"
+        "satelliteTv": "Satellite TV",
+        "privateBathroom": "Private bathroom",
+        "electricKettle": "Electric kettle"
       }
     },
     "city-double-balcony": {
       "name": "City Double Room with Balcony",
       "beds": "1 double + 1 queen",
-      "features": {}
+      "features": {
+        "balconyRoom": "A room with a balcony is available",
+        "airConditioning": "Air conditioning",
+        "satelliteTv": "Satellite TV",
+        "privateBathroom": "Private bathroom",
+        "electricKettle": "Electric kettle"
+      }
     },
     "design-triple-city-view": {
       "name": "Design Triple Room, City View",
@@ -35,6 +43,7 @@
         "cityView": "City view",
         "airConditioning": "Air conditioning",
         "satelliteTv": "Satellite TV",
+        "privateBathroom": "Private bathroom",
         "electricKettle": "Electric kettle"
       }
     }

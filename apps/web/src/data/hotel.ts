@@ -1,7 +1,6 @@
 import type { Fact } from "./types";
 
-export const FACEBOOK_URL =
-  "https://www.facebook.com/profile.php?id=61576867114795&mibextid=wwXIfr&rdid=cVWoz9RkdlhFmlrh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Z4D5LfkgN%2F%3Fmibextid%3DwwXIfr#";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61576867114795";
 
 // Set when the official page exists; icon stays non-clickable while null.
 export const INSTAGRAM_URL: string | null = null;
@@ -60,13 +59,20 @@ export const hotel = {
   social: {
     facebook: { value: FACEBOOK_URL, status: "owner" } satisfies Fact<string>,
   },
+  // Straight-line figures from Agoda and trivago, except these from Trip.com, which
+  // are longer routes: talaat-harb, khan-el-khalili, cairo-tower, ramses-station and
+  // koshary-abou-tarek. The page says all distances are approximate.
   nearby: [
-    { id: "metro-gamal-abdel-nasser", distance: { value: "190 m", status: "verified" } },
-    { id: "metro-orabi", distance: { value: "620 m", status: "verified" } },
-    { id: "museum", distance: { value: "0.8 km", status: "verified" } },
-    { id: "tahrir", distance: { value: "0.9 km", status: "verified" } },
-    { id: "talaat-harb", distance: { value: "walking distance", status: "verified" } },
-    { id: "zamalek", distance: { value: "1.5 km", status: "verified" } },
-    { id: "airport", distance: { value: "about 16–17 km", status: "verified" } },
+    { id: "metro-gamal-abdel-nasser", distance: { value: "190", status: "verified" }, unit: "m" },
+    { id: "metro-orabi", distance: { value: "620", status: "verified" }, unit: "m" },
+    { id: "museum", distance: { value: "0.8", status: "verified" }, unit: "km" },
+    { id: "tahrir", distance: { value: "0.9", status: "verified" }, unit: "km" },
+    { id: "talaat-harb", distance: { value: "680", status: "verified" }, unit: "m" },
+    { id: "koshary-abou-tarek", distance: { value: "330", status: "verified" }, unit: "m" },
+    { id: "zamalek", distance: { value: "1.5", status: "verified" }, unit: "km" },
+    { id: "ramses-station", distance: { value: "1.7", status: "verified" }, unit: "km" },
+    { id: "khan-el-khalili", distance: { value: "2.7", status: "verified" }, unit: "km" },
+    { id: "cairo-tower", distance: { value: "2.7", status: "verified" }, unit: "km" },
+    { id: "airport", distance: { value: "17", status: "verified" }, unit: "km" },
   ],
 } as const;

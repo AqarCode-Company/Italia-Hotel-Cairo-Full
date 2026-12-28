@@ -326,12 +326,12 @@
     },
     "about": {
       "title": "About the hotel",
-      "description": "Italia Hotel Cairo is a budget boutique stay on the 6th floor in Downtown Cairo, steps from the metro and Tahrir Square.",
-      "intro": "A budget boutique stay on the 6th floor at 45 Champollion Road in Downtown Cairo, steps from Gamal Abdel Nasser metro station. Air-conditioned rooms, free Wi-Fi, 24-hour front desk and made-to-order Egyptian breakfast. Walk to Tahrir Square, the Egyptian Museum and Downtown's restaurants.",
+      "description": "Italia Hotel Cairo is a budget boutique stay on the 6th floor in Downtown Cairo, near the metro and 15 minutes on foot from Tahrir Square.",
+      "intro": "A budget boutique stay on the 6th floor at 45 Champollion Road in Downtown Cairo, a short walk from Gamal Abdel Nasser metro station. Air-conditioned rooms, free Wi-Fi, 24-hour front desk and made-to-order Egyptian breakfast. Walk to Tahrir Square, the Egyptian Museum and Downtown's restaurants.",
       "sections": {
         "location": {
           "title": "The location",
-          "body": "The hotel is on the 6th floor at 45 Champollion Road, Downtown Cairo, steps from Gamal Abdel Nasser metro station."
+          "body": "The hotel is on the 6th floor at 45 Champollion Road, Downtown Cairo, a short walk from Gamal Abdel Nasser metro station."
         },
         "around": {
           "title": "Around us",

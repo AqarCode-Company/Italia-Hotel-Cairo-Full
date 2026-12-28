@@ -85,11 +85,18 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
                     <span className="text-muted-foreground">
                       {tLocation(`nearbyItems.${place.id}`)}
                     </span>
-                    <span className="shrink-0 font-medium text-foreground">{distance}</span>
+                    <span className="shrink-0 font-medium text-foreground">
+                      {place.unit === "km"
+                        ? tLocation("distanceKm", { distance })
+                        : tLocation("distanceM", { distance })}
+                    </span>
                   </li>
                 );
               })}
             </ul>
+            <p className="mt-4 text-xs leading-6 text-muted-foreground">
+              {tLocation("distanceNote")}
+            </p>
           </div>
         </div>
       </div>

@@ -24,14 +24,13 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
   const { t: tReviews, locale } = useSiteCopy("reviews");
   const [filter, setFilter] = useState("all");
   const verifiedRatings = ratings.filter((rating) => rating.status === "verified");
-  const featuredRatings = verifiedRatings.filter((rating) =>
-    ["Google", "Booking.com"].includes(rating.platform),
-  );
+  const shownRatings = standalone
+    ? verifiedRatings
+    : verifiedRatings.filter((rating) => ["Google", "Booking.com"].includes(rating.platform));
   const reviews = featuredReviews.filter((review) => review.rating.status === "verified");
+  const platforms = [...new Set(reviews.map((review) => review.platform))];
   const filtered =
-    filter === "all"
-      ? reviews
-      : reviews.filter((review) => review.platform.toLowerCase().includes(filter.toLowerCase()));
+    filter === "all" ? reviews : reviews.filter((review) => review.platform === filter);
   return (
     <Section id="reviews" standalone={standalone}>
       <SectionHeading
@@ -41,7 +40,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
         eyebrow={tReviews("eyebrow")}
       />
       <div className="mb-8 grid gap-4 sm:grid-cols-2">
-        {featuredRatings.map((rating, index) => (
+        {shownRatings.map((rating, index) => (
           <RevealItem
             key={rating.platform}
             index={index}
@@ -53,9 +52,6 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                 <p className="mt-1 text-xs text-muted-foreground">
                   {tReviews("reviewCount", { count: rating.reviewCount })}
                 </p>
-              )}
-              {rating.platform === "Booking.com" && (
-                <p className="mt-1 text-xs text-muted-foreground">{tReviews("award")}</p>
               )}
             </div>
             <div className="flex items-baseline gap-1 text-brand-gold">
@@ -70,7 +66,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
       </div>
       {standalone && (
         <div className="mb-6 flex flex-wrap gap-2">
-          {["all", "Google", "Booking.com", "Trip"].map((value) => (
+          {["all", ...platforms].map((value) => (
             <Button
               key={value}
               type="button"
@@ -86,7 +82,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
       )}
       <div className="grid gap-5 md:grid-cols-3">
         {filtered.map((review, index) => (
-          <RevealItem key={`${review.platform}-${review.date}`} index={index} className="h-full">
+          <RevealItem key={review.id} index={index} className="h-full">
             <Card className="h-full border-border/80 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
               <CardContent className="p-6">
                 <div
@@ -98,7 +94,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       key={index}
                       className={cn(
                         "size-4",
-                        index < Math.round(review.rating.value) && "fill-current",
+                        index < Math.floor(review.rating.value) && "fill-current",
                       )}
                       aria-hidden="true"
                     />
@@ -114,6 +110,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       locale: getDateLocale(locale),
                     }),
                   })}
+                  {review.language !== locale && ` · ${tReviews("translated")}`}
                 </p>
               </CardContent>
             </Card>

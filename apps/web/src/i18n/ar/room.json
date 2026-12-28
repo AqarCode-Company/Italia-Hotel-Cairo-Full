@@ -20,13 +20,21 @@
       "beds": "سرير مفرد كبير",
       "features": {
         "airConditioning": "تكييف",
-        "satelliteTv": "تلفزيون ساتلايت"
+        "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
+        "electricKettle": "غلاية كهربائية"
       }
     },
     "city-double-balcony": {
       "name": "غرفة دبل بإطلالة على المدينة مع بلكونة",
       "beds": "سرير دبل + سرير كوين",
-      "features": {}
+      "features": {
+        "balconyRoom": "فيه غرفة ببلكونة",
+        "airConditioning": "تكييف",
+        "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
+        "electricKettle": "غلاية كهربائية"
+      }
     },
     "design-triple-city-view": {
       "name": "غرفة تريبل ديزاين بإطلالة على المدينة",
@@ -35,6 +43,7 @@
         "cityView": "إطلالة على المدينة",
         "airConditioning": "تكييف",
         "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
         "electricKettle": "غلاية كهربائية"
       }
     }
