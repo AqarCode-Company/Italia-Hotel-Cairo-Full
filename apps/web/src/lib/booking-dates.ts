@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { getDirection } from "@/i18n/config";
 import { rates } from "@/data/rates";
+import { roomUnits } from "@/data/room-categories";
 import { publicValue } from "@/data/types";
 import { getPublishedRooms } from "./published";
 
@@ -62,7 +63,8 @@ export function formatDateForMessage(isoDate: string, locale: Locale): string {
 
 export function maxGuestsFor(roomOrRateId: string): number {
   if (roomOrRateId === "any") return Math.max(...rates.map((r) => r.guests));
-  const directRate = rates.find((plan) => plan.id === roomOrRateId);
+  const unit = roomUnits.find((item) => item.id === roomOrRateId);
+  const directRate = rates.find((plan) => plan.id === (unit?.categoryId ?? roomOrRateId));
   if (directRate) return directRate.guests;
   const room = getPublishedRooms().find((item) => item.id === roomOrRateId);
   const roomRate = room?.ratePlanId ? rates.find((plan) => plan.id === room.ratePlanId) : undefined;

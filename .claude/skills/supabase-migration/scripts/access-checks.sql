@@ -177,3 +177,58 @@ begin
 exception when insufficient_privilege then null;
 end $$;
 reset role;
+
+-- Rooms: one row per physical room, each with a type and a rate.
+do $$
+declare n int;
+begin
+  select count(*) into n from public.rooms;
+  if n <> 5 then raise exception '% rooms, expected 5', n; end if;
+  select count(*) into n from public.rooms where category is null or rate_plan_id is distinct from category;
+  if n <> 0 then raise exception '% rooms without a matching type and rate', n; end if;
+end $$;
+
+-- `authenticated` holds no delete or truncate anywhere, and guests can change
+-- only the columns meant for them.
+do $$
+declare v text;
+begin
+  select string_agg(relname, ', ') into v from pg_class
+  where relnamespace = 'public'::regnamespace and relkind = 'r'
+    and (has_table_privilege('authenticated', oid, 'delete') or has_table_privilege('authenticated', oid, 'truncate'));
+  if v is not null then raise exception 'authenticated can delete from: %', v; end if;
+  if has_column_privilege('authenticated', 'public.notifications', 'data', 'update')
+     or has_column_privilege('authenticated', 'public.guest_profiles', 'user_id', 'update')
+     or has_table_privilege('authenticated', 'public.account_deletion_requests', 'insert') then
+    raise exception 'guests can write more than intended';
+  end if;
+  if has_function_privilege('anon', 'public.export_my_account()', 'execute') then
+    raise exception 'anon can call export_my_account';
+  end if;
+end $$;
+
+-- A guest can still save a profile, ask for deletion once, and read only that.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+set role authenticated;
+do $$
+declare n int;
+begin
+  perform public.ensure_guest_profile();
+  update public.guest_profiles set display_name = 'A', phone = '1', country = 'EG';
+  get diagnostics n = row_count;
+  if n <> 1 then raise exception 'guest A cannot save their profile'; end if;
+  update public.notifications set read_at = now();
+  if public.request_account_deletion() <> public.request_account_deletion() then
+    raise exception 'a second deletion request was opened';
+  end if;
+  select count(*) into n from public.account_deletion_requests;
+  if n <> 1 then raise exception 'guest A sees % deletion requests, expected 1', n; end if;
+end $$;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+do $$
+begin
+  if exists (select 1 from public.account_deletion_requests) then
+    raise exception 'guest B sees guest A''s deletion request';
+  end if;
+end $$;
+reset role;

@@ -127,6 +127,13 @@ describe("buildInquiryPayload", () => {
     expect(payload.website).toBe("bot-spam");
   });
 
+  it("sends a room type as a label, because the database accepts exact rooms only", () => {
+    const payload = buildInquiryPayload(validValues({ roomLabel: "Double" }), "");
+    expect(payload.room_id).toBeNull();
+    expect(payload.room_label).toBe("Double");
+    expect(buildInquiryPayload(validValues({ roomId: "double-1" }), "").room_label).toBeNull();
+  });
+
   it("sends the honeypot only in the payload, never in the WhatsApp text", () => {
     const message = buildBookingMessage("en", {
       guestName: "Test Guest",

@@ -96,7 +96,7 @@ The public site calls the RPC through `@supabase/supabase-js` with the publishab
 
 - **Retention period (A13)** — suggestion on the table: 12 months; undecided. Affects `inquiries`, `inquiry_notes`, `inquiry_status_history`, `audit_log` (all contain personal data).
 - **Notification recipient (A12)** — v1 has no automatic email; reception watches Realtime. A later decision may add email/push.
-- **Room-to-rate mapping (A10)** — which rooms map to single/double/triple; `rooms.rate_plan_id` is seeded NULL.
+- **Room names** — `rooms` holds the hotel's five rooms (2 single, 2 double, 1 triple), each linked to its rate plan. The names are proposed.
 - **Cancellation / deposit / no-show terms** — partially recorded in `docs/owner-decisions.md`, still incomplete; must not be presented as confirmed policy.
 
 ## Manual test script
@@ -133,7 +133,7 @@ select public.submit_inquiry(jsonb_build_object(
 ));
 -- expect: ERROR  P0001  invalid_payload:guest_name
 -- repeat with a bad email, a missing consent, a past check_in, an unbookable room_id
--- ('economy-single' is seeded unbookable) — each must raise invalid_payload:<field>
+-- (mark a room unbookable in the dashboard first) — each must raise invalid_payload:<field>
 -- omitting contact_phone raises invalid_payload:contact_phone
 -- omitting contact_email raises invalid_payload:contact_email
 ```
