@@ -250,14 +250,6 @@
             }
           }
         },
-        "parking": {
-          "title": "Parking",
-          "items": {
-            "parking-policy": {
-              "label": "Parking policy"
-            }
-          }
-        },
         "id": {
           "title": "ID at check-in",
           "items": {

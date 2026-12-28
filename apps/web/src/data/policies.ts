@@ -137,7 +137,6 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("breakfast", false, [confirmed("breakfast", { kind: "i18n" })]),
       section("transfer", false, [confirmed("transfer", { kind: "i18n" })]),
       section("smoking", false, [confirmed("smoking-policy")]),
-      section("parking", false, [draft("parking-policy")]),
       section("id", false, [draft("id-egyptian"), draft("id-foreign")]),
       section("damage", false, [draft("damage-charge")]),
     ],

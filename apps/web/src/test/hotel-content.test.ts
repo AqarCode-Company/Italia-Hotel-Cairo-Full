@@ -126,6 +126,7 @@ describe("public hotel content", () => {
     ])
       expect(statuses[id]).toBe("draft");
     expect(policyMode).toBe("demo");
+    expect(JSON.stringify([policyPages, hotel.policies])).not.toContain("parking");
     const hotelPolicies = policyPages.find((page) => page.id === "hotel-policies");
     expect(
       hotelPolicies?.sections.find((section) => section.id === "smoking")?.items[0]?.status,
