@@ -22,17 +22,17 @@ import { cn } from "@/lib/utils";
 // Decorative image shown on the end side at lg+. All keys from gallery.ts.
 // OWNER TO REVIEW: confirm these image assignments are appropriate.
 const PAGE_SIDE_IMAGES: Readonly<Record<string, string>> = {
-  faq: "facilities-1",
-  privacy: "details-1",
-  terms: "details-1",
-  cancellation: "room-beds-2",
-  "hotel-policies": "room-1",
-  cookies: "skyline",
-  accessibility: "lounge-1",
-  "legal-notice": "skyline",
-  about: "facilities-1",
-  "how-to-book": "room-beds-2",
-  reviews: "lounge-1",
+  faq: "corridor",
+  privacy: "room-vanity",
+  terms: "room-vanity",
+  cancellation: "double-balcony",
+  "hotel-policies": "room-single",
+  cookies: "cairo-skyline",
+  accessibility: "lounge",
+  "legal-notice": "cairo-skyline",
+  about: "corridor",
+  "how-to-book": "double-balcony",
+  reviews: "lounge",
 };
 
 const ALL_SECONDARY_PATHS = [

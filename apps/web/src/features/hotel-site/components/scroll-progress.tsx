@@ -1,8 +1,7 @@
 import { useRef } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 
 export function ScrollProgress() {
-  const reduceMotion = useReducedMotion();
   const barRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -17,12 +16,10 @@ export function ScrollProgress() {
     bar.style.transform = `scaleX(${Math.max(0, Math.min(1, value))})`;
   });
 
-  if (reduceMotion) return null;
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-transparent motion-reduce:hidden"
     >
       <div
         ref={barRef}

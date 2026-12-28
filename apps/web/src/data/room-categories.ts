@@ -5,11 +5,9 @@
  *   - Category IDs match public.rate_plans (migration 1).
  *   - Room count (2 single, 2 double, 1 triple) is owner-confirmed.
  *   - Room names are PROPOSED — OWNER TO CONFIRM before publishing.
- *   - Photo keys are TEMPORARY placeholders reusing existing gallery photos.
- *     ASSUMPTION TO CONFIRM: single → 'superior-room' photos,
- *     double → 'city-double-balcony' photos,
- *     triple → 'design-triple-city-view' photos.
- *     Replace each entry with dedicated per-room keys when photos are supplied.
+ *   - Photos are assigned by what they show (Dec 28, 2026): beds, rugs, wall art
+ *     and mirror reflections. See docs/content-and-verification.md.
+ *     OWNER TO CONFIRM: the single room photo, and which double is number 1.
  *   - No size, bed type, feature, or any other attribute is claimed here;
  *     those appear only via publicValue/publicFact from data/rooms.ts.
  */
@@ -23,10 +21,7 @@ export interface RoomCategory {
   ratePlanId: RatePlanId;
   /** IDs of the physical units in this category, in sort order. */
   roomIds: readonly string[];
-  /**
-   * TEMPORARY: photo keys from gallery.ts, borrowed from an existing room.
-   * See file header for the assumption note.
-   */
+  /** Photo keys from gallery.ts that show rooms of this category. */
   photoKeys: readonly string[];
   /**
    * The old room ID whose published spec facts (sizeM2, features) may be
@@ -66,24 +61,21 @@ export const roomCategories: readonly RoomCategory[] = [
     id: "single",
     ratePlanId: "single",
     roomIds: ["single-1", "single-2"],
-    // TEMPORARY — OWNER TO CONFIRM: reusing superior-room photos
-    photoKeys: ["room-1", "room-beds-2", "details-1"],
+    photoKeys: ["room-single"],
     specSourceRoomId: "superior-room",
   },
   {
     id: "double",
     ratePlanId: "double",
     roomIds: ["double-1", "double-2"],
-    // TEMPORARY — OWNER TO CONFIRM: reusing city-double-balcony photos
-    photoKeys: ["room-triple", "room-beds-3"],
+    photoKeys: ["double-balcony", "double-balcony-desk", "double-two-beds"],
     specSourceRoomId: "city-double-balcony",
   },
   {
     id: "triple",
     ratePlanId: "triple",
     roomIds: ["triple-1"],
-    // TEMPORARY — OWNER TO CONFIRM: reusing design-triple-city-view photos
-    photoKeys: ["room-beds-3", "room-triple", "room-beds-1"],
+    photoKeys: ["triple"],
     specSourceRoomId: "design-triple-city-view",
   },
 ] as const;
@@ -92,9 +84,8 @@ export interface RoomUnit {
   readonly id: string;
   readonly categoryId: CategoryId;
   /**
-   * Optional per-room photo key overrides. When present and non-empty,
-   * these replace the category's photoKeys. Leave undefined until the
-   * owner supplies dedicated per-room photos.
+   * Photos of this exact room. They replace the category's photoKeys;
+   * leave undefined when the photos cannot be tied to one unit.
    */
   readonly photoKeys?: readonly string[];
 }
@@ -102,8 +93,12 @@ export interface RoomUnit {
 export const roomUnits: readonly RoomUnit[] = [
   { id: "single-1", categoryId: "single" },
   { id: "single-2", categoryId: "single" },
-  { id: "double-1", categoryId: "double" },
-  { id: "double-2", categoryId: "double" },
+  {
+    id: "double-1",
+    categoryId: "double",
+    photoKeys: ["double-balcony", "double-balcony-desk"],
+  },
+  { id: "double-2", categoryId: "double", photoKeys: ["double-two-beds"] },
   { id: "triple-1", categoryId: "triple" },
 ] as const;
 

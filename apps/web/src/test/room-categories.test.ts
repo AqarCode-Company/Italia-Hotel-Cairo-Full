@@ -5,7 +5,9 @@ import {
   OLD_SLUG_TO_CATEGORY,
   ALL_UNIT_IDS,
   ALL_CATEGORY_IDS,
+  getUnitPhotoKeys,
 } from "@/data/room-categories";
+import { photoByKey } from "@/data/gallery";
 import { rates } from "@/data/rates";
 
 describe("room category data consistency", () => {
@@ -60,6 +62,15 @@ describe("room category data consistency", () => {
   it("every category has at least one photo key", () => {
     for (const cat of roomCategories) {
       expect(cat.photoKeys.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("shows each category and unit only photos of its own kind of room", () => {
+    for (const cat of roomCategories) {
+      const units = roomUnits.filter((unit) => unit.categoryId === cat.id);
+      for (const key of [...cat.photoKeys, ...units.flatMap(getUnitPhotoKeys)]) {
+        expect(photoByKey(key)?.kind, key).toBe(cat.id);
+      }
     }
   });
 });

@@ -6,8 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { resolveInitialLocale } from "@/i18n/initial-locale";
 import { HotelSiteContext } from "../site-context-hooks";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { useMotionTiming } from "./use-reveal";
 
 export function NotFoundView() {
   // The root not-found component can render outside HotelSiteProvider.
@@ -16,15 +15,13 @@ export function NotFoundView() {
     lng: site?.locale ?? resolveInitialLocale(),
   });
   const reduceMotion = useReducedMotion() ?? false;
+  const timing = useMotionTiming();
 
-  const fadeUp = (delay = 0) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: EASE },
-        };
+  const fadeUp = (delay = 0) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: timing(0.55, delay),
+  });
 
   return (
     <section className="relative flex min-h-[72dvh] items-center justify-center overflow-hidden bg-background px-4 py-24">

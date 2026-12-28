@@ -9,7 +9,12 @@ import { photoByKey, type GalleryImage } from "@/data/gallery";
 import { rooms } from "@/data/rooms";
 import { rates } from "@/data/rates";
 import { publicValue } from "@/data/types";
-import { getCategoryById, roomUnits, type CategoryId } from "@/data/room-categories";
+import {
+  getCategoryById,
+  getUnitPhotoKeys,
+  roomUnits,
+  type CategoryId,
+} from "@/data/room-categories";
 import { useSiteCopy } from "../site-context-hooks";
 import { useRoomPrice } from "../use-room-price";
 import { useReveal } from "../components/use-reveal";
@@ -184,9 +189,7 @@ export function CategoryDetailSection({ categoryId }: Props) {
             <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {categoryUnits.map((unit) => {
                 const unitName = tRooms(`units.${unit.id}` as `units.${string}`);
-                const unitPhotoKeys =
-                  unit.photoKeys && unit.photoKeys.length > 0 ? unit.photoKeys : category.photoKeys;
-                const unitPhoto = photoByKey(unitPhotoKeys[0] ?? "");
+                const unitPhoto = photoByKey(getUnitPhotoKeys(unit)[0] ?? "");
                 return (
                   <Card key={unit.id} className="overflow-hidden shadow-soft">
                     {unitPhoto && (

@@ -16,9 +16,10 @@ import { useNotifications } from "@/features/notifications/notifications-context
 import { badgeCount } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
+import { HEADER_CONTROL_CLASS } from "./header-control";
 import { primaryNavItems } from "./nav-items";
 
-export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
+export function SiteMenu() {
   const { t: tNav } = useSiteCopy("nav");
   const { t: tAccount } = useSiteCopy("account");
   const { t: tA11y } = useSiteCopy("a11y");
@@ -86,12 +87,7 @@ export function SiteMenu({ overHero = false }: { overHero?: boolean }) {
         aria-expanded={open}
         aria-controls="hotel-site-menu-panel"
         aria-label={open ? tNav("closeMenu") : tNav("openMenu")}
-        className={cn(
-          "size-10 min-h-10 min-w-10 rounded-full border transition-all duration-300",
-          overHero
-            ? "border-white/20 bg-white/10 text-white hover:bg-white/20"
-            : "border-border bg-foreground/5 text-foreground hover:bg-foreground/10",
-        )}
+        className={cn(HEADER_CONTROL_CLASS, "p-0")}
         onClick={toggle}
       >
         <m.span

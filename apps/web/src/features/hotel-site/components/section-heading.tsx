@@ -1,7 +1,6 @@
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-const HEADING_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
+import { useMotionTiming } from "./use-reveal";
 
 export function SectionHeading({
   title,
@@ -18,17 +17,14 @@ export function SectionHeading({
   inverse?: boolean;
   className?: string | undefined;
 }) {
-  const reduceMotion = useReducedMotion();
+  const timing = useMotionTiming();
   const Heading = level === 1 ? m.h1 : m.h2;
-  const reveal = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 20 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.25 },
-          transition: { duration: 0.65, delay, ease: HEADING_EASE },
-        };
+  const reveal = (delay: number) => ({
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.25 },
+    transition: timing(0.65, delay),
+  });
 
   return (
     <div className={cn("mx-auto mb-10 max-w-2xl text-center md:mb-12", className)}>

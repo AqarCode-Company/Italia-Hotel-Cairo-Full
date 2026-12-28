@@ -1,23 +1,13 @@
 {
   "eyebrow": "Downtown Cairo, 6th floor, 45 Champollion Road",
   "title": "A hotel in the heart of everything",
-
   "ctaPrimary": "Book on WhatsApp",
-  "ctaSecondary": "Explore rooms",
   "google": "Google guest rating",
-  "bookingAward": "Booking.com Traveller Review Award 2026",
   "slides": {
     "welcome": {
       "line1": "Welcome to",
       "line2": "Italia Hotel"
-    },
-    "rooms": {
-      "line1": "Find your",
-      "line2": "Room"
-    },
-    "cairo": {
-      "line1": "Explore",
-      "line2": "Downtown Cairo"
     }
-  }
+  },
+  "roomsCount": "rooms on the 6th floor. Pick the one that suits you"
 }

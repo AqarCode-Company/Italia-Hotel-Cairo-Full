@@ -99,12 +99,12 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
       </div>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         <EditorialPhoto
-          imageKey="breakfast"
+          imageKey="lounge"
           className="overflow-hidden rounded-xl bg-card shadow-soft"
           imgClassName="aspect-[16/9] w-full object-cover"
         />
         <EditorialPhoto
-          imageKey="food-2"
+          imageKey="breakfast"
           className="overflow-hidden rounded-xl bg-card shadow-soft"
           imgClassName="aspect-[16/9] w-full object-cover"
         />

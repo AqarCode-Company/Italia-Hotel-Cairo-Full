@@ -5,10 +5,9 @@ import { LazyMotion, m, useReducedMotion } from "framer-motion";
 import { guestPhotos } from "@/data/guest-photos";
 import { cn } from "@/lib/utils";
 import { SkeletonImage } from "../components/skeleton-image";
-import { useReveal } from "../components/use-reveal";
+import { useMotionTiming } from "../components/use-reveal";
 import { useSiteCopy } from "../site-context-hooks";
 
-const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 const loadDomMax = () => import("framer-motion").then((mod) => mod.domMax);
 
 const slotClasses = [
@@ -26,7 +25,7 @@ interface GuestGalleryProps {
 }
 
 function GuestGalleryContent({ className }: GuestGalleryProps) {
-  const revealProps = useReveal();
+  const timing = useMotionTiming();
   const prefersReducedMotion = useReducedMotion();
   const { t: tGallery } = useSiteCopy("gallery");
   const [order, setOrder] = useState(() => guestPhotos.map((photo) => photo.key));
@@ -45,7 +44,6 @@ function GuestGalleryContent({ className }: GuestGalleryProps) {
     });
   };
 
-  const revealDuration = prefersReducedMotion ? 0 : 0.9;
   const cardTransition = prefersReducedMotion
     ? ({ type: "tween", duration: 0 } as const)
     : ({ type: "spring", stiffness: 210, damping: 30, mass: 0.9 } as const);
@@ -53,10 +51,9 @@ function GuestGalleryContent({ className }: GuestGalleryProps) {
   return (
     <div className={cn("w-full", className)}>
       <m.div
-        {...revealProps}
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.96 }}
-        whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: revealDuration, ease: MOTION_EASE }}
+        initial={{ opacity: 0, y: 32, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        transition={timing(0.9)}
         viewport={{ once: true, amount: 0.25 }}
         className="mb-8 grid grid-cols-2 gap-3 sm:mb-10 sm:grid-cols-3 sm:grid-rows-3 sm:gap-4 sm:h-[clamp(420px,60vh,560px)] lg:grid-cols-[1fr_1.1fr_1.6fr_1.1fr_1fr] lg:gap-4"
       >
@@ -73,7 +70,7 @@ function GuestGalleryContent({ className }: GuestGalleryProps) {
               key={photo.key}
               layout="position"
               transition={cardTransition}
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               className={cn(

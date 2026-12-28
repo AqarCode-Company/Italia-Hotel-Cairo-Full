@@ -5,9 +5,8 @@ description: Use when a change touches anything visitors see in apps/web (compon
 
 # Bilingual UI check
 
-Unit tests load every translation up front, but the browser build loads only
-some, so a page can pass all tests and still show raw keys. Check the
-production build in a browser.
+Unit tests do not run server rendering, hydration or real layout, so a page can
+pass all tests and still break in a browser. Check the production build there.
 
 ## Run it
 
@@ -47,7 +46,7 @@ script cannot see:
 
 | Symptom | Where to look |
 | --- | --- |
-| Raw keys in the browser, correct in "view source" | The namespace is in neither `src/i18n/inline-resources.ts` nor `DEFERRED_LOADERS` in `src/i18n/index.ts`. A new namespace needs one of them as well as `resources.ts` |
+| Raw keys in the browser, correct in "view source" | The namespace is missing from `src/i18n/resources.ts`, or something loads it after the first render |
 | React error 418 | Server and client rendered different markup; run `pnpm run dev` and read the diff in the console |
 | Wrong language on first paint | A `useTranslation` call without `{ lng: locale }`; use `useSiteCopy` |
 | Layout wrong only in Arabic | `left`/`right`, `ml-`/`mr-` classes; use `start`/`end`, `ms-`/`me-` |

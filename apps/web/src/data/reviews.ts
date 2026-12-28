@@ -9,11 +9,11 @@ export interface RatingSummary {
 }
 
 export const ratings: RatingSummary[] = [
-  { platform: "Google", score: 4.4, outOf: 5, reviewCount: 52, status: "verified" },
-  { platform: "Booking.com", score: 8.8, outOf: 10, reviewCount: null, status: "verified" },
+  { platform: "Google", score: 4.2, outOf: 5, reviewCount: 53, status: "verified" },
+  { platform: "Booking.com", score: 7.2, outOf: 10, reviewCount: 202, status: "verified" },
   { platform: "Agoda", score: 7.5, outOf: 10, reviewCount: 215, status: "verified" },
-  { platform: "Expedia", score: 9.4, outOf: 10, reviewCount: null, status: "verified" },
-  { platform: "Trip.com", score: 6.8, outOf: 10, reviewCount: 17, status: "verified" },
+  { platform: "Expedia", score: 9.4, outOf: 10, reviewCount: 3, status: "verified" },
+  { platform: "Trip.com", score: 7.2, outOf: 10, reviewCount: 20, status: "verified" },
   { platform: "TripAdvisor", score: 4, outOf: 5, reviewCount: 8, status: "verified" },
 ];
 

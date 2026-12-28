@@ -5,7 +5,12 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { photoByKey } from "@/data/gallery";
 import { rates } from "@/data/rates";
 import { publicValue } from "@/data/types";
-import { roomUnits, roomCategories, type CategoryId } from "@/data/room-categories";
+import {
+  getUnitPhotoKeys,
+  roomUnits,
+  roomCategories,
+  type CategoryId,
+} from "@/data/room-categories";
 import { useSiteCopy } from "../site-context-hooks";
 import { useRoomPrice } from "../use-room-price";
 import { SkeletonImage } from "../components/skeleton-image";
@@ -41,11 +46,7 @@ export function AllRoomsSection() {
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {roomUnits.map((unit, index) => {
           const category = roomCategories.find((c) => c.id === unit.categoryId);
-          const photoKeys =
-            unit.photoKeys && unit.photoKeys.length > 0
-              ? unit.photoKeys
-              : (category?.photoKeys ?? []);
-          const photo = photoByKey(photoKeys[0] ?? "");
+          const photo = photoByKey(getUnitPhotoKeys(unit)[0] ?? "");
           const ratePlan = rates.find((r) => r.id === category?.ratePlanId);
           const egp = ratePlan ? publicValue(ratePlan.egp) : undefined;
           const unitName = tRooms(`units.${unit.id}` as `units.${string}`);

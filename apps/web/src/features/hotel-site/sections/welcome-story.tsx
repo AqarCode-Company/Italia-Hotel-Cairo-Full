@@ -26,9 +26,9 @@ export function WelcomeStorySection({ muted = false }: { muted?: boolean }) {
   ];
 
   const storyPhotos = [
-    { key: "room-beds-1", captionKey: "room" },
-    { key: "facilities-1", captionKey: "facilities" },
-    { key: "skyline", captionKey: "skyline" },
+    { key: "triple", captionKey: "room" },
+    { key: "corridor", captionKey: "facilities" },
+    { key: "cairo-skyline", captionKey: "skyline" },
   ];
 
   return (

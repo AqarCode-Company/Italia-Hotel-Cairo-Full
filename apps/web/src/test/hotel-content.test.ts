@@ -136,9 +136,9 @@ describe("public hotel content", () => {
   });
 
   it("publishes the supplied verified headline ratings", () => {
-    expect(ratings.find((rating) => rating.platform === "Google")?.score).toBe(4.4);
-    expect(ratings.find((rating) => rating.platform === "Google")?.reviewCount).toBe(52);
-    expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(8.8);
+    expect(ratings.find((rating) => rating.platform === "Google")?.score).toBe(4.2);
+    expect(ratings.find((rating) => rating.platform === "Google")?.reviewCount).toBe(53);
+    expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(7.2);
   });
 
   it("uses only local image files and no remote hotlinks", () => {

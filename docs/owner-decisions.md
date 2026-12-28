@@ -9,6 +9,19 @@ Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded
 - The supplied Facebook URL is temporary and is stored in one `FACEBOOK_URL` constant. Replace it with the official clean page URL when provided; do not add it to JSON-LD `sameAs` meanwhile.
 - English transliterations for team names are provisional and need owner confirmation. Team display is disabled in live mode until permission to publish names is confirmed.
 
+## Listing data checked on 2026-12-28
+
+Read directly from each listing and applied to `reviews.ts`: Google 4.2 (53), Booking.com 7.2 (202), Trip.com 7.2 (20), Expedia 9.4 (3). Agoda and TripAdvisor were not re-read.
+
+Listings disagree, so nothing changed for these; the owner should confirm them and correct the listings:
+
+- Check-out: Booking.com says 13:00; Trip.com, Expedia and the owner say 12:00.
+- Parking: free on Booking.com, paid on Expedia.
+- Breakfast: described as included or available on Booking.com, paid on Expedia.
+- Check-in: from 14:00 on Booking.com and Trip.com; Expedia says 12:00 to 14:00, with a late fee.
+- Google shows the website as `italiahotelcaito.com`; confirm the spelling and domain.
+- The site shows a Booking.com Traveller Review Award 2026. Confirm it with the certificate.
+
 ## Open questions
 
 - Cancellation: Is the refund full? When and how is it delivered? What is the no-show rule?

@@ -52,7 +52,7 @@ export function LocationSection({ standalone = false }: { standalone?: boolean }
             />
           </div>
           <EditorialPhoto
-            imageKey="skyline"
+            imageKey="cairo-skyline"
             className="overflow-hidden rounded-xl bg-muted shadow-soft"
             imgClassName="aspect-[16/9] w-full object-cover"
           />

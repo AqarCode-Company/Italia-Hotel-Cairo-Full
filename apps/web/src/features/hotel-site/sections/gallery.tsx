@@ -99,11 +99,11 @@ export function GallerySection() {
                   className="pointer-events-none block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <span className="pointer-events-none absolute start-4 top-4 rounded-full bg-background px-3 py-1 text-xs font-semibold text-foreground">
+                  {tGallery(`categories.${image.kind}`)}
+                </span>
                 <div className="pointer-events-none absolute inset-x-4 bottom-4 flex translate-y-3 flex-col gap-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-eyebrow text-white backdrop-blur-md rtl:tracking-normal">
-                      {tGallery(`categories.${image.kind}`)}
-                    </span>
+                  <div className="flex items-center justify-end gap-2">
                     <span className="inline-flex size-8 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md">
                       <Expand className="size-3.5" aria-hidden="true" />
                     </span>

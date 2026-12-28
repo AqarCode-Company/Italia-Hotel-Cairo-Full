@@ -1,265 +1,213 @@
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-
-import { ArrowRight, Star } from "lucide-react";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-
-import { photoByKey, photoThumbUrl, responsiveImageProps } from "@/data/gallery";
-
+import { heroBackdrop, heroRoom, photoByKey, photoThumbUrl } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
-
 import { ratings } from "@/data/reviews";
-
 import { publicValue } from "@/data/types";
-
-import { getDirection } from "@/i18n/config";
-
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-
 import { cn } from "@/lib/utils";
-
-import { Container } from "../components/container";
-
 import { LtrValue } from "../components/ltr-value";
-
-import { FLOATING_SAFE_PADDING_BOTTOM } from "../layout/floating-clearance";
-
+import { useMotionTiming } from "../components/use-reveal";
+import { buildFooterSocials } from "../layout/footer-config";
 import { useSiteCopy } from "../site-context-hooks";
 
-import { EASE_OUT, useHeroMotion } from "./hero/use-hero-motion";
-
-const SLIDES = [
-  { id: "welcome", photoKey: "lounge-1", position: "object-[center_62%]" },
-  { id: "rooms", photoKey: "room-triple", position: "object-[center_55%]" },
-  { id: "cairo", photoKey: "skyline", position: "object-[center_40%]" },
-] as const;
+const THUMB_KEYS = ["triple", "lounge", "breakfast"] as const;
+const CARD_CLASS =
+  "flex flex-1 flex-col gap-2 rounded-3xl bg-muted p-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:w-38 lg:flex-none lg:items-center lg:bg-background lg:p-3 lg:text-center";
 
 export function HeroSection() {
-  const { t: tHero, locale } = useSiteCopy("hero");
+  const { t: tHero } = useSiteCopy("hero");
   const { t: tBooking } = useSiteCopy("booking");
   const { t: tReviews } = useSiteCopy("reviews");
   const { t: tGallery } = useSiteCopy("gallery");
+  const { t: tFooter } = useSiteCopy("footer");
   const reduceMotion = useReducedMotion() ?? false;
-  const rtl = getDirection(locale) === "rtl";
+  const timing = useMotionTiming();
 
-  const taglines = {
-    welcome: tHero("title"),
-    rooms: `${tHero("slides.rooms.line1")} ${tHero("slides.rooms.line2")}`,
-    cairo: `${tHero("slides.cairo.line1")} ${tHero("slides.cairo.line2")}`,
-  } as const;
-
-  const slides = SLIDES.flatMap((definition) => {
-    const photo = photoByKey(definition.photoKey);
-    if (!photo) return [];
-    return [{ ...definition, photo, tagline: taglines[definition.id] }];
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
   });
+  const backdropScale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   const google = ratings.find(
     (rating) => rating.platform === "Google" && rating.status === "verified",
   );
-
-  const booking = ratings.find(
-    (rating) => rating.platform === "Booking.com" && rating.status === "verified",
-  );
-
+  const roomCount = publicValue(hotel.numberOfRooms);
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const bookingLink = whatsapp
     ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix"))
     : "/contact";
+  const socials = buildFooterSocials(tBooking("whatsapp.prefix")).filter((entry) => entry.href);
+  const thumbs = THUMB_KEYS.flatMap((key) => photoByKey(key) ?? []);
+  const roomPhoto = photoByKey("double-two-beds");
 
-  const { activeIndex, secondaryReady, slideRefs, photoRefs, slidesRef, railRef, goTo } =
-    useHeroMotion(slides.length, reduceMotion, rtl);
-
-  if (slides.length === 0) return null;
-
-  const activeTagline = slides[activeIndex]?.tagline ?? slides[0]!.tagline;
+  // One load sequence: the two words part, then the room rises between them.
+  const enter = (delay: number, from: { x?: number; y?: string | number }) => ({
+    initial: { opacity: 0, ...from },
+    animate: { opacity: 1, x: 0, y: 0 },
+    transition: timing(0.9, delay),
+  });
 
   return (
     <section
       id="home"
-      className="relative isolate -mt-header h-[100svh] min-h-[680px] overflow-hidden bg-brand-teal dark:bg-background"
+      ref={sectionRef}
+      className="relative -mt-header bg-brand-teal/30 p-2 sm:p-3 lg:p-5"
     >
-      <div ref={slidesRef} className="absolute inset-0 will-change-transform">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            ref={(node) => {
-              slideRefs.current[index] = node;
-            }}
-            data-slide={slide.id}
-            aria-hidden="true"
-            className={cn(
-              "absolute inset-0 overflow-hidden",
-              index === 0 ? "visible z-[2]" : "invisible z-0",
-            )}
+      <div className="relative flex flex-col overflow-hidden rounded-4xl bg-background px-3 pb-5 pt-18 sm:px-5 md:h-[calc(100svh-1.5rem)] md:max-h-[min(72rem,100vw)] md:min-h-176 lg:h-[calc(100svh-2.5rem)] lg:rounded-[2.75rem] lg:px-10 lg:pb-8">
+        <p className="flex items-center gap-1.5 px-1 text-xs text-muted-foreground lg:text-sm">
+          <MapPin className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+          {tHero("eyebrow")}
+        </p>
+
+        <div className="@container relative">
+          <h1>
+            <span className="sr-only">{tHero("slides.welcome.line1")} </span>
+            <span className="flex justify-between font-body text-[14.5cqw] font-normal leading-[1.15] tracking-[-0.06em] rtl:font-medium rtl:tracking-normal">
+              {tHero("slides.welcome.line2")
+                .split(" ")
+                .map((word, index) => (
+                  <m.span key={word} {...enter(0, { x: index === 0 ? 60 : -60 })}>
+                    {index > 0 && " "}
+                    {word}
+                  </m.span>
+                ))}
+            </span>
+          </h1>
+        </div>
+
+        <div className="mb-3 flex items-center gap-2 md:mb-4">
+          {socials.map(({ id, href, Icon }) => (
+            <a
+              key={id}
+              href={href ?? undefined}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={tFooter(id)}
+              className="grid size-10 place-items-center rounded-full bg-muted transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Icon />
+            </a>
+          ))}
+          <a
+            href="#gallery"
+            aria-label={tGallery("title")}
+            className="group ms-1 flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:ms-6"
           >
-            {(index === 0 || secondaryReady) && (
+            {thumbs.map((photo, index) => (
               <img
-                ref={(node) => {
-                  photoRefs.current[index] = node;
-                }}
-                {...responsiveImageProps(slide.photo.url, "hero")}
+                key={photo.key}
+                src={photoThumbUrl(photo.url)}
                 alt=""
-                width="1920"
-                height="1080"
-                fetchPriority={index === 0 ? "high" : undefined}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
+                width="64"
+                height="40"
                 className={cn(
-                  "absolute inset-0 size-full object-cover will-change-transform",
-                  slide.position,
+                  "h-10 rounded-full border-2 border-background object-cover transition-[margin] duration-300",
+                  index === 0 ? "w-16" : "-ms-3 w-10 group-hover:ms-0",
                 )}
               />
-            )}
-            <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/20 to-transparent" />
-            <div className="absolute inset-y-0 start-0 w-3/4 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />
+            ))}
+          </a>
+        </div>
+
+        <div className="relative isolate h-80 shrink-0 sm:h-96 md:h-auto md:min-h-0 md:flex-1">
+          {/* The city drifts closer on scroll while the room stays still, which gives the scene depth. */}
+          <div className="absolute inset-0 overflow-hidden rounded-3xl lg:rounded-[2.25rem]">
+            <m.img
+              src={heroBackdrop.src}
+              srcSet={heroBackdrop.srcSet}
+              sizes={heroBackdrop.sizes}
+              width={heroBackdrop.width}
+              height={heroBackdrop.height}
+              alt=""
+              className="size-full object-cover object-[50%_55%]"
+              style={reduceMotion ? {} : { scale: backdropScale }}
+            />
           </div>
-        ))}
-      </div>
+          {/* Taller than the panel: the walls rise over the title, the floor stays inside. */}
+          <div className="pointer-events-none absolute inset-x-0 -top-[28%] md:-top-[5%] lg:-top-[31%] bottom-0 overflow-hidden rounded-b-3xl lg:rounded-b-[2.25rem]">
+            <m.img
+              src={heroRoom.src}
+              srcSet={heroRoom.srcSet}
+              sizes={heroRoom.sizes}
+              width={heroRoom.width}
+              height={heroRoom.height}
+              alt={tGallery("items.double-balcony.alt")}
+              fetchPriority="high"
+              className="size-full object-contain object-bottom lg:h-[130%] lg:object-top"
+              {...enter(0.25, { y: "14%" })}
+            />
+          </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[20%] bg-linear-to-b from-transparent via-background/35 via-60% to-background"
-      />
+          <p className="absolute start-5 top-5 hidden max-w-52 rounded-3xl bg-background px-5 py-3.5 text-sm font-medium leading-6 lg:block">
+            {tHero("title")}
+          </p>
 
-      <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 z-20 pt-header",
-          FLOATING_SAFE_PADDING_BOTTOM,
-          "md:pb-[calc(8.5rem+env(safe-area-inset-bottom))]",
-        )}
-      >
-        <Container>
-          <div className="flex items-end justify-between gap-8">
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-white/90 rtl:tracking-normal">
-                <span className="h-px w-8 shrink-0 bg-brand-gold" />
-                {tHero("eyebrow")}
-              </p>
-              <h1 className="mt-3 text-balance font-display text-[clamp(2.5rem,8.5vw,5.75rem)] font-semibold uppercase leading-[1.04] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] rtl:leading-[1.3]">
-                <span className="block">{tHero("slides.welcome.line1")}</span>
-                <span className="block">{tHero("slides.welcome.line2")}</span>
-              </h1>
-              <div className="mt-3 h-7 md:mt-4 md:h-8">
-                <AnimatePresence mode="wait" initial={false}>
-                  <m.p
-                    key={activeIndex}
-                    initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: reduceMotion ? 0.01 : 0.45, ease: EASE_OUT },
-                    }}
-                    exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.01 : 0.2 } }}
-                    className="text-base text-white/90 md:text-lg"
-                  >
-                    {activeTagline}
-                  </m.p>
-                </AnimatePresence>
-              </div>
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full rounded-full px-6 shadow-gold sm:w-auto"
-                >
-                  <a
-                    href={bookingLink}
-                    target={whatsapp ? "_blank" : undefined}
-                    rel={whatsapp ? "noreferrer" : undefined}
-                  >
-                    {tHero("ctaPrimary")}
-                    <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="w-full rounded-full border-white/45 bg-white/10 px-6 text-white backdrop-blur-md hover:bg-white/20 hover:text-white sm:w-auto"
-                >
-                  <Link to="/rooms">{tHero("ctaSecondary")}</Link>
-                </Button>
-              </div>
-              <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
-                {google && (
-                  <span className="inline-flex items-center gap-2">
-                    <Star className="size-3.5 fill-brand-gold text-brand-gold" aria-hidden="true" />
-                    <LtrValue className="font-semibold text-white">
-                      {google.score.toFixed(1)}/{google.outOf}
-                    </LtrValue>
-                    <span>{tHero("google")}</span>
-                    {google.reviewCount !== null && (
-                      <span className="text-white/70">
-                        {tReviews("reviewCount", { count: google.reviewCount })}
-                      </span>
-                    )}
-                  </span>
-                )}
-                {booking && (
-                  <span className="hidden items-center gap-2 sm:inline-flex">
-                    <LtrValue className="font-semibold text-white">
-                      {booking.score.toFixed(1)}/{booking.outOf}
-                    </LtrValue>
-                    <span>{tHero("bookingAward")}</span>
-                  </span>
-                )}
-              </p>
-              <div className="mt-5 flex items-center gap-2 md:hidden">
-                {slides.map((slide, index) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    aria-label={tGallery(`items.${slide.photo.key}.alt`)}
-                    aria-pressed={index === activeIndex}
-                    onClick={() => goTo(index)}
-                    className={cn(
-                      "h-1.5 rounded-full transition-[width,background-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
-                      index === activeIndex ? "w-7 bg-white" : "w-3 bg-white/45",
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
-            <div
-              ref={railRef}
-              role="group"
-              aria-label={tGallery("title")}
-              className="hidden shrink-0 items-center gap-3 will-change-transform md:flex"
+          <div className="absolute inset-x-0 bottom-0 mx-auto flex h-16 w-72 items-end justify-center md:h-18 md:w-88">
+            <svg
+              viewBox="0 0 352 72"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="absolute inset-0 size-full fill-background"
             >
-              {slides.map((slide, index) => {
-                const isActive = index === activeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    aria-label={tGallery(`items.${slide.photo.key}.alt`)}
-                    aria-pressed={isActive}
-                    onClick={() => goTo(index)}
-                    className={cn(
-                      "block size-14 overflow-hidden rounded-full border-2 border-white/80 bg-muted shadow-[0_10px_26px_rgba(0,0,0,0.28)] transition-[opacity,box-shadow] duration-500 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal dark:focus-visible:ring-offset-background",
-                      isActive
-                        ? "opacity-100 ring-2 ring-white/50 ring-offset-2 ring-offset-transparent"
-                        : "opacity-70",
-                    )}
-                  >
-                    <img
-                      src={photoThumbUrl(slide.photo.url)}
-                      alt=""
-                      width="144"
-                      height="144"
-                      loading={index === 0 ? "eager" : "lazy"}
-                      decoding="async"
-                      className="size-full object-cover"
-                    />
-                  </button>
-                );
-              })}
-            </div>
+              <path d="M0 72C16 72 24 66 32 54L56 18C64 6 72 0 88 0H264C280 0 288 6 296 18L320 54C328 66 336 72 352 72Z" />
+            </svg>
+            <Button asChild size="lg" className="relative h-12 rounded-full px-6">
+              <a
+                href={bookingLink}
+                target={whatsapp ? "_blank" : undefined}
+                rel={whatsapp ? "noreferrer" : undefined}
+              >
+                <MessageCircle aria-hidden="true" />
+                {tHero("ctaPrimary")}
+              </a>
+            </Button>
           </div>
-        </Container>
+        </div>
+
+        <div className="mt-4 flex gap-3 lg:absolute lg:bottom-18 lg:end-20 lg:mt-0 lg:items-end">
+          {google && (
+            <Link to="/reviews" className={CARD_CLASS}>
+              <span className="flex items-center gap-1.5 text-3xl lg:text-4xl">
+                <LtrValue>{google.score.toFixed(1)}</LtrValue>
+                <Star className="size-4 fill-brand-gold text-brand-gold" aria-hidden="true" />
+              </span>
+              <span className="text-xs leading-5 text-muted-foreground">
+                {tHero("google")}
+                {google.reviewCount !== null && (
+                  <span className="block">
+                    {tReviews("reviewCount", { count: google.reviewCount })}
+                  </span>
+                )}
+              </span>
+            </Link>
+          )}
+          {roomCount !== null && roomPhoto && (
+            <Link to="/rooms" className={cn(CARD_CLASS, "group")}>
+              <img
+                src={photoThumbUrl(roomPhoto.url)}
+                alt=""
+                width="128"
+                height="96"
+                className="hidden h-24 w-full rounded-2xl object-cover lg:[@media(min-height:48rem)]:block"
+              />
+              <span className="text-3xl lg:text-4xl">{roomCount}</span>
+              <span className="text-xs leading-5 text-muted-foreground">{tHero("roomsCount")}</span>
+              <span className="hidden size-9 place-items-center rounded-full bg-foreground text-background lg:grid">
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );
