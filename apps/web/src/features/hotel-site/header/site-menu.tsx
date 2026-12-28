@@ -10,6 +10,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Bell, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollPanel } from "@/components/ui/scroll-panel";
 import { AuthHeaderLink } from "@/features/auth/header-entry";
 import { useAuthSession } from "@/features/auth/session-hooks";
 import { useNotifications } from "@/features/notifications/notifications-context";
@@ -112,53 +113,55 @@ export function SiteMenu() {
               reduceMotion ? { duration: 0.15 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
             data-slot="site-menu-panel"
-            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-6.25rem)] w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overscroll-y-contain overflow-y-auto rounded-3xl border border-border/60 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ltr:origin-top-right rtl:origin-top-left"
+            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-[min(18rem,calc(100vw-2rem))] rounded-3xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur-xl ltr:origin-top-right rtl:origin-top-left"
           >
-            <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
-              {primaryNavItems.map((item, index) => (
-                <m.div
-                  key={item.id}
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: reduceMotion ? 0.12 : 0.18,
-                    delay: reduceMotion ? 0 : index * 0.03,
-                  }}
-                >
-                  <Link
-                    to={item.to}
-                    activeOptions={{ exact: true }}
-                    onClick={() => setOpen(false)}
-                    className="flex min-h-12 items-center justify-center rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    activeProps={{
-                      className:
-                        "flex min-h-12 items-center justify-center rounded-2xl bg-muted px-4 py-3 text-center text-base font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            <ScrollPanel className="max-h-[calc(100dvh-6.25rem)] p-3">
+              <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
+                {primaryNavItems.map((item, index) => (
+                  <m.div
+                    key={item.id}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: reduceMotion ? 0.12 : 0.18,
+                      delay: reduceMotion ? 0 : index * 0.03,
                     }}
                   >
-                    {tNav(item.key)}
+                    <Link
+                      to={item.to}
+                      activeOptions={{ exact: true }}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-12 items-center justify-center rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      activeProps={{
+                        className:
+                          "flex min-h-12 items-center justify-center rounded-2xl bg-muted px-4 py-3 text-center text-base font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      }}
+                    >
+                      {tNav(item.key)}
+                    </Link>
+                  </m.div>
+                ))}
+              </nav>
+              <div className="mt-1 border-t border-border/60 pt-1">
+                {user ? (
+                  <Link
+                    to="/account"
+                    search={{ tab: "notifications" }}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Bell className="size-5" aria-hidden="true" />
+                    <span>{tAccount("notifications.heading")}</span>
+                    {unreadBadge ? (
+                      <span className="rounded-full bg-brand-gold px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                        {unreadBadge}
+                      </span>
+                    ) : null}
                   </Link>
-                </m.div>
-              ))}
-            </nav>
-            <div className="mt-1 border-t border-border/60 pt-1">
-              {user ? (
-                <Link
-                  to="/account"
-                  search={{ tab: "notifications" }}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Bell className="size-5" aria-hidden="true" />
-                  <span>{tAccount("notifications.heading")}</span>
-                  {unreadBadge ? (
-                    <span className="rounded-full bg-brand-gold px-2 py-0.5 text-xs font-bold text-primary-foreground">
-                      {unreadBadge}
-                    </span>
-                  ) : null}
-                </Link>
-              ) : null}
-              <AuthHeaderLink mobile onNavigate={() => setOpen(false)} />
-            </div>
+                ) : null}
+                <AuthHeaderLink mobile onNavigate={() => setOpen(false)} />
+              </div>
+            </ScrollPanel>
           </m.div>
         )}
       </AnimatePresence>

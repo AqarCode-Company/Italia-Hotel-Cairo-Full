@@ -40,7 +40,9 @@ function LogoLockup() {
 
 export function SiteHeader() {
   const { t } = useSiteCopy("nav");
-  const isHome = useRouterState({ select: (state) => state.location.pathname === "/" });
+  // The page on screen, not the one being loaded: `location` changes first, and
+  // the bar would move while the previous page is still visible.
+  const isHome = useRouterState({ select: (state) => state.matches.at(-1)?.routeId === "/" });
   const [docked, setDocked] = useState(false);
 
   useEffect(() => {
@@ -51,14 +53,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "pointer-events-none sticky top-0 z-50 h-header",
-        // On the home page the bar sits inside the hero frame.
-        isHome ? "px-2 sm:px-3 lg:px-5" : "px-0 sm:px-3 lg:px-5",
-        docked ? "pt-2" : isHome && "pt-2 sm:pt-3 lg:pt-5",
-      )}
-    >
+    <header className="pointer-events-none sticky top-0 z-50 h-header px-2 sm:px-3 lg:px-5">
       <a
         href="#main-content"
         className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -67,14 +62,21 @@ export function SiteHeader() {
       </a>
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex h-16 items-center justify-between gap-3 border transition-[max-width,background-color,box-shadow] duration-500 ease-out",
-          docked
-            ? "max-w-5xl rounded-full border-border bg-background/85 px-3 shadow-lift backdrop-blur-md"
-            : "max-w-full border-transparent px-4 sm:px-6 lg:px-10",
+          "pointer-events-auto relative isolate mx-auto flex h-16 items-center justify-between gap-3 transition-[max-width,padding,translate] duration-400 ease-in-out",
+          docked ? "max-w-5xl translate-y-2 px-3" : "max-w-full sm:px-6 lg:px-10",
+          // On the home page the bar sits inside the hero frame.
+          !docked && (isHome ? "translate-y-2 px-4 sm:translate-y-3 lg:translate-y-5" : "px-2"),
         )}
       >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 -z-20 rounded-full border border-border bg-background/85 shadow-lift backdrop-blur-md transition-opacity duration-400",
+            docked ? "opacity-100" : "opacity-0",
+          )}
+        />
         <LogoLockup />
-        <HeaderNav docked={docked} />
+        <HeaderNav docked={docked} atScreenEdge={!isHome} />
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <HeaderActions />
           <SiteMenu />

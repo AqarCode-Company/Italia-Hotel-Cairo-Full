@@ -11,6 +11,9 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient, user: null as SessionUser | null },
     scrollRestoration: true,
+    // A new page opens at its top. Without this the global smooth scrolling runs
+    // through the new page from the old scroll position.
+    scrollRestorationBehavior: "instant",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
   });

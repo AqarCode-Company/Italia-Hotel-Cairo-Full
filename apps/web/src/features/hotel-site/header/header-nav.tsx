@@ -8,41 +8,51 @@ const LINK_CLASS =
 
 /**
  * Primary links inside a notch that hangs from the top edge. Once the page
- * scrolls (`docked`), the notch gives way to a plain pill in the compact bar.
- * `-top-px` covers the bar's transparent border, which would show as a thin line.
+ * scrolls (`docked`), the notch fades and leaves the plain pill behind it. Both
+ * shapes share one box, so the links never move between the two states.
+ * `atScreenEdge` extends the notch upwards, to cover the gap while the bar
+ * slides between the home page's frame and the top of the screen.
  */
-export function HeaderNav({ docked = false }: { docked?: boolean }) {
+export function HeaderNav({
+  docked = false,
+  atScreenEdge = false,
+}: {
+  docked?: boolean;
+  atScreenEdge?: boolean;
+}) {
   const { t: tA11y } = useSiteCopy("a11y");
   const { t: tNav } = useSiteCopy("nav");
   return (
     <nav
-      className={cn(
-        "absolute start-1/2 hidden -translate-x-1/2 items-center gap-1.5 rtl:translate-x-1/2 md:flex",
-        docked ? "top-1/2 -translate-y-1/2 rounded-full bg-foreground p-1" : "-top-px h-16 px-14",
-      )}
+      className="absolute start-1/2 top-0 hidden h-16 -translate-x-1/2 items-center gap-1.5 px-14 rtl:translate-x-1/2 md:flex"
       aria-label={tA11y("mainNavigation")}
     >
-      {!docked && (
-        <svg
-          viewBox="0 0 400 64"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 size-full fill-foreground"
-        >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-13 inset-y-2.5 -z-10 rounded-full bg-foreground"
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-0 -top-px h-16 text-foreground transition-[opacity,translate] duration-400 -z-10",
+          docked && "-translate-y-2 opacity-0",
+        )}
+      >
+        {atScreenEdge && <span className="absolute inset-x-0 bottom-full h-5 bg-current" />}
+        <svg viewBox="0 0 400 64" preserveAspectRatio="none" className="size-full fill-current">
           <path d="M0 0H400C386 0 380 6 374 15L352 48C345 59 338 64 325 64H75C62 64 55 59 48 48L26 15C20 6 14 0 0 0Z" />
         </svg>
-      )}
+      </span>
       {primaryNavItems.map((item) => (
         <Link
           key={item.id}
           to={item.to}
           activeOptions={{ exact: true }}
-          className={cn(
-            LINK_CLASS,
-            "border-background/30 text-background hover:border-background hover:bg-background/10",
-          )}
-          activeProps={{
-            className: cn(LINK_CLASS, "border-background bg-background text-foreground"),
+          className={LINK_CLASS}
+          activeProps={{ className: "border-background bg-background text-foreground" }}
+          inactiveProps={{
+            className:
+              "border-background/30 text-background hover:border-background hover:bg-background/10",
           }}
         >
           {tNav(item.key)}

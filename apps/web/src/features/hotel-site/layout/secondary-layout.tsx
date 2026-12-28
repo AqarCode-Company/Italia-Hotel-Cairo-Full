@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Phone } from "lucide-react";
 import { photoByKey } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
+import { ScrollPanel } from "@/components/ui/scroll-panel";
 import { publicFact, publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
 import { photoSurface, surface } from "@/lib/surfaces";
@@ -152,31 +153,27 @@ export function SecondaryLayout({ pageKey, children }: { pageKey: string; childr
   return (
     <Container className="pb-20 md:pb-28 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:pt-6 xl:grid-cols-[14rem_minmax(0,1fr)_13rem]">
       <aside className="hidden lg:block">
-        <nav
-          aria-label={navLabel}
-          className={cn(surface, SIDE_PANEL, "flex flex-col overflow-y-auto p-3")}
-        >
-          {groups.map((group) => (
-            <div key={group.titleKey} className="mb-2 shrink-0">
-              <p className="px-3 pb-1 pt-1.5 text-xs text-muted-foreground/80">
-                {tNav(group.titleKey)}
-              </p>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.to}>
-                    <SecondaryNavLink
-                      link={link}
-                      className="min-h-8 rounded-lg px-3 tall:min-h-11"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="mt-auto">
-            <SidebarContact />
-          </div>
-        </nav>
+        <ScrollPanel className={cn(surface, SIDE_PANEL, "p-3")} footer={<SidebarContact />}>
+          <nav aria-label={navLabel}>
+            {groups.map((group) => (
+              <div key={group.titleKey} className="mb-2 last:mb-0">
+                <p className="px-3 pb-1 pt-1.5 text-xs text-muted-foreground/80">
+                  {tNav(group.titleKey)}
+                </p>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.to}>
+                      <SecondaryNavLink
+                        link={link}
+                        className="min-h-8 rounded-lg px-3 tall:min-h-11"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </ScrollPanel>
       </aside>
 
       <MobileNav links={groups.flatMap((group) => group.links)} label={navLabel} />
