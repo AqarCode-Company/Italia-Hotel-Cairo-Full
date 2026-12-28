@@ -35,7 +35,7 @@ function ConsentToggle({ id, checked, onToggle, title, description }: ConsentTog
         aria-checked={checked}
         onClick={onToggle}
         className={cn(
-          "relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
           checked
             ? "border-brand-gold bg-brand-gold"
             : "border-border bg-background hover:border-foreground/30",
@@ -190,7 +190,7 @@ export function CookieConsentBanner() {
                     variant="ghost"
                     size="sm"
                     onClick={() => setCustomizing(true)}
-                    className="me-auto rounded-full px-3 text-xs text-muted-foreground hover:text-foreground"
+                    className="me-auto px-3 text-muted-foreground hover:text-foreground"
                   >
                     <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                     {t("cookies.customize")}
@@ -200,7 +200,6 @@ export function CookieConsentBanner() {
                     variant="outline"
                     size="sm"
                     onClick={() => saveAndClose(false, false)}
-                    className="rounded-full px-4 text-xs"
                   >
                     {t("cookies.essentialOnly")}
                   </Button>
@@ -208,7 +207,7 @@ export function CookieConsentBanner() {
                     type="button"
                     size="sm"
                     onClick={() => saveAndClose(true, true)}
-                    className="rounded-full px-4 text-xs shadow-gold"
+                    className="shadow-gold"
                   >
                     {t("cookies.acceptAll")}
                   </Button>
@@ -221,7 +220,7 @@ export function CookieConsentBanner() {
                       variant="ghost"
                       size="sm"
                       onClick={() => setCustomizing(false)}
-                      className="me-auto rounded-full px-3 text-xs text-muted-foreground hover:text-foreground"
+                      className="me-auto px-3 text-muted-foreground hover:text-foreground"
                     >
                       {t("cookies.back")}
                     </Button>
@@ -231,7 +230,6 @@ export function CookieConsentBanner() {
                     variant="outline"
                     size="sm"
                     onClick={() => saveAndClose(preferencesEnabled, analyticsEnabled)}
-                    className="rounded-full px-4 text-xs"
                   >
                     {t("cookies.save")}
                   </Button>
@@ -239,7 +237,7 @@ export function CookieConsentBanner() {
                     type="button"
                     size="sm"
                     onClick={() => saveAndClose(true, true)}
-                    className="rounded-full px-4 text-xs shadow-gold"
+                    className="shadow-gold"
                   >
                     {t("cookies.acceptAll")}
                   </Button>

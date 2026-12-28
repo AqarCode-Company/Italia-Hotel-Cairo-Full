@@ -77,7 +77,7 @@ function SecondaryNavLink({ link, className }: { link: PageLink; className: stri
     <Link
       to={link.to}
       className={cn(
-        "flex items-center text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary",
+        "flex items-center text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary",
         className,
       )}
     >
@@ -91,7 +91,7 @@ function SidebarContact() {
   const landline = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
   const rowClass =
-    "flex min-h-8 items-center gap-1.5 text-[0.6875rem] text-foreground transition-colors hover:text-primary";
+    "flex min-h-8 items-center gap-1.5 text-xs text-foreground transition-colors hover:text-primary";
   return (
     <div className="mt-3 shrink-0 rounded-xl bg-muted/60 p-3">
       <p className="mb-1 text-sm font-semibold">{tNav("help")}</p>
@@ -157,7 +157,7 @@ export function SecondaryLayout({ pageKey, children }: { pageKey: string; childr
           <nav aria-label={navLabel}>
             {groups.map((group) => (
               <div key={group.titleKey} className="mb-2 last:mb-0">
-                <p className="px-3 pb-1 pt-1.5 text-xs text-muted-foreground/80">
+                <p className="px-3 pb-1 pt-1.5 text-xs text-muted-foreground">
                   {tNav(group.titleKey)}
                 </p>
                 <ul>
@@ -165,7 +165,7 @@ export function SecondaryLayout({ pageKey, children }: { pageKey: string; childr
                     <li key={link.to}>
                       <SecondaryNavLink
                         link={link}
-                        className="min-h-8 rounded-lg px-3 tall:min-h-11"
+                        className="min-h-8 rounded-xl px-3 tall:min-h-11"
                       />
                     </li>
                   ))}

@@ -18,7 +18,7 @@ import { useSiteCopy } from "../site-context-hooks";
 
 const THUMB_KEYS = ["triple", "lounge", "breakfast"] as const;
 const CARD_CLASS =
-  "flex flex-1 flex-col gap-2 rounded-3xl bg-muted p-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:w-38 lg:flex-none lg:items-center lg:bg-background lg:p-3 lg:text-center";
+  "flex flex-1 flex-col gap-2 rounded-2xl bg-muted p-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:w-38 lg:flex-none lg:items-center lg:bg-background lg:p-3 lg:text-center";
 
 export function HeroSection() {
   const { t: tHero } = useSiteCopy("hero");
@@ -55,7 +55,7 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative -mt-header bg-brand-teal/30 p-2 sm:p-3 lg:p-5"
     >
-      <div className="relative flex flex-col overflow-hidden rounded-4xl bg-background px-3 pb-5 pt-18 sm:px-5 md:h-[calc(100svh-1.5rem)] md:max-h-[min(72rem,100vw)] md:min-h-176 lg:h-[calc(100svh-2.5rem)] lg:rounded-[2.75rem] lg:px-10 lg:pb-8">
+      <div className="relative flex flex-col overflow-hidden rounded-4xl bg-background px-3 pb-5 pt-18 sm:px-5 md:h-[calc(100svh-1.5rem)] md:max-h-[min(72rem,100vw)] md:min-h-176 lg:h-[calc(100svh-2.5rem)] lg:rounded-4xl lg:px-10 lg:pb-8">
         <p className="flex items-center gap-1.5 px-1 text-xs text-muted-foreground lg:text-sm">
           <MapPin className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
           {tHero("eyebrow")}
@@ -85,7 +85,7 @@ export function HeroSection() {
               target="_blank"
               rel="noreferrer"
               aria-label={tFooter(id)}
-              className="grid size-10 place-items-center rounded-full bg-muted transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="grid size-10 place-items-center rounded-full bg-muted transition-colors hover:bg-foreground hover:text-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Icon />
             </a>
@@ -93,7 +93,7 @@ export function HeroSection() {
           <a
             href="#gallery"
             aria-label={tGallery("title")}
-            className="group ms-1 flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:ms-6"
+            className="group ms-1 flex rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:ms-6"
           >
             {thumbs.map((photo, index) => (
               <img
@@ -114,7 +114,7 @@ export function HeroSection() {
         <div className="relative isolate h-80 shrink-0 sm:h-96 md:h-auto md:min-h-0 md:flex-1">
           <CityBackdrop target={sectionRef} offset={["start start", "end start"]} loading="eager" />
           {/* Taller than the panel: the walls rise over the title, the floor stays inside. */}
-          <div className="pointer-events-none absolute inset-x-0 -top-[28%] md:-top-[5%] lg:-top-[31%] bottom-0 overflow-hidden rounded-b-3xl lg:rounded-b-[2.25rem]">
+          <div className="pointer-events-none absolute inset-x-0 -top-[28%] md:-top-[5%] lg:-top-[31%] bottom-0 overflow-hidden rounded-b-2xl lg:rounded-b-4xl">
             <m.img
               src={heroRoom.src}
               srcSet={heroRoom.srcSet}
@@ -128,7 +128,7 @@ export function HeroSection() {
             />
           </div>
 
-          <p className="absolute start-5 top-5 hidden max-w-52 rounded-3xl bg-background px-5 py-3.5 text-sm font-medium leading-6 lg:block">
+          <p className="absolute start-5 top-5 hidden max-w-52 rounded-2xl bg-background px-5 py-3.5 text-sm font-medium leading-6 lg:block">
             {tHero("title")}
           </p>
 
@@ -141,7 +141,7 @@ export function HeroSection() {
             >
               <path d="M0 72C16 72 24 66 32 54L56 18C64 6 72 0 88 0H264C280 0 288 6 296 18L320 54C328 66 336 72 352 72Z" />
             </svg>
-            <Button asChild size="lg" className="relative h-12 rounded-full px-6">
+            <Button asChild size="lg" className="relative">
               <a
                 href={bookingLink}
                 target={whatsapp ? "_blank" : undefined}

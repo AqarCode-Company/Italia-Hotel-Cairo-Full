@@ -55,13 +55,13 @@ export function UnitCard({
           )}
           <div className="mt-auto flex flex-wrap gap-2 pt-5">
             {detailsLink && (
-              <Button asChild variant="outline" className="grow rounded-full">
+              <Button asChild variant="outline" className="grow px-3.5">
                 <Link to="/rooms/$slug" params={{ slug: unit.categoryId }}>
                   {tCommon("readMore")}
                 </Link>
               </Button>
             )}
-            <Button asChild className="grow rounded-full">
+            <Button asChild className="grow px-3.5">
               <Link to="/booking" search={{ room: unit.id }}>
                 {tRoom("ask")}
               </Link>

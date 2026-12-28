@@ -133,12 +133,12 @@ export function ContactPageSection() {
             {rateLimited ? t("rateLimited") : t("successBody")}
           </p>
           {whatsapp && (
-            <Button type="button" size="lg" className="w-full rounded-full" onClick={openWhatsApp}>
+            <Button type="button" size="lg" className="w-full" onClick={openWhatsApp}>
               {t("whatsappAlso")}
               <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
             </Button>
           )}
-          <Button type="button" variant="ghost" className="w-full rounded-full" onClick={reset}>
+          <Button type="button" variant="ghost" className="w-full" onClick={reset}>
             {t("reset")}
           </Button>
         </div>
@@ -277,7 +277,7 @@ export function ContactPageSection() {
             />
           </div>
           <div className="flex flex-col gap-3 sm:col-span-2">
-            <Button type="submit" size="lg" disabled={pending} className="h-11 w-full rounded-full">
+            <Button type="submit" size="lg" disabled={pending} className="w-full">
               {pending ? t("form.sending") : t("form.submitDirect")}
               {!pending && <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />}
             </Button>
@@ -286,7 +286,7 @@ export function ContactPageSection() {
                 type="button"
                 size="lg"
                 variant="outline"
-                className="h-11 w-full rounded-full"
+                className="w-full"
                 onClick={openWhatsApp}
               >
                 {t("form.submitWhatsApp")}

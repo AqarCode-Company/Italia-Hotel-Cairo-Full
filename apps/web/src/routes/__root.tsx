@@ -62,7 +62,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error.title")}</h1>
+        <h1 className="font-display text-2xl font-semibold text-foreground">{t("error.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("error.body")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button
@@ -70,11 +70,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="min-h-11 rounded-full px-5 py-2.5"
           >
             {t("error.retry")}
           </Button>
-          <Button asChild variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
+          <Button asChild variant="outline">
             <Link to="/">{t("error.home")}</Link>
           </Button>
         </div>

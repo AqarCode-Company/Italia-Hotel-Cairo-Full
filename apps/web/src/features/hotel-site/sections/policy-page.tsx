@@ -108,11 +108,11 @@ export function PolicyPage({
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Button asChild className="h-11 rounded-full px-5">
+        <Button asChild>
           <Link to="/contact">{tChrome("chrome.contactCta")}</Link>
         </Button>
         {related.map((link) => (
-          <Button key={link.to} asChild variant="outline" className="h-11 rounded-full px-5">
+          <Button key={link.to} asChild variant="outline">
             <a
               href={link.to}
               {...(isExternal(link.to) ? { target: "_blank", rel: "noreferrer" } : {})}

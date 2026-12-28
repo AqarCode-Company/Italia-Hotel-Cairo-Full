@@ -70,7 +70,7 @@ export function PrivacyPanel({
         <Button
           type="button"
           variant="outline"
-          className="min-h-11 w-fit rounded-full px-5"
+          className="w-fit"
           disabled={exportPending}
           onClick={() => void download()}
         >
@@ -97,7 +97,7 @@ export function PrivacyPanel({
         <Button
           type="button"
           variant="outline"
-          className="min-h-11 w-fit rounded-full px-5"
+          className="w-fit"
           disabled={deletePending || Boolean(openRequest)}
           onClick={() => void requestDeletion()}
         >

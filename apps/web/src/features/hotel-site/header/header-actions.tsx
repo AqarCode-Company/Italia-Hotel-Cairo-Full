@@ -69,7 +69,7 @@ export function HeaderActions() {
       {/* Phones already have a booking entry in the floating navigation. */}
       <Button
         asChild
-        className="group hidden h-10 shrink-0 gap-2 rounded-full bg-muted p-1 text-foreground transition-colors duration-300 hover:bg-accent md:inline-flex xl:ps-5"
+        className="group hidden min-h-10 shrink-0 gap-2 bg-muted p-1 text-foreground transition-colors duration-300 hover:bg-accent md:inline-flex xl:ps-5"
       >
         <Link to="/booking" aria-label={label} title={label}>
           <span className="hidden text-sm font-semibold xl:inline">{label}</span>

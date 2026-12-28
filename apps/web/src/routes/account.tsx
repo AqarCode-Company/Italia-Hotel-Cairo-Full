@@ -51,7 +51,7 @@ function AccountPending() {
   return (
     <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-3xl">
-        <Card className="rounded-3xl border-border bg-card shadow-soft">
+        <Card className="rounded-2xl border-border bg-card shadow-soft">
           <CardContent className="grid gap-3 p-6 sm:p-8" aria-busy="true">
             <p className="text-sm leading-6 text-muted-foreground">{t("loading")}</p>
             <div className="h-16 w-16 animate-pulse rounded-full bg-muted/60" aria-hidden="true" />
@@ -113,12 +113,12 @@ function AccountPage() {
   if (account.failed || !header) {
     return (
       <Container className={pageSpacing}>
-        <div className="mx-auto grid w-full max-w-md gap-4 rounded-3xl border border-border bg-card p-6 text-center sm:p-8">
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+        <div className="mx-auto grid w-full max-w-md gap-4 rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
+          <h1 className="font-display text-2xl font-semibold text-foreground">
             {t("pageError.title")}
           </h1>
           <p className="text-sm leading-6 text-muted-foreground">{t("pageError.body")}</p>
-          <Button className="mx-auto min-h-11 rounded-full px-5" onClick={retry}>
+          <Button className="mx-auto" onClick={retry}>
             {t("pageError.retry")}
           </Button>
         </div>

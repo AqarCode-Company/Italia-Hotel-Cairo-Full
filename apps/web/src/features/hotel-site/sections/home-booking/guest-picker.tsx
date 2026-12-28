@@ -1,6 +1,7 @@
 import { Minus, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { selectedPill } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 import { HOME_BOOKING_FIELD_CLASS } from "./date-field";
 
@@ -55,7 +56,6 @@ export function GuestPicker({
               type="button"
               size="icon"
               variant="outline"
-              className="size-8 rounded-full"
               aria-label={decreaseLabel}
               disabled={guests <= 1}
               onClick={() => onGuestsChange(Math.max(1, guests - 1))}
@@ -69,7 +69,6 @@ export function GuestPicker({
               type="button"
               size="icon"
               variant="outline"
-              className="size-8 rounded-full"
               aria-label={increaseLabel}
               disabled={guests >= maxGuests}
               onClick={() => onGuestsChange(Math.min(maxGuests, guests + 1))}
@@ -90,7 +89,7 @@ export function GuestPicker({
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                   roomFilter === type.id
-                    ? "border-foreground bg-foreground text-background"
+                    ? selectedPill
                     : "border-border bg-background text-foreground hover:bg-muted",
                 )}
               >

@@ -201,12 +201,7 @@ export function PersonalPanel({
             {t("personal.saved")}
           </p>
         ) : null}
-        <Button
-          type="button"
-          className="min-h-11 w-fit rounded-full px-5"
-          disabled={pending}
-          onClick={() => void save()}
-        >
+        <Button type="button" className="w-fit" disabled={pending} onClick={() => void save()}>
           {pending ? t("personal.saving") : t("personal.save")}
         </Button>
       </section>

@@ -128,7 +128,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           {badge ? (
             <span
               aria-hidden="true"
-              className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-gold px-1 text-[0.625rem] font-bold leading-4 text-primary-foreground"
+              className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-gold px-1 text-xs font-bold leading-4 text-primary-foreground"
             >
               {badge}
             </span>
@@ -146,7 +146,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
             type="button"
             variant="ghost"
             size="sm"
-            className="h-9 rounded-full px-3 text-xs"
+            className="px-3"
             disabled={unread === 0 || marking}
             onClick={() => void onMarkAll()}
           >

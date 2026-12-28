@@ -37,4 +37,30 @@ describe("Tailwind source guard", () => {
 
     expect(violations).toEqual([]);
   });
+
+  it("keeps every page on the shared shapes described in docs/design.md", () => {
+    const rules: [RegExp, string][] = [
+      [/rounded-(b-|t-)?3xl|rounded-\[[\d.]+rem\]/, "cards and photos: rounded-2xl"],
+      [/text-\[(\d|0\.)[\d.]*(px|rem)\]/, "smallest text: text-xs"],
+      [/text-(muted-)?foreground\/\d/, "faded text fails contrast: text-muted-foreground"],
+      [/focus-visible:outline-none/, "focus-visible:outline-hidden with ring-2"],
+      [/(?<!drop-)shadow-(md|lg|xl|2xl)\b/, "shadow-soft, shadow-lift or shadow-gold"],
+    ];
+    const buttonShape = /(?<![\w-])(rounded-full|h-9|h-10|h-11|h-12|min-h-11|min-h-12)(?![\w-])/;
+    const violations = sourceFiles(sourceRoot)
+      .filter((path) => !path.includes("/components/ui/") && !path.includes("/test/"))
+      .flatMap((path) => {
+        const source = readFileSync(path, "utf8");
+        const found = rules.filter(([pattern]) => pattern.test(source)).map(([, fix]) => fix);
+        for (const [tag] of source.matchAll(/<Button\b(?:[^<>]|=>)*>/g)) {
+          const classes = /className="([^"]*)"/.exec(tag)?.[1] ?? "";
+          if (!tag.includes('size="icon"') && buttonShape.test(classes)) {
+            found.push("button height and shape come from its size prop");
+          }
+        }
+        return found.map((fix) => `${path}: ${fix}`);
+      });
+
+    expect(violations).toEqual([]);
+  });
 });

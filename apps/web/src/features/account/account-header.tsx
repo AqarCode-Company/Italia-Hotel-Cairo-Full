@@ -32,9 +32,7 @@ export function AccountHeader({ header }: { header: AccountHeaderData }) {
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="truncate font-display text-2xl font-semibold tracking-tight text-foreground">
-            {name}
-          </h1>
+          <h1 className="truncate font-display text-2xl font-semibold text-foreground">{name}</h1>
         </div>
       </div>
       <div className="grid gap-1">

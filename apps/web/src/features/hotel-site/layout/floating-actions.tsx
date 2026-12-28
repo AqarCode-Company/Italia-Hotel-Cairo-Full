@@ -33,7 +33,7 @@ export function FloatingActions() {
                 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
               }}
-              className="pointer-events-auto inline-flex size-12 items-center justify-center rounded-full border border-border/70 bg-card/95 text-foreground shadow-lift backdrop-blur transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="pointer-events-auto inline-flex size-12 items-center justify-center rounded-full border border-border/70 bg-card/95 text-foreground shadow-lift backdrop-blur transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={t("scrollToTop")}
             >
               <ArrowUp className="size-5" aria-hidden="true" />
@@ -50,7 +50,7 @@ export function FloatingActions() {
               href={buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix"))}
               target="_blank"
               rel="noreferrer"
-              className="pointer-events-auto ml-auto inline-flex size-12 items-center justify-center rounded-full bg-whatsapp text-white shadow-lift transition-colors hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="pointer-events-auto ml-auto inline-flex size-12 items-center justify-center rounded-full bg-whatsapp text-white shadow-lift transition-colors hover:bg-whatsapp-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               aria-label={t("openWhatsApp")}
             >
               <span

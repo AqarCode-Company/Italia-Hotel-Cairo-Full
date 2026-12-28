@@ -96,7 +96,7 @@ export function AmenitiesSection() {
                 const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
                 return (
                   <li key={amenity.id} className="flex items-start gap-3 text-sm">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-brand-gold">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-brand-gold">
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
                     <span className="pt-1.5">{tAmenities(`items.${amenity.id}`)}</span>

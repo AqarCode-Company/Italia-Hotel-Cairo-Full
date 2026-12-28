@@ -23,7 +23,7 @@ export function NotificationsPanel() {
           type="button"
           variant="outline"
           size="sm"
-          className="min-h-11 rounded-full px-4"
+
           disabled={unread === 0}
           onClick={() => void markAllRead()}
         >
@@ -42,19 +42,14 @@ export function NotificationsPanel() {
           <p role="alert" className="text-sm text-destructive">
             {t("notifications.error")}
           </p>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-h-11 w-fit rounded-full px-5"
-            onClick={() => void refresh()}
-          >
+          <Button type="button" variant="outline" className="w-fit" onClick={() => void refresh()}>
             {t("notifications.retry")}
           </Button>
         </div>
       ) : items.length === 0 ? (
         <div className="grid gap-3">
           <p className="text-sm leading-6 text-muted-foreground">{t("notifications.empty")}</p>
-          <Button asChild variant="outline" className="min-h-11 w-fit rounded-full px-5">
+          <Button asChild variant="outline" className="w-fit">
             <Link to="/booking">{t("bookings.emptyCta")}</Link>
           </Button>
         </div>
@@ -99,7 +94,7 @@ export function NotificationsPanel() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="min-h-11 rounded-full px-3 text-xs"
+                    className="px-3"
                     onClick={() => void markRead(item.id)}
                   >
                     {t("notifications.markRead")}

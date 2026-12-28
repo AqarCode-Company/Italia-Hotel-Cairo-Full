@@ -52,7 +52,7 @@ export function CategoryDetailSection({ categoryId }: Props) {
     <Section standalone>
       {/* Breadcrumb */}
       <nav
-        aria-label={tA11y("mainNavigation")}
+        aria-label={tA11y("breadcrumb")}
         className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
       >
         <Link to="/" className="inline-flex min-h-6 items-center hover:text-primary">
@@ -63,7 +63,9 @@ export function CategoryDetailSection({ categoryId }: Props) {
           {tNav("rooms")}
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="font-medium text-foreground">{tRooms(categoryNameKey)}</span>
+        <span aria-current="page" className="font-medium text-foreground">
+          {tRooms(categoryNameKey)}
+        </span>
       </nav>
 
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
@@ -90,9 +92,10 @@ export function CategoryDetailSection({ categoryId }: Props) {
                   type="button"
                   onClick={() => setActivePhoto(index)}
                   className={cn(
-                    "relative aspect-[4/3] overflow-hidden rounded-lg border-2 bg-muted",
+                    "relative aspect-[4/3] overflow-hidden rounded-xl border-2 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring bg-muted",
                     index === activePhoto ? "border-primary" : "border-transparent",
                   )}
+                  aria-pressed={index === activePhoto}
                   aria-label={tGallery(`items.${photo.key}.alt`)}
                 >
                   <SkeletonImage
@@ -141,7 +144,7 @@ export function CategoryDetailSection({ categoryId }: Props) {
 
           {features.length > 0 && specSourceRoom && (
             <>
-              <h2 className="mt-8 text-sm font-semibold">{tRoom("features")}</h2>
+              <h2 className="mt-8 font-display text-2xl font-semibold">{tRoom("features")}</h2>
               <ul className="mt-3 grid gap-2 text-sm text-muted-foreground">
                 {features.map((feature) => (
                   <li key={feature.id} className="flex items-center gap-2">
@@ -157,13 +160,13 @@ export function CategoryDetailSection({ categoryId }: Props) {
             {tRooms("roomCount", { count: categoryUnits.length })}
           </p>
 
-          <Button asChild size="lg" className="mt-5 w-full rounded-full">
+          <Button asChild size="lg" className="mt-5 w-full">
             <Link to="/booking" search={{ room: categoryId }}>
               {tRoom("ask")}
               <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           </Button>
-          <Button asChild variant="ghost" className="mt-3 w-full rounded-full">
+          <Button asChild variant="ghost" className="mt-3 w-full">
             <Link to="/rooms">{tRoom("backToRooms")}</Link>
           </Button>
         </div>

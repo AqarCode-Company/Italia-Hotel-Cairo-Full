@@ -15,7 +15,6 @@ import { AuthHeaderLink } from "@/features/auth/header-entry";
 import { useAuthSession } from "@/features/auth/session-hooks";
 import { useNotifications } from "@/features/notifications/notifications-context";
 import { badgeCount } from "@/lib/notifications";
-import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 import { HEADER_CONTROL_CLASS } from "./header-control";
 import { primaryNavItems } from "./nav-items";
@@ -85,10 +84,11 @@ export function SiteMenu() {
         ref={triggerRef}
         type="button"
         variant="outline"
+        size="icon"
         aria-expanded={open}
         aria-controls="hotel-site-menu-panel"
         aria-label={open ? tNav("closeMenu") : tNav("openMenu")}
-        className={cn(HEADER_CONTROL_CLASS, "p-0")}
+        className={HEADER_CONTROL_CLASS}
         onClick={toggle}
       >
         <m.span
@@ -113,7 +113,7 @@ export function SiteMenu() {
               reduceMotion ? { duration: 0.15 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
             data-slot="site-menu-panel"
-            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-[min(18rem,calc(100vw-2rem))] rounded-3xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur-xl ltr:origin-top-right rtl:origin-top-left"
+            className="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-border/60 bg-background/95 shadow-lift backdrop-blur-xl ltr:origin-top-right rtl:origin-top-left"
           >
             <ScrollPanel className="max-h-[calc(100dvh-6.25rem)] p-3">
               <nav aria-label={tA11y("mainNavigation")} className="grid gap-0.5">
@@ -131,10 +131,10 @@ export function SiteMenu() {
                       to={item.to}
                       activeOptions={{ exact: true }}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-12 items-center justify-center rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex min-h-12 items-center justify-center rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                       activeProps={{
                         className:
-                          "flex min-h-12 items-center justify-center rounded-2xl bg-muted px-4 py-3 text-center text-base font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "flex min-h-12 items-center justify-center rounded-2xl bg-muted px-4 py-3 text-center text-base font-semibold text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                       }}
                     >
                       {tNav(item.key)}
@@ -148,7 +148,7 @@ export function SiteMenu() {
                     to="/account"
                     search={{ tab: "notifications" }}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Bell className="size-5" aria-hidden="true" />
                     <span>{tAccount("notifications.heading")}</span>

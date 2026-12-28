@@ -31,7 +31,7 @@ export function AuthHeaderLink({
       <Link
         to={to}
         onClick={onNavigate}
-        className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-base text-foreground transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Icon className="size-5" aria-hidden="true" />
         <span>{label}</span>

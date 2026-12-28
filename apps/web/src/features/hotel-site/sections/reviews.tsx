@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 import { featuredReviews, ratings } from "@/data/reviews";
 
-import { surface } from "@/lib/surfaces";
+import { surface, selectedPill } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
@@ -57,9 +57,10 @@ export function ReviewsSection() {
           <Button
             key={value}
             type="button"
-            variant={filter === value ? "default" : "outline"}
+            variant="outline"
             size="sm"
-            className="rounded-full"
+
+            className={cn(filter === value && selectedPill)}
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
           >

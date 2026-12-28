@@ -2,6 +2,7 @@ import { getDirection } from "@/i18n/config";
 import { ACCOUNT_TABS, type AccountTab } from "@/lib/account-profile";
 import { handleAccountTabKey } from "./tab-keyboard";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
+import { selectedPill } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 export function AccountTabStrip({
@@ -34,9 +35,7 @@ export function AccountTabStrip({
             onClick={() => onSelect(tab)}
             className={cn(
               "min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-              selected === tab
-                ? "bg-card text-foreground shadow-soft"
-                : "text-muted-foreground hover:text-foreground",
+              selected === tab ? selectedPill : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t(`tabs.${tab}` as `tabs.${AccountTab}`)}

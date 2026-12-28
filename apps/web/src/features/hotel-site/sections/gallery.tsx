@@ -14,6 +14,7 @@ import { useGalleryMarquee } from "./gallery/use-gallery-marquee";
 
 export function GallerySection() {
   const { t: tGallery, locale } = useSiteCopy("gallery");
+  const { t: tA11y } = useSiteCopy("a11y");
   const rtl = getDirection(locale) === "rtl";
   const reveal = useReveal();
   const reduceMotion = useReducedMotion() ?? false;
@@ -74,7 +75,7 @@ export function GallerySection() {
                   if (!wasDragged()) setActiveIndex(realIndex);
                 }}
                 aria-label={tGallery("openImage", { number: realIndex + 1 })}
-                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
+                className="group relative h-80 w-60 shrink-0 overflow-hidden rounded-2xl border border-border/50 bg-muted text-start shadow-soft transition-shadow duration-300 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:h-[32rem] sm:w-80"
               >
                 <SkeletonImage
                   url={image.url}
@@ -111,7 +112,10 @@ export function GallerySection() {
           if (!open) setActiveIndex(null);
         }}
       >
-        <DialogContent className="w-fit max-w-[min(92vw,56rem)] rounded-2xl border-border bg-card p-3 shadow-2xl sm:p-5">
+        <DialogContent
+          closeLabel={tA11y("close")}
+          className="w-fit max-w-[min(92vw,56rem)] rounded-2xl border-border bg-card p-3 shadow-lift sm:p-5"
+        >
           {activeImage && (
             <>
               <DialogTitle className="sr-only">

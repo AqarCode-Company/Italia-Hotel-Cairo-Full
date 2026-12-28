@@ -20,6 +20,7 @@ import { useRoomPrice } from "../use-room-price";
 
 import { Container } from "../components/container";
 import { Section } from "../components/section";
+import { SectionHeading } from "../components/section-heading";
 import { RevealItem } from "../components/reveal";
 import { DateField, HOME_BOOKING_FIELD_CLASS } from "./home-booking/date-field";
 import { GuestPicker, type RoomFilter } from "./home-booking/guest-picker";
@@ -74,7 +75,7 @@ export function HomeBooking() {
   return (
     <>
       <Container className="relative z-30 mt-4 md:mt-6">
-        <div className="grid grid-cols-1 gap-1.5 rounded-3xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-1">
+        <div className="grid grid-cols-1 gap-1.5 rounded-2xl border border-border/70 bg-card/95 p-2 shadow-lift backdrop-blur-md sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-1">
           <div className={cn(HOME_BOOKING_FIELD_CLASS, "cursor-default")}>
             <MapPin className="size-4 shrink-0 self-start text-brand-gold" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
@@ -128,7 +129,7 @@ export function HomeBooking() {
           <Button
             asChild
             size="lg"
-            className="mt-1 h-11 gap-2 rounded-2xl px-5 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:size-12 lg:shrink-0 lg:self-center lg:rounded-full lg:px-0"
+            className="mt-1 sm:col-span-2 lg:col-auto lg:ms-1 lg:mt-0 lg:size-12 lg:shrink-0 lg:self-center lg:px-0"
           >
             <Link to="/booking" search={bookingSearch}>
               <Search className="size-4" aria-hidden="true" />
@@ -139,22 +140,18 @@ export function HomeBooking() {
       </Container>
 
       <Section id="rooms" reveal={false} className="pt-16 md:pt-24">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal">
-              {tRooms("eyebrow")}
-            </p>
-            <h2 className="mt-2 font-display text-4xl font-semibold leading-tight md:text-5xl">
-              {tHome("featuredRooms")}
-            </h2>
-          </div>
-          <Button asChild variant="outline" className="shrink-0 rounded-full">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+          <SectionHeading
+            align="start"
+            eyebrow={tRooms("eyebrow")}
+            title={tHome("featuredRooms")}
+            subtitle={tRooms("subtitle")}
+            className="mb-0 md:mb-0"
+          />
+          <Button asChild variant="outline">
             <Link to="/rooms">{tCommon("viewAll")}</Link>
           </Button>
         </div>
-        <p className="mb-6 max-w-2xl text-sm leading-7 text-muted-foreground">
-          {tRooms("subtitle")}
-        </p>
 
         {visibleCategories.length === 0 ? (
           <div className="rounded-2xl border border-border bg-muted/40 p-6 text-center">
@@ -162,7 +159,7 @@ export function HomeBooking() {
             <Button
               type="button"
               variant="outline"
-              className="mt-4 rounded-full"
+              className="mt-4"
               onClick={() => setRoomFilter("any")}
             >
               {t("anyRoom")}
@@ -184,7 +181,7 @@ export function HomeBooking() {
                   <Link
                     to="/rooms/$slug"
                     params={{ slug: cat.id }}
-                    className="group relative block h-72 overflow-hidden rounded-3xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-full lg:rounded-[2.25rem]"
+                    className="group relative block h-72 overflow-hidden rounded-2xl bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:h-full lg:rounded-4xl"
                   >
                     {photo && (
                       <img

@@ -504,12 +504,7 @@ export function BookingSection({
           </div>
           <div className="sm:col-span-2">
             {whatsapp ? (
-              <Button
-                type="submit"
-                size="lg"
-                disabled={pending}
-                className="h-11 w-full rounded-full"
-              >
+              <Button type="submit" size="lg" disabled={pending} className="w-full">
                 {pending ? t("form.sending") : t("submit")}
                 {!pending && <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />}
               </Button>
@@ -518,12 +513,12 @@ export function BookingSection({
                 <p className="font-medium text-foreground">{t("whatsappUnavailable")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {phone && (
-                    <Button asChild variant="outline" className="rounded-full">
+                    <Button asChild variant="outline">
                       <a href={`tel:${phone.value}`}>{t("callUs")}</a>
                     </Button>
                   )}
                   {email && (
-                    <Button asChild variant="outline" className="rounded-full">
+                    <Button asChild variant="outline">
                       <a href={`mailto:${email}`}>{t("emailUs")}</a>
                     </Button>
                   )}

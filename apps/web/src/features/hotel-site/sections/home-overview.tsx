@@ -71,7 +71,7 @@ export function HomeOverview() {
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           {lounge && (
-            <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted lg:rounded-[2.25rem]">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:rounded-4xl">
               <SkeletonImage
                 url={lounge.url}
                 usage="editorial"
@@ -83,12 +83,13 @@ export function HomeOverview() {
             </div>
           )}
           <div>
-            <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
-              {tAmenities("title")}
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground md:text-base">
-              {tAmenities("subtitle")}
-            </p>
+            <SectionHeading
+              align="start"
+              eyebrow={tAmenities("eyebrow")}
+              title={tAmenities("title")}
+              subtitle={tAmenities("subtitle")}
+              className="mb-0 md:mb-0"
+            />
             <ul className="mt-6 divide-y divide-border border-y border-border">
               {highlights.map((amenity, index) => {
                 const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
@@ -120,7 +121,7 @@ export function HomeOverview() {
       <Section>
         <div
           ref={ctaRef}
-          className="relative isolate overflow-hidden rounded-3xl px-6 py-16 text-center md:py-24 lg:rounded-[2.25rem]"
+          className="relative isolate overflow-hidden rounded-2xl px-6 py-16 text-center md:py-24 lg:rounded-4xl"
         >
           <CityBackdrop target={ctaRef} offset={["start end", "end start"]} />
           <div className="absolute inset-0 bg-black/60" />
@@ -132,7 +133,7 @@ export function HomeOverview() {
               {tHome("finalCtaBody")}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg" className="rounded-full px-6">
+              <Button asChild size="lg">
                 <a
                   href={
                     whatsapp ? buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix")) : "/contact"
@@ -148,7 +149,7 @@ export function HomeOverview() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-white/50 bg-transparent text-white hover:bg-white/15"
+                  className="border-white/50 bg-transparent text-white hover:bg-white/15"
                 >
                   <a href={`tel:${landline.value}`}>{tBooking("callUs")}</a>
                 </Button>

@@ -17,7 +17,7 @@ export function CityBackdrop({
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden rounded-3xl lg:rounded-[2.25rem]">
+    <div className="absolute inset-0 overflow-hidden rounded-2xl lg:rounded-4xl">
       <m.img
         src={heroBackdrop.src}
         srcSet={heroBackdrop.srcSet}

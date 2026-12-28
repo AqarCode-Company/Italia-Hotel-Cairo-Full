@@ -23,9 +23,31 @@ Rules:
 
 Cards, photos and small labels come from `surfaces.ts` (`surface`, `surfaceHover`, `photoSurface`, `eyebrow`). Colours are tokens in `src/styles.css`, with a light and a dark value each; do not write hex colours in components.
 
+## Shapes and sizes
+
+| Element | Style | Notes |
+| --- | --- | --- |
+| Button | Pill, from `<Button size>` | `default` 44 px, `lg` 48 px for a page's main action, `sm` 36 px for secondary rows. Do not set height, radius or side padding on the call |
+| Card, photo | `rounded-2xl` | `surface` or `photoSurface` |
+| Large photo on the home page | `lg:rounded-4xl` | Nowhere else |
+| Box inside a card, popover | `rounded-xl` | |
+| Chosen tab, filter or type | `selectedPill` | Gold stays for actions |
+| Form field | `rounded-md`, 44 px | Use `Input`, `Textarea`, `ListboxSelect`, `DatePicker` inside `FormField`; they share `fieldControl` |
+| Shadow | `shadow-soft`, `shadow-lift`, `shadow-gold` | At rest, floating, main action |
+
+## Colour and contrast
+
+Text needs 4.5:1 against its background, and field borders 3:1, in both themes. `primary` and `brand-gold` are darker in the light theme for that reason. Do not fade text with an opacity (`text-muted-foreground/60`).
+
 ## Type
 
+One size per level: page and section titles 36/48 px through `<SectionHeading>`, form titles 30 px, card titles 24 px, small text 12 px at least. No negative letter spacing on headings; it breaks Arabic letters apart.
+
 Headings use the display font and body text the body font. The font files are in `public/fonts/`, one per weight and script; `pnpm --dir apps/web run fonts` downloads them again.
+
+## Wording
+
+Arabic is Egyptian colloquial on every page, sign-in and errors included; policies keep a plain formal tone. An action keeps one name from button to message.
 
 ## Right to left
 
@@ -37,4 +59,4 @@ Reveals go through `useReveal` and `RevealItem`, which become instant when the v
 
 ## Before a visual change is done
 
-Check Arabic and English, light and dark, on a phone and a desktop width. The `bilingual-ui-check` skill in `.claude/skills/` automates the measurable part.
+Check Arabic and English, light and dark, on a phone and a desktop width. The `bilingual-ui-check` skill in `.claude/skills/` automates the measurable part, contrast included, and `src/test/styles.test.ts` refuses the shapes above when they are written by hand.

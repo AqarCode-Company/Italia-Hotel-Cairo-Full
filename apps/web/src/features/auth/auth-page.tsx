@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
-import { pageSpacing } from "@/lib/surfaces";
+import { pageSpacing, selectedPill } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
@@ -153,15 +153,15 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
   return (
     <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-md">
-        <Card className="rounded-3xl border-border bg-card shadow-soft">
+        <Card className="rounded-2xl border-border bg-card shadow-soft">
           <CardContent className="p-6 sm:p-8">
             {!configured ? (
               <div className="grid gap-3 text-center">
-                <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                <h1 className="font-display text-2xl font-semibold text-foreground">
                   {t("meta.title")}
                 </h1>
                 <p className="text-sm leading-6 text-muted-foreground">{t("notice.unavailable")}</p>
-                <Button asChild variant="outline" className="mt-2 min-h-11 rounded-full px-5">
+                <Button asChild variant="outline" className="mt-2">
                   <Link to="/">{t("notice.backHome")}</Link>
                 </Button>
               </div>
@@ -170,7 +170,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                 <span className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold">
                   <MailCheck className="size-6" aria-hidden="true" />
                 </span>
-                <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                <h1 className="font-display text-2xl font-semibold text-foreground">
                   {t("magicLink.sentTitle")}
                 </h1>
                 <p className="text-sm leading-6 text-muted-foreground">
@@ -178,12 +178,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                     ? t("magicLink.sentBodyNeutral")
                     : t("magicLink.sentBody", { email: sentTo })}
                 </p>
-                <Button
-                  type="button"
-                  className="mt-2 min-h-11 rounded-full px-5"
-                  disabled={cooldown > 0}
-                  onClick={resend}
-                >
+                <Button type="button" className="mt-2" disabled={cooldown > 0} onClick={resend}>
                   {cooldown > 0
                     ? t("magicLink.resendIn", { seconds: cooldown })
                     : t("magicLink.resend")}
@@ -191,7 +186,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                 <Button
                   type="button"
                   variant="ghost"
-                  className="min-h-11 rounded-full"
+
                   onClick={() => {
                     setStatus("idle");
                     setEmailError(null);
@@ -204,7 +199,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
             ) : (
               <div className="grid gap-6">
                 <div className="grid gap-2 text-center">
-                  <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                  <h1 className="font-display text-2xl font-semibold text-foreground">
                     {mode === "signin" ? t("title.signIn") : t("title.createAccount")}
                   </h1>
                   <p className="text-sm leading-6 text-muted-foreground">{t("subtitle")}</p>
@@ -221,9 +216,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                     aria-pressed={mode === "signin"}
                     className={cn(
                       "min-h-10 rounded-full",
-                      mode === "signin"
-                        ? "bg-card text-foreground shadow-soft hover:bg-card"
-                        : "text-muted-foreground",
+                      mode === "signin" ? selectedPill : "text-muted-foreground",
                     )}
                     onClick={() => switchMode("signin")}
                   >
@@ -235,9 +228,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                     aria-pressed={mode === "signup"}
                     className={cn(
                       "min-h-10 rounded-full",
-                      mode === "signup"
-                        ? "bg-card text-foreground shadow-soft hover:bg-card"
-                        : "text-muted-foreground",
+                      mode === "signup" ? selectedPill : "text-muted-foreground",
                     )}
                     onClick={() => switchMode("signup")}
                   >
@@ -272,7 +263,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                   </FormField>
                   <Button
                     type="submit"
-                    className="min-h-11 rounded-full px-5"
+
                     disabled={status === "pending"}
                   >
                     {status === "pending" ? t("magicLink.pending") : t("magicLink.submit")}
@@ -289,7 +280,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
                     <Button
                       type="button"
                       variant="outline"
-                      className="min-h-11 rounded-full px-5"
+
                       disabled={status === "pending"}
                       onClick={() => void continueWithGoogle()}
                     >

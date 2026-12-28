@@ -15,7 +15,7 @@ function LogoLockup() {
   return (
     <Link
       to="/"
-      className="inline-flex min-w-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex min-w-0 items-center gap-2.5 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={tA11y("logo")}
     >
       <img

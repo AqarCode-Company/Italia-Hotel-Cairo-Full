@@ -140,7 +140,7 @@ export function DatePicker({
           }}
           className={cn(
             fieldControl,
-            "h-11 justify-start gap-2 px-3 text-start font-normal",
+            "h-11 justify-start gap-2 px-3 text-start font-normal hover:bg-background",
             !selected && "text-muted-foreground",
           )}
         >
@@ -189,7 +189,7 @@ export function DatePicker({
           aria-expanded={open}
           className={cn(
             fieldControl,
-            "h-11 justify-start gap-2 px-3 text-start font-normal",
+            "h-11 justify-start gap-2 px-3 text-start font-normal hover:bg-background",
             !selected && "text-muted-foreground",
           )}
         >

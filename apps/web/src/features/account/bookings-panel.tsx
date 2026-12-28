@@ -22,12 +22,7 @@ export function BookingsPanel({
         <p role="alert" className="text-sm text-destructive">
           {t("bookings.error")}
         </p>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11 w-fit rounded-full px-5"
-          onClick={onRetry}
-        >
+        <Button type="button" variant="outline" className="w-fit" onClick={onRetry}>
           {t("bookings.retry")}
         </Button>
       </div>
@@ -38,7 +33,7 @@ export function BookingsPanel({
     return (
       <div className="grid gap-3 rounded-2xl border border-border bg-card p-5">
         <p className="text-sm leading-6 text-muted-foreground">{t("bookings.empty")}</p>
-        <Button asChild variant="outline" className="min-h-11 w-fit rounded-full px-5">
+        <Button asChild variant="outline" className="w-fit">
           <Link to="/contact">{t("bookings.emptyCta")}</Link>
         </Button>
       </div>

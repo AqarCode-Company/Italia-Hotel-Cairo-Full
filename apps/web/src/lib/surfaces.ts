@@ -22,6 +22,10 @@ export const pageSpacing = "pt-10 pb-8 md:pt-20 md:pb-12";
 export const eyebrow =
   "text-xs font-semibold uppercase tracking-eyebrow text-brand-gold rtl:tracking-normal";
 
+/** The chosen item in a group: tabs, filters and room types. */
+export const selectedPill =
+  "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background";
+
 /** Box shared by every form control, so inputs, selects and dates look the same. */
 export const fieldControl =
   "w-full rounded-md border border-input bg-background text-base shadow-xs transition-colors focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive md:text-sm";

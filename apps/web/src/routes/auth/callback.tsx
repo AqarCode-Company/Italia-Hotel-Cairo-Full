@@ -75,7 +75,7 @@ function AuthCallbackPage() {
   return (
     <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-md">
-        <Card className="rounded-3xl border-border bg-card shadow-soft">
+        <Card className="rounded-2xl border-border bg-card shadow-soft">
           <CardContent className="grid gap-3 p-6 text-center sm:p-8">
             {failure === null ? (
               <>
@@ -87,7 +87,7 @@ function AuthCallbackPage() {
               </>
             ) : (
               <>
-                <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                <h1 className="font-display text-2xl font-semibold text-foreground">
                   {t("callback.failedTitle")}
                 </h1>
                 <p className="text-sm leading-6 text-muted-foreground">
@@ -97,7 +97,7 @@ function AuthCallbackPage() {
                       ? t("callback.missingVerifier")
                       : t("callback.failedBody")}
                 </p>
-                <Button asChild className="mt-2 min-h-11 rounded-full px-5">
+                <Button asChild className="mt-2">
                   <Link to="/login" search={{ next: target }}>
                     {t("callback.backToLogin")}
                   </Link>

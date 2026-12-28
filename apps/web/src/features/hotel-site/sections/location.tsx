@@ -38,7 +38,7 @@ export function LocationSection() {
           </p>
           <AddressActions />
           <div className="mt-6 border-t border-border pt-6">
-            <h2 className="font-semibold">{tLocation("nearby")}</h2>
+            <h2 className="font-display text-2xl font-semibold">{tLocation("nearby")}</h2>
             <ul className="mt-3 grid gap-3">
               {hotel.nearby.map((place) => {
                 const distance = publicValue(place.distance);

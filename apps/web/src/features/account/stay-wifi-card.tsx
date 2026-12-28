@@ -77,11 +77,7 @@ export function StayWifiCard({ wifi }: { wifi: StayWifi }) {
           </div>
         </dl>
         {password === null ? null : (
-          <Button
-            type="button"
-            className="min-h-11 w-fit rounded-full px-5"
-            onClick={() => void copyPassword()}
-          >
+          <Button type="button" className="w-fit" onClick={() => void copyPassword()}>
             <Copy className="size-4" aria-hidden="true" />
             {t("wifi.copy")}
           </Button>

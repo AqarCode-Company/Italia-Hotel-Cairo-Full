@@ -23,6 +23,8 @@ The first numbered version.
 - The Wi-Fi QR code visible in a guest photo is covered.
 - Guest photos now tell the browser their real width.
 - A booking started from a room type page is saved again. The database refused it, so it reached WhatsApp only.
+- One look on every page: buttons, cards, headings and footer cards follow the rules in `docs/design.md`, and a test refuses hand-written exceptions.
+- Gold text, buttons, errors and field borders in the light theme are dark enough to read (WCAG AA). The UI check script now measures text contrast.
 - Booking and contact forms accept phone numbers typed with Arabic digits. Before, the form showed such a number as its example and then refused it.
 - Form fields share one look and line up, errors clear while typing, and sending an incomplete form moves to the first problem.
 - The guest limit in the booking form follows the chosen room: one for a single, two for a double.

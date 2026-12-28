@@ -8,6 +8,9 @@ description: Use when a change touches anything visitors see in apps/web (compon
 Unit tests do not run server rendering, hydration or real layout, so a page can
 pass all tests and still break in a browser. Check the production build there.
 
+Read `docs/design.md` before you change anything: it lists the one size, shape and
+colour rule for each element. Fix a mismatch in the shared component, not on one page.
+
 ## Run it
 
 From the repository root:
@@ -26,7 +29,7 @@ node .claude/skills/bilingual-ui-check/scripts/check-ui.cjs http://127.0.0.1:431
 List the routes you changed; with none, it covers the main pages. It tries
 every combination of ar/en, light/dark, and 360/1440 px. Stop the server after.
 
-It reports wrong `lang`/direction, sideways scrolling, untranslated keys,
+It reports text with too little contrast, wrong `lang`/direction, sideways scrolling, untranslated keys,
 controls cut off by the screen edge, broken images, script errors, and HTTP
 errors. If a fault may predate your change, compare with a build of `main`, and
 report it separately instead of dropping it.

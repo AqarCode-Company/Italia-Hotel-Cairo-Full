@@ -4,7 +4,7 @@ import { useSiteCopy } from "../site-context-hooks";
 import { primaryNavItems } from "./nav-items";
 
 const LINK_CLASS =
-  "inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-5 lg:text-sm";
+  "inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:px-5 lg:text-sm";
 
 /**
  * Primary links inside a notch that hangs from the top edge. Once the page

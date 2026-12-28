@@ -8,7 +8,7 @@ import { parseIsoDate } from "@/lib/booking-dates";
 const LazyBookingCalendar = lazy(() => import("../../components/booking-calendar"));
 
 export const HOME_BOOKING_FIELD_CLASS =
-  "flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl px-3 py-2.5 text-start transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl px-3 py-2.5 text-start transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 export function DateField({
   id,
