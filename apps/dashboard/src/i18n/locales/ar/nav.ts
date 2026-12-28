@@ -19,7 +19,6 @@ export const nav: NavDict = {
     switchToEn: "English",
     switchToAr: "العربية",
     signOut: "تسجيل الخروج",
-    myAccount: "حسابي",
   },
   sidebar: { expand: "توسيع الشريط الجانبي", collapse: "طي الشريط الجانبي" },
   roles: { admin: "مسؤول", reception: "استقبال" },

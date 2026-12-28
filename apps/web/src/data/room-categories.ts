@@ -30,32 +30,6 @@ export interface RoomCategory {
   specSourceRoomId: string;
 }
 
-/**
- * OWNER TO CONFIRM: proposed room names. One place for easy correction.
- * Keys in both languages are defined in i18n/ar/rooms.json and i18n/en/rooms.json
- * under the "units" namespace (e.g. rooms:units.single-1).
- * This record maps unit IDs to their i18n key suffix.
- */
-export const UNIT_I18N_KEYS: Readonly<Record<string, string>> = {
-  "single-1": "units.single-1",
-  "single-2": "units.single-2",
-  "double-1": "units.double-1",
-  "double-2": "units.double-2",
-  "triple-1": "units.triple-1",
-} as const;
-
-/**
- * @deprecated Use UNIT_I18N_KEYS + tRooms() instead.
- * Kept only as a type-safe reference for the unit IDs.
- */
-export const UNIT_NAMES: Readonly<Record<string, { readonly en: string }>> = {
-  "single-1": { en: "Single Room 1" },
-  "single-2": { en: "Single Room 2" },
-  "double-1": { en: "Double Room 1" },
-  "double-2": { en: "Double Room 2" },
-  "triple-1": { en: "Triple Room" },
-} as const;
-
 export const roomCategories: readonly RoomCategory[] = [
   {
     id: "single",
@@ -104,10 +78,6 @@ export const roomUnits: readonly RoomUnit[] = [
 
 export function getCategoryById(id: string): RoomCategory | undefined {
   return roomCategories.find((c) => c.id === id);
-}
-
-export function getUnitById(id: string): RoomUnit | undefined {
-  return roomUnits.find((u) => u.id === id);
 }
 
 export function getUnitPhotoKeys(unit: RoomUnit): readonly string[] {

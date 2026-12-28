@@ -30,11 +30,6 @@ export interface BookingSummary {
 export const BOOKING_LIST_COLUMNS =
   "reference_code, room_label, check_in, check_out, guests, status, created_at" as const;
 
-/** One query key per guest so a different account never reuses the cache. */
-export function myBookingsQueryKey(userId: string) {
-  return ["my-bookings", userId] as const;
-}
-
 export async function listMyBookings(client: SupabaseClient): Promise<BookingSummary[]> {
   const { data, error } = await client
     .from("inquiries")
@@ -56,26 +51,6 @@ export async function claimMyInquiries(client: SupabaseClient): Promise<number> 
   const { data, error } = await client.rpc("claim_inquiries");
   if (error) throw error;
   return typeof data === "number" ? data : 0;
-}
-
-/** Normalized email the claim may use, or null when it is not eligible. */
-export function claimableEmail(
-  accountEmail: string | null | undefined,
-  emailConfirmed: boolean,
-): string | null {
-  if (!emailConfirmed) return null;
-  const email = (accountEmail ?? "").trim().toLowerCase();
-  return email === "" ? null : email;
-}
-
-/** Mirrors the SQL claim comparison: trimmed and case-insensitive. */
-export function emailsMatchForClaim(
-  contactEmail: string | null | undefined,
-  accountEmail: string | null | undefined,
-): boolean {
-  const left = (contactEmail ?? "").trim().toLowerCase();
-  const right = (accountEmail ?? "").trim().toLowerCase();
-  return left !== "" && left === right;
 }
 
 export interface BookingDetail {

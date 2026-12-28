@@ -17,7 +17,6 @@ export interface NavDict {
     switchToEn: string;
     switchToAr: string;
     signOut: string;
-    myAccount: string;
   };
   sidebar: { expand: string; collapse: string };
   roles: { admin: string; reception: string };

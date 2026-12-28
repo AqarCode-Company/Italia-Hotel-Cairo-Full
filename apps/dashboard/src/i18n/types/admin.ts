@@ -7,7 +7,6 @@ export interface RoomsDict {
     colStatus: string;
     colBookable: string;
     colRatePlan: string;
-    colSort: string;
     colAvailability: string;
     colImages: string;
     noRooms: string;
@@ -22,13 +21,11 @@ export interface RoomsDict {
     manageImages: string;
     imagesTitle: string;
     imagesHint: string;
-    noRoomImages: string;
     storageRoomImages: string;
     noStorageRoomImages: string;
     uploadRoomImage: string;
     saveImages: string;
     close: string;
-    saveBookable: string;
     saved: string;
     saveError: string;
   };
@@ -46,7 +43,6 @@ export interface RatesDict {
     statusVerified: string;
     statusUnconfirmed: string;
     noRates: string;
-    editPrice: string;
     confirmSave: string;
     confirmSaveBody: string;
     save: string;
@@ -98,7 +94,6 @@ export interface UsersDict {
     inviteSmtpHint: string;
     inviteError: string;
     inviteErrorDuplicate: string;
-    changeRole: string;
     activate: string;
     deactivate: string;
     confirmDeactivate: string;
@@ -123,7 +118,6 @@ export interface AuditDict {
     personalDataNotice: string;
     colTable: string;
     colAction: string;
-    colActor: string;
     colRecord: string;
     colWhen: string;
     colBefore: string;
