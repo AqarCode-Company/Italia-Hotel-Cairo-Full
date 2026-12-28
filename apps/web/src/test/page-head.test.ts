@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   hotelPageHead,
@@ -54,5 +55,13 @@ describe("hotel page metadata", () => {
       const head = categoryPageHead(cat, "en");
       expect(head.links[0]).toEqual({ rel: "canonical", href: `/rooms/${cat}` });
     }
+  });
+
+  it("leaves the canonical address to each page, not to the layouts around it", () => {
+    // Links of nested routes add up, so one in a layout gives every page two.
+    const root = readFileSync("src/routes/__root.tsx", "utf8");
+    const rooms = readFileSync("src/routes/rooms.tsx", "utf8");
+    expect(root).not.toContain('rel: "canonical"');
+    expect(rooms).not.toContain("head:");
   });
 });

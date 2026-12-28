@@ -29,7 +29,7 @@ export function AllRoomsSection() {
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {roomUnits.map((unit, index) => (
-          <UnitCard key={unit.id} unit={unit} index={index} detailsLink />
+          <UnitCard key={unit.id} unit={unit} index={index} />
         ))}
         {whatsapp && (
           <RevealItem

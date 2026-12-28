@@ -37,7 +37,7 @@
       "alt": "Wooden vanity and mirror beside a bathroom door in a guest room"
     },
     "bathroom": {
-      "alt": "Marble-look bathroom with a sink, towels and toilet"
+      "alt": "The balcony room's marble-look bathroom with a sink and towels"
     },
     "lounge": {
       "alt": "Blue sofas in the reception lounge under photos of Aswan and the Pyramids"
@@ -56,6 +56,51 @@
     },
     "cairo-skyline": {
       "alt": "Cairo Tower and the Nile at sunset"
+    },
+    "single-window": {
+      "alt": "The single room's wide bed facing a tall window"
+    },
+    "single-fireplace": {
+      "alt": "TV above a decorative fireplace and a small seating corner in the single room"
+    },
+    "single-desk": {
+      "alt": "Desk, mirror, small fridge and kettle in the single room"
+    },
+    "single-bathroom": {
+      "alt": "The single room's bathroom"
+    },
+    "double-balcony-wide": {
+      "alt": "The whole balcony room: bed, TV and bathroom door"
+    },
+    "double-balcony-outside": {
+      "alt": "The room's balcony with a table and chairs"
+    },
+    "double-balcony-evening": {
+      "alt": "The balcony room in the evening with soft light under the bed"
+    },
+    "double-balcony-shower": {
+      "alt": "Shower, sink and lit mirror in the balcony room's bathroom"
+    },
+    "two-beds-close": {
+      "alt": "The two separate beds in the double room"
+    },
+    "two-beds-headboards": {
+      "alt": "The two beds with a nightstand between them"
+    },
+    "two-beds-desk": {
+      "alt": "TV, desk and mirror in the two-bed room"
+    },
+    "triple-wide-bed": {
+      "alt": "The triple room's wide bed under the flower painting"
+    },
+    "triple-three-beds": {
+      "alt": "All three beds and the TV in the triple room"
+    },
+    "triple-desk": {
+      "alt": "Desk and mirror beside a single bed in the triple room"
+    },
+    "triple-evening": {
+      "alt": "The triple room in the evening"
     },
     "guest-01": {
       "alt": "Guests with the hotel team at reception"
@@ -83,5 +128,7 @@
     "label": "Guest impressions gallery",
     "swapTo": "Show {{photo}} in the center",
     "centerNow": "Now showing in the center"
-  }
+  },
+  "photoOf": "Photo {{number}} of {{total}}",
+  "showAll": "See all {{count}} photos"
 }

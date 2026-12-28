@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { gallery, photoThumbUrl, responsiveImageProps } from "@/data/gallery";
 import { guestPhotos } from "@/data/guest-photos";
+import { roomPhotos } from "@/data/room-photos";
 
 const root = join(process.cwd(), "public/images");
 const folders = ["rooms", "common-areas", "food", "city", "impressions"];
@@ -16,6 +17,7 @@ const filesOnDisk = folders.flatMap((folder) =>
 
 const photoUrls = [
   ...gallery.map((photo) => photo.url),
+  ...roomPhotos.map((photo) => photo.url),
   ...guestPhotos.map((photo) => photo.src),
 ].filter((url) => folders.some((folder) => url.startsWith(`/images/${folder}/`)));
 

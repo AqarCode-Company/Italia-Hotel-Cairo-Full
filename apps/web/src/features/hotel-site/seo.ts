@@ -81,8 +81,7 @@ export function getPageSeo(pageOrPath: string, locale: Locale): PageSeo {
 
   // Category detail pages (single, double, triple)
   if (slug && (ALL_CATEGORY_IDS as readonly string[]).includes(slug)) {
-    const roomsT = getT(locale, "rooms");
-    const categoryName = roomsT(`rates.${slug}` as `rates.${typeof slug}`);
+    const categoryName = getT(locale, "gallery")(`categories.${slug}`);
     return {
       title: `${categoryName} | ${hotel.name}`,
       description: `${meta("pages.rooms.description")} ${categoryName}.`,

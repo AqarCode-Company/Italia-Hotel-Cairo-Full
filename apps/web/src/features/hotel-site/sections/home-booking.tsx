@@ -6,36 +6,29 @@ import { MapPin, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import { rates } from "@/data/rates";
-import { publicValue } from "@/data/types";
-
 import { hotelToday, maxGuestsFor, minCheckOut, parseIsoDate } from "@/lib/booking-dates";
 import { cn } from "@/lib/utils";
 
-import { roomCategories } from "@/data/room-categories";
-import { photoByKey } from "@/data/gallery";
+import { roomCategories, roomUnits, type RoomUnit } from "@/data/room-categories";
 
 import { useSiteCopy } from "../site-context-hooks";
-import { useRoomPrice } from "../use-room-price";
 
 import { Container } from "../components/container";
 import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
-import { RevealItem } from "../components/reveal";
+import { UnitCard } from "../components/unit-card";
 import { DateField, HOME_BOOKING_FIELD_CLASS } from "./home-booking/date-field";
 import { GuestPicker, type RoomFilter } from "./home-booking/guest-picker";
 
-function matchesFilter(categoryId: string, filter: RoomFilter): boolean {
-  if (filter === "any") return true;
-  if (filter === "single") return categoryId === "single";
-  if (filter === "double") return categoryId === "double";
-  return categoryId === "triple";
+/** One room of each type, or every room of the chosen type. */
+function roomsFor(filter: RoomFilter): readonly RoomUnit[] {
+  if (filter !== "any") return roomUnits.filter((unit) => unit.categoryId === filter);
+  return roomCategories.flatMap(({ id }) => roomUnits.find((unit) => unit.categoryId === id) ?? []);
 }
 
 export function HomeBooking() {
   const { t } = useSiteCopy("booking");
   const { t: tRooms, locale } = useSiteCopy("rooms");
-  const { t: tRoom } = useSiteCopy("room");
   const { t: tHome } = useSiteCopy("home");
   const { t: tCommon } = useSiteCopy("common");
 
@@ -50,7 +43,7 @@ export function HomeBooking() {
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
   const checkInMin = minCheckOut(checkInDate, today);
 
-  const visibleCategories = roomCategories.filter((cat) => matchesFilter(cat.id, roomFilter));
+  const visibleUnits = roomsFor(roomFilter);
 
   const roomTypes: Array<{ id: RoomFilter; label: string }> = [
     { id: "any", label: t("anyRoom") },
@@ -63,8 +56,6 @@ export function HomeBooking() {
     guests === 1
       ? t("bar.guestCount", { count: guests })
       : t("bar.guestCountPlural", { count: guests });
-
-  const { currencyKey, money } = useRoomPrice(locale);
 
   const bookingSearch = {
     ...(checkIn ? { checkIn } : {}),
@@ -153,74 +144,17 @@ export function HomeBooking() {
           </Button>
         </div>
 
-        {visibleCategories.length === 0 ? (
-          <div className="rounded-2xl border border-border bg-muted/40 p-6 text-center">
-            <p className="text-sm text-muted-foreground">{tRooms("noResults")}</p>
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-4"
-              onClick={() => setRoomFilter("any")}
-            >
-              {t("anyRoom")}
-            </Button>
-          </div>
-        ) : (
-          <div id="rooms-grid" className="flex flex-col gap-4 sm:h-96 sm:flex-row md:h-[28rem]">
-            {visibleCategories.map((cat, index) => {
-              const ratePlan = rates.find((r) => r.id === cat.ratePlanId);
-              const amount = ratePlan ? publicValue(ratePlan[currencyKey]) : undefined;
-              const photo = photoByKey(cat.photoKeys[0] ?? "");
-              const catName = tRooms(`rates.${cat.id}` as `rates.${typeof cat.id}`);
-              return (
-                <RevealItem
-                  key={cat.id}
-                  index={index}
-                  className="min-w-0 basis-0 transition-[flex-grow] duration-700 ease-out sm:grow sm:hover:grow-[1.8] sm:has-focus-visible:grow-[1.8] motion-reduce:transition-none"
-                >
-                  <Link
-                    to="/rooms/$slug"
-                    params={{ slug: cat.id }}
-                    className="group relative block h-72 overflow-hidden rounded-2xl bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:h-full lg:rounded-4xl"
-                  >
-                    {photo && (
-                      <img
-                        src={photo.url}
-                        alt=""
-                        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
-                    <div className="absolute start-4 top-4 max-w-[calc(100%-2rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
-                      {amount !== undefined ? (
-                        <>
-                          <p className="text-sm font-semibold leading-tight">
-                            {tCommon("from")} {money(amount)}
-                          </p>
-                          <p className="mt-0.5 text-xs text-muted-foreground">
-                            {tRooms("rates.unit")}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="text-sm font-semibold">{tRoom("priceOnRequest")}</p>
-                      )}
-                    </div>
-                    <div className="absolute inset-x-4 bottom-4 text-start text-white">
-                      <h3 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                        {catName}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-white/85">
-                        {tRooms("roomCount", { count: cat.roomIds.length })}
-                      </p>
-                    </div>
-                  </Link>
-                </RevealItem>
-              );
-            })}
-          </div>
-        )}
+        <div id="rooms-grid" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleUnits.map((unit, index) => (
+            <UnitCard
+              key={unit.id}
+              unit={unit}
+              index={index}
+              headingLevel={3}
+              stay={bookingSearch}
+            />
+          ))}
+        </div>
 
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-6 text-muted-foreground">
           {tRooms("rates.ownerNote")}

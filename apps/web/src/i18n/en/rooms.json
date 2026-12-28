@@ -2,12 +2,9 @@
   "eyebrow": "Stay your way",
   "title": "Rooms",
   "subtitle": "Compare the rooms available now and ask for today's rate on WhatsApp.",
-  "noResults": "No rooms match these filters.",
-  "roomCount": "Rooms in this category: {{count}}",
   "helpTitle": "Not sure which room?",
   "helpBody": "Send us your dates and number of guests on WhatsApp, and we will suggest the best room available.",
   "helpCta": "Ask on WhatsApp",
-  "unitsTitle": "Rooms in this category",
   "units": {
     "single-1": "Single Room 1",
     "single-2": "Single Room 2",

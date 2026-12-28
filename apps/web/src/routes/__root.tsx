@@ -117,10 +117,6 @@ export const Route = createRootRouteWithContext<{
           href,
         })),
         { rel: "icon", href: "/images/logo-crest.webp", type: "image/webp" },
-        { rel: "canonical", href: "/" },
-        { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
-        { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
-        { rel: "alternate", hrefLang: "x-default", href: "/?lang=ar" },
       ],
     };
   },

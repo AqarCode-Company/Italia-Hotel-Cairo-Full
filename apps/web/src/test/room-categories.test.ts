@@ -5,10 +5,12 @@ import {
   OLD_SLUG_TO_CATEGORY,
   ALL_UNIT_IDS,
   ALL_CATEGORY_IDS,
-  getUnitPhotoKeys,
+  getUnitPhotos,
 } from "@/data/room-categories";
 import { photoByKey } from "@/data/gallery";
 import { rates } from "@/data/rates";
+import { roomPhotos } from "@/data/room-photos";
+import { publicValue } from "@/data/types";
 
 describe("room category data consistency", () => {
   it("has 3 categories: single, double, triple", () => {
@@ -59,18 +61,25 @@ describe("room category data consistency", () => {
     }
   });
 
-  it("every category has at least one photo key", () => {
-    for (const cat of roomCategories) {
-      expect(cat.photoKeys.length).toBeGreaterThan(0);
+  it("shows each room only photos of its own kind, and never one photo for two rooms", () => {
+    for (const unit of roomUnits) {
+      const { photos } = getUnitPhotos(unit);
+      expect(photos.length, unit.id).toBeGreaterThan(1);
+      for (const photo of photos) expect(photo.kind, photo.key).toBe(unit.categoryId);
     }
+    const keys = roomUnits.flatMap((unit) => unit.photoKeys);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const key of keys) expect(photoByKey(key), key).toBeDefined();
   });
 
-  it("shows each category and unit only photos of its own kind of room", () => {
-    for (const cat of roomCategories) {
-      const units = roomUnits.filter((unit) => unit.categoryId === cat.id);
-      for (const key of [...cat.photoKeys, ...units.flatMap(getUnitPhotoKeys)]) {
-        expect(photoByKey(key)?.kind, key).toBe(cat.id);
-      }
-    }
+  it("uses every room photo", () => {
+    const keys = roomUnits.flatMap((unit) => unit.photoKeys);
+    for (const photo of roomPhotos) expect(keys).toContain(photo.key);
+  });
+
+  it("says so when a room borrows the photos of another", () => {
+    const borrowed = roomUnits.filter((unit) => getUnitPhotos(unit).borrowed);
+    expect(borrowed.map((unit) => unit.id)).toEqual(["single-2"]);
+    expect(borrowed.every((unit) => publicValue(unit.beds) == null)).toBe(true);
   });
 });

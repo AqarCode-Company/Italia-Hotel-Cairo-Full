@@ -1,11 +1,8 @@
 {
   "size": "{{size}} م²",
-  "sleeps": "تسع {{count}}",
   "ask": "اسأل عن الغرفة دي",
   "priceOnRequest": "اسأل عن سعر النهاردة",
-  "roomDetails": "تفاصيل الغرفة",
   "backToRooms": "ارجع لكل الغرف",
-  "features": "مزايا الغرفة",
   "items": {
     "economy-single": {
       "name": "غرفة إيكونومي مفردة",
@@ -26,7 +23,6 @@
       "name": "غرفة دبل بإطلالة على المدينة مع بلكونة",
       "beds": "سرير دبل + سرير كوين",
       "features": {
-        "balconyRoom": "فيه غرفة ببلكونة",
         "airConditioning": "تكييف",
         "satelliteTv": "تلفزيون ساتلايت",
         "privateBathroom": "حمام خاص",
@@ -44,5 +40,33 @@
         "electricKettle": "غلاية كهربائية"
       }
     }
+  },
+  "features": "في الغرفة",
+  "photosBorrowed": "الصور من غرفة تانية في نفس الفئة.",
+  "capacity": {
+    "single": "لفرد واحد",
+    "double": "لفردين",
+    "triple": "لتلات أفراد"
+  },
+  "beds": {
+    "wide": "سرير واسع",
+    "twoSeparate": "سريرين منفصلين",
+    "wideAndTwoSingle": "سرير واسع وسريرين مفردين"
+  },
+  "extras": {
+    "balcony": "بلكونة",
+    "desk": "مكتب ومراية"
+  },
+  "details": "التفاصيل",
+  "chooseRoom": "اختار الغرفة",
+  "breakfastIncluded": "الفطار داخل في السعر",
+  "whatsapp": "اسأل على واتساب",
+  "otherRooms": "غرف تانية",
+  "stay": {
+    "title": "قبل ما تحجز",
+    "checkIn": "الدخول من الساعة {{time}}",
+    "checkOut": "الخروج لحد الساعة {{time}}",
+    "children": "الفندق مش بيستقبل أطفال.",
+    "policies": "سياسات الفندق"
   }
 }

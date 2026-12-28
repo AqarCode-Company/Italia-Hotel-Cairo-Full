@@ -1,4 +1,5 @@
 import { guestPhotos } from "./guest-photos";
+import { roomPhotos } from "./room-photos";
 
 /** What the photo shows. Room photos carry the category they belong to. */
 export type GalleryKind =
@@ -60,8 +61,8 @@ export const gallery: GalleryImage[] = [
   },
   {
     key: "bathroom",
-    url: "/images/common-areas/bathrooms/shared-bathroom.webp",
-    kind: "details",
+    url: "/images/rooms/double-balcony/bathroom.webp",
+    kind: "double",
     maxWidth: 1200,
     rights: "unconfirmed",
   },
@@ -136,20 +137,23 @@ export const logo = {
 };
 
 export function photoByKey(key: string): GalleryImage | undefined {
-  return gallery.find((image) => image.key === key);
+  return (
+    gallery.find((image) => image.key === key) ?? roomPhotos.find((image) => image.key === key)
+  );
 }
 
 const IMAGE_SIZES = {
   hero: "100vw",
   galleryCard: "(min-width: 640px) 320px, 240px",
-  roomCard: "(min-width: 768px) 50vw, 100vw",
+  roomCard: "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
   editorial: "(min-width: 1024px) 50vw, 100vw",
   roomGallery: "(min-width: 1024px) 60vw, 100vw",
 } as const;
 
 export type ImageUsage = keyof typeof IMAGE_SIZES;
 
-/** Below this the 1080 px copy would be the photo itself; optimize-images.mjs agrees. */
+/** Below these widths the copy would be the photo itself; optimize-images.mjs agrees. */
+const MIN_WIDTH_FOR_640 = 640;
 const MIN_WIDTH_FOR_1080 = 1100;
 
 function stripExtension(url: string): string {
@@ -165,10 +169,11 @@ function photoSrcSet(url: string): string {
   const stem = stripExtension(url);
   const width =
     gallery.find((item) => item.url === url)?.maxWidth ??
+    roomPhotos.find((item) => item.url === url)?.maxWidth ??
     guestPhotos.find((item) => item.src === url)?.width;
   if (!width) return "";
   return [
-    `${stem}-640.webp 640w`,
+    ...(width > MIN_WIDTH_FOR_640 ? [`${stem}-640.webp 640w`] : []),
     ...(width > MIN_WIDTH_FOR_1080 ? [`${stem}-1080.webp 1080w`] : []),
     `${url} ${width}w`,
   ].join(", ");

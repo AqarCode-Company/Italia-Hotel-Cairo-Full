@@ -8,11 +8,13 @@
  *   - Photos are assigned by what they show (Dec 28, 2026): beds, rugs, wall art
  *     and mirror reflections. See docs/content-and-verification.md.
  *     OWNER TO CONFIRM: the single room photo, and which double is number 1.
- *   - No size, bed type, feature, or any other attribute is claimed here;
- *     those appear only via publicValue/publicFact from data/rooms.ts.
+ *   - Beds and extras of a unit are what its own photos show. Size and the
+ *     category's features come from data/rooms.ts through publicValue.
  */
 
+import { photoByKey, type GalleryImage } from "./gallery";
 import type { RatePlanId } from "./rates";
+import type { Fact } from "./types";
 
 export type CategoryId = "single" | "double" | "triple";
 
@@ -21,8 +23,6 @@ export interface RoomCategory {
   ratePlanId: RatePlanId;
   /** IDs of the physical units in this category, in sort order. */
   roomIds: readonly string[];
-  /** Photo keys from gallery.ts that show rooms of this category. */
-  photoKeys: readonly string[];
   /**
    * The old room ID whose published spec facts (sizeM2, features) may be
    * displayed for this category — only where publicValue/publicFact allows.
@@ -35,54 +35,102 @@ export const roomCategories: readonly RoomCategory[] = [
     id: "single",
     ratePlanId: "single",
     roomIds: ["single-1", "single-2"],
-    photoKeys: ["room-single"],
     specSourceRoomId: "superior-room",
   },
   {
     id: "double",
     ratePlanId: "double",
     roomIds: ["double-1", "double-2"],
-    photoKeys: ["double-balcony", "double-balcony-desk", "double-two-beds"],
     specSourceRoomId: "city-double-balcony",
   },
   {
     id: "triple",
     ratePlanId: "triple",
     roomIds: ["triple-1"],
-    photoKeys: ["triple"],
     specSourceRoomId: "design-triple-city-view",
   },
 ] as const;
 
+export type BedLayout = "wide" | "twoSeparate" | "wideAndTwoSingle";
+export type RoomExtra = "balcony" | "desk";
+
 export interface RoomUnit {
   readonly id: string;
   readonly categoryId: CategoryId;
-  /**
-   * Photos of this exact room. They replace the category's photoKeys;
-   * leave undefined when the photos cannot be tied to one unit.
-   */
-  readonly photoKeys?: readonly string[];
+  /** Photos of this exact room, cover first. Empty until the hotel sends some. */
+  readonly photoKeys: readonly string[];
+  readonly beds: Fact<BedLayout | null>;
+  readonly extras: readonly RoomExtra[];
 }
 
 export const roomUnits: readonly RoomUnit[] = [
-  { id: "single-1", categoryId: "single" },
-  { id: "single-2", categoryId: "single" },
+  {
+    id: "single-1",
+    categoryId: "single",
+    photoKeys: [
+      "room-single",
+      "single-window",
+      "single-fireplace",
+      "single-desk",
+      "single-bathroom",
+    ],
+    beds: { value: "wide", status: "verified" },
+    extras: ["desk"],
+  },
+  {
+    id: "single-2",
+    categoryId: "single",
+    photoKeys: [],
+    beds: { value: null, status: "unconfirmed" },
+    extras: [],
+  },
   {
     id: "double-1",
     categoryId: "double",
-    photoKeys: ["double-balcony", "double-balcony-desk"],
+    photoKeys: [
+      "double-balcony",
+      "double-balcony-wide",
+      "double-balcony-outside",
+      "double-balcony-desk",
+      "bathroom",
+      "double-balcony-shower",
+      "double-balcony-evening",
+    ],
+    beds: { value: "wide", status: "verified" },
+    extras: ["balcony", "desk"],
   },
-  { id: "double-2", categoryId: "double", photoKeys: ["double-two-beds"] },
-  { id: "triple-1", categoryId: "triple" },
-] as const;
+  {
+    id: "double-2",
+    categoryId: "double",
+    photoKeys: ["two-beds-close", "two-beds-desk", "two-beds-headboards", "double-two-beds"],
+    beds: { value: "twoSeparate", status: "verified" },
+    extras: ["desk"],
+  },
+  {
+    id: "triple-1",
+    categoryId: "triple",
+    photoKeys: ["triple", "triple-three-beds", "triple-wide-bed", "triple-desk", "triple-evening"],
+    beds: { value: "wideAndTwoSingle", status: "verified" },
+    extras: ["desk"],
+  },
+];
 
 export function getCategoryById(id: string): RoomCategory | undefined {
   return roomCategories.find((c) => c.id === id);
 }
 
-export function getUnitPhotoKeys(unit: RoomUnit): readonly string[] {
-  if (unit.photoKeys && unit.photoKeys.length > 0) return unit.photoKeys;
-  return getCategoryById(unit.categoryId)?.photoKeys ?? [];
+/**
+ * A room without photos of its own borrows those of another room in its
+ * category; `borrowed` lets the page say so. They start from the second photo,
+ * so the two cards do not look like one room listed twice.
+ */
+export function getUnitPhotos(unit: RoomUnit): { photos: GalleryImage[]; borrowed: boolean } {
+  const borrowed = unit.photoKeys.length === 0;
+  const source = borrowed
+    ? roomUnits.find((other) => other.categoryId === unit.categoryId && other.photoKeys.length > 0)
+    : unit;
+  const photos = (source?.photoKeys ?? []).flatMap((key) => photoByKey(key) ?? []);
+  return { photos: borrowed ? [...photos.slice(1), ...photos.slice(0, 1)] : photos, borrowed };
 }
 
 /** All valid unit IDs, in sort order. */

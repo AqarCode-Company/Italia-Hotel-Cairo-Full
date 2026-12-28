@@ -12,13 +12,16 @@ The first numbered version.
 - Automatic labels on pull requests and on issues opened from a form.
 - Supabase MCP server settings in `.mcp.json`; each developer signs in with their own account.
 - Guides for design and spacing, images, and operations; a web app README, a support page, a code of conduct and a feature request form.
+- Each room shows its own photos, 4 to 7 per room: swipe through them on the card, or open them full size on the room page.
 
 ### Changed
 
+- One room card on the home page, the rooms page and room pages, with guests, beds, features and price. A room page has a photo grid, a booking card, stay rules and a switch between rooms of the same type.
 - One spacing scale for every section and page, including the gap above the footer. See [Design](docs/design.md).
 
 ### Fixed
 
+- Every page named the home page as its original address for search engines, and room pages also named the rooms list. Each now names only itself.
 - Staff invitations open a dashboard page where the new person sets a password. Before, the link opened the hotel website and the account could never sign in.
 - The Wi-Fi QR code visible in a guest photo is covered.
 - Guest photos now tell the browser their real width.

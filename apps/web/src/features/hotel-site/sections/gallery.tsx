@@ -1,45 +1,22 @@
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
+import { Expand } from "lucide-react";
 import { gallery } from "@/data/gallery";
-import { getDirection } from "@/i18n/config";
 import { sectionSpacing } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
+import { PhotoLightbox } from "../components/photo-lightbox";
 import { useReveal } from "../components/use-reveal";
 import { SkeletonImage } from "../components/skeleton-image";
 import { useGalleryMarquee } from "./gallery/use-gallery-marquee";
 
 export function GallerySection() {
-  const { t: tGallery, locale } = useSiteCopy("gallery");
-  const { t: tA11y } = useSiteCopy("a11y");
-  const rtl = getDirection(locale) === "rtl";
+  const { t: tGallery } = useSiteCopy("gallery");
   const reveal = useReveal();
   const reduceMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const { sectionRef, trackRef, dragging, wasDragged, onPointerDown, onPointerMove, endDrag } =
     useGalleryMarquee(gallery.length, reduceMotion);
-
-  const activeImage = activeIndex === null ? null : gallery[activeIndex];
-  const changeImage = useCallback(
-    (amount: number) => {
-      if (activeIndex === null || gallery.length === 0) return;
-      setActiveIndex((activeIndex + amount + gallery.length) % gallery.length);
-    },
-    [activeIndex],
-  );
-
-  useEffect(() => {
-    if (activeIndex === null) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") changeImage(rtl ? -1 : 1);
-      if (event.key === "ArrowLeft") changeImage(rtl ? 1 : -1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, changeImage, rtl]);
 
   const slides = [...gallery, ...gallery];
 
@@ -106,71 +83,7 @@ export function GallerySection() {
         </div>
       </div>
 
-      <Dialog
-        open={activeIndex !== null}
-        onOpenChange={(open) => {
-          if (!open) setActiveIndex(null);
-        }}
-      >
-        <DialogContent
-          closeLabel={tA11y("close")}
-          className="w-fit max-w-[min(92vw,56rem)] rounded-2xl border-border bg-card p-3 shadow-lift sm:p-5"
-        >
-          {activeImage && (
-            <>
-              <DialogTitle className="sr-only">
-                {tGallery(`items.${activeImage.key}.alt`)}
-              </DialogTitle>
-              <DialogDescription className="sr-only">
-                {tGallery("imageNumber", { number: (activeIndex ?? 0) + 1 })}
-              </DialogDescription>
-              <div className="relative flex min-h-[16rem] items-center justify-center overflow-hidden rounded-xl bg-muted/60">
-                <AnimatePresence mode="wait">
-                  <m.img
-                    key={activeImage.key}
-                    src={activeImage.url}
-                    alt={tGallery(`items.${activeImage.key}.alt`)}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                    transition={{
-                      duration: reduceMotion ? 0.12 : 0.28,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="block max-h-[74dvh] w-auto max-w-full object-contain"
-                  />
-                </AnimatePresence>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-background/85 shadow-soft backdrop-blur-md hover:bg-background"
-                  aria-label={tGallery("previous")}
-                  onClick={() => changeImage(-1)}
-                >
-                  <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-background/85 shadow-soft backdrop-blur-md hover:bg-background"
-                  aria-label={tGallery("next")}
-                  onClick={() => changeImage(1)}
-                >
-                  <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
-                </Button>
-              </div>
-              <div className="flex items-center justify-between gap-4 px-1 pt-1 text-sm text-muted-foreground">
-                <p>{tGallery(`items.${activeImage.key}.alt`)}</p>
-                <span className="shrink-0 text-xs font-medium tabular-nums">
-                  {(activeIndex ?? 0) + 1} / {gallery.length}
-                </span>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <PhotoLightbox photos={gallery} index={activeIndex} onIndexChange={setActiveIndex} />
     </m.section>
   );
 }

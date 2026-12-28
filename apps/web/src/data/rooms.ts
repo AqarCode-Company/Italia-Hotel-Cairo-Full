@@ -54,7 +54,6 @@ export const rooms: Room[] = [
     sleeps: { value: 2, status: "verified" },
     photoKeys: ["double-balcony", "double-balcony-desk"],
     features: [
-      { id: "balconyRoom", status: "verified" },
       { id: "airConditioning", status: "verified" },
       { id: "satelliteTv", status: "verified" },
       { id: "privateBathroom", status: "verified" },
