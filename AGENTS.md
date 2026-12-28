@@ -8,3 +8,4 @@
 - Do not edit `apps/web/src/routeTree.gen.ts` by hand; the router generates it from route files.
 - Keep project documentation in `docs/`; use `docs/README.md` as its index and canonical map.
 - Before proposing application changes, run `pnpm run lint`, `pnpm run test`, and `pnpm run build` from the repository root, plus `pnpm --dir apps/web exec tsc --noEmit`.
+- Project skills live in `.claude/skills/`: `supabase-migration` for database work, `bilingual-ui-check` for visible changes in `apps/web`, and `hotel-content` for facts and copy.

@@ -16,15 +16,16 @@
     "satellite-tv": "تلفزيون ساتلايت",
     "private-bathroom": "حمام خاص مع بيديه",
     "kettle": "غلاية كهربائية",
-    "breakfast": "فطار مصري يتحضر على الطلب",
+    "breakfast": "فطار مصري على الطلب، داخل في السعر",
     "shared-kitchen": "مطبخ مشترك",
     "airport-transfer": "نقل من وإلى المطار برسوم",
     "elevator": "أسانسير",
     "luggage-storage": "تخزين الحقائب",
+    "housekeeping": "تنضيف يومي للغرف",
     "laundry": "غسيل وكي الملابس",
     "currency-exchange": "تبديل عملة وماكينة ATM",
     "minimarket": "سوبر ماركت صغير",
-    "tours-tickets": "جولات وخدمة تذاكر",
+    "tours-tickets": "حجز جولات وتذاكر",
     "microwave-safe": "ميكروويف وخزنة"
   }
 }

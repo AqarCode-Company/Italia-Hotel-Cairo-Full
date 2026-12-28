@@ -4,6 +4,9 @@
   "subtitle": "في قلب وسط البلد.",
   "address": "العنوان",
   "nearby": "أماكن قريبة",
+  "distanceM": "{{distance}} متر",
+  "distanceKm": "{{distance}} كم",
+  "distanceNote": "المسافات تقريبية، وطريق المشي ممكن يكون أطول.",
   "openMaps": "افتح في خرائط جوجل",
   "mapTitle": "خريطة توضح موقع فندق إيطاليا القاهرة في وسط البلد",
   "copyAddress": "انسخ العنوان",
@@ -13,7 +16,11 @@
     "metro-orabi": "محطة مترو العرابي",
     "museum": "المتحف المصري",
     "tahrir": "ميدان التحرير",
-    "talaat-harb": "شارع طلعت حرب",
+    "talaat-harb": "ميدان طلعت حرب",
+    "koshary-abou-tarek": "كشري أبو طارق",
+    "ramses-station": "محطة قطر رمسيس",
+    "khan-el-khalili": "خان الخليلي",
+    "cairo-tower": "برج القاهرة",
     "zamalek": "الزمالك",
     "airport": "مطار القاهرة الدولي"
   }

@@ -9,6 +9,7 @@ const faq: FaqItem[] = [
   { id: "breakfast", status: "verified" },
   { id: "check-in", status: "verified" },
   { id: "check-out", status: "verified" },
+  { id: "children", status: "verified" },
   { id: "pets", status: "verified" },
   { id: "nearby", status: "verified" },
   { id: "booking", status: "verified" },

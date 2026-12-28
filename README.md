@@ -81,7 +81,7 @@ All root scripts forward to `apps/web/`:
 ├── CONTRIBUTING.md        # Branch, commit, and PR workflow
 ├── SECURITY.md            # Vulnerability reporting policy
 ├── package.json           # Root workspace scripts forwarded to apps/web
-└── vercel.json            # TanStack Start framework declaration
+└── pnpm-workspace.yaml    # App list, so Vercel deploys only what changed
 ```
 
 ---

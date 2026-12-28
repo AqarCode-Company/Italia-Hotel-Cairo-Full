@@ -1,78 +1,37 @@
-import {
-  policyPages,
-  type PolicyItem,
-  type PolicyMode,
-  type PolicyPageContent,
-  type PolicySection,
-} from "@/data/policies";
+import { policyPages, type PolicyPageContent, type PolicySection } from "@/data/policies";
 import { rooms, type PublishedRoom } from "@/data/rooms";
 
 export function getPublishedRooms(): PublishedRoom[] {
   return rooms.filter((room): room is PublishedRoom => room.status === "verified");
 }
 
-interface PublishedPolicyItem extends PolicyItem {
-  readonly showPlaceholder: boolean;
-}
-
-interface PublishedPolicySection extends Omit<PolicySection, "items"> {
-  readonly items: readonly PublishedPolicyItem[];
-}
-
-export interface PublishedPolicyPage extends Omit<PolicyPageContent, "sections"> {
-  readonly sections: readonly PublishedPolicySection[];
-  readonly placeholderCount: number;
-  readonly indexable: boolean;
-}
-
-function publishItems(items: readonly PolicyItem[], mode: PolicyMode): PublishedPolicyItem[] {
-  return items
-    .filter((item) => mode === "demo" || item.status === "confirmed")
-    .map((item) => ({ ...item, showPlaceholder: item.status === "draft" }));
-}
-
-function publishSections(
-  sections: readonly PolicySection[],
-  mode: PolicyMode,
-): PublishedPolicySection[] {
-  return sections
-    .map((section) => ({ ...section, items: publishItems(section.items, mode) }))
-    .filter((section) => mode === "demo" || section.items.length > 0 || section.hasBody);
-}
-
-function publishPage(page: PolicyPageContent, mode: PolicyMode): PublishedPolicyPage | null {
-  if (mode === "live" && page.status !== "confirmed") return null;
-  const sections = publishSections(page.sections, mode);
-  if (sections.length === 0) return null;
-  const placeholderCount = sections.reduce(
-    (total, section) => total + section.items.filter((item) => item.showPlaceholder).length,
-    0,
-  );
-  return {
-    ...page,
-    sections,
-    placeholderCount,
-    indexable: mode === "live" || placeholderCount === 0,
-  };
-}
-
 /**
  * The only place that decides which policy pages, sections and items are
- * visible. Demo mode keeps every page and renders draft values as open fields;
- * live mode hides draft items and removes pages whose basis is still a draft.
+ * visible: confirmed ones. Draft items stay in the data as a list of what the
+ * hotel still has to answer, and appear once their status changes.
  */
-export function getPublishedPolicies(mode: PolicyMode): PublishedPolicyPage[] {
+export function getPublishedPolicies(): PolicyPageContent[] {
   return policyPages
-    .map((page) => publishPage(page, mode))
-    .filter((page): page is PublishedPolicyPage => page !== null);
+    .filter((page) => page.status === "confirmed")
+    .map((page) => ({ ...page, sections: publishSections(page.sections) }))
+    .filter((page) => page.sections.length > 0);
 }
 
-export function getPolicyPage(mode: PolicyMode, key: string): PublishedPolicyPage | undefined {
-  return getPublishedPolicies(mode).find((page) => page.id === key || page.path === key);
+function publishSections(sections: readonly PolicySection[]): PolicySection[] {
+  return sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => item.status === "confirmed"),
+    }))
+    .filter((section) => section.items.length > 0 || section.hasBody);
 }
 
-/** True for static pages and for policy pages that are published in this mode. */
-export function isVisiblePagePath(path: string, mode: PolicyMode): boolean {
+export function getPolicyPage(key: string): PolicyPageContent | undefined {
+  return getPublishedPolicies().find((page) => page.id === key || page.path === key);
+}
+
+/** True for static pages and for policy pages that are published. */
+export function isVisiblePagePath(path: string): boolean {
   const isPolicyPage = policyPages.some((page) => page.path === path);
-  return !isPolicyPage || getPolicyPage(mode, path) !== undefined;
+  return !isPolicyPage || getPolicyPage(path) !== undefined;
 }

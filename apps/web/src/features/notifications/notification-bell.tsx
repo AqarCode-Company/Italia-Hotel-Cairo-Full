@@ -5,6 +5,7 @@ import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuthSession } from "@/features/auth/session-hooks";
+import { HEADER_CONTROL_CLASS } from "@/features/hotel-site/header/header-control";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getDirection } from "@/i18n/config";
 import {
@@ -16,12 +17,6 @@ import {
 } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 import { useNotifications } from "./notifications-context";
-
-function toneClass(overHero: boolean) {
-  return overHero
-    ? "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
-    : "border-border bg-foreground/5 text-foreground/80 hover:bg-foreground/10 hover:text-foreground";
-}
 
 function NotificationRowLink({
   item,
@@ -76,13 +71,7 @@ function NotificationRowLink({
   );
 }
 
-export function NotificationBell({
-  overHero = false,
-  className = "",
-}: {
-  overHero?: boolean;
-  className?: string;
-}) {
+export function NotificationBell({ className = "" }: { className?: string }) {
   const { user } = useAuthSession();
   const { items, unread, markRead, markAllRead } = useNotifications();
   const { t, locale } = useSiteCopy("account");
@@ -133,11 +122,7 @@ export function NotificationBell({
           size="icon"
           aria-label={label}
           aria-haspopup="dialog"
-          className={cn(
-            "relative size-10 shrink-0 rounded-full transition-all duration-300",
-            toneClass(overHero),
-            className,
-          )}
+          className={cn("relative", HEADER_CONTROL_CLASS, className)}
         >
           <Bell aria-hidden="true" />
           {badge ? (

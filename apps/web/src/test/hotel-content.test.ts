@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { getT } from "@/i18n";
 import { excludedFakeClaims, getConfirmedAmenities } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { rates } from "@/data/rates";
 import { team } from "@/data/team";
-import { policyPages, policyMode, showTeam } from "@/data/policies";
+import { policyPages, showTeam } from "@/data/policies";
+import { getPageSeo } from "@/features/hotel-site/seo";
+import { getT } from "@/i18n";
+import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
 import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
@@ -20,7 +22,7 @@ import {
 } from "@/lib/structured-data";
 
 describe("public hotel content", () => {
-  it("keeps unconfirmed room types and capacities out of the visitor-facing list", () => {
+  it("keeps unconfirmed room types and sizes out of the visitor-facing list", () => {
     expect(getPublishedRooms().map((room) => room.id)).toEqual([
       "superior-room",
       "design-triple-city-view",
@@ -29,8 +31,8 @@ describe("public hotel content", () => {
       publicValue(getPublishedRooms()[0]?.sleeps ?? { value: null, status: "unconfirmed" }),
     ).toBe(1);
     const triple = getPublishedRooms().find((room) => room.id === "design-triple-city-view");
-    expect(triple?.sleeps.status).toBe("unconfirmed");
-    expect(triple ? publicValue(triple.sleeps) : null).toBeUndefined();
+    expect(triple ? publicValue(triple.sleeps) : null).toBe(3);
+    expect(triple ? publicValue(triple.sizeM2) : null).toBeUndefined();
   });
 
   it("publishes owner-confirmed check-in, checkout and room count with schema key casing", () => {
@@ -93,18 +95,20 @@ describe("public hotel content", () => {
     expect(hotel.numberOfRooms.status).toBe("owner");
     expect(hotel.social.facebook.status).toBe("owner");
     expect(hotel.social.facebook.value).toBe(
-      "https://www.facebook.com/profile.php?id=61576867114795&mibextid=wwXIfr&rdid=cVWoz9RkdlhFmlrh&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Z4D5LfkgN%2F%3Fmibextid%3DwwXIfr#",
+      "https://www.facebook.com/profile.php?id=61576867114795",
     );
     expect(hotel.contact.whatsapp.value).toBe("+201112227679");
     expect(team.every((member) => member.name.status === "owner")).toBe(true);
     expect(
       getPublishedFaq().some((item) => item.id === "smoking" && item.status === "verified"),
     ).toBe(true);
-    for (const id of ["check-out", "payment", "smoking", "cancellation"])
+    expect(hotel.policies.breakfast).toEqual({ value: "included", status: "owner" });
+    expect(hotel.policies.children).toEqual({ value: "not_allowed", status: "owner" });
+    for (const id of ["children", "check-out", "payment", "smoking", "cancellation"])
       expect(getPublishedFaq().some((item) => item.id === id && item.status === "verified")).toBe(
         true,
       );
-    expect(showTeam).toEqual({ demo: true, live: false });
+    expect(showTeam).toBe(false);
     const cancellation = policyPages.find((page) => page.id === "cancellation");
     expect(cancellation?.status).toBe("confirmed");
     const statuses = Object.fromEntries(
@@ -124,7 +128,12 @@ describe("public hotel content", () => {
       "force-majeure-rule",
     ])
       expect(statuses[id]).toBe("draft");
-    expect(policyMode).toBe("demo");
+    expect(getPolicyPage("cancellation")?.sections.map((section) => section.id)).toEqual([
+      "free",
+      "late",
+      "deposit",
+    ]);
+    expect(JSON.stringify([policyPages, hotel.policies])).not.toContain("parking");
     const hotelPolicies = policyPages.find((page) => page.id === "hotel-policies");
     expect(
       hotelPolicies?.sections.find((section) => section.id === "smoking")?.items[0]?.status,
@@ -136,9 +145,11 @@ describe("public hotel content", () => {
   });
 
   it("publishes the supplied verified headline ratings", () => {
-    expect(ratings.find((rating) => rating.platform === "Google")?.score).toBe(4.4);
-    expect(ratings.find((rating) => rating.platform === "Google")?.reviewCount).toBe(52);
-    expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(8.8);
+    expect(ratings.find((rating) => rating.platform === "Google")?.score).toBe(4.2);
+    expect(ratings.find((rating) => rating.platform === "Google")?.reviewCount).toBe(53);
+    expect(ratings.find((rating) => rating.platform === "Booking.com")?.score).toBe(7.2);
+    // Not re-read from TripAdvisor, and a republished score disagrees.
+    expect(ratings.find((rating) => rating.platform === "TripAdvisor")?.status).toBe("unconfirmed");
   });
 
   it("uses only local image files and no remote hotlinks", () => {
@@ -160,7 +171,8 @@ describe("public hotel content", () => {
     expect(schema["@type"]).toBe("HotelRoom");
     expect(schema["url"]).toBe("https://example.test/rooms/design-triple-city-view");
     expect(JSON.stringify(schema)).not.toContain("price");
-    expect(schema["occupancy"]).toBeUndefined();
+    expect(schema["occupancy"]).toMatchObject({ value: 3 });
+    expect(JSON.stringify(schema)).not.toContain("floorSize");
 
     const breadcrumbs = buildBreadcrumbJsonLd(
       "en",
@@ -174,5 +186,47 @@ describe("public hotel content", () => {
       "https://example.test/rooms/design-triple-city-view",
     ]);
     expect(items[2]?.name).toBe("Design Triple Room, City View");
+  });
+});
+
+describe("published policy pages", () => {
+  const pages = getPublishedPolicies();
+
+  it("never publishes a draft item or an empty section", () => {
+    for (const page of pages) {
+      expect(page.sections.length).toBeGreaterThan(0);
+      for (const section of page.sections) {
+        expect(section.hasBody || section.items.length > 0).toBe(true);
+        expect(section.items.every((item) => item.status === "confirmed")).toBe(true);
+      }
+    }
+  });
+
+  it("has a title and text, and no unfinished wording, for all it publishes", () => {
+    for (const locale of ["ar", "en"] as const) {
+      for (const page of pages) {
+        const t = getT(locale, page.namespace);
+        const base = `pages.${page.id}`;
+        const keys = [`${base}.title`, `${base}.description`, `${base}.intro`];
+        for (const section of page.sections) {
+          const key = `${base}.sections.${section.id}`;
+          if (section.hasBody) keys.push(`${key}.title`, `${key}.body`);
+          for (const item of section.items) {
+            keys.push(`${key}.items.${item.id}.label`);
+            if (item.value?.kind === "i18n") keys.push(`${key}.items.${item.id}.value`);
+          }
+        }
+        for (const key of keys) {
+          const text = t(key);
+          expect(text).not.toBe(key);
+          expect(text).not.toMatch(/\[|pending|awaiting|\u0645\u0633\u0648\u062f\u0629/i);
+        }
+      }
+    }
+  });
+
+  it("indexes every published policy page and keeps other pages' own titles", () => {
+    for (const page of pages) expect(getPageSeo(page.path, "en").noindex).toBe(false);
+    expect(getPageSeo("/rooms", "en").title).toContain("Rooms");
   });
 });

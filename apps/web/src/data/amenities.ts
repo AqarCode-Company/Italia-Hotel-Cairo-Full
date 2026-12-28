@@ -18,9 +18,10 @@ const amenities: Amenity[] = [
   { id: "elevator", icon: "ArrowUpDown", status: "confirmed" },
   { id: "luggage-storage", icon: "Briefcase", status: "confirmed" },
   { id: "laundry", icon: "Shirt", status: "confirmed" },
+  { id: "housekeeping", icon: "Sparkles", status: "confirmed" },
   { id: "currency-exchange", icon: "Banknote", status: "confirmed" },
   { id: "minimarket", icon: "Store", status: "ownerOnly" },
-  { id: "tours-tickets", icon: "Map", status: "ownerOnly" },
+  { id: "tours-tickets", icon: "Map", status: "confirmed" },
   { id: "microwave-safe", icon: "Lock", status: "ownerOnly" },
 ];
 

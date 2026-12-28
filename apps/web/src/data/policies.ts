@@ -1,8 +1,7 @@
 import { hotel } from "./hotel";
 
-export type PolicyMode = "demo" | "live";
-export const policyMode: PolicyMode = "demo";
-export const showTeam: Record<PolicyMode, boolean> = { demo: true, live: false };
+/** Staff names stay hidden until the hotel confirms that they may be published. */
+export const showTeam: boolean = false;
 
 type PolicyStatus = "confirmed" | "draft";
 
@@ -43,6 +42,8 @@ export interface PolicyPageContent {
   readonly path: string;
   readonly status: PolicyStatus;
   readonly related: readonly PolicyRelatedLink[];
+  /** The sections are steps to follow in order. */
+  readonly numbered?: true;
   readonly sections: readonly PolicySection[];
 }
 
@@ -75,11 +76,12 @@ export const policyPages: readonly PolicyPageContent[] = [
     related: [googlePrivacy],
     sections: [
       section("inquiry", true, [draft("retention")]),
+      section("account", true, []),
       section("local", true, []),
       section("map", true, []),
       section("hosting", true, []),
       section("rights", true, []),
-      section("missing", true, [draft("controller"), draft("privacy-email")]),
+      section("missing", false, [draft("controller"), draft("privacy-email")]),
     ],
   },
   {
@@ -94,7 +96,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("booking", true, []),
       section("content", true, []),
       section("external", true, []),
-      section("missing", true, [draft("governing-law"), draft("entity")]),
+      section("missing", false, [draft("governing-law"), draft("entity")]),
     ],
   },
   {
@@ -128,7 +130,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("departure", false, [
         confirmed("check-out", { kind: "literal", text: hotel.checkOut.value }),
       ]),
-      section("guests", false, [draft("children"), draft("extra-bed"), draft("max-occupancy")]),
+      section("guests", false, [confirmed("children"), draft("extra-bed"), draft("max-occupancy")]),
       section("pets", false, [
         confirmed("pets", {
           kind: "i18n",
@@ -137,7 +139,6 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("breakfast", false, [confirmed("breakfast", { kind: "i18n" })]),
       section("transfer", false, [confirmed("transfer", { kind: "i18n" })]),
       section("smoking", false, [confirmed("smoking-policy")]),
-      section("parking", false, [draft("parking-policy")]),
       section("id", false, [draft("id-egyptian"), draft("id-foreign")]),
       section("damage", false, [draft("damage-charge")]),
     ],
@@ -181,7 +182,7 @@ export const policyPages: readonly PolicyPageContent[] = [
         confirmed("phone", { kind: "literal", text: hotel.contact.landline.display }),
         confirmed("email", { kind: "literal", text: hotel.contact.email.value }),
       ]),
-      section("registration", true, [
+      section("registration", false, [
         draft("legal-name"),
         draft("commercial-register"),
         draft("tourism-license"),
@@ -199,7 +200,7 @@ export const policyPages: readonly PolicyPageContent[] = [
       section("location", true, []),
       section("around", true, []),
       section("stay", true, []),
-      section("team", false, []),
+      ...(showTeam ? [section("team", true)] : []),
       section("story", false, [draft("owner-story")]),
     ],
   },
@@ -209,6 +210,7 @@ export const policyPages: readonly PolicyPageContent[] = [
     path: "/how-to-book",
     status: "confirmed",
     related: [cancellationLink, hotelPoliciesLink],
+    numbered: true,
     sections: [
       section("choose", true, []),
       section("send", true, []),

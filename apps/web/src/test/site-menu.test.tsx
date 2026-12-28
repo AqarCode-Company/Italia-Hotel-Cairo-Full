@@ -104,10 +104,13 @@ describe("SiteMenu disclosure", () => {
     expect(screen.queryByRole("link", { name: "الأسئلة الشائعة" })).not.toBeInTheDocument();
     expect(screen.queryByText("المزيد")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "احجز دلوقتي" })).not.toBeInTheDocument();
-    expect(navigation.parentElement).toHaveAttribute("data-slot", "site-menu-panel");
-    expect(navigation.parentElement).toHaveClass(
-      "overflow-y-auto",
-      "overscroll-y-contain",
+    // The rounded panel clips; only the box inside it scrolls.
+    const panel = navigation.closest('[data-slot="site-menu-panel"]');
+    expect(panel).not.toBeNull();
+    expect(panel).not.toHaveClass("overflow-y-auto");
+    expect(navigation.parentElement).toHaveClass("overflow-y-auto", "overscroll-y-contain");
+    expect(navigation.parentElement?.parentElement).toHaveClass(
+      "overflow-hidden",
       "max-h-[calc(100dvh-6.25rem)]",
     );
     expect(document.body.style.overflow).toBe("");

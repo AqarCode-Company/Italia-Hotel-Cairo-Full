@@ -1,6 +1,5 @@
-import { policyMode, policyPages, type PolicyMode } from "@/data/policies";
 import { siteRoutes } from "@/features/hotel-site/site-routes";
-import { getPublishedPolicies } from "@/lib/published";
+import { isVisiblePagePath } from "@/lib/published";
 import { ALL_CATEGORY_IDS } from "@/data/room-categories";
 
 const escapeXml = (value: string) =>
@@ -16,18 +15,10 @@ const escapeXml = (value: string) =>
       })[char] ?? char,
   );
 
-export function buildSitemap(origin: string, mode: PolicyMode = policyMode): string {
+export function buildSitemap(origin: string): string {
   const today = new Date().toISOString().slice(0, 10);
-  const allPolicyPaths = new Set(policyPages.map((page) => page.path));
-  const indexablePolicyPaths = new Set(
-    getPublishedPolicies(mode)
-      .filter((page) => page.indexable)
-      .map((page) => page.path),
-  );
   const paths = [
-    ...siteRoutes
-      .filter((route) => !allPolicyPaths.has(route.path) || indexablePolicyPaths.has(route.path))
-      .map((route) => route.path),
+    ...siteRoutes.map((route) => route.path).filter(isVisiblePagePath),
     ...ALL_CATEGORY_IDS.map((cat) => `/rooms/${cat}`),
   ];
 

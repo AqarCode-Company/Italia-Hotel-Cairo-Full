@@ -17,6 +17,10 @@
   "accessibility": "Accessibility",
   "legalNotice": "Legal notice",
   "book": "Book now",
+  "groupStay": "Before you book",
+  "groupHotel": "The hotel",
+  "groupLegal": "Privacy and terms",
+  "help": "Need help?",
   "openMenu": "Open navigation",
   "closeMenu": "Close navigation",
   "skip": "Skip to content"

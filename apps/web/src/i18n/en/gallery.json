@@ -5,77 +5,78 @@
   "previous": "Previous image",
   "next": "Next image",
   "categories": {
-    "exterior": "Exterior",
-    "room": "Rooms",
-    "beds": "Beds",
-    "food": "Food",
-    "facilities": "Facilities",
-    "details": "Details",
-    "skyline": "Skyline"
+    "single": "Single room",
+    "double": "Double room",
+    "triple": "Triple room",
+    "details": "Room details",
+    "common": "Shared areas",
+    "food": "Breakfast",
+    "exterior": "The building",
+    "city": "Around Cairo"
   },
   "logo": {
     "alt": "Italia Hotel Cairo gold crest logo"
   },
   "items": {
-    "hero-exterior": {
-      "alt": "Historic corner building at 45 Champollion Road, Downtown Cairo - the hotel is on the 6th floor"
+    "room-single": {
+      "alt": "Single room with a wide bed beside a tall window"
     },
-    "room-triple": {
-      "alt": "Guest room with several beds"
+    "double-balcony": {
+      "alt": "Double room with a wide bed and a door open to its balcony"
     },
-    "room-1": {
-      "alt": "Guest room with a bed and a window"
+    "double-balcony-desk": {
+      "alt": "The balcony room's desk and mirror, next to its private bathroom door"
     },
-    "room-beds-1": {
-      "alt": "Guest room bed with decorative wall art"
+    "double-two-beds": {
+      "alt": "Double room with two separate beds, a desk and a TV"
     },
-    "room-beds-2": {
-      "alt": "Guest room bed beside a balcony door"
+    "triple": {
+      "alt": "Triple room with one wide bed and two single beds"
     },
-    "room-beds-3": {
-      "alt": "Guest room with a bed and desk"
+    "room-vanity": {
+      "alt": "Wooden vanity and mirror beside a bathroom door in a guest room"
     },
-    "food-2": {
+    "bathroom": {
+      "alt": "Marble-look bathroom with a sink, towels and toilet"
+    },
+    "lounge": {
+      "alt": "Blue sofas in the reception lounge under photos of Aswan and the Pyramids"
+    },
+    "corridor": {
+      "alt": "Corridor leading from reception to the rooms"
+    },
+    "breakfast": {
       "alt": "Breakfast table with bread, salad, olives and hot drinks"
     },
-    "details-1": {
-      "alt": "Guest room vanity and wardrobe"
+    "building": {
+      "alt": "Historic corner building at 45 Champollion Road, Downtown Cairo - the hotel is on the 6th floor"
     },
-    "facilities-1": {
-      "alt": "Hotel reception corridor"
+    "nile-cruise": {
+      "alt": "A cruise boat on the Nile in Cairo"
     },
-    "skyline": {
-      "alt": "Cairo skyline"
-    },
-    "exterior-2": {
-      "alt": "Building exterior in Downtown Cairo"
-    },
-    "bathroom-1": {
-      "alt": "Guest bathroom with sink, mirror and toilet"
-    },
-    "lounge-1": {
-      "alt": "Hotel lounge seating area"
+    "cairo-skyline": {
+      "alt": "Cairo Tower and the Nile at sunset"
     },
     "guest-01": {
-      "alt": "Guest enjoying their stay at the hotel"
+      "alt": "Guests with the hotel team at reception"
     },
     "guest-02": {
-      "alt": "Hotel room detail with guest"
+      "alt": "Guests chatting over drinks in the reception lounge"
     },
     "guest-03": {
-      "alt": "Guest moment at the hotel"
+      "alt": "A guest and a team member in front of room 505"
     },
     "guest-04": {
-      "alt": "Guest experience at the hotel"
+      "alt": "A guest with a suitcase and a team member at reception"
     },
     "guest-05": {
-      "alt": "Guest room view from a guest's perspective"
+      "alt": "Two guests resting on the reception sofa"
     },
     "guest-06": {
-      "alt": "Guest enjoying the hotel facilities"
+      "alt": "A guest beside the framed certificates at reception"
     },
     "guest-07": {
-      "alt": "Hotel ambiance captured by a guest"
+      "alt": "Group selfie with guests in the reception lounge"
     }
   },
   "guestGallery": {

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { m, useReducedMotion } from "framer-motion";
-
-const MOTION_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
+import { m } from "framer-motion";
+import { useMotionTiming } from "./use-reveal";
 
 export function RevealItem({
   index = 0,
@@ -14,22 +13,15 @@ export function RevealItem({
   className?: string;
   children: ReactNode;
 }) {
-  const reduceMotion = useReducedMotion();
-  const delay = Math.min(index * step, 0.36);
-  const motionProps = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 28, scale: 0.985 },
-        whileInView: { opacity: 1, y: 0, scale: 1 },
-        viewport: { once: true, amount: 0.14 },
-        transition: {
-          duration: 0.68,
-          delay,
-          ease: MOTION_EASE,
-        },
-      };
+  const timing = useMotionTiming();
   return (
-    <m.div {...motionProps} className={className}>
+    <m.div
+      initial={{ opacity: 0, y: 28, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={timing(0.68, Math.min(index * step, 0.36))}
+      className={className}
+    >
       {children}
     </m.div>
   );

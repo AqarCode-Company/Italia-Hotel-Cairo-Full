@@ -11,3 +11,18 @@ Rate categories and their owner-provided amounts live independently in `apps/web
 ## Photos
 
 The roadmap records that usage rights for the current preview photos and logo are unconfirmed. New WhatsApp photos selected for room and reception contexts are named by their visible subject in `apps/web/public/images/`; visual selection does not itself confirm usage rights. Before describing any photo or logo as cleared for publication, confirm its source and permission.
+
+Each photo's `kind` in `gallery.ts` says what it shows, and a room may only use photos of its own kind (`room-categories.test.ts` checks this). Assignments made on 2026-12-28 from what is visible in the pictures:
+
+| Key                                     | Shows                                               | Evidence                                                                                            |
+| --------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `double-balcony`, `double-balcony-desk` | One double room with a balcony and private bathroom | Same rug and bedspread; the desk mirror reflects the balcony                                        |
+| `double-two-beds`                       | A room with two separate beds                       | Two beds; the wall art differs from every other room. Booking.com lists a two-bed room for 2 adults |
+| `triple`                                | The triple room                                     | One wide bed and two single beds; Expedia's triple room photo has the same flower painting          |
+| `room-single`                           | Offered as the single room                          | **Owner to confirm**: it is one room with a wide bed                                                |
+| `room-vanity`, `bathroom`               | Room details                                        | **Owner to confirm** which rooms they belong to; not shown under any category                       |
+| `breakfast`                             | A laid breakfast table                              | **Owner to confirm** it was taken at the hotel; guests report breakfast served in the room          |
+| `building`                              | Corner building                                     | **Owner to confirm** it is number 45; some guest reviews dispute the building photo                 |
+| `nile-cruise`, `cairo-skyline`          | The city                                            | Not hotel facilities; other hotels are visible in both                                              |
+
+`guest-06` shows a Wi-Fi QR code that a visitor could scan. Replace or blur it if that network is still in use. Guest photos also need each guest's permission.

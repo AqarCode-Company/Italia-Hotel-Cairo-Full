@@ -3,15 +3,10 @@ import { LogIn, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HEADER_CONTROL_CLASS } from "@/features/hotel-site/header/header-control";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { cn } from "@/lib/utils";
 import { useAuthSession } from "./session-hooks";
-
-function toneClass(overHero: boolean) {
-  return overHero
-    ? "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
-    : "border-border bg-foreground/5 text-foreground/80 hover:bg-foreground/10 hover:text-foreground";
-}
 
 /**
  * One auth entry shared by the desktop header and the mobile menu panel.
@@ -19,11 +14,9 @@ function toneClass(overHero: boolean) {
  * renders the roomier row that lives at the bottom of the menu panel.
  */
 export function AuthHeaderLink({
-  overHero = false,
   mobile = false,
   onNavigate,
 }: {
-  overHero?: boolean;
   mobile?: boolean;
   onNavigate?: () => void;
 }) {
@@ -53,10 +46,7 @@ export function AuthHeaderLink({
           asChild
           variant="outline"
           size="icon"
-          className={cn(
-            "hidden size-10 shrink-0 rounded-full transition-all duration-300 md:inline-flex",
-            toneClass(overHero),
-          )}
+          className={cn(HEADER_CONTROL_CLASS, "hidden md:inline-flex")}
         >
           <Link to={to} aria-label={label} title={label}>
             <Icon aria-hidden="true" />

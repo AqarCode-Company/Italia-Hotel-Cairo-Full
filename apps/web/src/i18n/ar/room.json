@@ -1,14 +1,11 @@
 {
   "size": "{{size}} م²",
   "sleeps": "تسع {{count}}",
-  "priceOnRequest": "اسأل عن سعر النهاردة",
   "ask": "اسأل عن الغرفة دي",
-  "bedDetails": "تفاصيل الأسرّة",
+  "priceOnRequest": "اسأل عن سعر النهاردة",
   "roomDetails": "تفاصيل الغرفة",
   "backToRooms": "ارجع لكل الغرف",
   "features": "مزايا الغرفة",
-  "detailsTitle": "مكان للراحة في قلب وسط البلد",
-  "sizeShort": "م²",
   "items": {
     "economy-single": {
       "name": "غرفة إيكونومي مفردة",
@@ -20,13 +17,21 @@
       "beds": "سرير مفرد كبير",
       "features": {
         "airConditioning": "تكييف",
-        "satelliteTv": "تلفزيون ساتلايت"
+        "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
+        "electricKettle": "غلاية كهربائية"
       }
     },
     "city-double-balcony": {
       "name": "غرفة دبل بإطلالة على المدينة مع بلكونة",
       "beds": "سرير دبل + سرير كوين",
-      "features": {}
+      "features": {
+        "balconyRoom": "فيه غرفة ببلكونة",
+        "airConditioning": "تكييف",
+        "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
+        "electricKettle": "غلاية كهربائية"
+      }
     },
     "design-triple-city-view": {
       "name": "غرفة تريبل ديزاين بإطلالة على المدينة",
@@ -35,6 +40,7 @@
         "cityView": "إطلالة على المدينة",
         "airConditioning": "تكييف",
         "satelliteTv": "تلفزيون ساتلايت",
+        "privateBathroom": "حمام خاص",
         "electricKettle": "غلاية كهربائية"
       }
     }

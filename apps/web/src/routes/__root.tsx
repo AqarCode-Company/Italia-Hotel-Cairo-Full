@@ -138,7 +138,8 @@ function RootShell({ children }: { children: ReactNode }) {
   // paint and hydration always use the same language (no flash/hydration mismatch).
   const locale = resolveInitialLocale(searchStr);
   return (
-    <html lang={locale} dir={getDirection(locale)}>
+    // The theme script sets data-theme before React starts, so that attribute may differ.
+    <html lang={locale} dir={getDirection(locale)} suppressHydrationWarning>
       <head>
         {/* `head()` de-duplicates meta entries by name, so the two media
             defaults live here; the theme script then syncs both. */}
