@@ -24,5 +24,6 @@
         "description": "Helps us understand which pages guests visit most to improve the experience."
       }
     }
-  }
+  },
+  "from": "From"
 }

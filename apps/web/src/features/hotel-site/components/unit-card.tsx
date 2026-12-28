@@ -9,24 +9,15 @@ import { PhotoCarousel } from "./photo-carousel";
 import { RevealItem } from "./reveal";
 import { RoomPrice } from "./room-price";
 
-export interface StaySearch {
-  checkIn?: string;
-  checkOut?: string;
-  guests?: number;
-}
-
-/** One bookable room. The same card on the home page, the rooms page and a room's own page. */
-export function UnitCard({
+export /** One bookable room. The same card on the rooms page and a room's own page. */
+function UnitCard({
   unit,
   index,
   headingLevel = 2,
-  stay = {},
 }: {
   unit: RoomUnit;
   index: number;
   headingLevel?: 2 | 3;
-  /** Dates and guests already chosen on the page, carried into the booking form. */
-  stay?: StaySearch;
 }) {
   const { t: tRooms } = useSiteCopy("rooms");
   const { t: tRoom } = useSiteCopy("room");
@@ -74,12 +65,10 @@ export function UnitCard({
             <p className="mt-3 text-xs text-muted-foreground">{tRoom("photosBorrowed")}</p>
           )}
           <div className="mt-auto pt-5">
-            <div className="border-t border-border pt-5">
-              <RoomPrice unit={unit} />
-            </div>
+            <RoomPrice unit={unit} />
             <div className="mt-5 flex flex-wrap gap-2">
               <Button asChild className="grow px-3.5">
-                <Link to="/booking" search={{ ...stay, room: unit.id }}>
+                <Link to="/booking" search={{ room: unit.id }}>
                   {tRoom("ask")}
                 </Link>
               </Button>

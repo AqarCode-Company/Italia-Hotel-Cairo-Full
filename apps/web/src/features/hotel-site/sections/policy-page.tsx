@@ -15,9 +15,9 @@ function isExternal(path: string): boolean {
 }
 
 /**
- * One layout for every policy page. Sections that only hold facts share a
- * single card of label/value cells; sections with text share a single card of
- * paragraphs, numbered where the page describes steps.
+ * One layout for every policy page: a grid of label/value cards for sections
+ * that only hold facts, then one card per section of text, numbered where the
+ * page describes steps.
  */
 export function PolicyPage({
   pageKey,
@@ -65,19 +65,19 @@ export function PolicyPage({
       />
       <div className="grid gap-6">
         {facts.length > 0 && (
-          <dl className={cn(surface, "grid gap-px overflow-hidden bg-border sm:grid-cols-2")}>
+          <dl className={"grid gap-4 sm:grid-cols-2"}>
             {facts.map(({ sectionId, item }) =>
-              cell(sectionId, item, "bg-card p-5 sm:last:odd:col-span-2 md:p-6"),
+              cell(sectionId, item, cn(surface, "p-5 sm:last:odd:col-span-2 md:p-6")),
             )}
           </dl>
         )}
         {texts.length > 0 && (
-          <TextList className={cn(surface, "divide-y divide-border px-5 md:px-8")}>
+          <TextList className={"grid gap-4"}>
             {texts.map((section, index) => (
               <TextItem
                 key={section.id}
                 id={`${page.id}-${section.id}`}
-                className="flex scroll-mt-25 gap-4 py-6 md:gap-5 md:py-7"
+                className={cn(surface, "flex scroll-mt-25 gap-4 p-5 md:gap-5 md:p-8")}
               >
                 {page.numbered && (
                   <span

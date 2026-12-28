@@ -8,33 +8,41 @@
   "header": {
     "guest": "Guest",
     "memberSince": "Member since {{date}}",
-    "bookingCount": "{{count}} booking",
-    "bookingCountPlural": "{{count}} bookings"
+    "signOut": "Sign out"
   },
   "tabs": {
     "label": "Account sections",
-    "bookings": "My bookings",
-    "personal": "Personal data",
-    "security": "Security",
-    "notifications": "Notifications",
-    "privacy": "Privacy"
+    "bookings": "Bookings",
+    "notifications": "Updates",
+    "personal": "My details",
+    "security": "Security"
   },
   "status": {
     "new": "New",
     "contacted": "Contacted",
     "confirmed": "Confirmed",
     "cancelled": "Cancelled",
-    "no_show": "No show"
+    "no_show": "No show",
+    "ended": "Ended"
   },
   "bookings": {
     "error": "We could not load your bookings.",
     "retry": "Try again",
     "empty": "You have no bookings yet.",
-    "emptyCta": "Send a booking inquiry",
+    "emptyBody": "Send a booking request and follow its status here.",
+    "emptyCta": "Book a room",
+    "next": "Your next stay",
+    "current": "Your current stay",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "anyRoom": "Room to be assigned",
     "dateUnknown": "Date to confirm",
-    "guestCount": "{{count}} guest",
-    "guestCountPlural": "{{count}} guests",
+    "nights": "Nights",
     "viewDetails": "View details",
+    "contactHotel": "Message the hotel",
+    "contactHint": "Need to change or cancel? Message the hotel; your booking number is already in the text.",
+    "directions": "Getting here",
+    "whatsappMessage": "Hello Italia Hotel Cairo, I have a question about my booking {{reference}}.",
     "detail": {
       "back": "Back to my bookings",
       "heading": "Booking {{reference}}",
@@ -53,7 +61,9 @@
       "foreign": "Foreign guest",
       "notes": "Notes",
       "quote": "Quoted rate",
-      "createdAt": "Requested on"
+      "createdAt": "Requested on",
+      "status": "Status",
+      "help": "Need help?"
     }
   },
   "wifi": {
@@ -81,20 +91,19 @@
     "saved": "Your details were saved.",
     "error": "We could not save your details. Please try again.",
     "tooLong": "This value is too long.",
-    "avatar": "Profile photo",
-    "avatarEmpty": "No photo",
     "avatarHint": "JPEG, PNG or WebP, up to 2 MB.",
     "avatarChoose": "Choose a photo",
     "avatarUploading": "Uploading...",
     "avatarSaved": "Your photo was updated.",
     "avatarType": "Choose a JPEG, PNG or WebP image.",
     "avatarSize": "The image must be 2 MB or smaller.",
-    "avatarError": "We could not upload the photo. Please try again."
+    "avatarError": "We could not upload the photo. Please try again.",
+    "body": "We fill this name and phone in for you when you book.",
+    "avatarRemove": "Remove photo",
+    "phoneInvalid": "Enter a valid phone number."
   },
   "security": {
-    "heading": "Security",
-    "noPassword": "This account has no password: you sign in with a magic link or Google.",
-    "signInOptions": "Manage sign-in options",
+    "heading": "Signing in",
     "emailHeading": "Change email address",
     "emailBody": "We send a confirmation link to the new address. The change happens only after you open that link.",
     "emailLabel": "New email address",
@@ -106,13 +115,20 @@
     "emailError": "We could not send the link. Please try again.",
     "signOutAll": "Sign out of all devices",
     "signingOutAll": "Signing out...",
-    "signOutAllError": "We could not sign you out. Please try again."
+    "signOutAllError": "We could not sign you out. Please try again.",
+    "body": "Your account has no password. You sign in with:",
+    "methods": {
+      "google": "Google account",
+      "email": "Link sent by email"
+    },
+    "currentEmail": "Your current email",
+    "devicesHeading": "Devices",
+    "devicesBody": "If you signed in on a device that is not yours, sign out of all devices at once."
   },
   "notifications": {
     "heading": "Notifications",
     "empty": "There is nothing yet. Updates about your bookings will appear here.",
     "markAll": "Mark all as read",
-    "markRead": "Mark as read",
     "marking": "Marking...",
     "unread": "Unread",
     "viewAll": "View all notifications",
@@ -128,17 +144,34 @@
     }
   },
   "privacy": {
-    "exportTitle": "Download my data",
-    "exportBody": "Get a JSON file with your profile and bookings.",
-    "export": "Download my data",
+    "exportTitle": "A copy of your data",
+    "exportBody": "A file with your details and bookings. It opens on any phone, and you can print it or save it as PDF.",
+    "export": "Download copy",
     "exporting": "Preparing...",
     "exportError": "We could not prepare your data. Please try again.",
-    "deleteTitle": "Request account deletion",
-    "deleteBody": "This sends a request for the hotel to action. Your account is not deleted yet.",
+    "deleteTitle": "Delete account",
+    "deleteBody": "You send a request. The hotel reviews it and emails you before deleting anything.",
     "delete": "Request account deletion",
     "deleting": "Sending...",
     "deleteError": "We could not send the request. Please try again.",
     "deleteRequested": "Request received on {{date}}.",
-    "deleteNext": "The hotel reviews the request and contacts you by email before anything is deleted."
+    "exported": "The copy was downloaded.",
+    "documentTitle": "My data at Italia Hotel Cairo",
+    "documentDate": "Copy made on {{date}}",
+    "documentPrint": "Print or save as PDF",
+    "documentJoined": "Member since",
+    "documentDeletion": "Account deletion requested on",
+    "deleteConfirmTitle": "Request account deletion?",
+    "deleteConfirmBody": "The request goes to the hotel. It does not cancel your current bookings.",
+    "deleteConfirm": "Send request",
+    "deleteCancel": "Go back"
+  },
+  "statusNote": {
+    "new": "The hotel has your request and will reply by phone or email.",
+    "contacted": "The hotel has contacted you about this request.",
+    "confirmed": "Your booking is confirmed. We look forward to your stay.",
+    "cancelled": "This booking was cancelled.",
+    "no_show": "This booking was closed because nobody arrived.",
+    "ended": "The dates of this stay have passed."
   }
 }

@@ -6,6 +6,7 @@ import { loadStayWifi, wifiQrText } from "@/lib/stay-wifi";
 
 const booking = (status: BookingStatus): BookingSummary => ({
   reference_code: "IHC-1",
+  room_id: null,
   room_label: null,
   check_in: null,
   check_out: null,

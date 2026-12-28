@@ -143,7 +143,7 @@ function RoomPage({
               </h2>
               <FactList facts={more} className="mt-5 grid gap-4 text-sm sm:grid-cols-2" />
             </section>
-            <section aria-labelledby="room-stay" className="border-t border-border pt-10">
+            <section aria-labelledby="room-stay">
               <h2 id="room-stay" className="font-display text-2xl font-semibold">
                 {tRoom("stay.title")}
               </h2>
@@ -179,7 +179,7 @@ function RoomPage({
         </div>
       </Section>
 
-      <Section>
+      <Section muted>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
             {tRoom("otherRooms")}

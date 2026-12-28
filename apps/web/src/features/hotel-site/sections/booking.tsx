@@ -34,6 +34,10 @@ import {
 
 import { focusFirstInvalid, toLatinDigits } from "@/lib/forms";
 
+import { loadGuestContact } from "@/lib/account-data";
+
+import { useAuthSession } from "@/features/auth/session-hooks";
+
 import { runBookingFlow, type BookingFlowResult } from "@/lib/booking-flow";
 
 import type { InquiryField, InquiryIssue, NationalityGroup } from "@/lib/inquiry";
@@ -94,6 +98,27 @@ export function BookingSection({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [pending, setPending] = useState(false);
   const [confirm, setConfirm] = useState<BookingFlowResult | null>(null);
+  const { user } = useAuthSession();
+  const userId = user?.id;
+  const userEmail = user?.email;
+  // Signed-in guests do not retype what their account holds. Anything already typed stays.
+  useEffect(() => {
+    if (!userId) return;
+    let current = true;
+    setContactEmail((value) => value || (userEmail ?? ""));
+    loadGuestContact()
+      .then((contact) => {
+        if (!current || !contact) return;
+        setGuestName((value) => value || contact.name);
+        setContactPhone((value) => value || contact.phone);
+      })
+      .catch(() => {
+        // The form works without it.
+      });
+    return () => {
+      current = false;
+    };
+  }, [userId, userEmail]);
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);

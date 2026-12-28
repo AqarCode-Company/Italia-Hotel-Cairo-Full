@@ -35,7 +35,7 @@ import { ScrollProgress } from "@/features/hotel-site/components/scroll-progress
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
 import { siteRouteForPath } from "@/features/hotel-site/site-routes";
-import { getSessionUser, type SessionUser } from "@/lib/auth/session";
+import { currentSessionUser, type SessionUser } from "@/lib/auth/session";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
   user: SessionUser | null;
 }>()({
-  beforeLoad: async () => ({ user: await getSessionUser() }),
+  beforeLoad: async () => ({ user: await currentSessionUser() }),
   head: (ctx) => {
     const match = ctx.match as unknown as {
       search?: { lang?: unknown };

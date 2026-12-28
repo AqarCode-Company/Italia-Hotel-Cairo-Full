@@ -44,3 +44,5 @@ Still **for the owner to confirm**:
 Left out of the received room photos: near duplicates, photos with a person or a guest's belongings, and a grey bathroom that no other photo ties to a room. Room keys were cropped out.
 
 The Wi-Fi QR code in `guest-06` was painted over in every size on 2026-12-28. Check new photos for codes, passwords and documents before adding them. Guest photos also need each guest's permission.
+
+`guest-08` to `guest-10` were added on 2026-12-28 from the hotel's own Booking.com gallery (photos 740229757, 775478725 and 775479054). `guest-08` is cropped to leave out the reception desk. Left out: other shots of the guests in `guest-02` and `guest-05`, and photos uploaded by reviewers, which belong to them.

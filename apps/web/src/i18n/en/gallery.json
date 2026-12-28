@@ -122,6 +122,15 @@
     "guest-07": {
       "alt": "Group selfie with guests in the reception lounge"
     },
+    "guest-08": {
+      "alt": "Four guests with a team member in the reception lounge"
+    },
+    "guest-09": {
+      "alt": "A guest in a hat with a team member in front of room 505"
+    },
+    "guest-10": {
+      "alt": "A guest with a team member by the reception entrance"
+    },
     "single-overview": {
       "alt": "The whole single room: bed, fireplace, wardrobe and door"
     },
@@ -138,7 +147,9 @@
   "guestGallery": {
     "label": "Guest impressions gallery",
     "swapTo": "Show {{photo}} in the center",
-    "centerNow": "Now showing in the center"
+    "centerNow": "Now showing in the center",
+    "pause": "Pause photo changes",
+    "play": "Play photo changes"
   },
   "photoOf": "Photo {{number}} of {{total}}",
   "showAll": "See all {{count}} photos"

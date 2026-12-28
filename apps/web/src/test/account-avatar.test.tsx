@@ -24,32 +24,7 @@ vi.mock("@/lib/auth/browser-client", () => ({
 }));
 
 vi.mock("@/features/hotel-site/site-context-hooks", () => ({
-  useSiteCopy: () => ({
-    t: (key: string) =>
-      ({
-        "personal.avatar": "Avatar",
-        "personal.avatarChoose": "Choose avatar",
-        "personal.avatarUploading": "Uploading...",
-        "personal.avatarHint": "JPEG, PNG or WebP, up to 2 MB.",
-        "personal.avatarEmpty": "No avatar",
-        "personal.avatarType": "Unsupported image type.",
-        "personal.avatarSize": "The image is too large.",
-        "personal.avatarError": "Could not save the avatar.",
-        "personal.avatarSaved": "Avatar saved.",
-        "personal.heading": "Personal data",
-        "personal.displayName": "Display name",
-        "personal.displayNamePlaceholder": "Your name",
-        "personal.phone": "Phone",
-        "personal.phonePlaceholder": "Phone number",
-        "personal.country": "Country",
-        "personal.countryPlaceholder": "Country",
-        "personal.tooLong": "Too long",
-        "personal.save": "Save",
-        "personal.saving": "Saving...",
-        "personal.saved": "Saved.",
-        "personal.error": "Could not save.",
-      })[key] ?? key,
-  }),
+  useSiteCopy: () => ({ t: (key: string) => key }),
 }));
 
 const PROFILE = {
@@ -63,16 +38,16 @@ const PROFILE = {
 };
 
 function renderPanel() {
-  const onAvatarSaved = vi.fn();
+  const onSaved = vi.fn();
   const { container } = render(
     <PersonalPanel
       profile={PROFILE}
       avatarUrl="https://old.example/avatar.jpg"
-      onProfileSaved={vi.fn()}
-      onAvatarSaved={onAvatarSaved}
+      email="sara@example.com"
+      onSaved={onSaved}
     />,
   );
-  return { container, onAvatarSaved };
+  return { container, onSaved };
 }
 
 function chooseFile(container: HTMLElement) {
@@ -98,32 +73,62 @@ describe("PersonalPanel avatar replacement", () => {
     });
     mocks.saveAvatarPath.mockImplementation(async () => {
       order.push("save");
-      return { ok: true, avatarPath: "user-1/avatar.png", avatarUrl: "https://new.example" };
+      return { ok: true };
     });
     mocks.remove.mockImplementation(async () => {
       order.push("remove");
       return { error: null };
     });
 
-    const { container, onAvatarSaved } = renderPanel();
+    const { container, onSaved } = renderPanel();
     chooseFile(container);
 
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith(["user-1/avatar.jpg"]));
     expect(order).toEqual(["upload", "save", "remove"]);
-    expect(onAvatarSaved).toHaveBeenCalledWith("user-1/avatar.png", "https://new.example");
+    expect(onSaved).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the old avatar when saving the new path fails", async () => {
     mocks.upload.mockResolvedValue({ error: null });
     mocks.saveAvatarPath.mockResolvedValue({ ok: false, reason: "failed" });
 
-    const { container, onAvatarSaved } = renderPanel();
+    const { container, onSaved } = renderPanel();
     chooseFile(container);
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("Could not save the avatar."),
+      expect(screen.getByRole("alert")).toHaveTextContent("personal.avatarError"),
     );
     expect(mocks.remove).not.toHaveBeenCalled();
-    expect(onAvatarSaved).not.toHaveBeenCalled();
+    expect(onSaved).not.toHaveBeenCalled();
+  });
+
+  it("removes the photo from the profile before deleting the file", async () => {
+    mocks.remove.mockResolvedValue({ error: null });
+    mocks.saveAvatarPath.mockResolvedValue({ ok: true });
+
+    renderPanel();
+    fireEvent.click(screen.getByRole("button", { name: "personal.avatarRemove" }));
+
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith(["user-1/avatar.jpg"]));
+    expect(mocks.saveAvatarPath).toHaveBeenCalledWith({ data: { avatarPath: null } });
+    expect(mocks.upload).not.toHaveBeenCalled();
+  });
+});
+
+describe("PersonalPanel form", () => {
+  it("enables saving only after a change and never strands the button on a lost connection", async () => {
+    mocks.saveGuestProfile.mockReset().mockRejectedValue(new Error("offline"));
+    renderPanel();
+    const save = screen.getByRole("button", { name: "personal.save" });
+    expect(save).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText("personal.displayName"), {
+      target: { value: "Sara Ahmed" },
+    });
+    expect(save).toBeEnabled();
+    fireEvent.click(save);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("personal.error");
+    expect(save).toBeEnabled();
   });
 });

@@ -21,10 +21,12 @@ export interface GuestProfile {
   updated_at: string;
 }
 
+export type SignInMethod = "google" | "email";
+
 export interface AccountHeaderData {
   profile: GuestProfile;
   email: string | null;
-  bookingCount: number;
+  signInMethods: SignInMethod[];
   avatarUrl: string | null;
 }
 
@@ -36,7 +38,6 @@ export interface DeletionRequestSummary {
 export interface AccountData {
   header: AccountHeaderData | null;
   bookings: BookingSummary[];
-  claimed: number;
   bookingsFailed: boolean;
   wifi: StayWifi | null;
   deletionRequest: DeletionRequestSummary | null;
@@ -46,98 +47,110 @@ export interface AccountData {
 const AVATAR_SIGNED_URL_SECONDS = 600;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function sessionEmail(client: NonNullable<ReturnType<typeof getAuthServerClient>>) {
+type ServerClient = NonNullable<ReturnType<typeof getAuthServerClient>>;
+
+async function sessionIdentity(client: ServerClient) {
   const { data } = await client.auth.getClaims();
-  const claims = data?.claims as { sub?: unknown; email?: unknown } | undefined;
+  const claims = data?.claims as
+    { sub?: unknown; email?: unknown; app_metadata?: { providers?: unknown } } | undefined;
+  const providers = claims?.app_metadata?.providers;
   return {
     userId: typeof claims?.sub === "string" ? claims.sub : null,
     email: typeof claims?.email === "string" ? claims.email : null,
+    signInMethods: (["google", "email"] as const).filter(
+      (method) => Array.isArray(providers) && providers.includes(method),
+    ),
   };
 }
 
+async function signedAvatarUrl(client: ServerClient, path: string | null) {
+  if (!path) return null;
+  const { data } = await client.storage
+    .from("avatars")
+    .createSignedUrl(path, AVATAR_SIGNED_URL_SECONDS);
+  return data?.signedUrl ?? null;
+}
+
+async function openDeletionRequest(
+  client: ServerClient,
+  userId: string,
+): Promise<DeletionRequestSummary | null> {
+  const { data } = await client
+    .from("account_deletion_requests")
+    .select("status, requested_at")
+    .eq("user_id", userId)
+    .in("status", ["requested", "in_progress"])
+    .order("requested_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data;
+}
+
+const FAILED_ACCOUNT: AccountData = {
+  header: null,
+  bookings: [],
+  bookingsFailed: false,
+  wifi: null,
+  deletionRequest: null,
+  failed: true,
+};
+
+/** Reads that do not depend on each other run together: each one is a round trip. */
 export const loadAccount = createServerFn({ method: "GET" }).handler(
   async (): Promise<AccountData> => {
     const client = getAuthServerClient();
-    if (!client) {
-      return {
-        header: null,
-        bookings: [],
-        claimed: 0,
-        bookingsFailed: false,
-        wifi: null,
-        deletionRequest: null,
-        failed: true,
-      };
-    }
+    if (!client) return FAILED_ACCOUNT;
     try {
-      const { userId, email } = await sessionEmail(client);
-      if (!userId) {
-        return {
-          header: null,
-          bookings: [],
-          claimed: 0,
-          bookingsFailed: false,
-          wifi: null,
-          deletionRequest: null,
-          failed: true,
-        };
-      }
+      const { userId, email, signInMethods } = await sessionIdentity(client);
+      if (!userId) return FAILED_ACCOUNT;
 
-      const { data: ensured, error: ensureError } = await client.rpc("ensure_guest_profile");
-      if (ensureError) throw ensureError;
-      const profile = (Array.isArray(ensured) ? ensured[0] : ensured) as GuestProfile;
+      // The inquiry claim is a POST action (claimGuestInquiries); this GET
+      // load only reads, so it never runs claim_inquiries or its triggers.
+      const [ensured, bookings, deletionRequest] = await Promise.all([
+        client.rpc("ensure_guest_profile"),
+        listMyBookings(client, userId).catch(() => null),
+        openDeletionRequest(client, userId),
+      ]);
+      if (ensured.error) throw ensured.error;
+      const profile = (
+        Array.isArray(ensured.data) ? ensured.data[0] : ensured.data
+      ) as GuestProfile;
 
-      let bookings: BookingSummary[] = [];
-      let bookingsFailed = false;
-      try {
-        // The inquiry claim is a POST action (claimGuestInquiries); this GET
-        // load only reads, so it never runs claim_inquiries or its triggers.
-        bookings = await listMyBookings(client);
-      } catch {
-        bookingsFailed = true;
-      }
-      const wifi = await loadStayWifi(client, bookings);
-
-      const { count } = await client
-        .from("inquiries")
-        .select("reference_code", { count: "exact", head: true });
-
-      const { data: deletion } = await client
-        .from("account_deletion_requests")
-        .select("status, requested_at")
-        .in("status", ["requested", "in_progress"])
-        .order("requested_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      let avatarUrl: string | null = null;
-      if (profile.avatar_path) {
-        const { data: signed } = await client.storage
-          .from("avatars")
-          .createSignedUrl(profile.avatar_path, AVATAR_SIGNED_URL_SECONDS);
-        avatarUrl = signed?.signedUrl ?? null;
-      }
+      const [wifi, avatarUrl] = await Promise.all([
+        loadStayWifi(client, bookings ?? []),
+        signedAvatarUrl(client, profile.avatar_path),
+      ]);
 
       return {
-        header: { profile, email, bookingCount: count ?? 0, avatarUrl },
-        bookings,
-        claimed: 0,
-        bookingsFailed,
+        header: { profile, email, signInMethods, avatarUrl },
+        bookings: bookings ?? [],
+        bookingsFailed: bookings === null,
         wifi,
-        deletionRequest: (deletion as DeletionRequestSummary | null) ?? null,
+        deletionRequest,
         failed: false,
       };
     } catch {
-      return {
-        header: null,
-        bookings: [],
-        claimed: 0,
-        bookingsFailed: false,
-        wifi: null,
-        deletionRequest: null,
-        failed: true,
-      };
+      return FAILED_ACCOUNT;
     }
+  },
+);
+
+export interface GuestContact {
+  name: string;
+  phone: string;
+}
+
+/** Name and phone saved on the profile, to fill the booking form. */
+export const loadGuestContact = createServerFn({ method: "GET" }).handler(
+  async (): Promise<GuestContact | null> => {
+    const client = getAuthServerClient();
+    if (!client) return null;
+    // Owner-only RLS: the only row this can return is the visitor's own.
+    const { data } = await client
+      .from("guest_profiles")
+      .select("display_name, phone")
+      .maybeSingle();
+    return data ? { name: data.display_name ?? "", phone: data.phone ?? "" } : null;
   },
 );
 
@@ -171,15 +184,9 @@ function profileInput(input: unknown): ProfileInput {
 }
 
 export type SaveProfileResult =
-  | { ok: true; profile: NormalizedProfileResult }
+  | { ok: true }
   | { ok: false; reason: "invalid"; errors: ProfileErrors }
   | { ok: false; reason: "unavailable" | "failed" };
-
-interface NormalizedProfileResult {
-  display_name: string;
-  phone: string | null;
-  country: string | null;
-}
 
 export const saveGuestProfile = createServerFn({ method: "POST" })
   .validator(profileInput)
@@ -188,7 +195,7 @@ export const saveGuestProfile = createServerFn({ method: "POST" })
     if (!client) return { ok: false, reason: "unavailable" };
     const { value, errors } = normalizeProfileInput(data);
     if (Object.keys(errors).length > 0) return { ok: false, reason: "invalid", errors };
-    const { userId } = await sessionEmail(client);
+    const { userId } = await sessionIdentity(client);
     if (!userId) return { ok: false, reason: "unavailable" };
     const { error } = await client
       .from("guest_profiles")
@@ -198,40 +205,33 @@ export const saveGuestProfile = createServerFn({ method: "POST" })
         country: value.country,
       })
       .eq("user_id", userId);
-    if (error) return { ok: false, reason: "failed" };
-    return {
-      ok: true,
-      profile: { display_name: value.displayName, phone: value.phone, country: value.country },
-    };
+    return error ? { ok: false, reason: "failed" } : { ok: true };
   });
 
-function avatarPathInput(input: unknown): { avatarPath: string } {
+function avatarPathInput(input: unknown): { avatarPath: string | null } {
   const record = (input ?? {}) as Record<string, unknown>;
-  return { avatarPath: typeof record["avatarPath"] === "string" ? record["avatarPath"] : "" };
+  return { avatarPath: record["avatarPath"] === null ? null : String(record["avatarPath"] ?? "") };
 }
 
 export type SaveAvatarResult =
-  | { ok: true; avatarPath: string; avatarUrl: string | null }
-  | { ok: false; reason: "invalid" | "unavailable" | "failed" };
+  { ok: true } | { ok: false; reason: "invalid" | "unavailable" | "failed" };
 
+/** Points the profile at an uploaded photo, or at none. */
 export const saveAvatarPath = createServerFn({ method: "POST" })
   .validator(avatarPathInput)
   .handler(async ({ data }): Promise<SaveAvatarResult> => {
     const client = getAuthServerClient();
     if (!client) return { ok: false, reason: "unavailable" };
-    const { userId } = await sessionEmail(client);
+    const { userId } = await sessionIdentity(client);
     if (!userId) return { ok: false, reason: "unavailable" };
-    const prefix = `${userId}/avatar.`;
-    if (!data.avatarPath.startsWith(prefix)) return { ok: false, reason: "invalid" };
+    if (data.avatarPath !== null && !data.avatarPath.startsWith(`${userId}/avatar.`)) {
+      return { ok: false, reason: "invalid" };
+    }
     const { error } = await client
       .from("guest_profiles")
       .update({ avatar_path: data.avatarPath })
       .eq("user_id", userId);
-    if (error) return { ok: false, reason: "failed" };
-    const { data: signed } = await client.storage
-      .from("avatars")
-      .createSignedUrl(data.avatarPath, AVATAR_SIGNED_URL_SECONDS);
-    return { ok: true, avatarPath: data.avatarPath, avatarUrl: signed?.signedUrl ?? null };
+    return error ? { ok: false, reason: "failed" } : { ok: true };
   });
 
 function emailInput(input: unknown): { email: string } {

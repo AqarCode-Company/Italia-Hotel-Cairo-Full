@@ -1,21 +1,4 @@
 import { useRef } from "react";
-import {
-  Banknote,
-  Bath,
-  Briefcase,
-  Car,
-  Check,
-  Clock3,
-  Coffee,
-  CookingPot,
-  ShieldCheck,
-  Shirt,
-  Snowflake,
-  Tv,
-  UtensilsCrossed,
-  Wifi,
-} from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 
 import { hotel } from "@/data/hotel";
@@ -29,29 +12,13 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { useSiteCopy } from "../site-context-hooks";
 
+import { AmenityGrid } from "../components/amenity-grid";
 import { CityBackdrop } from "../components/city-backdrop";
-import { RevealItem } from "../components/reveal";
 import { Section } from "../components/section";
 import { SkeletonImage } from "../components/skeleton-image";
 
 import { SectionHeading } from "../components/section-heading";
 import { GuestGallery } from "./guest-gallery";
-
-const iconByName = {
-  Wifi,
-  Clock3,
-  ShieldCheck,
-  Snowflake,
-  Tv,
-  Bath,
-  Coffee,
-  UtensilsCrossed,
-  CookingPot,
-  Car,
-  Briefcase,
-  Shirt,
-  Banknote,
-} as const;
 
 export function HomeOverview() {
   const { t: tHome } = useSiteCopy("home");
@@ -68,7 +35,7 @@ export function HomeOverview() {
 
   return (
     <>
-      <Section>
+      <Section muted>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           {lounge && (
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:rounded-4xl">
@@ -90,26 +57,12 @@ export function HomeOverview() {
               subtitle={tAmenities("subtitle")}
               className="mb-0 md:mb-0"
             />
-            <ul className="mt-6 divide-y divide-border border-y border-border">
-              {highlights.map((amenity, index) => {
-                const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
-                return (
-                  <li key={amenity.id}>
-                    <RevealItem index={index} className="flex items-center gap-4 py-4">
-                      <Icon className="size-5 shrink-0 text-brand-gold" aria-hidden="true" />
-                      <span className="text-base font-medium md:text-lg">
-                        {tAmenities(`items.${amenity.id}`)}
-                      </span>
-                    </RevealItem>
-                  </li>
-                );
-              })}
-            </ul>
+            <AmenityGrid amenities={highlights} className="mt-6 sm:grid-cols-3 lg:grid-cols-2" />
           </div>
         </div>
       </Section>
 
-      <Section muted>
+      <Section>
         <SectionHeading
           eyebrow={tReviews("eyebrow")}
           title={tHome("reviewsTeaser")}
@@ -118,7 +71,7 @@ export function HomeOverview() {
         <GuestGallery />
       </Section>
 
-      <Section>
+      <Section muted>
         <div
           ref={ctaRef}
           className="relative isolate overflow-hidden rounded-2xl px-6 py-16 text-center md:py-24 lg:rounded-4xl"

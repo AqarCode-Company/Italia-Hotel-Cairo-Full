@@ -63,12 +63,12 @@ function HotelDetails() {
         <p className={eyebrowStyle}>{tLocation("address")}</p>
         <p className="mt-2 font-display text-2xl font-semibold leading-snug">{tHotel("address")}</p>
         <AddressActions />
-        <ul className="mt-6 divide-y divide-border border-t border-border">
+        <ul className="mt-6 grid gap-3">
           {contacts.map(({ href, Icon, label, value }) => (
-            <li key={href} className="last:-mb-4">
+            <li key={href}>
               <a
                 href={href}
-                className="flex items-center gap-4 py-4 transition-colors hover:text-primary"
+                className="flex items-center gap-4 rounded-xl bg-muted/50 p-4 transition-colors hover:text-primary"
               >
                 <Icon className="size-5 shrink-0 text-brand-gold" aria-hidden="true" />
                 <span className="min-w-0">

@@ -1,6 +1,7 @@
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { getAuthBrowserClient } from "./browser-client";
 import { getAuthServerClient } from "./server-client";
 
 export type SessionUser = {
@@ -31,6 +32,25 @@ export const getSessionUser = createServerFn({ method: "GET" }).handler(
     }
   },
 );
+
+/**
+ * Who is signed in, for route guards. The first page load asks the server; later
+ * navigations read the session the browser already holds, so moving between
+ * pages never waits for a request. This only decides what to show: every data
+ * read still checks the visitor on the server.
+ */
+export async function currentSessionUser(): Promise<SessionUser | null> {
+  if (typeof window === "undefined") return getSessionUser();
+  const client = getAuthBrowserClient();
+  if (!client) return null;
+  try {
+    const { data } = await client.auth.getSession();
+    const user = data.session?.user;
+    return user ? { id: user.id, email: user.email ?? null } : null;
+  } catch {
+    return null;
+  }
+}
 
 const MAX_NEXT_LENGTH = 512;
 

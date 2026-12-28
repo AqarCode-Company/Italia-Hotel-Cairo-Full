@@ -17,7 +17,8 @@ Rules:
 
 - Use `<Section>` for a section and `<Section standalone>` for a full page. Information pages use `SecondaryLayout`.
 - Do not add `py-*`, `mt-*` or `mb-*` to the first or last element of a section. That is how gaps drift apart.
-- `<Section muted>` draws its own curved edge. Do not place `SectionDivider` by hand.
+- Separate two sections with tone, not a line: alternate `<Section>` and `<Section muted>`. A muted section draws the curved edge at its top and its bottom, so do not place `SectionDivider` by hand.
+- Inside a page, separate blocks with space, a card, or a `rounded-xl bg-muted/50` box. Lines are only for menus, popovers and the parts of a dialog.
 
 ## Shared surfaces
 
@@ -29,7 +30,9 @@ Cards, photos and small labels come from `surfaces.ts` (`surface`, `surfaceHover
 | --- | --- | --- |
 | Button | Pill, from `<Button size>` | `default` 44 px, `lg` 48 px for a page's main action, `sm` 36 px for secondary rows. Do not set height, radius or side padding on the call |
 | Card, photo | `rounded-2xl` | `surface` or `photoSurface` |
-| Room card | `UnitCard` | One card for the home page, the rooms page and "Other rooms" |
+| Room card | `UnitCard` | The rooms page and "Other rooms" |
+| Room type card on the home page | `RoomTypeCard` | A tall photo that widens on hover and then shows the room's facts; touch screens always show them |
+| Amenities | `AmenityGrid` | Tiles in a grid on the home page and the amenities page, never a list with lines |
 | Set of photos | `PhotoCarousel`, `PhotoLightbox` | Swipe or arrows. The full-screen view spans the width on phones and takes the photo's shape on wider screens, so it never shows empty bars |
 | Large photo on the home page | `lg:rounded-4xl` | Nowhere else |
 | Box inside a card, popover | `rounded-xl` | |
@@ -58,6 +61,8 @@ Arabic is the default. Use logical classes (`ms-`, `pe-`, `start-`, `text-end`),
 ## Motion
 
 Reveals go through `useReveal` and `RevealItem`, which become instant when the visitor asks for reduced motion.
+
+Only the guest photos change by themselves: every five seconds one side of `GuestGallery` fades to photos that are not on show, while the centre stays. It rests off screen, skips the photo being pointed at, has a pause button, and starts paused under reduced motion. Anything else that moves by itself needs the same.
 
 ## Before a visual change is done
 

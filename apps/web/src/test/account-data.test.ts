@@ -44,12 +44,10 @@ function fakeClient() {
     if (name === "ensure_guest_profile") return { data: PROFILE, error: null };
     return { data: 0, error: null };
   });
-  const from = vi.fn((table: string) => {
-    if (table === "inquiries") {
-      return { select: async () => ({ count: 2 }) };
-    }
+  const from = vi.fn(() => {
     const builder = {
       select: () => builder,
+      eq: () => builder,
       in: () => builder,
       order: () => builder,
       limit: () => builder,
@@ -88,6 +86,25 @@ describe("loadAccount", () => {
     expect(result.failed).toBe(false);
     expect(client.rpc).not.toHaveBeenCalledWith("claim_inquiries");
     expect(mocks.claimMyInquiries).not.toHaveBeenCalled();
+  });
+});
+
+describe("loadAccount round trips", () => {
+  it("starts the independent reads together", async () => {
+    const client = fakeClient();
+    mocks.getAuthServerClient.mockReturnValue(client);
+    let finish = (_rows: never[]) => {};
+    mocks.listMyBookings.mockReset().mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+
+    const pending = loadAccount();
+    await vi.waitFor(() => expect(client.from).toHaveBeenCalledWith("account_deletion_requests"));
+    expect(client.rpc).toHaveBeenCalledWith("ensure_guest_profile");
+    finish([]);
+    expect((await pending).failed).toBe(false);
   });
 });
 

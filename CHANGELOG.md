@@ -17,7 +17,11 @@ The first numbered version.
 
 ### Changed
 
-- One room card on the home page, the rooms page and room pages, with guests, beds, features and price. A room page has a photo grid, a booking card, stay rules and a switch between rooms of the same type.
+- The account page has four tabs that open at once, the next stay first, clearer booking states, and a readable copy of the guest's data instead of a JSON file. The website's server moves next to the database in Dublin with the next deployment.
+- Amenities are a grid of tiles, and sections are separated by the curved edge instead of lines.
+- The guest gallery has three more photos and changes one side every five seconds, with a pause button.
+- Room cards on the home page show the room's features on hover.
+- One room card on the rooms page and room pages, with guests, beds, features and price. A room page has a photo grid, a booking card, stay rules and a switch between rooms of the same type.
 - One spacing scale for every section and page, including the gap above the footer. See [Design](docs/design.md).
 
 ### Fixed

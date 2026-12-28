@@ -18,6 +18,7 @@ export function isBookingStatus(value: unknown): value is BookingStatus {
 
 export interface BookingSummary {
   reference_code: string;
+  room_id: string | null;
   room_label: string | null;
   check_in: string | null;
   check_out: string | null;
@@ -28,16 +29,24 @@ export interface BookingSummary {
 
 /** Exactly the columns the bookings list renders; nothing else is selected. */
 export const BOOKING_LIST_COLUMNS =
-  "reference_code, room_label, check_in, check_out, guests, status, created_at" as const;
+  "reference_code, room_id, room_label, check_in, check_out, guests, status, created_at" as const;
 
-export async function listMyBookings(client: SupabaseClient): Promise<BookingSummary[]> {
+export async function listMyBookings(
+  client: SupabaseClient,
+  userId: string,
+): Promise<BookingSummary[]> {
   const { data, error } = await client
     .from("inquiries")
     .select(BOOKING_LIST_COLUMNS)
+    // Staff may read every booking, so RLS alone would list them all here.
+    .eq("user_id", userId)
+    // Contact form messages share the table but are not bookings.
+    .neq("source", "contact_form")
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []).map((row) => ({
     reference_code: String(row.reference_code),
+    room_id: row.room_id ?? null,
     room_label: row.room_label ?? null,
     check_in: row.check_in ?? null,
     check_out: row.check_out ?? null,
@@ -56,6 +65,7 @@ export async function claimMyInquiries(client: SupabaseClient): Promise<number> 
 export interface BookingDetail {
   reference_code: string;
   status: BookingStatus;
+  room_id: string | null;
   room_label: string | null;
   check_in: string | null;
   check_out: string | null;
@@ -73,7 +83,7 @@ export interface BookingDetail {
 }
 
 export const BOOKING_DETAIL_COLUMNS =
-  "reference_code, status, room_label, check_in, check_out, guests, guest_name, contact_phone, contact_email, language, nationality_group, arrival_time, notes, quoted_amount, quoted_currency, created_at" as const;
+  "reference_code, status, room_id, room_label, check_in, check_out, guests, guest_name, contact_phone, contact_email, language, nationality_group, arrival_time, notes, quoted_amount, quoted_currency, created_at" as const;
 
 /**
  * Filters by reference under the owner's session. A reference that belongs to
@@ -83,11 +93,13 @@ export const BOOKING_DETAIL_COLUMNS =
 export async function getMyBookingByReference(
   client: SupabaseClient,
   referenceCode: string,
+  userId: string,
 ): Promise<BookingDetail | null> {
   const { data, error } = await client
     .from("inquiries")
     .select(BOOKING_DETAIL_COLUMNS)
     .eq("reference_code", referenceCode)
+    .eq("user_id", userId)
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
@@ -114,7 +126,10 @@ export const loadBookingDetail = createServerFn({ method: "GET" })
     const client = getAuthServerClient();
     if (!client) return { booking: null, failed: true };
     try {
-      const booking = await getMyBookingByReference(client, data.reference);
+      const { data: auth } = await client.auth.getClaims();
+      const userId = auth?.claims.sub;
+      if (!userId) return { booking: null, failed: true };
+      const booking = await getMyBookingByReference(client, data.reference, userId);
       return { booking, failed: false };
     } catch {
       return { booking: null, failed: true };

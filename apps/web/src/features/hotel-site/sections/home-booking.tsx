@@ -16,14 +16,25 @@ import { useSiteCopy } from "../site-context-hooks";
 import { Container } from "../components/container";
 import { Section } from "../components/section";
 import { SectionHeading } from "../components/section-heading";
-import { UnitCard } from "../components/unit-card";
+import { RoomTypeCard } from "../components/room-type-card";
 import { DateField, HOME_BOOKING_FIELD_CLASS } from "./home-booking/date-field";
 import { GuestPicker, type RoomFilter } from "./home-booking/guest-picker";
 
-/** One room of each type, or every room of the chosen type. */
-function roomsFor(filter: RoomFilter): readonly RoomUnit[] {
-  if (filter !== "any") return roomUnits.filter((unit) => unit.categoryId === filter);
-  return roomCategories.flatMap(({ id }) => roomUnits.find((unit) => unit.categoryId === id) ?? []);
+interface RoomCard {
+  unit: RoomUnit;
+  /** Set when the card stands for a whole type instead of one room. */
+  roomCount?: number;
+}
+
+/** One card per room type, or every room of the chosen type. */
+function cardsFor(filter: RoomFilter): RoomCard[] {
+  if (filter !== "any") {
+    return roomUnits.filter((unit) => unit.categoryId === filter).map((unit) => ({ unit }));
+  }
+  return roomCategories.flatMap(({ id }) => {
+    const units = roomUnits.filter((unit) => unit.categoryId === id);
+    return units[0] ? [{ unit: units[0], roomCount: units.length }] : [];
+  });
 }
 
 export function HomeBooking() {
@@ -42,8 +53,6 @@ export function HomeBooking() {
 
   const checkInDate = checkIn ? parseIsoDate(checkIn) : undefined;
   const checkInMin = minCheckOut(checkInDate, today);
-
-  const visibleUnits = roomsFor(roomFilter);
 
   const roomTypes: Array<{ id: RoomFilter; label: string }> = [
     { id: "any", label: t("anyRoom") },
@@ -144,14 +153,18 @@ export function HomeBooking() {
           </Button>
         </div>
 
-        <div id="rooms-grid" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleUnits.map((unit, index) => (
-            <UnitCard
+        <div id="rooms-grid" className="flex flex-col gap-4 sm:h-96 sm:flex-row md:h-[28rem]">
+          {cardsFor(roomFilter).map(({ unit, roomCount }, index) => (
+            <RoomTypeCard
               key={unit.id}
               unit={unit}
               index={index}
-              headingLevel={3}
-              stay={bookingSearch}
+              title={
+                roomCount === undefined
+                  ? tRooms(`units.${unit.id}`)
+                  : tRooms(`rates.${unit.categoryId}`)
+              }
+              roomCount={roomCount}
             />
           ))}
         </div>
