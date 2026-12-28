@@ -16,6 +16,7 @@ Notable changes to the website, the dashboard and the database, newest first. Me
 
 ### Fixed
 
+- Staff invitations open a dashboard page where the new person sets a password. Before, the link opened the hotel website and the account could never sign in.
 - The Wi-Fi QR code visible in a guest photo is covered.
 - Guest photos now tell the browser their real width.
 - A booking started from a room type page is saved again. The database refused it, so it reached WhatsApp only.

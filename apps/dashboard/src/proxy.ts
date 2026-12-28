@@ -20,6 +20,7 @@ export async function proxy(request: NextRequest) {
 
   const isPublicPath =
     pathname === "/login" ||
+    pathname === "/accept-invite" ||
     pathname === "/no-access" ||
     pathname === "/setup" ||
     pathname.startsWith("/_next") ||

@@ -17,6 +17,8 @@ The staff dashboard (`apps/dashboard`) is a Next.js 16 app with Supabase email/p
 
 Admin pages are also checked on the server; reception users are redirected to Overview. There is no sign-up.
 
+An invited person opens the link in the email, sets a password on `/accept-invite`, and then signs in normally. This needs `SUPABASE_SECRET_KEY` from the same Supabase project, and the page's address in the Supabase redirect list. See [Email setup](email-setup.md).
+
 The public website reads its prices from `apps/web/src/data/rates.ts`, not from the dashboard. Change a price in both places.
 
 ## Running locally
