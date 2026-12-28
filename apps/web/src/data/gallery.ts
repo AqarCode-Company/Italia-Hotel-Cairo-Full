@@ -118,7 +118,7 @@ export const heroRoom = {
   rights: "unconfirmed" as const,
 };
 
-/** Fills the hero panel behind the room: the Cairo skyline photo without its frame and logo. */
+/** Fills the hero and closing panels: the Cairo skyline photo without its frame, logo, or another hotel’s sign. */
 export const heroBackdrop = {
   src: "/images/hero/city-backdrop.webp",
   srcSet: "/images/hero/city-backdrop-640.webp 640w, /images/hero/city-backdrop.webp 1192w",

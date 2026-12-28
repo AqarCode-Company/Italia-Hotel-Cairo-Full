@@ -12,7 +12,7 @@
   },
   "noResults": "No rooms match these filters.",
   "totalUnits": "{{count}} rooms in total",
-  "roomCount": "{{count}} rooms in this category",
+  "roomCount": "Rooms in this category: {{count}}",
   "unitsTitle": "Rooms in this category",
   "units": {
     "single-1": "Single Room 1",

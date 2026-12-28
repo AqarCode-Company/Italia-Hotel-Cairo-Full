@@ -172,28 +172,22 @@ export function HomeBooking() {
               </Button>
             </div>
           ) : (
-            <div
-              id="rooms-grid"
-              className={cn(
-                "grid gap-5",
-                visibleCategories.length === 1
-                  ? "mx-auto max-w-md grid-cols-1"
-                  : visibleCategories.length === 2
-                    ? "grid-cols-1 sm:grid-cols-2"
-                    : "grid-cols-1 sm:grid-cols-3",
-              )}
-            >
+            <div id="rooms-grid" className="flex flex-col gap-4 sm:h-96 sm:flex-row md:h-[28rem]">
               {visibleCategories.map((cat, index) => {
                 const ratePlan = rates.find((r) => r.id === cat.ratePlanId);
                 const amount = ratePlan ? publicValue(ratePlan[currencyKey]) : undefined;
                 const photo = photoByKey(cat.photoKeys[0] ?? "");
                 const catName = tRooms(`rates.${cat.id}` as `rates.${typeof cat.id}`);
                 return (
-                  <RevealItem key={cat.id} index={index} className="h-full">
+                  <RevealItem
+                    key={cat.id}
+                    index={index}
+                    className="min-w-0 basis-0 transition-[flex-grow] duration-700 ease-out sm:grow sm:hover:grow-[1.8] sm:has-focus-visible:grow-[1.8] motion-reduce:transition-none"
+                  >
                     <Link
                       to="/rooms/$slug"
                       params={{ slug: cat.id }}
-                      className="group relative block h-72 overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-80 md:h-[22rem]"
+                      className="group relative block h-72 overflow-hidden rounded-3xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-full lg:rounded-[2.25rem]"
                     >
                       {photo && (
                         <img
@@ -205,7 +199,7 @@ export function HomeBooking() {
                         />
                       )}
                       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
-                      <div className="absolute start-3 top-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
+                      <div className="absolute start-4 top-4 max-w-[calc(100%-2rem)] rounded-xl border border-border/70 bg-background/90 px-3 py-1.5 text-start text-foreground shadow-soft backdrop-blur-md">
                         {amount !== undefined ? (
                           <>
                             <p className="text-sm font-semibold leading-tight">
@@ -234,38 +228,6 @@ export function HomeBooking() {
             </div>
           )}
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {rates.map((plan, index) => {
-              const amount = publicValue(plan[currencyKey]);
-              if (amount === undefined) return null;
-              return (
-                <RevealItem key={plan.id} index={index}>
-                  <Link
-                    to="/booking"
-                    search={{ room: plan.id }}
-                    className="flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-2xl font-semibold text-foreground">
-                        {tRooms(`rates.${plan.id}`)}
-                      </h3>
-                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                        {tRooms("rates.unit")}
-                      </span>
-                    </div>
-                    <div className="mt-4 border-t border-border/70 pt-3 text-sm">
-                      <p className="text-xs text-muted-foreground">
-                        {tRooms(`rates.${currencyKey}`)}
-                      </p>
-                      <p className="mt-0.5 text-base font-semibold text-foreground">
-                        {money(amount)}
-                      </p>
-                    </div>
-                  </Link>
-                </RevealItem>
-              );
-            })}
-          </div>
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-6 text-muted-foreground">
             {tRooms("rates.ownerNote")}
           </p>

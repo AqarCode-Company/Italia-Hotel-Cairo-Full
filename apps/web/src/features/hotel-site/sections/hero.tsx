@@ -1,16 +1,17 @@
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { heroBackdrop, heroRoom, photoByKey, photoThumbUrl } from "@/data/gallery";
+import { heroRoom, photoByKey, photoThumbUrl } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { ratings } from "@/data/reviews";
 import { publicValue } from "@/data/types";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { LtrValue } from "../components/ltr-value";
+import { CityBackdrop } from "../components/city-backdrop";
 import { useMotionTiming } from "../components/use-reveal";
 import { buildFooterSocials } from "../layout/footer-config";
 import { useSiteCopy } from "../site-context-hooks";
@@ -25,15 +26,9 @@ export function HeroSection() {
   const { t: tReviews } = useSiteCopy("reviews");
   const { t: tGallery } = useSiteCopy("gallery");
   const { t: tFooter } = useSiteCopy("footer");
-  const reduceMotion = useReducedMotion() ?? false;
   const timing = useMotionTiming();
 
   const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const backdropScale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   const google = ratings.find(
     (rating) => rating.platform === "Google" && rating.status === "verified",
@@ -117,19 +112,7 @@ export function HeroSection() {
         </div>
 
         <div className="relative isolate h-80 shrink-0 sm:h-96 md:h-auto md:min-h-0 md:flex-1">
-          {/* The city drifts closer on scroll while the room stays still, which gives the scene depth. */}
-          <div className="absolute inset-0 overflow-hidden rounded-3xl lg:rounded-[2.25rem]">
-            <m.img
-              src={heroBackdrop.src}
-              srcSet={heroBackdrop.srcSet}
-              sizes={heroBackdrop.sizes}
-              width={heroBackdrop.width}
-              height={heroBackdrop.height}
-              alt=""
-              className="size-full object-cover object-[50%_55%]"
-              style={reduceMotion ? {} : { scale: backdropScale }}
-            />
-          </div>
+          <CityBackdrop target={sectionRef} offset={["start start", "end start"]} loading="eager" />
           {/* Taller than the panel: the walls rise over the title, the floor stays inside. */}
           <div className="pointer-events-none absolute inset-x-0 -top-[28%] md:-top-[5%] lg:-top-[31%] bottom-0 overflow-hidden rounded-b-3xl lg:rounded-b-[2.25rem]">
             <m.img

@@ -12,7 +12,7 @@
   },
   "noResults": "لا توجد غرف مطابقة لهذه الفلاتر.",
   "totalUnits": "{{count}} غرف في المجموع",
-  "roomCount": "{{count}} غرفة في هذه الفئة",
+  "roomCount": "عدد الغرف في الفئة دي: {{count}}",
   "unitsTitle": "الغرف في هذه الفئة",
   "units": {
     "single-1": "مفرد 1",
