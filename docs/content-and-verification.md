@@ -25,4 +25,4 @@ Each photo's `kind` in `gallery.ts` says what it shows, and a room may only use 
 | `building`                              | Corner building                                     | **Owner to confirm** it is number 45; some guest reviews dispute the building photo                 |
 | `nile-cruise`, `cairo-skyline`          | The city                                            | Not hotel facilities; other hotels are visible in both                                              |
 
-`guest-06` shows a Wi-Fi QR code that a visitor could scan. Replace or blur it if that network is still in use. Guest photos also need each guest's permission.
+The Wi-Fi QR code in `guest-06` was painted over in every size on 2026-12-28. Check new photos for codes, passwords and documents before adding them. Guest photos also need each guest's permission.
