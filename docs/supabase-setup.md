@@ -9,7 +9,7 @@ In the Supabase dashboard go to **Settings > API Keys**:
 - **Project URL** — shown under **Settings > Data API** / project settings.
 - **Publishable key** — starts with `sb_publishable_`. Safe for browser code because every table is behind RLS.
 
-Do **not** create the secret key yet. The secret key (prefix `sb_secret_`) is needed only in Stage 5 for server-side code, and it must then live only in server environment variables — never in the repo, never in chat, and never in a `VITE_*` or `NEXT_PUBLIC_*` variable. A secret key is rejected by Supabase when used from a browser (HTTP 401), but that is a safety net, not permission: it never ships to a browser.
+The dashboard also needs the **secret key** (prefix `sb_secret_`) to send staff invitations. Save it in Vercel as `SUPABASE_SECRET_KEY` on the dashboard project, for Production and Preview, then redeploy. It must live only in server environment variables — never in the repo, never in chat, and never in a `VITE_*` or `NEXT_PUBLIC_*` variable. A secret key is rejected by Supabase when used from a browser (HTTP 401), but that is a safety net, not permission: it never ships to a browser.
 
 If a secret key ever leaks: rotate it immediately from **Settings > API Keys** (rotate/roll the key), then update the server environment variables. Rotation is instant; the old key stops working.
 
@@ -80,7 +80,7 @@ Empty `.env.example` files exist in both apps; copy to `.env.local` (never commi
 | `apps/web` | `VITE_AUTH_GOOGLE_ENABLED` | `true` only after the Google provider is enabled; hides the button otherwise |
 | `apps/dashboard` | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
 | `apps/dashboard` | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` key |
-| (Stage 5, server-only) | `SUPABASE_SECRET_KEY` | `sb_secret_...` key — deployment env, never the repo |
+| Dashboard, server only | `SUPABASE_SECRET_KEY` | `sb_secret_...` key — deployment env, never the repo |
 
 Rules: the secret key never appears in client code, chat, screenshots, or any `VITE_*`/`NEXT_PUBLIC_*` variable. The public site must keep working when these variables are empty or Supabase is down — the site content is file-based.
 

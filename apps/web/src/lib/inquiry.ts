@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { toLatinDigits } from "./forms";
 import { getSupabaseClient } from "./supabase";
 
 /**
@@ -91,7 +92,7 @@ export function validateInquiry(values: InquiryFormValues): InquiryIssues {
   if (name.length < 2) issues.guestName = "nameShort";
   else if (name.length > 120) issues.guestName = "nameLong";
 
-  const phone = values.contactPhone.trim();
+  const phone = toLatinDigits(values.contactPhone).trim();
   const email = values.contactEmail.trim();
   // The public form requires both contact channels so the hotel can always
   // reply by phone and by email. The staff dashboard form stays permissive.
@@ -154,7 +155,7 @@ export function buildInquiryPayload(
   values: InquiryFormValues,
   honeypotValue: string,
 ): InquiryPayload {
-  const phone = values.contactPhone.trim();
+  const phone = toLatinDigits(values.contactPhone).trim();
   const email = values.contactEmail.trim();
   const arrivalTime = values.arrivalTime.trim();
   return {

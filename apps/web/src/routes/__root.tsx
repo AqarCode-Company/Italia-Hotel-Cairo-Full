@@ -35,7 +35,7 @@ import { ScrollProgress } from "@/features/hotel-site/components/scroll-progress
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
 import { siteRouteForPath } from "@/features/hotel-site/site-routes";
-import { getSessionUser, type SessionUser } from "@/lib/auth/session";
+import { currentSessionUser, type SessionUser } from "@/lib/auth/session";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -62,7 +62,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-[60dvh] items-center justify-center bg-background px-4 py-20">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error.title")}</h1>
+        <h1 className="font-display text-2xl font-semibold text-foreground">{t("error.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("error.body")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button
@@ -70,11 +70,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="min-h-11 rounded-full px-5 py-2.5"
           >
             {t("error.retry")}
           </Button>
-          <Button asChild variant="outline" className="min-h-11 rounded-full px-5 py-2.5">
+          <Button asChild variant="outline">
             <Link to="/">{t("error.home")}</Link>
           </Button>
         </div>
@@ -87,7 +86,7 @@ export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
   user: SessionUser | null;
 }>()({
-  beforeLoad: async () => ({ user: await getSessionUser() }),
+  beforeLoad: async () => ({ user: await currentSessionUser() }),
   head: (ctx) => {
     const match = ctx.match as unknown as {
       search?: { lang?: unknown };
@@ -118,10 +117,6 @@ export const Route = createRootRouteWithContext<{
           href,
         })),
         { rel: "icon", href: "/images/logo-crest.webp", type: "image/webp" },
-        { rel: "canonical", href: "/" },
-        { rel: "alternate", hrefLang: "ar", href: "/?lang=ar" },
-        { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
-        { rel: "alternate", hrefLang: "x-default", href: "/?lang=ar" },
       ],
     };
   },

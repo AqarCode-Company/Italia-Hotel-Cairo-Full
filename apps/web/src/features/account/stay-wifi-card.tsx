@@ -6,6 +6,8 @@ import { encode } from "uqr";
 import { Button } from "@/components/ui/button";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { wifiQrText, type StayWifi } from "@/lib/stay-wifi";
+import { surface } from "@/lib/surfaces";
+import { cn } from "@/lib/utils";
 
 /** Black on white in both themes, with the four-module margin scanners need. */
 function WifiQrCode({ wifi, label }: { wifi: StayWifi; label: string }) {
@@ -49,13 +51,16 @@ export function StayWifiCard({ wifi }: { wifi: StayWifi }) {
   return (
     <section
       aria-labelledby="stay-wifi-title"
-      className="grid gap-5 rounded-2xl border border-primary/40 bg-card p-5 sm:grid-cols-[1fr_auto] sm:items-center"
+      className={cn(
+        surface,
+        "grid gap-5 border-primary/40 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6",
+      )}
     >
       <div className="grid min-w-0 gap-4">
         <div>
           <h2
             id="stay-wifi-title"
-            className="flex items-center gap-2 font-display text-xl font-semibold text-foreground"
+            className="flex items-center gap-2 font-display text-2xl font-semibold text-foreground"
           >
             <Wifi className="size-5 shrink-0 text-primary" aria-hidden="true" />
             {t("wifi.title")}
@@ -77,11 +82,7 @@ export function StayWifiCard({ wifi }: { wifi: StayWifi }) {
           </div>
         </dl>
         {password === null ? null : (
-          <Button
-            type="button"
-            className="min-h-11 w-fit rounded-full px-5"
-            onClick={() => void copyPassword()}
-          >
+          <Button type="button" className="w-fit" onClick={() => void copyPassword()}>
             <Copy className="size-4" aria-hidden="true" />
             {t("wifi.copy")}
           </Button>

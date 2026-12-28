@@ -119,4 +119,4 @@ The [documentation index](docs/README.md) is the canonical map for all project g
 
 ## License & Content
 
-This repository has no open-source license and does not contain a `LICENSE` file. Do not assume permission to reuse its contents. Hotel photos and hotel content belong to their respective owners; usage rights for the current preview photos have not been confirmed.
+This repository has no open-source license and does not contain a `LICENSE` file. Do not assume permission to reuse its contents. Hotel photos and hotel content belong to their respective owners; the hotel owner confirmed the right to use the photos on this site, not reuse by others.

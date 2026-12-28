@@ -8,15 +8,18 @@ interface FormFieldProps {
   children: ReactNode;
   error?: string | undefined;
   hint?: string | undefined;
+  /** Small note beside the label, such as "optional". */
+  note?: string | undefined;
   className?: string;
 }
 
-export function FormField({ id, label, children, error, hint, className }: FormFieldProps) {
+export function FormField({ id, label, children, error, hint, note, className }: FormFieldProps) {
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid content-start gap-2", className)}>
       <Label id={`${id}-label`} htmlFor={id}>
         {label}
+        {note ? <span className="font-normal text-muted-foreground"> ({note})</span> : null}
       </Label>
       <div data-describedby={describedBy}>{children}</div>
       {error ? (

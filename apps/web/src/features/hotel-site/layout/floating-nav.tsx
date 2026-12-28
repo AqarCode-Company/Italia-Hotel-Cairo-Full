@@ -35,7 +35,7 @@ export function FloatingNavigation() {
             aria-label={label}
           >
             <item.icon className="size-4 shrink-0" aria-hidden="true" />
-            <span className="whitespace-nowrap text-[11px] font-medium leading-none">{label}</span>
+            <span className="whitespace-nowrap text-xs font-medium leading-none">{label}</span>
           </Link>
         );
       })}

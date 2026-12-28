@@ -1,11 +1,8 @@
 {
   "size": "{{size}} m²",
-  "sleeps": "Sleeps {{count}}",
   "ask": "Ask about this room",
   "priceOnRequest": "Ask for today's rate",
-  "roomDetails": "Room details",
   "backToRooms": "Back to all rooms",
-  "features": "Room features",
   "items": {
     "economy-single": {
       "name": "Economy Single Room",
@@ -26,7 +23,6 @@
       "name": "City Double Room with Balcony",
       "beds": "1 double + 1 queen",
       "features": {
-        "balconyRoom": "A room with a balcony is available",
         "airConditioning": "Air conditioning",
         "satelliteTv": "Satellite TV",
         "privateBathroom": "Private bathroom",
@@ -44,5 +40,33 @@
         "electricKettle": "Electric kettle"
       }
     }
+  },
+  "features": "In the room",
+  "photosBorrowed": "Photos show another room of the same type.",
+  "capacity": {
+    "single": "1 guest",
+    "double": "2 guests",
+    "triple": "3 guests"
+  },
+  "beds": {
+    "wide": "1 wide bed",
+    "twoSeparate": "2 separate beds",
+    "wideAndTwoSingle": "1 wide bed and 2 single beds"
+  },
+  "extras": {
+    "balcony": "Balcony",
+    "desk": "Desk and mirror"
+  },
+  "details": "Details",
+  "chooseRoom": "Choose a room",
+  "breakfastIncluded": "Breakfast included",
+  "whatsapp": "Ask on WhatsApp",
+  "otherRooms": "Other rooms",
+  "stay": {
+    "title": "Before you book",
+    "checkIn": "Check-in from {{time}}",
+    "checkOut": "Check-out by {{time}}",
+    "children": "Children are not accepted.",
+    "policies": "Hotel policies"
   }
 }

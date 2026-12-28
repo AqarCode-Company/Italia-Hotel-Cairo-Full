@@ -32,7 +32,7 @@ export function NotFoundView() {
 
       <m.div
         {...fadeUp(0)}
-        className="relative z-10 w-full max-w-lg rounded-3xl border border-border/80 bg-card/80 p-8 text-center shadow-lift backdrop-blur-md sm:p-12"
+        className="relative z-10 w-full max-w-lg rounded-2xl border border-border/80 bg-card/80 p-8 text-center shadow-lift backdrop-blur-md sm:p-12"
       >
         <m.div
           animate={reduceMotion ? { y: 0 } : { y: [-3, 3, -3] }}
@@ -73,33 +73,19 @@ export function NotFoundView() {
           {...fadeUp(0.28)}
           className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
         >
-          <Button
-            asChild
-            size="lg"
-            className="min-h-11 rounded-full bg-brand-gold px-6 text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-gold/90 hover:shadow-gold"
-          >
+          <Button asChild size="lg">
             <Link to="/">
               <Home className="size-4" aria-hidden="true" />
               {t("home")}
             </Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="min-h-11 rounded-full px-5 transition-all duration-300 hover:-translate-y-0.5"
-          >
+          <Button asChild size="lg" variant="outline">
             <Link to="/rooms">
               <BedDouble className="size-4" aria-hidden="true" />
               {t("rooms")}
             </Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="min-h-11 rounded-full px-5 transition-all duration-300 hover:-translate-y-0.5"
-          >
+          <Button asChild size="lg" variant="outline">
             <Link to="/contact">
               <MessageCircle className="size-4" aria-hidden="true" />
               {t("contact")}

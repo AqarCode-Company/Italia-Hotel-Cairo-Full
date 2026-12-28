@@ -1,4 +1,5 @@
 import { guestPhotos } from "./guest-photos";
+import { roomPhotos } from "./room-photos";
 
 /** What the photo shows. Room photos carry the category they belong to. */
 export type GalleryKind =
@@ -9,7 +10,8 @@ export interface GalleryImage {
   url: string;
   kind: GalleryKind;
   maxWidth: number;
-  rights: "unconfirmed";
+  /** `owner`: the hotel owner confirmed on 2026-12-28 that it may publish the photo. */
+  rights: "owner";
 }
 
 /** Grouped by place: each room first, then shared areas, then the city. */
@@ -19,7 +21,7 @@ export const gallery: GalleryImage[] = [
     url: "/images/rooms/single/bed-and-window.webp",
     kind: "single",
     maxWidth: 900,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   // The next two show one room: same rug and bedspread, and the mirror reflects the balcony.
   {
@@ -27,28 +29,28 @@ export const gallery: GalleryImage[] = [
     url: "/images/rooms/double-balcony/bed-and-balcony.webp",
     kind: "double",
     maxWidth: 1200,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "double-balcony-desk",
     url: "/images/rooms/double-balcony/desk-and-bathroom-door.webp",
     kind: "double",
     maxWidth: 900,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "double-two-beds",
     url: "/images/rooms/double-two-beds/overview.webp",
     kind: "double",
     maxWidth: 1600,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "triple",
     url: "/images/rooms/triple/overview.webp",
     kind: "triple",
     maxWidth: 900,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   // Its room is not identified, so it is not listed under any category.
   {
@@ -56,42 +58,42 @@ export const gallery: GalleryImage[] = [
     url: "/images/rooms/details/vanity-and-wardrobe.webp",
     kind: "details",
     maxWidth: 1200,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "bathroom",
-    url: "/images/common-areas/bathrooms/shared-bathroom.webp",
-    kind: "details",
+    url: "/images/rooms/double-balcony/bathroom.webp",
+    kind: "double",
     maxWidth: 1200,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "lounge",
     url: "/images/common-areas/lounge/seating-area.webp",
     kind: "common",
     maxWidth: 1600,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "corridor",
     url: "/images/common-areas/reception-corridor.webp",
     kind: "common",
     maxWidth: 900,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "breakfast",
     url: "/images/food/breakfast-table.webp",
     kind: "food",
     maxWidth: 1284,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "building",
     url: "/images/hero/hotel-building.webp",
     kind: "exterior",
     maxWidth: 1082,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   // City photos, not hotel facilities.
   {
@@ -99,14 +101,14 @@ export const gallery: GalleryImage[] = [
     url: "/images/city/nile-cruise-boat.webp",
     kind: "city",
     maxWidth: 1920,
-    rights: "unconfirmed",
+    rights: "owner",
   },
   {
     key: "cairo-skyline",
     url: "/images/city/cairo-skyline.webp",
     kind: "city",
     maxWidth: 1284,
-    rights: "unconfirmed",
+    rights: "owner",
   },
 ];
 
@@ -117,7 +119,7 @@ export const heroRoom = {
   sizes: "(min-width: 768px) 50vw, 100vw",
   width: 1070,
   height: 1030,
-  rights: "unconfirmed" as const,
+  rights: "owner" as const,
 };
 
 /** Fills the hero and closing panels: the Cairo skyline photo without its frame, logo, or another hotel’s sign. */
@@ -127,7 +129,7 @@ export const heroBackdrop = {
   sizes: "100vw",
   width: 1192,
   height: 670,
-  rights: "unconfirmed" as const,
+  rights: "owner" as const,
 };
 
 export const logo = {
@@ -136,20 +138,23 @@ export const logo = {
 };
 
 export function photoByKey(key: string): GalleryImage | undefined {
-  return gallery.find((image) => image.key === key);
+  return (
+    gallery.find((image) => image.key === key) ?? roomPhotos.find((image) => image.key === key)
+  );
 }
 
 const IMAGE_SIZES = {
   hero: "100vw",
   galleryCard: "(min-width: 640px) 320px, 240px",
-  roomCard: "(min-width: 768px) 50vw, 100vw",
+  roomCard: "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
   editorial: "(min-width: 1024px) 50vw, 100vw",
   roomGallery: "(min-width: 1024px) 60vw, 100vw",
 } as const;
 
 export type ImageUsage = keyof typeof IMAGE_SIZES;
 
-/** Below this the 1080 px copy would be the photo itself; optimize-images.mjs agrees. */
+/** Below these widths the copy would be the photo itself; optimize-images.mjs agrees. */
+const MIN_WIDTH_FOR_640 = 640;
 const MIN_WIDTH_FOR_1080 = 1100;
 
 function stripExtension(url: string): string {
@@ -165,10 +170,11 @@ function photoSrcSet(url: string): string {
   const stem = stripExtension(url);
   const width =
     gallery.find((item) => item.url === url)?.maxWidth ??
+    roomPhotos.find((item) => item.url === url)?.maxWidth ??
     guestPhotos.find((item) => item.src === url)?.width;
   if (!width) return "";
   return [
-    `${stem}-640.webp 640w`,
+    ...(width > MIN_WIDTH_FOR_640 ? [`${stem}-640.webp 640w`] : []),
     ...(width > MIN_WIDTH_FOR_1080 ? [`${stem}-1080.webp 1080w`] : []),
     `${url} ${width}w`,
   ].join(", ");

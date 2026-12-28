@@ -1,6 +1,8 @@
 {
   "logo": "Italia Hotel Cairo home",
   "mainNavigation": "Main navigation",
+  "close": "Close",
+  "breadcrumb": "Breadcrumb",
   "mobileNavigation": "Quick navigation",
   "secondaryNavigation": "Page navigation",
   "openWhatsApp": "Open a WhatsApp inquiry",

@@ -137,6 +137,9 @@ export const dynamicKeyPrefixes = [
   "rooms:rates.",
   "rooms:units.",
   "room:items.",
+  "room:capacity.",
+  "room:beds.",
+  "room:extras.",
   "amenities:groups.",
   "amenities:items.",
   "gallery:categories.",
@@ -152,5 +155,7 @@ export const dynamicKeyPrefixes = [
   "home:facts.",
   "account:tabs.",
   "account:status.",
+  "account:statusNote.",
+  "account:security.methods.",
   "account:notifications.kinds.",
 ] as const;

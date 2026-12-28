@@ -5,6 +5,7 @@
  * Guest phone/email never appear in the WhatsApp message text.
  */
 
+import { toLatinDigits } from "@/lib/forms";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n";
 import { getSupabaseClient } from "./supabase";
@@ -48,7 +49,7 @@ export function validateContact(values: ContactFormValues): ContactIssues {
   if (name.length < 2) issues.guestName = "nameShort";
   else if (name.length > 120) issues.guestName = "nameLong";
 
-  const phone = values.contactPhone.trim();
+  const phone = toLatinDigits(values.contactPhone).trim();
   const email = values.contactEmail.trim();
   if (!phone && !email) {
     issues.contact = "contactRequired";
@@ -80,7 +81,7 @@ export async function submitContactMessage(
     const { data, error } = await client.rpc("submit_contact_message", {
       payload: {
         guest_name: values.guestName.trim(),
-        contact_phone: values.contactPhone.trim() || null,
+        contact_phone: toLatinDigits(values.contactPhone).trim() || null,
         contact_email: values.contactEmail.trim() || null,
         message: values.message.trim(),
         language: values.language,

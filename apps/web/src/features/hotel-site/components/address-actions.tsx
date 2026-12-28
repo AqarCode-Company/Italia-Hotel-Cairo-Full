@@ -24,13 +24,13 @@ export function AddressActions() {
 
   return (
     <div className="mt-5 flex flex-wrap gap-2">
-      <Button asChild variant="outline" className="rounded-full">
+      <Button asChild variant="outline">
         <a href={hotel.geo.mapsUrl} target="_blank" rel="noreferrer">
           <MapPin className="size-4" aria-hidden="true" />
           {tLocation("openMaps")}
         </a>
       </Button>
-      <Button type="button" variant="outline" className="rounded-full" onClick={copyAddress}>
+      <Button type="button" variant="outline" onClick={copyAddress}>
         <Copy className="size-4" aria-hidden="true" />
         {copied ? tLocation("copied") : tLocation("copyAddress")}
       </Button>

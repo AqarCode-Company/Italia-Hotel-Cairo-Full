@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 import { featuredReviews, ratings } from "@/data/reviews";
 
-import { surface } from "@/lib/surfaces";
+import { surface, selectedPill } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
@@ -33,9 +33,12 @@ export function ReviewsSection() {
         subtitle={tReviews("subtitle")}
         eyebrow={tReviews("eyebrow")}
       />
-      <ul className={cn(surface, "divide-y divide-border px-5 md:px-8")}>
+      <ul className={"grid gap-4 sm:grid-cols-2"}>
         {verifiedRatings.map((rating) => (
-          <li key={rating.platform} className="flex items-center justify-between gap-4 py-4">
+          <li
+            key={rating.platform}
+            className={cn(surface, "flex items-center justify-between gap-4 p-5")}
+          >
             <div>
               <p className="font-semibold">{rating.platform}</p>
               {rating.reviewCount !== null && (
@@ -57,9 +60,10 @@ export function ReviewsSection() {
           <Button
             key={value}
             type="button"
-            variant={filter === value ? "default" : "outline"}
+            variant="outline"
             size="sm"
-            className="rounded-full"
+
+            className={cn(filter === value && selectedPill)}
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
           >

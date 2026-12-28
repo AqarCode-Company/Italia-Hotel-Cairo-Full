@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 @import "./fonts.css";
 @import "./scrollbar.css";
+@import "./autofill.css";
 
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
 @custom-variant tall (@media (min-height: 54rem));
@@ -13,7 +14,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: 2.25rem;
 
   --font-display: var(--font-display-local);
   --font-body: var(--font-body-local);
@@ -66,7 +67,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.58 0.12 78);
+  --primary: oklch(0.52 0.108 78);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.95 0.02 85);
   --secondary-foreground: var(--foreground);
@@ -74,17 +75,17 @@
   --muted-foreground: oklch(0.48 0.02 80);
   --accent: oklch(0.93 0.04 82);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.58 0.22 27);
+  --destructive: oklch(0.54 0.21 27);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.9 0.02 82);
-  --input: var(--border);
+  --input: oklch(0.65 0.03 82);
   --ring: oklch(0.67 0.13 82);
 
-  --brand-gold: oklch(0.67 0.13 82);
+  --brand-gold: var(--primary);
   --brand-teal: oklch(0.35 0.06 220);
 
   --shadow-ink: oklch(0.16 0.02 230);
-  --shadow-gold-ink: var(--brand-gold);
+  --shadow-gold-ink: var(--ring);
 }
 
 [dir="rtl"] {
@@ -112,7 +113,7 @@
   --destructive: oklch(0.67 0.19 25);
   --destructive-foreground: var(--background);
   --border: oklch(1 0 0 / 0.12);
-  --input: oklch(1 0 0 / 0.16);
+  --input: oklch(1 0 0 / 0.34);
   --ring: oklch(0.75 0.13 82);
 
   --brand-gold: oklch(0.78 0.13 82);

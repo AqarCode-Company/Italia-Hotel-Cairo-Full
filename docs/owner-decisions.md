@@ -12,6 +12,7 @@ Updated 2026-12-28 from owner-provided information. Confirmed facts are recorded
 - Parking, 2026-12-28: the hotel has no documentation for it, so every mention was removed from the site. Do not add it back from the listings; Booking.com and Agoda say free, Expedia says paid.
 - Breakfast, stated 2026-12-28: “الفطار داخل في السعر”. Published in the FAQ, policies and amenities. Expedia and Trip.com list it as paid and need correcting.
 - Draft marks, requested 2026-12-28: “نشيل حتت مسودة أو تجريبي… تكون معلومات كمؤكدة”. The demo mode, its banner and its “to be set by the hotel” fields were removed. The policy pages now show confirmed items only and search engines may index them. The hotel has not approved the legal wording itself; the open questions below still apply.
+- Photos, stated 2026-12-28 when asked to confirm the usage rights: “الصور في حقوق نشر ايوه”. Recorded as confirmed for the hotel and city photos. The logo and each guest's permission for the guest photos were not part of the question.
 - English transliterations for team names are provisional and need owner confirmation. The team is hidden (`showTeam` in `data/policies.ts`) until permission to publish names is confirmed.
 
 ## Listing data checked on 2026-12-28
@@ -39,7 +40,7 @@ Removed or hidden until confirmed:
 
 - Triple size: Expedia says 18 m², Trip.com 16 m².
 - TripAdvisor score: the site had 4 from 8 reviews; Skyscanner, which republishes TripAdvisor reviews, shows 2.9 from 8.
-- Traveller Review Award 2026: not found on any listing. Confirm it with the certificate.
+- Traveller Review Award 2026: the hotel's Booking.com gallery holds the certificate image, with 8.8 out of 10. The listing itself now shows 7.2, so it stays off the site until the owner asks for it.
 - The three review quotes were paraphrased, and two came from TripAdvisor. They are replaced with the guests' own words from Trip.com and Google; translations are marked.
 
 Listings disagree, so nothing changed for these. The owner should confirm them and correct the listings:
@@ -61,7 +62,7 @@ Needs the owner's action:
 
 - Cancellation: Is the refund full? When and how is it delivered? What is the no-show rule?
 - Is an advance payment required, and what is its amount?
-- Rates: Are they per night or per stay? Do they include tax or service? Which rate applies to `superior-room`? How are the five rooms distributed among types?
+- Rates: Are they per night or per stay? Do they include tax or service?
 - Arrival: late arrival and early check-in rules.
 - Up to what age is a guest a child? Extra beds and maximum occupancy.
 - Identification required for Egyptian and foreign guests.
@@ -77,5 +78,5 @@ Needs the owner's action:
 
 - “Per night” is an unconfirmed display assumption for the owner-provided rate table; it is isolated in the `rooms.rates.unit` translation key for easy revision.
 - It is unknown whether the rates include tax or service. No such inclusion is claimed.
-- Rates are not mapped to room types. There are four listed room types, three rate categories, and no confirmed allocation of the five rooms.
+- The five rooms are two singles, two doubles and one triple, each on the rate of its category. Which physical double is number 1, and the room names, are not confirmed.
 - Refund timing/method, no-show charges, deposit amount, date changes, and force majeure remain draft and hidden.

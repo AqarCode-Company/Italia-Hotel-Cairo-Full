@@ -32,11 +32,19 @@ import {
   startOfLocalDay,
 } from "@/lib/booking-dates";
 
+import { focusFirstInvalid, toLatinDigits } from "@/lib/forms";
+
+import { loadGuestContact } from "@/lib/account-data";
+
+import { useAuthSession } from "@/features/auth/session-hooks";
+
 import { runBookingFlow, type BookingFlowResult } from "@/lib/booking-flow";
 
 import type { InquiryField, InquiryIssue, NationalityGroup } from "@/lib/inquiry";
 
 import { roomUnits, roomCategories, type CategoryId } from "@/data/room-categories";
+
+import { fieldControl } from "@/lib/surfaces";
 
 import { cn } from "@/lib/utils";
 
@@ -70,14 +78,14 @@ export function BookingSection({
       : undefined;
   const [checkIn, setCheckIn] = useState(initialCheckIn ?? "");
   const [checkOut, setCheckOut] = useState(initialCheckOut ?? "");
-  const [guests, setGuests] = useState(
-    initialGuests !== undefined ? Math.max(1, Math.min(initialGuests, 20)) : 1,
-  );
   const [roomId, setRoomId] = useState(
     (roomUnits as readonly { id: string }[]).some((u) => u.id === initialRoom) ||
       (roomCategories as readonly { id: string }[]).some((c) => c.id === initialRoom)
       ? (initialRoom ?? "any")
       : "any",
+  );
+  const [guests, setGuests] = useState(() =>
+    Math.max(1, Math.min(initialGuests ?? 1, maxGuestsFor(roomId))),
   );
   const [guestName, setGuestName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
@@ -90,6 +98,27 @@ export function BookingSection({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [pending, setPending] = useState(false);
   const [confirm, setConfirm] = useState<BookingFlowResult | null>(null);
+  const { user } = useAuthSession();
+  const userId = user?.id;
+  const userEmail = user?.email;
+  // Signed-in guests do not retype what their account holds. Anything already typed stays.
+  useEffect(() => {
+    if (!userId) return;
+    let current = true;
+    setContactEmail((value) => value || (userEmail ?? ""));
+    loadGuestContact()
+      .then((contact) => {
+        if (!current || !contact) return;
+        setGuestName((value) => value || contact.name);
+        setContactPhone((value) => value || contact.phone);
+      })
+      .catch(() => {
+        // The form works without it.
+      });
+    return () => {
+      current = false;
+    };
+  }, [userId, userEmail]);
   const whatsapp = publicValue(hotel.contact.whatsapp);
   const phone = publicFact(hotel.contact.landline);
   const email = publicValue(hotel.contact.email);
@@ -106,6 +135,14 @@ export function BookingSection({
     : selectedCategory
       ? tRooms(`rates.${selectedCategory.id}` as `rates.${CategoryId}`)
       : undefined;
+
+  const clearErrors = (...fields: InquiryField[]) =>
+    setErrors((current) => {
+      if (!fields.some((field) => current[field])) return current;
+      const next = { ...current };
+      for (const field of fields) delete next[field];
+      return next;
+    });
 
   /** Maps an issue code from lib/inquiry to the translated error message. */
   const translateIssue = (issue: InquiryIssue): string => {
@@ -146,6 +183,7 @@ export function BookingSection({
   const submitInquiry = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!whatsapp || pending) return;
+    const form = event.currentTarget;
     setPending(true);
     const result = await runBookingFlow(
       locale,
@@ -178,6 +216,7 @@ export function BookingSection({
       }
       setErrors(nextErrors);
       setConfirm(null);
+      focusFirstInvalid(form);
       return;
     }
     setErrors({});
@@ -188,9 +227,6 @@ export function BookingSection({
       window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
     }
   };
-
-  const inputInvalid = (error: string | undefined) =>
-    cn("h-11", error && "border-destructive focus-visible:ring-destructive");
 
   return (
     <FormPage
@@ -227,13 +263,16 @@ export function BookingSection({
               value={guestName}
               autoComplete="name"
               placeholder={t("form.namePlaceholder")}
-              onChange={(event) => setGuestName(event.target.value)}
+              onChange={(event) => {
+                setGuestName(event.target.value);
+                clearErrors("guestName");
+              }}
               aria-invalid={Boolean(errors.guestName)}
               aria-describedby={errors.guestName ? "guest-name-error" : undefined}
-              className={inputInvalid(errors.guestName)}
+              aria-required="true"
             />
           </FormField>
-          <FormField id="nationality-group" label={t("form.nationality")}>
+          <FormField id="nationality-group" label={t("form.nationality")} note={t("form.optional")}>
             <ListboxSelect
               id="nationality-group"
               value={nationalityGroup}
@@ -258,10 +297,13 @@ export function BookingSection({
               value={contactPhone}
               autoComplete="tel"
               placeholder={t("form.phonePlaceholder")}
-              onChange={(event) => setContactPhone(event.target.value)}
+              onChange={(event) => {
+                setContactPhone(event.target.value);
+                clearErrors("contactPhone");
+              }}
               aria-invalid={Boolean(errors.contactPhone)}
               aria-describedby={errors.contactPhone ? "contact-phone-error" : "contact-phone-hint"}
-              className={inputInvalid(errors.contactPhone)}
+              aria-required="true"
             />
           </FormField>
           <FormField id="contact-email" label={t("form.email")} error={errors.contactEmail}>
@@ -271,10 +313,13 @@ export function BookingSection({
               value={contactEmail}
               autoComplete="email"
               placeholder={t("form.emailPlaceholder")}
-              onChange={(event) => setContactEmail(event.target.value)}
+              onChange={(event) => {
+                setContactEmail(event.target.value);
+                clearErrors("contactEmail");
+              }}
               aria-invalid={Boolean(errors.contactEmail)}
               aria-describedby={errors.contactEmail ? "contact-email-error" : undefined}
-              className={inputInvalid(errors.contactEmail)}
+              aria-required="true"
             />
           </FormField>
           <FormField id="check-in" label={t("checkIn")} error={errors.checkIn}>
@@ -284,12 +329,7 @@ export function BookingSection({
               onChange={(value) => {
                 setCheckIn(value);
                 if (checkOut && value && checkOut <= value) setCheckOut("");
-                setErrors((current) => {
-                  const next = { ...current };
-                  delete next.checkIn;
-                  delete next.checkOut;
-                  return next;
-                });
+                clearErrors("checkIn", "checkOut");
               }}
               locale={locale}
               placeholder={t("datePlaceholder")}
@@ -303,24 +343,14 @@ export function BookingSection({
             id="check-out"
             label={t("checkOut")}
             error={errors.checkOut}
-            hint={
-              nights > 0
-                ? nights === 1
-                  ? t("nights")
-                  : t("nightsPlural", { count: nights })
-                : undefined
-            }
+            hint={nights > 0 ? t("nights", { count: nights }) : undefined}
           >
             <DatePicker
               id="check-out"
               value={checkOut}
               onChange={(value) => {
                 setCheckOut(value);
-                setErrors((current) => {
-                  const next = { ...current };
-                  delete next.checkOut;
-                  return next;
-                });
+                clearErrors("checkOut");
               }}
               locale={locale}
               placeholder={t("datePlaceholder")}
@@ -337,13 +367,23 @@ export function BookingSection({
               }
             />
           </FormField>
-          <FormField id="guests" label={t("guests")} error={errors.guests}>
-            <div className="flex h-11 items-center rounded-md border border-input bg-background shadow-sm">
+          <FormField
+            id="guests"
+            label={t("guests")}
+            error={errors.guests}
+            hint={t("guestsMax", { count: maxGuests })}
+          >
+            <div
+              className={cn(
+                fieldControl,
+                "flex h-11 items-center overflow-hidden focus-within:border-ring focus-within:ring-1 focus-within:ring-ring",
+              )}
+            >
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-full rounded-none rounded-s-md"
+                className="h-full w-11 shrink-0 rounded-none"
                 aria-label={t("guestsDecrease")}
                 onClick={() => setGuests((value) => Math.max(1, value - 1))}
                 disabled={guests <= 1}
@@ -353,20 +393,21 @@ export function BookingSection({
               <Input
                 id="guests"
                 inputMode="numeric"
-                pattern="[0-9]*"
+                autoComplete="off"
+                onFocus={(event) => event.target.select()}
                 value={String(guests)}
                 onChange={(event) => {
-                  const digits = event.target.value.replace(/[^\d]/g, "");
+                  const digits = toLatinDigits(event.target.value).replace(/\D/g, "");
                   setGuests(digits ? Math.min(maxGuests, Math.max(1, Number(digits))) : 1);
                 }}
-                aria-describedby={errors.guests ? "guests-error" : undefined}
-                className="h-full border-0 text-center shadow-none focus-visible:ring-0"
+                aria-describedby={errors.guests ? "guests-error" : "guests-hint"}
+                className="h-full rounded-none border-0 bg-transparent text-center shadow-none focus-visible:ring-0"
               />
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-full rounded-none rounded-e-md"
+                className="h-full w-11 shrink-0 rounded-none"
                 aria-label={t("guestsIncrease")}
                 disabled={guests >= maxGuests}
                 onClick={() => setGuests((value) => Math.min(maxGuests, value + 1))}
@@ -400,40 +441,44 @@ export function BookingSection({
               ]}
             />
           </FormField>
-          <FormField id="arrival-time" label={t("form.arrival")} error={errors.arrivalTime}>
+          <FormField
+            id="arrival-time"
+            label={t("form.arrival")}
+            note={t("form.optional")}
+            error={errors.arrivalTime}
+            className="sm:col-span-2"
+          >
             <Input
               id="arrival-time"
               value={arrivalTime}
               placeholder={t("form.arrivalPlaceholder")}
-              onChange={(event) => setArrivalTime(event.target.value)}
+              onChange={(event) => {
+                setArrivalTime(event.target.value);
+                clearErrors("arrivalTime");
+              }}
               aria-invalid={Boolean(errors.arrivalTime)}
               aria-describedby={errors.arrivalTime ? "arrival-time-error" : undefined}
-              className={inputInvalid(errors.arrivalTime)}
             />
           </FormField>
-          <div className="grid gap-2 sm:col-span-2">
-            <label htmlFor="notes" className="text-sm font-medium leading-none">
-              {t("notes")}
-            </label>
+          <FormField
+            id="notes"
+            label={t("notes")}
+            note={t("form.optional")}
+            error={errors.notes}
+            className="sm:col-span-2"
+          >
             <Textarea
               id="notes"
               rows={4}
               value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              className="min-h-28"
+              onChange={(event) => {
+                setNotes(event.target.value);
+                clearErrors("notes");
+              }}
               aria-invalid={Boolean(errors.notes)}
+              aria-describedby={errors.notes ? "notes-error" : undefined}
             />
-            {errors.notes ? (
-              <p role="alert" className="text-sm text-destructive">
-                {errors.notes}
-              </p>
-            ) : null}
-          </div>
-          {selectedRoomName && (
-            <p className="sm:col-span-2 text-xs text-muted-foreground">
-              {t("roomChoice")}: {selectedRoomName}
-            </p>
-          )}
+          </FormField>
           <div className="sm:col-span-2">
             <label
               htmlFor="consent"
@@ -443,7 +488,11 @@ export function BookingSection({
                 id="consent"
                 type="checkbox"
                 checked={consent}
-                onChange={(event) => setConsent(event.target.checked)}
+                onChange={(event) => {
+                  setConsent(event.target.checked);
+                  clearErrors("consent");
+                }}
+                aria-invalid={Boolean(errors.consent)}
                 aria-describedby={errors.consent ? "consent-error" : undefined}
                 className="mt-1 size-4 shrink-0 accent-primary"
               />
@@ -480,12 +529,7 @@ export function BookingSection({
           </div>
           <div className="sm:col-span-2">
             {whatsapp ? (
-              <Button
-                type="submit"
-                size="lg"
-                disabled={pending}
-                className="h-11 w-full rounded-full"
-              >
+              <Button type="submit" size="lg" disabled={pending} className="w-full">
                 {pending ? t("form.sending") : t("submit")}
                 {!pending && <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />}
               </Button>
@@ -494,12 +538,12 @@ export function BookingSection({
                 <p className="font-medium text-foreground">{t("whatsappUnavailable")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {phone && (
-                    <Button asChild variant="outline" className="rounded-full">
+                    <Button asChild variant="outline">
                       <a href={`tel:${phone.value}`}>{t("callUs")}</a>
                     </Button>
                   )}
                   {email && (
-                    <Button asChild variant="outline" className="rounded-full">
+                    <Button asChild variant="outline">
                       <a href={`mailto:${email}`}>{t("emailUs")}</a>
                     </Button>
                   )}

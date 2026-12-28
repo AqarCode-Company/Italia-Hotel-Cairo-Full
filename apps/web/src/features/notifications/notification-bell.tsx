@@ -8,68 +8,10 @@ import { useAuthSession } from "@/features/auth/session-hooks";
 import { HEADER_CONTROL_CLASS } from "@/features/hotel-site/header/header-control";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getDirection } from "@/i18n/config";
-import {
-  badgeCount,
-  formatNotificationTime,
-  notificationTarget,
-  notificationText,
-  type NotificationRow,
-} from "@/lib/notifications";
+import { badgeCount } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
+import { NotificationRowLink } from "./notification-row";
 import { useNotifications } from "./notifications-context";
-
-function NotificationRowLink({
-  item,
-  onRead,
-}: {
-  item: NotificationRow;
-  onRead: (id: string) => void;
-}) {
-  const { t, locale } = useSiteCopy("account");
-  const target = notificationTarget(item.kind, item.data);
-  const unread = item.read_at === null;
-  const className = cn(
-    "flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-start transition-colors hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-    unread && "font-semibold",
-  );
-  const content = (
-    <>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "mt-1.5 size-2 shrink-0 rounded-full",
-          unread ? "bg-brand-gold" : "bg-transparent",
-        )}
-      />
-      <span className="grid min-w-0 gap-0.5">
-        <span className="text-sm leading-5 text-foreground">
-          {notificationText(item.kind, item.data, t)}
-        </span>
-        <span className="text-xs font-normal text-muted-foreground">
-          {formatNotificationTime(item.created_at, locale)}
-          {unread ? <span className="sr-only"> · {t("notifications.unread")}</span> : null}
-        </span>
-      </span>
-    </>
-  );
-  const onClick = () => {
-    if (unread) onRead(item.id);
-  };
-  return target.to === "/account/bookings/$reference" ? (
-    <Link
-      to="/account/bookings/$reference"
-      params={target.params}
-      onClick={onClick}
-      className={className}
-    >
-      {content}
-    </Link>
-  ) : (
-    <Link to="/account" search={target.search} onClick={onClick} className={className}>
-      {content}
-    </Link>
-  );
-}
 
 export function NotificationBell({ className = "" }: { className?: string }) {
   const { user } = useAuthSession();
@@ -128,7 +70,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           {badge ? (
             <span
               aria-hidden="true"
-              className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-gold px-1 text-[0.625rem] font-bold leading-4 text-primary-foreground"
+              className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-gold px-1 text-xs font-bold leading-4 text-primary-foreground"
             >
               {badge}
             </span>
@@ -146,7 +88,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
             type="button"
             variant="ghost"
             size="sm"
-            className="h-9 rounded-full px-3 text-xs"
+            className="px-3"
             disabled={unread === 0 || marking}
             onClick={() => void onMarkAll()}
           >

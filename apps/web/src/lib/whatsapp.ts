@@ -51,6 +51,15 @@ export function buildBookingMessage(locale: Locale, inquiry: BookingInquiry): st
   return lines.join("\n");
 }
 
+/** A chat with the hotel that already names the booking it is about. */
+export function bookingHelpUrl(locale: Locale, reference: string): string | undefined {
+  const whatsapp = publicValue<string>(hotel.contact.whatsapp);
+  const tAccount = getT(locale, "account");
+  return whatsapp
+    ? buildWhatsAppLink(whatsapp, tAccount("bookings.whatsappMessage", { reference }))
+    : undefined;
+}
+
 /**
  * Returns undefined when the WhatsApp number cannot be published. The mobile
  * number is owner-provided, so it is gated like every other contact fact.

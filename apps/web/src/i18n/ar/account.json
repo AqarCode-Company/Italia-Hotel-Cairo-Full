@@ -7,36 +7,44 @@
   },
   "header": {
     "guest": "ضيف",
-    "memberSince": "عضو منذ {{date}}",
-    "bookingCount": "{{count}} حجز",
-    "bookingCountPlural": "{{count}} حجوزات"
+    "memberSince": "عضو من {{date}}",
+    "signOut": "تسجيل الخروج"
   },
   "tabs": {
     "label": "أقسام الحساب",
     "bookings": "حجوزاتي",
-    "personal": "بياناتي الشخصية",
-    "security": "الأمان",
     "notifications": "الإشعارات",
-    "privacy": "الخصوصية"
+    "personal": "بياناتي",
+    "security": "الأمان"
   },
   "status": {
     "new": "جديد",
     "contacted": "تم التواصل",
     "confirmed": "مؤكد",
     "cancelled": "ملغي",
-    "no_show": "لم يحضر"
+    "no_show": "لم يحضر",
+    "ended": "انتهت"
   },
   "bookings": {
     "error": "ما قدرناش نحمّل حجوزاتك.",
     "retry": "جرّب تاني",
     "empty": "ما فيش حجوزات لسه.",
-    "emptyCta": "ابعت طلب حجز",
-    "dateUnknown": "التاريخ قيد التأكيد",
-    "guestCount": "{{count}} ضيف",
-    "guestCountPlural": "{{count}} ضيوف",
+    "emptyBody": "ابعت طلب حجز، وهتلاقي حالته هنا أول بأول.",
+    "emptyCta": "احجز غرفة",
+    "next": "إقامتك الجاية",
+    "current": "إقامتك الحالية",
+    "upcoming": "حجوزات جاية",
+    "past": "حجوزات سابقة",
+    "anyRoom": "غرفة يحددها الفندق",
+    "dateUnknown": "التاريخ لسه ما اتحددش",
+    "nights": "الليالي",
     "viewDetails": "اعرض التفاصيل",
+    "contactHotel": "كلّم الفندق على واتساب",
+    "contactHint": "محتاج تعدّل أو تلغي؟ ابعت للفندق رسالة، ورقم الحجز هيكون مكتوب فيها.",
+    "directions": "إزاي توصل",
+    "whatsappMessage": "أهلا فندق إيطاليا القاهرة، عندي سؤال عن حجزي رقم {{reference}}.",
     "detail": {
-      "back": "العودة إلى حجوزاتي",
+      "back": "ارجع لحجوزاتي",
       "heading": "الحجز {{reference}}",
       "notFoundTitle": "الحجز غير موجود",
       "notFoundBody": "الحجز ده غير موجود أو مش مرتبط بحسابك.",
@@ -53,7 +61,9 @@
       "foreign": "ضيف أجنبي",
       "notes": "ملاحظات",
       "quote": "السعر المقترح",
-      "createdAt": "تاريخ الطلب"
+      "createdAt": "تاريخ الطلب",
+      "status": "حالة الحجز",
+      "help": "محتاج مساعدة؟"
     }
   },
   "wifi": {
@@ -73,7 +83,7 @@
     "displayName": "الاسم المعروض",
     "displayNamePlaceholder": "الاسم اللي الفندق يناديك بيه",
     "phone": "التليفون",
-    "phonePlaceholder": "٠١٠ ١٢٣٤ ٥٦٧٨",
+    "phonePlaceholder": "010 1234 5678",
     "country": "البلد",
     "countryPlaceholder": "مصر",
     "save": "حفظ التغييرات",
@@ -81,24 +91,23 @@
     "saved": "تم حفظ بياناتك.",
     "error": "ما قدرناش نحفظ بياناتك. جرّب تاني.",
     "tooLong": "القيمة دي طويلة أوي.",
-    "avatar": "الصورة الشخصية",
-    "avatarEmpty": "ما فيش صورة",
     "avatarHint": "JPEG أو PNG أو WebP، بحد أقصى 2 ميجا.",
     "avatarChoose": "اختار صورة",
     "avatarUploading": "جاري الرفع...",
     "avatarSaved": "تم تحديث صورتك.",
     "avatarType": "اختار صورة JPEG أو PNG أو WebP.",
     "avatarSize": "الصورة لازم تكون 2 ميجا أو أقل.",
-    "avatarError": "ما قدرناش نرفع الصورة. جرّب تاني."
+    "avatarError": "ما قدرناش نرفع الصورة. جرّب تاني.",
+    "body": "بنكتب الاسم والتليفون دول بدالك في طلب الحجز.",
+    "avatarRemove": "شيل الصورة",
+    "phoneInvalid": "اكتب رقم تليفون صحيح."
   },
   "security": {
-    "heading": "الأمان",
-    "noPassword": "الحساب ده ملهوش كلمة مرور: بتسجّل الدخول برابط سحري أو Google.",
-    "signInOptions": "إدارة طرق الدخول",
+    "heading": "الدخول للحساب",
     "emailHeading": "تغيير الإيميل",
     "emailBody": "بنبعت رابط تأكيد على العنوان الجديد. التغيير بيحصل بس بعد ما تفتح الرابط ده.",
     "emailLabel": "الإيميل الجديد",
-    "emailPlaceholder": "بريدك الإلكتروني",
+    "emailPlaceholder": "name@example.com",
     "emailSave": "ابعت رابط التأكيد",
     "emailSending": "جاري الإرسال...",
     "emailSent": "تم إرسال رابط التأكيد. افتحه لإتمام التغيير.",
@@ -106,13 +115,20 @@
     "emailError": "ما قدرناش نبعت الرابط. جرّب تاني.",
     "signOutAll": "تسجيل الخروج من كل الأجهزة",
     "signingOutAll": "جاري تسجيل الخروج...",
-    "signOutAllError": "تعذّر تسجيل خروجك. يرجى المحاولة مرة أخرى."
+    "signOutAllError": "ما قدرناش نسجّل خروجك. جرّب تاني.",
+    "body": "حسابك من غير كلمة مرور. بتدخل بالطرق دي:",
+    "methods": {
+      "google": "حساب Google",
+      "email": "رابط على الإيميل"
+    },
+    "currentEmail": "إيميلك الحالي",
+    "devicesHeading": "الأجهزة",
+    "devicesBody": "لو دخلت من جهاز مش بتاعك، اخرج من كل الأجهزة مرة واحدة."
   },
   "notifications": {
     "heading": "الإشعارات",
     "empty": "ما فيش حاجة لسه. تحديثات حجوزاتك هتظهر هنا.",
     "markAll": "تعليم الكل كمقروء",
-    "markRead": "تعليم كمقروء",
     "marking": "جاري التعليم...",
     "unread": "غير مقروء",
     "viewAll": "عرض كل الإشعارات",
@@ -128,17 +144,34 @@
     }
   },
   "privacy": {
-    "exportTitle": "تحميل بياناتي",
-    "exportBody": "احصل على ملف JSON فيه بياناتك وحجوزاتك.",
-    "export": "تحميل بياناتي",
+    "exportTitle": "نسخة من بياناتك",
+    "exportBody": "ملف فيه بياناتك وحجوزاتك، يفتح على أي موبايل وتقدر تطبعه أو تحفظه PDF.",
+    "export": "نزّل النسخة",
     "exporting": "جاري التحضير...",
     "exportError": "ما قدرناش نجهّز بياناتك. جرّب تاني.",
-    "deleteTitle": "طلب حذف الحساب",
-    "deleteBody": "ده بيبعت طلب للفندق يتخذ إجراء بشأنه. حسابك لسه ماتحذفش.",
+    "deleteTitle": "حذف الحساب",
+    "deleteBody": "بتبعت طلب، والفندق بيراجعه ويكلمك بالإيميل قبل ما يحذف أي حاجة.",
     "delete": "طلب حذف الحساب",
     "deleting": "جاري الإرسال...",
     "deleteError": "ما قدرناش نبعت الطلب. جرّب تاني.",
     "deleteRequested": "تم استلام الطلب بتاريخ {{date}}.",
-    "deleteNext": "الفندق هيراجع الطلب ويتواصل معاك بالإيميل قبل ما يتم حذف أي حاجة."
+    "exported": "النسخة نزلت على جهازك.",
+    "documentTitle": "بياناتي في فندق إيطاليا القاهرة",
+    "documentDate": "نسخة بتاريخ {{date}}",
+    "documentPrint": "اطبع أو احفظ PDF",
+    "documentJoined": "عضو من",
+    "documentDeletion": "تاريخ طلب حذف الحساب",
+    "deleteConfirmTitle": "تطلب حذف حسابك؟",
+    "deleteConfirmBody": "الطلب هيوصل للفندق. حجوزاتك الحالية مش بتتلغي بيه.",
+    "deleteConfirm": "ابعت الطلب",
+    "deleteCancel": "ارجع"
+  },
+  "statusNote": {
+    "new": "طلبك وصل للفندق، وهيرد عليك بالتليفون أو الإيميل.",
+    "contacted": "الفندق اتواصل معاك بخصوص الطلب ده.",
+    "confirmed": "حجزك مؤكد. مستنيينك.",
+    "cancelled": "الحجز ده اتلغى.",
+    "no_show": "الحجز ده اتقفل عشان محدش وصل.",
+    "ended": "مواعيد الإقامة دي عدّت."
   }
 }

@@ -32,7 +32,11 @@ export function Section({
       className={cn("scroll-mt-24", muted && "relative", toneClass, spacingClass, className)}
     >
       {muted && (
-        <SectionDivider className="pointer-events-none absolute inset-x-0 bottom-full z-20 text-muted/50" />
+        <>
+          <SectionDivider className="pointer-events-none absolute inset-x-0 bottom-full z-20 text-muted/50" />
+          {/* The next section rises into this one with the same curve. */}
+          <SectionDivider className="pointer-events-none absolute inset-x-0 bottom-0 text-background" />
+        </>
       )}
       <Container>{children}</Container>
     </m.section>

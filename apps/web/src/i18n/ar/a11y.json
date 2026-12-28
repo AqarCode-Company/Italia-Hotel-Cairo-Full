@@ -1,6 +1,8 @@
 {
   "logo": "الرئيسية - فندق إيطاليا القاهرة",
   "mainNavigation": "التنقل الرئيسي",
+  "close": "إغلاق",
+  "breadcrumb": "مسار الصفحة",
   "mobileNavigation": "تنقل سريع",
   "secondaryNavigation": "التنقل بين الصفحات",
   "openWhatsApp": "افتح طلب حجز على واتساب",

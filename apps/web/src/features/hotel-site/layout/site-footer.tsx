@@ -6,6 +6,7 @@ import { logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { publicFact, publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
+import { surface } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 import { openCookieConsentModal } from "@/lib/cookie-consent";
 
@@ -28,19 +29,19 @@ import {
 
 const COPYRIGHT_YEAR = 2026;
 
-const CARD_CLASS = "rounded-3xl border border-border bg-card p-6 shadow-soft md:p-8";
+const CARD_CLASS = cn(surface, "p-6 md:p-8");
 
 const CONTACT_LINK_CLASS =
-  "inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 const CONTACT_ICON_CLASS =
   "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-muted/60 text-brand-gold";
 
 const SOCIAL_LINK_CLASS =
-  "inline-flex size-10 items-center justify-center rounded-full border border-border/80 bg-background text-muted-foreground shadow-xs transition-all duration-200 hover:border-brand-gold/50 hover:text-brand-gold hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex size-10 items-center justify-center rounded-full border border-border/80 bg-background text-muted-foreground shadow-xs transition-all duration-200 hover:border-brand-gold/50 hover:text-brand-gold hover:shadow-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 const SOCIAL_STATIC_CLASS =
-  "inline-flex size-10 cursor-default items-center justify-center rounded-full border border-border/60 bg-background/60 text-muted-foreground/60";
+  "inline-flex size-10 cursor-default items-center justify-center rounded-full border border-border/60 text-muted-foreground opacity-60";
 
 const PAYMENT_ITEM_CLASS = "inline-flex h-10 items-center justify-center";
 
@@ -58,7 +59,7 @@ function LogoLockup({ compact = false }: { compact?: boolean }) {
         height="44"
       />
       <span className="min-w-0">
-        <span className="block truncate font-display text-lg font-bold leading-none text-foreground rtl:font-body">
+        <span className="block truncate text-base font-bold leading-none text-foreground">
           {hotel.name}
         </span>
         {!compact && (
@@ -114,7 +115,7 @@ export function PaymentIcon({ method, label }: { method: PaymentMethod; label: s
             loading="lazy"
             decoding="async"
             tabIndex={0}
-            className="max-h-6 w-auto max-w-12 object-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+            className="max-h-6 w-auto max-w-12 object-contain focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           />
         </TooltipTrigger>
         <TooltipContent>{label}</TooltipContent>
@@ -164,10 +165,10 @@ export function SiteFooter() {
 
   const columnsGridClass =
     renderedColumns.length === 3
-      ? "grid w-full grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-2xl sm:mx-auto"
+      ? "grid w-full grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3"
       : renderedColumns.length === 2
-        ? "grid h-full grid-cols-2 content-center gap-x-6 gap-y-8"
-        : "grid h-full grid-cols-1 content-center gap-y-8";
+        ? "grid h-full grid-cols-2 gap-x-6 gap-y-8"
+        : "grid h-full grid-cols-1 gap-y-8";
 
   return (
     <footer className={cn("relative bg-background pt-8 md:pt-12", FLOATING_SAFE_PADDING_BOTTOM)}>
@@ -228,24 +229,27 @@ export function SiteFooter() {
             </RevealItem>
 
             <RevealItem index={1} className="h-full">
-              <div className={cn(CARD_CLASS, "h-full flex justify-center lg:items-center")}>
-                <div className="w-full lg:max-w-2xl">
-                  <div className={columnsGridClass}>
-                    {renderedColumns.map((column) => (
-                      <FooterColumn
-                        key={column.id}
-                        title={columnTitles[column.titleKey]}
-                        items={column.visibleItems}
-                      />
-                    ))}
-                  </div>
+              <div className={cn(CARD_CLASS, "h-full")}>
+                <div className={columnsGridClass}>
+                  {renderedColumns.map((column) => (
+                    <FooterColumn
+                      key={column.id}
+                      title={columnTitles[column.titleKey]}
+                      items={column.visibleItems}
+                    />
+                  ))}
                 </div>
               </div>
             </RevealItem>
           </div>
 
           <RevealItem index={2}>
-            <div className="grid gap-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-soft sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6">
+            <div
+              className={cn(
+                surface,
+                "grid gap-4 px-5 py-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6",
+              )}
+            >
               <nav
                 aria-label={tFooter("policies")}
                 className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start"

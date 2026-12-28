@@ -134,7 +134,7 @@ export function BookingConfirmation({
         {referenceCode ? t("thankYouBody") : t("thankYouNoCodeBody")}
       </p>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground/85">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground">
         {referenceCode && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 font-semibold text-primary">
             <Hash className="size-3.5" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function BookingConfirmation({
               type="button"
               onClick={copyCode}
               aria-label={t("form.copyCode")}
-              className="ms-1 inline-flex items-center rounded-full p-1 text-primary/80 transition-colors hover:bg-primary/15 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="ms-1 inline-flex items-center rounded-full p-1 text-primary transition-colors hover:bg-primary/15 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Copy className="size-3.5" aria-hidden="true" />
             </button>
@@ -170,7 +170,7 @@ export function BookingConfirmation({
         <div className="mx-auto mt-5 max-w-md rounded-2xl border border-border bg-background/80 p-4 text-sm">
           <p className="font-semibold text-foreground">{t("accountOffer.signedInTitle")}</p>
           <p className="mt-1 leading-6 text-muted-foreground">{t("accountOffer.signedInBody")}</p>
-          <Button asChild variant="outline" size="sm" className="mt-3 rounded-full">
+          <Button asChild variant="outline" size="sm" className="mt-3">
             <Link to="/account">{t("accountOffer.openAccount")}</Link>
           </Button>
         </div>
@@ -184,7 +184,7 @@ export function BookingConfirmation({
             type="button"
             variant="outline"
             size="sm"
-            className="mt-3 rounded-full"
+            className="mt-3"
             disabled={linkStatus === "pending" || cooldown > 0}
             onClick={() => void sendAccountLink()}
           >
@@ -212,19 +212,13 @@ export function BookingConfirmation({
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
         {whatsappUrl && (
-          <Button asChild size="lg" className="rounded-full shadow-gold">
+          <Button asChild size="lg" className="shadow-gold">
             <a href={whatsappUrl} target="_blank" rel="noreferrer">
               {t("form.openWhatsapp")}
             </a>
           </Button>
         )}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onReset}
-          className="rounded-full"
-        >
+        <Button type="button" variant="outline" size="sm" onClick={onReset}>
           <RotateCcw className="size-3.5" aria-hidden="true" />
           {t("form.reset")}
         </Button>

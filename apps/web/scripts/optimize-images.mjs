@@ -7,8 +7,8 @@ import sharp from "sharp";
 const publicImagesDir = resolve(process.cwd(), "public/images");
 const VARIANT_WIDTHS = [
   { suffix: "-thumb", width: 320, quality: 76 },
-  { suffix: "-640", width: 640, quality: 78 },
-  // Same limit as photoSrcSet in src/data/gallery.ts.
+  // Same limits as photoSrcSet in src/data/gallery.ts.
+  { suffix: "-640", width: 640, quality: 78, minSourceWidth: 641 },
   { suffix: "-1080", width: 1080, quality: 80, minSourceWidth: 1101 },
 ];
 const VARIANT_REGEX = /-(thumb|640|1080)\.webp$/i;

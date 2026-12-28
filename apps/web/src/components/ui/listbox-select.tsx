@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { fieldControl } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 interface ListboxOption {
@@ -89,29 +90,18 @@ export function ListboxSelect({
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      if (!open) {
-        setOpen(true);
-        return;
-      }
-      const start = activeIndex >= 0 ? activeIndex : selectedIndex;
-      setActiveIndex(nextEnabled(options, start, event.key === "ArrowDown" ? 1 : -1));
+    // Focus stays on the trigger while the list is open.
+    if (open) {
+      onListKeyDown(event);
       return;
     }
-    if (event.key === "Enter" || event.key === " ") {
+    if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
       event.preventDefault();
-      if (open && activeIndex >= 0) commit(activeIndex);
-      else setOpen((current) => !current);
-      return;
-    }
-    if (event.key === "Escape" && open) {
-      event.preventDefault();
-      setOpen(false);
+      setOpen(true);
     }
   };
 
-  const onListKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onListKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex((current) =>
@@ -169,6 +159,7 @@ export function ListboxSelect({
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listId}
+          aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           aria-describedby={ariaDescribedBy}
@@ -176,10 +167,9 @@ export function ListboxSelect({
           disabled={disabled}
           onKeyDown={onTriggerKeyDown}
           className={cn(
-            "flex h-11 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs ring-offset-background transition-colors",
-            "focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+            fieldControl,
+            "flex h-11 cursor-pointer items-center justify-between gap-2 px-3 py-2",
             !selected && "text-muted-foreground",
-            invalid && "border-destructive focus-visible:ring-destructive",
             className,
           )}
         >
@@ -200,7 +190,7 @@ export function ListboxSelect({
           triggerRef.current?.focus();
         }}
         className={cn(
-          "w-[--radix-popover-trigger-width] min-w-[8rem] overflow-hidden rounded-xl p-1",
+          "w-(--radix-popover-trigger-width) min-w-[8rem] overflow-hidden rounded-xl p-1",
           contentClassName,
         )}
       >
@@ -219,6 +209,7 @@ export function ListboxSelect({
             return (
               <button
                 key={option.value}
+                id={`${listId}-${index}`}
                 ref={(node) => {
                   optionRefs.current[index] = node;
                 }}

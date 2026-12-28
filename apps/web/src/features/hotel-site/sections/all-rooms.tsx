@@ -29,7 +29,7 @@ export function AllRoomsSection() {
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {roomUnits.map((unit, index) => (
-          <UnitCard key={unit.id} unit={unit} index={index} detailsLink />
+          <UnitCard key={unit.id} unit={unit} index={index} />
         ))}
         {whatsapp && (
           <RevealItem
@@ -38,7 +38,7 @@ export function AllRoomsSection() {
           >
             <h2 className="font-display text-3xl font-semibold">{tRooms("helpTitle")}</h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{tRooms("helpBody")}</p>
-            <Button asChild variant="outline" className="mt-6 h-11 rounded-full px-5">
+            <Button asChild variant="outline" className="mt-6">
               <a
                 href={buildWhatsAppLink(whatsapp, tBooking("whatsapp.prefix"))}
                 target="_blank"

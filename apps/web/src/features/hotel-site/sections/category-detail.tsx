@@ -1,187 +1,199 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { Ban, CalendarDays, Clock3, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { photoByKey, type GalleryImage } from "@/data/gallery";
-import { rooms } from "@/data/rooms";
+import { hotel } from "@/data/hotel";
+import { getUnitPhotos, roomUnits, type CategoryId } from "@/data/room-categories";
 import { publicValue } from "@/data/types";
-import { getCategoryById, roomUnits, type CategoryId } from "@/data/room-categories";
-import { useSiteCopy } from "../site-context-hooks";
-import { useRoomPrice } from "../use-room-price";
-import { Section } from "../components/section";
-import { UnitCard } from "../components/unit-card";
-import { SkeletonImage } from "../components/skeleton-image";
-import { eyebrow, photoSurface, surface } from "@/lib/surfaces";
+import { selectedPill, surface } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
+import { bookingUrl } from "@/lib/whatsapp";
+import { Section } from "../components/section";
+import { RoomGallery } from "../components/room-gallery";
+import { RoomPrice } from "../components/room-price";
+import { UnitCard } from "../components/unit-card";
+import { useSiteCopy } from "../site-context-hooks";
+import { useRoomFacts, type RoomFact } from "../use-room-facts";
 
 interface Props {
   categoryId: CategoryId;
+  /** The room to show; the first of its category when missing or from another one. */
+  unitId?: string | undefined;
 }
 
-export function CategoryDetailSection({ categoryId }: Props) {
-  const { t: tRoom } = useSiteCopy("room");
+function FactList({ facts, className }: { facts: readonly RoomFact[]; className: string }) {
+  return (
+    <ul className={className}>
+      {facts.map(({ id, icon: Icon, label }) => (
+        <li key={id} className="flex items-center gap-3">
+          <Icon className="size-5 shrink-0 text-brand-gold" aria-hidden="true" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The page of one room, with a switch to the other rooms of its category. */
+export function CategoryDetailSection({ categoryId, unitId }: Props) {
+  const units = roomUnits.filter((item) => item.categoryId === categoryId);
+  const unit = units.find((item) => item.id === unitId) ?? units[0];
+  if (!unit) return null;
+  return <RoomPage unit={unit} siblings={units} />;
+}
+
+function RoomPage({
+  unit,
+  siblings,
+}: {
+  unit: (typeof roomUnits)[number];
+  siblings: typeof roomUnits;
+}) {
+  const { t: tRoom, locale } = useSiteCopy("room");
   const { t: tNav } = useSiteCopy("nav");
   const { t: tA11y } = useSiteCopy("a11y");
-  const { t: tGallery } = useSiteCopy("gallery");
-  const { t: tRooms, locale } = useSiteCopy("rooms");
-  const { money, priceForPlan } = useRoomPrice(locale);
-  const [activePhoto, setActivePhoto] = useState(0);
+  const { t: tRooms } = useSiteCopy("rooms");
+  const { main, more } = useRoomFacts(unit);
+  const { photos, borrowed } = getUnitPhotos(unit);
 
-  const category = getCategoryById(categoryId);
-  if (!category) return null;
-
-  const specSourceRoom = rooms.find((r) => r.id === category.specSourceRoomId);
-  const categoryUnits = roomUnits.filter((u) => u.categoryId === categoryId);
-
-  const photos = category.photoKeys
-    .map((key) => photoByKey(key))
-    .filter((p): p is GalleryImage => Boolean(p));
-  const mainPhoto = photos[activePhoto] ?? photos[0];
-
-  const size = specSourceRoom ? publicValue(specSourceRoom.sizeM2) : undefined;
-  const sleeps = specSourceRoom ? publicValue(specSourceRoom.sleeps) : undefined;
-  const features = specSourceRoom
-    ? specSourceRoom.features.filter((f) => f.status === "verified")
-    : [];
-
-  const price = priceForPlan(category.ratePlanId);
-  const categoryNameKey = `rates.${categoryId}` as `rates.${CategoryId}`;
+  const name = tRooms(`units.${unit.id}`);
+  const whatsapp = bookingUrl(locale, { roomName: name });
+  const checkIn = publicValue(hotel.checkIn);
+  const checkOut = publicValue(hotel.checkOut);
+  const stay: RoomFact[] = [
+    ...(checkIn
+      ? [{ id: "in", icon: Clock3, label: tRoom("stay.checkIn", { time: checkIn }) }]
+      : []),
+    ...(checkOut
+      ? [{ id: "out", icon: Clock3, label: tRoom("stay.checkOut", { time: checkOut }) }]
+      : []),
+    ...(publicValue(hotel.policies.children) === "not_allowed"
+      ? [{ id: "children", icon: Ban, label: tRoom("stay.children") }]
+      : []),
+  ];
+  // Rooms of the same type first, then the others.
+  const others = [
+    ...siblings,
+    ...roomUnits.filter((item) => item.categoryId !== unit.categoryId),
+  ].filter((item) => item.id !== unit.id);
 
   return (
-    <Section standalone>
-      {/* Breadcrumb */}
-      <nav
-        aria-label={tA11y("mainNavigation")}
-        className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
-      >
-        <Link to="/" className="inline-flex min-h-6 items-center hover:text-primary">
-          {tNav("home")}
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link to="/rooms" className="inline-flex min-h-6 items-center hover:text-primary">
-          {tNav("rooms")}
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="font-medium text-foreground">{tRooms(categoryNameKey)}</span>
-      </nav>
+    <>
+      <Section standalone>
+        <nav
+          aria-label={tA11y("breadcrumb")}
+          className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+        >
+          <Link to="/" className="inline-flex min-h-6 items-center hover:text-primary">
+            {tNav("home")}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/rooms" className="inline-flex min-h-6 items-center hover:text-primary">
+            {tNav("rooms")}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="font-medium text-foreground">
+            {name}
+          </span>
+        </nav>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        {/* Photo gallery */}
-        <div>
-          {mainPhoto && (
-            <div className={cn(photoSurface, "aspect-[4/3]")}>
-              <SkeletonImage
-                url={mainPhoto.url}
-                usage="roomGallery"
-                alt={tGallery(`items.${mainPhoto.key}.alt`)}
-                width="1280"
-                height="960"
-                loading="eager"
-                className="size-full object-cover"
-              />
-            </div>
-          )}
-          {photos.length > 1 && (
-            <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
-              {photos.map((photo, index) => (
-                <button
-                  key={photo.key}
-                  type="button"
-                  onClick={() => setActivePhoto(index)}
-                  className={cn(
-                    "relative aspect-[4/3] overflow-hidden rounded-lg border-2 bg-muted",
-                    index === activePhoto ? "border-primary" : "border-transparent",
-                  )}
-                  aria-label={tGallery(`items.${photo.key}.alt`)}
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
+              {name}
+            </h1>
+            <FactList
+              facts={main}
+              className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground md:text-base"
+            />
+          </div>
+          {siblings.length > 1 && (
+            <nav aria-label={tRoom("chooseRoom")} className="flex flex-wrap gap-2">
+              {siblings.map((item) => (
+                <Button
+                  key={item.id}
+                  asChild
+                  variant="outline"
+                  className={cn(item.id === unit.id && selectedPill)}
                 >
-                  <SkeletonImage
-                    url={photo.url}
-                    usage="roomGallery"
-                    thumbOnly
-                    alt=""
-                    width="320"
-                    height="240"
-                    className="size-full object-cover"
-                  />
-                </button>
+                  <Link
+                    to="/rooms/$slug"
+                    params={{ slug: item.categoryId }}
+                    search={{ room: item.id }}
+                    resetScroll={false}
+                    aria-current={item.id === unit.id ? "page" : undefined}
+                  >
+                    {tRooms(`units.${item.id}`)}
+                  </Link>
+                </Button>
               ))}
-            </div>
+            </nav>
           )}
         </div>
 
-        {/* Info panel */}
-        <div className={cn(surface, "p-6 md:p-8")}>
-          <p className={eyebrow}>{tRoom("roomDetails")}</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">
-            {tRooms(categoryNameKey)}
-          </h1>
+        <RoomGallery key={unit.id} photos={photos} />
+        {borrowed && (
+          <p className="mt-3 text-sm text-muted-foreground">{tRoom("photosBorrowed")}</p>
+        )}
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {size != null && (
-              <Badge variant="outline" className="rounded-full">
-                {tRoom("size", { size })}
-              </Badge>
-            )}
-            {sleeps != null && (
-              <Badge variant="outline" className="rounded-full">
-                {tRoom("sleeps", { count: sleeps })}
-              </Badge>
-            )}
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[3fr_2fr]">
+          <div className="grid gap-10">
+            <section aria-labelledby="room-features">
+              <h2 id="room-features" className="font-display text-2xl font-semibold">
+                {tRoom("features")}
+              </h2>
+              <FactList facts={more} className="mt-5 grid gap-4 text-sm sm:grid-cols-2" />
+            </section>
+            <section aria-labelledby="room-stay">
+              <h2 id="room-stay" className="font-display text-2xl font-semibold">
+                {tRoom("stay.title")}
+              </h2>
+              <FactList facts={stay} className="mt-5 grid gap-4 text-sm sm:grid-cols-2" />
+              <Button asChild variant="link" className="mt-3 px-0">
+                <Link to="/hotel-policies">{tRoom("stay.policies")}</Link>
+              </Button>
+            </section>
           </div>
 
-          {price !== undefined && (
-            <p className="mt-6 text-2xl font-bold text-primary">
-              {money(price)}{" "}
-              <span className="text-sm font-normal text-muted-foreground">
-                / {tRooms("rates.unit")}
-              </span>
+          <aside
+            className={cn(surface, "order-first p-6 md:p-8 lg:sticky lg:top-28 lg:order-none")}
+          >
+            <RoomPrice unit={unit} large />
+            <Button asChild size="lg" className="mt-6 w-full">
+              <Link to="/booking" search={{ room: unit.id }}>
+                <CalendarDays aria-hidden="true" />
+                {tRoom("ask")}
+              </Link>
+            </Button>
+            {whatsapp && (
+              <Button asChild size="lg" variant="outline" className="mt-3 w-full">
+                <a href={whatsapp} target="_blank" rel="noreferrer">
+                  <MessageCircle aria-hidden="true" />
+                  {tRoom("whatsapp")}
+                </a>
+              </Button>
+            )}
+            <p className="mt-5 text-xs leading-6 text-muted-foreground">
+              {tRooms("rates.ownerNote")}
             </p>
-          )}
+          </aside>
+        </div>
+      </Section>
 
-          {features.length > 0 && specSourceRoom && (
-            <>
-              <h2 className="mt-8 text-sm font-semibold">{tRoom("features")}</h2>
-              <ul className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                {features.map((feature) => (
-                  <li key={feature.id} className="flex items-center gap-2">
-                    <Check className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-                    {tRoom(`items.${specSourceRoom.id}.features.${feature.id}`)}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          <p className="mt-6 text-sm text-muted-foreground">
-            {tRooms("roomCount", { count: categoryUnits.length })}
-          </p>
-
-          <Button asChild size="lg" className="mt-5 w-full rounded-full">
-            <Link to="/booking" search={{ room: categoryId }}>
-              {tRoom("ask")}
-              <ArrowRight className="rtl:-scale-x-100" aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" className="mt-3 w-full rounded-full">
+      <Section muted>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
+            {tRoom("otherRooms")}
+          </h2>
+          <Button asChild variant="outline">
             <Link to="/rooms">{tRoom("backToRooms")}</Link>
           </Button>
         </div>
-      </div>
-
-      {/* Individual units */}
-      {categoryUnits.length > 1 && (
-        <section className="mt-16" aria-labelledby="units-title">
-          <h2 id="units-title" className="font-display text-3xl font-semibold">
-            {tRooms("unitsTitle")}
-          </h2>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {categoryUnits.map((unit, index) => (
-              <UnitCard key={unit.id} unit={unit} index={index} />
-            ))}
-          </div>
-        </section>
-      )}
-    </Section>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {others.slice(0, 3).map((item, index) => (
+            <UnitCard key={item.id} unit={item} index={index} headingLevel={3} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

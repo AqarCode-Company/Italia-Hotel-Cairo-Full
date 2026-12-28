@@ -8,5 +8,7 @@
 - Do not edit `apps/web/src/routeTree.gen.ts` by hand; the router generates it from route files.
 - Keep project documentation in `docs/`; use `docs/README.md` as its index and canonical map.
 - Keep section spacing on the shared scale (`docs/design.md`) and photos to the file sizes in `docs/images.md`; delete files, exports and translations that a change leaves unused (`pnpm --dir apps/web run knip`).
+- Before any visual change (a component, section, page or style), read `docs/design.md` and load the `bilingual-ui-check` skill. Also load these skills where they are installed: `frontend-design` for new layouts, `design-system` for shared components, `accessibility-review` for contrast, focus and forms. Where they disagree with `docs/design.md`, the document wins. Tell any agent you hand UI work to do the same.
+- Reuse the shared components and `apps/web/src/lib/surfaces.ts`. When a page needs a new look, change the shared part or its variants, not one page.
 - Before proposing application changes, run `pnpm run lint`, `pnpm run test`, and `pnpm run build` from the repository root, plus `pnpm --dir apps/web exec tsc --noEmit`.
 - Project skills live in `.claude/skills/`: `supabase-migration` for database work, `bilingual-ui-check` for visible changes in `apps/web`, and `hotel-content` for facts and copy.

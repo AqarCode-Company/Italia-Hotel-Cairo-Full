@@ -46,7 +46,7 @@ price change, tell the user to change it in the dashboard too. The migrations us
 - Arabic copy is Egyptian colloquial. Match the neighbouring strings.
 - `hotel-content.test.ts` pins confirmed values. Update an expectation only for
   a fact the owner changed, and say so in the pull request.
-- Photo rights are unconfirmed. Do not describe a photo as cleared or official.
+- The owner confirmed the rights to the hotel and city photos on 2026-12-28. The logo, guest photos and any new photo still need their own confirmation.
 
 Finish with `pnpm run test`, then the `bilingual-ui-check` skill on the pages affected.
 

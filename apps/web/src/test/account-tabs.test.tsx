@@ -17,21 +17,15 @@ function Harness() {
   return (
     <div>
       <AccountTabStrip selected={selected} onSelect={setSelected} />
-      <div
-        id={`account-panel-${selected}`}
-        role="tabpanel"
-        aria-labelledby={`account-tab-${selected}`}
-        tabIndex={0}
-      />
     </div>
   );
 }
 
 describe("AccountTabStrip", () => {
-  it("renders five tabs with exactly one selected", () => {
+  it("renders four tabs with exactly one selected", () => {
     render(<Harness />);
     const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(5);
+    expect(tabs).toHaveLength(4);
     expect(tabs.filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(1);
     expect(screen.getByRole("tab", { name: "tabs.bookings" })).toHaveAttribute(
       "aria-selected",
@@ -41,18 +35,18 @@ describe("AccountTabStrip", () => {
     expect(screen.getByRole("tab", { name: "tabs.security" })).toHaveAttribute("tabindex", "-1");
   });
 
-  it("moves the selection and focus into the panel with an arrow key", async () => {
+  it("moves the selection and focus to the next tab with an arrow key", async () => {
     render(<Harness />);
     fireEvent.keyDown(screen.getByRole("tab", { name: "tabs.bookings" }), {
       key: "ArrowRight",
     });
 
     await waitFor(() =>
-      expect(screen.getByRole("tab", { name: "tabs.personal" })).toHaveAttribute(
+      expect(screen.getByRole("tab", { name: "tabs.notifications" })).toHaveAttribute(
         "aria-selected",
         "true",
       ),
     );
-    await waitFor(() => expect(document.getElementById("account-panel-personal")).toHaveFocus());
+    expect(screen.getByRole("tab", { name: "tabs.notifications" })).toHaveFocus();
   });
 });
