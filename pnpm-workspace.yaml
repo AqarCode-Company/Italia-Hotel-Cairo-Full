@@ -1,0 +1,15 @@
+# Lets Vercel tell which app a commit touches, so it deploys only that app.
+# `supabase` and `docs` hold no code to build; as packages of their own, a change
+# there does not count as a change to every app.
+packages:
+  - apps/*
+  - supabase
+  - docs
+
+# Each app keeps its own lockfile and installs alone, as before.
+sharedWorkspaceLockfile: false
+recursiveInstall: false
+
+# The version is pinned for local use. Without this, a frozen install in an app fails
+# because its lockfile does not record the package manager itself.
+pmOnFail: ignore
