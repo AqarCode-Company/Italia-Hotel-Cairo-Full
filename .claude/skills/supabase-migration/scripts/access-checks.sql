@@ -1,0 +1,107 @@
+-- Access rules every migration must preserve. Each block raises on violation.
+-- Add a block here when a migration introduces a table, RPC or policy.
+insert into auth.users (id, email, email_confirmed_at) values
+  ('00000000-0000-0000-0000-00000000000a', 'guest-a@example.com', now()),
+  ('00000000-0000-0000-0000-00000000000b', 'guest-b@example.com', now()),
+  ('00000000-0000-0000-0000-00000000000c', 'reception@example.com', now()),
+  ('00000000-0000-0000-0000-00000000000d', 'admin@example.com', now());
+insert into public.profiles (id, full_name, role) values
+  ('00000000-0000-0000-0000-00000000000c', 'Reception', 'reception'),
+  ('00000000-0000-0000-0000-00000000000d', 'Admin', 'admin');
+
+-- Every public table has RLS on.
+do $$
+declare v text;
+begin
+  select string_agg(relname, ', ') into v from pg_class
+  where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity;
+  if v is not null then raise exception 'RLS is off on: %', v; end if;
+end $$;
+
+-- Every SECURITY DEFINER function pins search_path.
+do $$
+declare v text;
+begin
+  select string_agg(proname, ', ') into v from pg_proc
+  where pronamespace = 'public'::regnamespace and prosecdef
+    and not exists (select 1 from unnest(proconfig) c where c like 'search_path=%');
+  if v is not null then raise exception 'search_path not pinned on: %', v; end if;
+end $$;
+
+-- An anonymous visitor can submit a booking but cannot read any table.
+set role anon;
+select public.submit_inquiry(jsonb_build_object(
+  'guest_name', 'Guest A', 'contact_phone', '+20 100 000 0000',
+  'contact_email', 'guest-a@example.com',
+  'check_in', (current_date + 10)::text, 'check_out', (current_date + 12)::text,
+  'guests', '2', 'language', 'ar', 'consent', 'true')) \g /dev/null
+do $$
+declare t text; n int;
+begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    begin
+      execute format('select count(*) from public.%I', t) into n;
+      if n > 0 then raise exception 'anon can read % rows of %', n, t; end if;
+    exception when insufficient_privilege then null;
+    end;
+  end loop;
+end $$;
+reset role;
+
+-- Guest A claims their booking, sees only it, and cannot change it.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+set role authenticated;
+do $$
+declare n int;
+begin
+  if public.claim_inquiries() <> 1 then raise exception 'guest A could not claim their booking'; end if;
+  select count(*) into n from public.inquiries;
+  if n <> 1 then raise exception 'guest A sees % bookings, expected 1', n; end if;
+  update public.inquiries set status = 'confirmed';
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'guest A changed a booking'; end if;
+  select count(*) into n from public.audit_log;
+  if n <> 0 then raise exception 'guest A can read the audit log'; end if;
+  begin
+    insert into public.profiles (id, role) values (auth.uid(), 'admin');
+    raise exception 'guest A made themselves staff';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
+-- Guest B sees nothing of guest A's.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+do $$
+declare n int;
+begin
+  if public.claim_inquiries() <> 0 then raise exception 'guest B claimed guest A''s booking'; end if;
+  select (select count(*) from public.inquiries) + (select count(*) from public.notifications) into n;
+  if n <> 0 then raise exception 'guest B sees guest A''s data'; end if;
+end $$;
+
+-- Reception works on bookings but cannot change prices or roles.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
+do $$
+declare n int;
+begin
+  update public.inquiries set status = 'contacted';
+  get diagnostics n = row_count;
+  if n <> 1 then raise exception 'reception cannot update a booking'; end if;
+  update public.rate_plans set price_egp = 1;
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'reception changed prices'; end if;
+  update public.profiles set role = 'admin';
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'reception promoted themselves'; end if;
+end $$;
+
+-- Admin can change prices.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000d';
+do $$
+declare n int;
+begin
+  update public.rate_plans set price_egp = price_egp;
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'admin cannot update prices'; end if;
+end $$;
+reset role;
