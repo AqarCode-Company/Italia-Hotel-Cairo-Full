@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionProfile, isAdmin } from "@/lib/session";
@@ -63,9 +64,13 @@ export async function inviteStaffAction(
   const adminClient = createAdminClient();
   if (!adminClient) return { ok: false, error: "notConfigured" };
 
-  // Send invite email through Auth Admin
+  // The link must open the dashboard page that sets a password, not the hotel website.
+  // Next.js has already checked that Origin matches this host.
+  const origin = (await headers()).get("origin");
+
   const { data: invited, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(
     email,
+    origin ? { redirectTo: `${origin}/accept-invite` } : undefined,
   );
 
   if (inviteError) {

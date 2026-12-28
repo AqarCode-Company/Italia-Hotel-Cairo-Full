@@ -32,7 +32,6 @@ import { SiteHeader } from "@/features/hotel-site/header/site-header";
 import { NotFoundView } from "@/features/hotel-site/components/not-found-view";
 import { CookieConsentBanner } from "@/features/hotel-site/components/cookie-consent";
 import { ScrollProgress } from "@/features/hotel-site/components/scroll-progress";
-import { SectionDivider } from "@/features/hotel-site/components/section-divider";
 import { findPublishedRoom } from "@/features/hotel-site/page-head";
 import { getPageSeo } from "@/features/hotel-site/seo";
 import { siteRouteForPath } from "@/features/hotel-site/site-routes";
@@ -281,9 +280,6 @@ function RootComponent() {
                     <main id="main-content">
                       <Outlet />
                     </main>
-                    <div className="relative z-10 -mt-12 text-background">
-                      <SectionDivider />
-                    </div>
                     <SiteFooter />
                     <FloatingNavigation />
                   </div>

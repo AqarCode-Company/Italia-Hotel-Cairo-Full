@@ -28,6 +28,8 @@ export interface InquiryFormValues {
   guests: number;
   language: Locale;
   roomId: string | null;
+  /** Set when the guest chose a room type and no exact room. */
+  roomLabel?: string | undefined;
   nationalityGroup: NationalityGroup | null;
   arrivalTime: string;
   notes: string;
@@ -43,6 +45,7 @@ export interface InquiryPayload {
   guests: string;
   language: Locale;
   room_id: string | null;
+  room_label: string | null;
   nationality_group: NationalityGroup | null;
   arrival_time: string | null;
   notes: string;
@@ -163,6 +166,7 @@ export function buildInquiryPayload(
     guests: String(values.guests),
     language: values.language,
     room_id: values.roomId,
+    room_label: values.roomLabel ?? null,
     nationality_group: values.nationalityGroup,
     arrival_time: arrivalTime === "" ? null : arrivalTime,
     notes: values.notes,

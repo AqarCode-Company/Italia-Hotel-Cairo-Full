@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { normalizeProfileInput, type ProfileErrors, type ProfileInput } from "./account-profile";
 import { getAuthServerClient } from "./auth/server-client";
 import { claimMyInquiries, listMyBookings, type BookingSummary } from "./bookings";
+import { loadStayWifi, type StayWifi } from "./stay-wifi";
 
 /**
  * Server functions for /account. Every one of them resolves the visitor from
@@ -37,6 +38,7 @@ export interface AccountData {
   bookings: BookingSummary[];
   claimed: number;
   bookingsFailed: boolean;
+  wifi: StayWifi | null;
   deletionRequest: DeletionRequestSummary | null;
   failed: boolean;
 }
@@ -62,6 +64,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
         bookings: [],
         claimed: 0,
         bookingsFailed: false,
+        wifi: null,
         deletionRequest: null,
         failed: true,
       };
@@ -74,6 +77,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
           bookings: [],
           claimed: 0,
           bookingsFailed: false,
+          wifi: null,
           deletionRequest: null,
           failed: true,
         };
@@ -92,6 +96,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
       } catch {
         bookingsFailed = true;
       }
+      const wifi = await loadStayWifi(client, bookings);
 
       const { count } = await client
         .from("inquiries")
@@ -118,6 +123,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
         bookings,
         claimed: 0,
         bookingsFailed,
+        wifi,
         deletionRequest: (deletion as DeletionRequestSummary | null) ?? null,
         failed: false,
       };
@@ -127,6 +133,7 @@ export const loadAccount = createServerFn({ method: "GET" }).handler(
         bookings: [],
         claimed: 0,
         bookingsFailed: false,
+        wifi: null,
         deletionRequest: null,
         failed: true,
       };

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import { pageSpacing } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { getAuthBrowserClient } from "@/lib/auth/browser-client";
@@ -150,7 +151,7 @@ export function AuthPage({ initialMode, next }: { initialMode: AuthMode; next: s
   };
 
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-md">
         <Card className="rounded-3xl border-border bg-card shadow-soft">
           <CardContent className="p-6 sm:p-8">

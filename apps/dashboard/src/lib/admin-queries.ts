@@ -4,6 +4,7 @@
  * The admin client is used ONLY in server actions for Auth Admin operations.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { WifiInput } from "./wifi";
 
 export interface RoomAdminRow {
   id: string;
@@ -71,6 +72,14 @@ export async function fetchRatePlans(supabase: SupabaseClient): Promise<RatePlan
   return (data ?? []) as RatePlanRow[];
 }
 
+/** wifi null without failed means nothing has been saved yet. */
+export async function fetchWifi(
+  supabase: SupabaseClient,
+): Promise<{ wifi: WifiInput | null; failed: boolean }> {
+  const { data, error } = await supabase.from("hotel_wifi").select("ssid,password").maybeSingle();
+  return { wifi: (data as WifiInput | null) ?? null, failed: Boolean(error) };
+}
+
 export async function fetchAuditLog(
   supabase: SupabaseClient,
   filters: AuditFilters,
@@ -104,7 +113,7 @@ export function parseAuditFilters(
     return typeof v === "string" ? v.trim() : "";
   };
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-  const VALID_TABLES = ["inquiries", "rooms", "rate_plans", "profiles"];
+  const VALID_TABLES = ["inquiries", "rooms", "rate_plans", "hotel_wifi", "profiles"];
   const VALID_ACTIONS = ["INSERT", "UPDATE", "DELETE"];
 
   const rawTable = getString("table");

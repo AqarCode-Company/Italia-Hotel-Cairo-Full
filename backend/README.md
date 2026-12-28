@@ -1,6 +1,6 @@
-# Supabase backend
+# Backend (reserved)
 
-This directory is reserved for the future Supabase backend service, including database, authentication, and access policies. Do not add database migrations or environment files here until backend requirements and access policies are defined.
+Reserved. There is no code here: Supabase covers authentication, access rules, functions, live updates and storage.
 
 - The Node/Express/Drizzle backend is on standby and is not needed while Supabase covers the whole workflow (auth, RLS, RPC, Realtime, storage).
 - It would be needed for: a payment gateway or channel-manager integration, heavy scheduled jobs, or complex availability logic.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
+import { pageSpacing } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { authPageHead } from "@/features/auth/auth-head";
@@ -40,7 +41,7 @@ function BookingDetailPage() {
   const booking = detail.booking;
 
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto grid w-full max-w-2xl gap-5">
         <Link
           to="/account"

@@ -68,7 +68,7 @@ export function HomeOverview() {
 
   return (
     <>
-      <Section divider className="pb-16 md:pb-20">
+      <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           {lounge && (
             <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted lg:rounded-[2.25rem]">
@@ -108,7 +108,7 @@ export function HomeOverview() {
         </div>
       </Section>
 
-      <Section muted divider className="pb-16 md:pb-20">
+      <Section muted>
         <SectionHeading
           eyebrow={tReviews("eyebrow")}
           title={tHome("reviewsTeaser")}
@@ -117,7 +117,7 @@ export function HomeOverview() {
         <GuestGallery />
       </Section>
 
-      <Section size="compact">
+      <Section>
         <div
           ref={ctaRef}
           className="relative isolate overflow-hidden rounded-3xl px-6 py-16 text-center md:py-24 lg:rounded-[2.25rem]"

@@ -36,7 +36,7 @@ function buildUrl(filters: Partial<AuditFilters>): string {
   return `/audit${qs ? "?" + qs : ""}`;
 }
 
-const TABLES = ["inquiries", "rooms", "rate_plans", "profiles"];
+const TABLES = ["inquiries", "rooms", "rate_plans", "hotel_wifi", "profiles"];
 const ACTIONS = ["INSERT", "UPDATE", "DELETE"];
 
 /** Remove high-sensitivity PII fields from audit display. */

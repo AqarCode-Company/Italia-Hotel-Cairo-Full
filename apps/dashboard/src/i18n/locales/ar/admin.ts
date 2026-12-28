@@ -1,4 +1,4 @@
-import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
+import type { RoomsDict, RatesDict, WifiDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
 
 export const rooms: RoomsDict = {
   rooms: {
@@ -9,7 +9,6 @@ export const rooms: RoomsDict = {
     colStatus: "الحالة",
     colBookable: "قابلة للحجز",
     colRatePlan: "خطة السعر",
-    colSort: "الترتيب",
     colAvailability: "التوفر",
     colImages: "الصور",
     noRooms: "لا توجد غرف.",
@@ -24,13 +23,11 @@ export const rooms: RoomsDict = {
     manageImages: "إدارة الصور",
     imagesTitle: "صور الغرفة",
     imagesHint: "اختر صورًا من مجلد rooms في Supabase Storage أو ارفع صورًا جديدة لربطها بهذه الغرفة.",
-    noRoomImages: "لا توجد صور مرتبطة بهذه الغرفة.",
     storageRoomImages: "صور مجلد rooms المتاحة",
     noStorageRoomImages: "لا توجد صور في مجلد rooms بعد. يمكنك رفع صور مباشرة أو من صفحة الصور والوسائط.",
     uploadRoomImage: "رفع صورة للغرفة",
     saveImages: "حفظ الصور",
     close: "إغلاق",
-    saveBookable: "حفظ",
     saved: "تم الحفظ.",
     saveError: "فشل الحفظ.",
   },
@@ -48,7 +45,6 @@ export const rates: RatesDict = {
     statusVerified: "مؤكد",
     statusUnconfirmed: "غير مؤكد",
     noRates: "لا توجد خطط أسعار.",
-    editPrice: "تعديل السعر",
     confirmSave: "حفظ تغيير السعر؟",
     confirmSaveBody: "هذا يحدّث السعر الداخلي فقط ولا يغير الموقع العام.",
     save: "حفظ",
@@ -56,6 +52,26 @@ export const rates: RatesDict = {
     saveError: "فشل الحفظ.",
     validationPositive: "السعر يجب أن يكون رقماً موجباً.",
     validationDecimals: "السعر لا يمكن أن يكون أكثر من رقمين عشريين.",
+  },
+};
+
+export const wifi: WifiDict = {
+  wifi: {
+    pageTitle: "واي فاي الضيوف",
+    intro: "يظهر اسم الشبكة وكلمة المرور وكود QR في حساب الضيف على الموقع، من يوم الوصول إلى يوم الخروج، للحجز المؤكد فقط. الحفظ هنا يحدّث الموقع فورًا.",
+    loadError: "تعذّر تحميل بيانات الواي فاي. تأكد من تطبيق آخر ملف لقاعدة البيانات ثم أعد تحميل الصفحة.",
+    ssid: "اسم الشبكة",
+    ssidHint: "اكتبه كما يظهر على الموبايل بالضبط، بنفس الحروف الكبيرة والصغيرة.",
+    ssidInvalid: "اكتب اسم الشبكة، بحد أقصى 32 حرفًا إنجليزيًا أو 16 حرفًا عربيًا.",
+    password: "كلمة المرور",
+    passwordHint: "عند تغييرها على الراوتر، غيّرها هنا أيضًا.",
+    passwordInvalid: "كلمة المرور من 8 إلى 63 حرفًا أو رقمًا أو رمزًا إنجليزيًا.",
+    show: "إظهار",
+    hide: "إخفاء",
+    open: "الشبكة مفتوحة من غير كلمة مرور",
+    save: "حفظ",
+    saved: "تم الحفظ.",
+    saveError: "فشل الحفظ.",
   },
 };
 
@@ -80,7 +96,6 @@ export const users: UsersDict = {
     inviteSmtpHint: "التسليم الموثوق يحتاج SMTP مخصص. تحقق من Authentication > Emails في لوحة Supabase.",
     inviteError: "فشل إرسال الدعوة.",
     inviteErrorDuplicate: "يوجد حساب بهذا البريد مسبقاً.",
-    changeRole: "تغيير الدور",
     activate: "تفعيل",
     deactivate: "إلغاء التفعيل",
     confirmDeactivate: "هل تريد إلغاء تفعيل هذا الموظف؟",
@@ -105,7 +120,6 @@ export const audit: AuditDict = {
     personalDataNotice: "قد تحتوي الإدخالات على بيانات شخصية للضيوف. تعامل معها بحذر.",
     colTable: "الجدول",
     colAction: "الإجراء",
-    colActor: "المنفذ",
     colRecord: "معرف السجل",
     colWhen: "الوقت",
     colBefore: "قبل",

@@ -24,7 +24,7 @@ export function NotFoundView() {
   });
 
   return (
-    <section className="relative flex min-h-[72dvh] items-center justify-center overflow-hidden bg-background px-4 py-24">
+    <section className="relative flex min-h-[72dvh] items-center justify-center overflow-hidden bg-background px-4 py-8 md:py-12">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/10 blur-3xl sm:size-[28rem]"

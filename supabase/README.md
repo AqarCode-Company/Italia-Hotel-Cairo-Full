@@ -10,8 +10,9 @@ Run in the Supabase SQL Editor, in this exact order (each file name is prefixed 
 2. `migrations/20261202000200_rls_policies.sql` — RLS, policies, grants.
 3. `migrations/20261202000300_submit_inquiry.sql` — the public submission RPC.
 4. `migrations/20261202000400_triggers_audit_realtime.sql` — history/audit triggers, Realtime.
+5. The remaining files in name order; [Supabase setup](../docs/supabase-setup.md) lists them all. The latest is `migrations/20261228000200_cleanup_rooms_and_grants.sql`.
 
-Then optionally `seed.sql` (rooms and rate plans only; no guest data, no users).
+Then optionally `seed.sql` (the five rooms and three rate plans; no guest data, no users).
 
 Keep automatic migration deploy from the GitHub integration **off** unless you choose to switch to the Supabase CLI (`db push`) later. Do not add CI workflows that push migrations.
 

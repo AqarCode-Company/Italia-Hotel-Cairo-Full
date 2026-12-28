@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement to the website or the dashboard.
+title: "feat: "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Public website
+        - Staff dashboard
+        - Database or notifications
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today, and for whom (guest, reception, admin)?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested solution
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Leave out guest details, passwords and keys. This repository is public.

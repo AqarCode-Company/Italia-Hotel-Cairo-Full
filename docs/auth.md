@@ -56,6 +56,17 @@ Set the production Site URL and add the web callback URLs under **Authentication
 
 Keep sign-ups enabled for magic-link sign-up. Staff access is still gated by a `public.profiles` row; a guest auth account alone never grants dashboard access. Enable the Google provider before setting `VITE_AUTH_GOOGLE_ENABLED=true`. Email delivery (SMTP) is documented in [Email setup](email-setup.md).
 
+### Google sign-in
+
+The button and callback are built; these settings turn them on:
+
+1. In Google Cloud, open **Google Auth Platform**, set the app name and support email, and publish the app.
+2. Create an OAuth client of type **Web application**. Add the website address as an authorized JavaScript origin, and `https://<project-ref>.supabase.co/auth/v1/callback` as the authorized redirect URI.
+3. In Supabase, **Authentication > Sign In / Providers > Google**, enable the provider and paste the client ID and secret. The secret belongs only there.
+4. In Vercel, set `VITE_AUTH_GOOGLE_ENABLED=true` on the web project and redeploy.
+
+Do step 4 last: the button would show an error while the provider is off.
+
 ## Account bookings
 
 `/account` claims and lists the guest's inquiries on every load:

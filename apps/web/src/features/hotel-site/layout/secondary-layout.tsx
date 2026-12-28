@@ -151,7 +151,7 @@ export function SecondaryLayout({ pageKey, children }: { pageKey: string; childr
   const navLabel = tA11y("secondaryNavigation");
 
   return (
-    <Container className="pb-20 md:pb-28 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:pt-6 xl:grid-cols-[14rem_minmax(0,1fr)_13rem]">
+    <Container className="pb-8 md:pb-12 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:pt-6 xl:grid-cols-[14rem_minmax(0,1fr)_13rem]">
       <aside className="hidden lg:block">
         <ScrollPanel className={cn(surface, SIDE_PANEL, "p-3")} footer={<SidebarContact />}>
           <nav aria-label={navLabel}>

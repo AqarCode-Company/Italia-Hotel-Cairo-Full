@@ -28,10 +28,6 @@ export interface InquiryListDict {
     total: string;
     loadError: string;
     retry: string;
-    filterStatus: string;
-    filterSource: string;
-    filterDateFrom: string;
-    filterDateTo: string;
     filterSearch: string;
     filterSearchPlaceholder: string;
     clearFilters: string;
@@ -76,7 +72,6 @@ export interface InquiryDetailDict {
     fieldCreated: string;
     fieldUpdated: string;
     fieldQuotedAmount: string;
-    fieldQuotedCurrency: string;
     quotedHint: string;
     changeStatus: string;
     confirmCancel: string;
@@ -85,7 +80,6 @@ export interface InquiryDetailDict {
     confirmNo: string;
     statusUpdated: string;
     statusError: string;
-    addNote: string;
     notePlaceholder: string;
     noteSubmit: string;
     noteAdded: string;
@@ -136,7 +130,6 @@ export interface NewInquiryDict {
     errorPhone: string;
     errorEmail: string;
     errorDateOrder: string;
-    errorDatePast: string;
     errorGuests: string;
     errorArrival: string;
     errorNotes: string;

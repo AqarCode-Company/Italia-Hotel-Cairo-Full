@@ -36,7 +36,7 @@ The public site (`apps/web`) uses Supabase Auth with **magic links** (and option
 
 ## 3. Apply the migrations
 
-Keep the GitHub integration's **automatic migration deploy OFF**. Apply the SQL manually, in order, in **SQL Editor**:
+Keep the GitHub integration's **automatic migration deploy OFF** (if its check fails on GitHub, see [Operations](operations.md)). Apply the SQL manually, in order, in **SQL Editor**:
 
 1. `supabase/migrations/20261202000100_core_schema.sql`
 2. `supabase/migrations/20261202000200_rls_policies.sql`
@@ -50,7 +50,9 @@ Keep the GitHub integration's **automatic migration deploy OFF**. Apply the SQL 
 10. `supabase/migrations/20261205000100_guest_inquiry_accounts.sql` (Stage 2 guest booking accounts)
 11. `supabase/migrations/20261206000100_guest_profile.sql` (Stage 3 guest profile, avatars, export and deletion requests; the eleventh file)
 12. `supabase/migrations/20261207000100_notifications.sql` (in-app notifications for guest accounts; the twelfth file)
-13. `supabase/seed.sql` (rooms and rate plans only; no guest data)
+13. `supabase/migrations/20261228000100_guest_wifi.sql` (Wi-Fi details for guests during a confirmed stay; the thirteenth file)
+14. `supabase/migrations/20261228000200_cleanup_rooms_and_grants.sql` (removes the four duplicate room types and tightens grants; the fourteenth file)
+15. `supabase/seed.sql` (the five rooms and three rate plans; no guest data)
 
 Each run should end with "Success. No rows returned". If a run fails, stop and read the error — do not re-run partially applied files blindly (they are idempotent, but read the error first). Later you may switch to the Supabase CLI (`supabase db push`) if you prefer; then the same files are used.
 

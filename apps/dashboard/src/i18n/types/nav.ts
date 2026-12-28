@@ -5,6 +5,7 @@ export interface NavDict {
     reports: string;
     rooms: string;
     rates: string;
+    wifi: string;
     media: string;
     users: string;
     audit: string;
@@ -16,7 +17,6 @@ export interface NavDict {
     switchToEn: string;
     switchToAr: string;
     signOut: string;
-    myAccount: string;
   };
   sidebar: { expand: string; collapse: string };
   roles: { admin: string; reception: string };

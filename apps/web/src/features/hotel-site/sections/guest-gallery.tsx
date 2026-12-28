@@ -96,7 +96,7 @@ export function GuestGallery({ className }: { className?: string }) {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         transition={timing(0.9)}
         viewport={{ once: true, amount: 0.25 }}
-        className="mb-8 grid grid-cols-2 gap-3 sm:mb-10 sm:grid-cols-3 sm:grid-rows-3 sm:gap-4 sm:h-[clamp(420px,60vh,560px)] lg:grid-cols-[1fr_1.1fr_1.6fr_1.1fr_1fr] lg:gap-4"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:grid-rows-3 sm:gap-4 sm:h-[clamp(420px,60vh,560px)] lg:grid-cols-[1fr_1.1fr_1.6fr_1.1fr_1fr] lg:gap-4"
       >
         {/* The DOM order never changes: moving or remounting a card would reload
             its photo and drop keyboard focus. Only the slot classes change. */}

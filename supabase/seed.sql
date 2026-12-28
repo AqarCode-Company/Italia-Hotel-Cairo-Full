@@ -1,18 +1,13 @@
 -- =============================================================================
--- Seed data for the inquiry backend.
--- Run AFTER all four migrations in supabase/migrations/.
+-- Seed data: the three rate plans and the hotel's five rooms.
+-- Run AFTER every migration in supabase/migrations/.
 --
--- Facts come only from the repository:
---   * rooms: ids, statuses, and names from apps/web/src/data/rooms.ts and
---     apps/web/src/i18n/{en,ar}/room.json (names are copy, not new facts).
---   * rate_plans: guests, EGP and USD amounts, and status from
---     apps/web/src/data/rates.ts (owner-provided, status 'owner').
+-- Matches apps/web/src/data/rates.ts and room-categories.ts, and the names in
+-- apps/web/src/i18n/{en,ar}/rooms.json. Room count and prices are
+-- owner-confirmed; room names are proposed.
 --
--- is_bookable is true only where the room status is 'verified' in the repo.
--- rate_plan_id is NULL for every room on purpose: the mapping between rooms
--- and rate categories is an open owner decision (A10) and must not be guessed.
---
--- No inquiries, no auth users, and no profiles are seeded.
+-- Existing rows are left alone, so prices and availability that staff changed
+-- in the dashboard are never overwritten. No bookings, users or staff here.
 -- =============================================================================
 
 insert into public.rate_plans (id, guests, price_egp, price_usd, status) values
@@ -21,41 +16,12 @@ insert into public.rate_plans (id, guests, price_egp, price_usd, status) values
   ('triple', 3, 2100.00, 50.00, 'owner')
 on conflict (id) do nothing;
 
-insert into public.rooms (id, name_en, name_ar, status, is_bookable, rate_plan_id, sort_order) values
-  (
-    'economy-single',
-    'Economy Single Room',
-    'غرفة إيكونومي مفردة',
-    'unconfirmed',
-    false,
-    null,
-    1
-  ),
-  (
-    'superior-room',
-    'Superior Room',
-    'غرفة سوبيريور',
-    'verified',
-    true,
-    null,
-    2
-  ),
-  (
-    'city-double-balcony',
-    'City Double Room with Balcony',
-    'غرفة دبل بإطلالة على المدينة مع بلكونة',
-    'unconfirmed',
-    false,
-    null,
-    3
-  ),
-  (
-    'design-triple-city-view',
-    'Design Triple Room, City View',
-    'غرفة تريبل ديزاين بإطلالة على المدينة',
-    'verified',
-    true,
-    null,
-    4
-  )
+insert into public.rooms
+  (id, name_en, name_ar, category, rate_plan_id, sort_order, status, is_bookable)
+values
+  ('single-1', 'Single Room 1', 'مفرد 1', 'single', 'single', 10, 'verified', true),
+  ('single-2', 'Single Room 2', 'مفرد 2', 'single', 'single', 20, 'verified', true),
+  ('double-1', 'Double Room 1', 'دبل 1', 'double', 'double', 30, 'verified', true),
+  ('double-2', 'Double Room 2', 'دبل 2', 'double', 'double', 40, 'verified', true),
+  ('triple-1', 'Triple Room', 'تربل', 'triple', 'triple', 50, 'verified', true)
 on conflict (id) do nothing;

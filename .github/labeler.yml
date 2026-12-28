@@ -1,0 +1,99 @@
+# Labels added to pull requests by .github/workflows/labeler.yml.
+# Every label must already exist in the repository. The labels leads, legal,
+# blocker and product need a person's judgement, so they are not listed here.
+
+frontend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/web/src/**/*.tsx
+          - apps/web/src/**/*.css
+          - apps/web/src/features/**
+          - apps/dashboard/src/**/*.tsx
+          - apps/dashboard/src/**/*.css
+
+admin:
+  - changed-files:
+      - any-glob-to-any-file: apps/dashboard/**
+
+backend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - backend/**
+          - supabase/**
+          - apps/dashboard/src/proxy.ts
+          - apps/dashboard/src/**/actions.ts
+          - apps/dashboard/src/lib/supabase/**
+          - apps/web/src/lib/supabase.ts
+
+database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - supabase/migrations/**
+          - supabase/seed.sql
+          - docs/booking-data-model.md
+
+auth:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/web/src/features/auth/**
+          - apps/web/src/lib/auth/**
+          - apps/web/src/routes/auth/**
+          - apps/web/src/routes/login.tsx
+          - apps/dashboard/src/app/login/**
+          - apps/dashboard/src/app/accept-invite/**
+          - apps/dashboard/src/lib/session.ts
+          - apps/dashboard/src/proxy.ts
+          - docs/auth.md
+          - docs/email-setup.md
+
+design:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/*/src/**/*.css
+          - apps/*/src/components/ui/**
+          - apps/*/public/fonts/**
+          - apps/web/src/lib/surfaces.ts
+          - docs/design.md
+
+content:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/web/src/data/**
+          - apps/web/src/i18n/{ar,en}/**
+          - docs/owner-decisions.md
+          - docs/content-and-verification.md
+
+media:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/*/public/**/*.{avif,gif,jpg,jpeg,png,svg,webp}
+          - docs/images.md
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: "**/*.md"
+
+devops:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - scripts/**
+          - .mcp.json
+          - .npmrc
+          - "**/package.json"
+          - "**/pnpm-lock.yaml"
+          - "**/vercel.json"
+
+qa:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/web/src/test/**
+          - "**/__tests__/**"
+          - "**/vitest.config.ts"
+          - .claude/skills/*/scripts/**
+
+bug:
+  - head-branch: ["^fix/", "^hotfix/"]
+
+enhancement:
+  - head-branch: ["^feat/", "^feature/"]

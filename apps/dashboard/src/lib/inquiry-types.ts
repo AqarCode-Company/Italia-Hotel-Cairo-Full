@@ -1,6 +1,5 @@
 export type InquiryStatus = "new" | "contacted" | "confirmed" | "cancelled" | "no_show";
 export type InquirySource = "web_form" | "whatsapp" | "phone" | "walk_in" | "manual";
-export const MANUAL_SOURCES: InquirySource[] = ["phone", "walk_in", "whatsapp", "manual"];
 export const ALL_STATUSES: InquiryStatus[] = [
   "new",
   "contacted",
@@ -72,16 +71,5 @@ export interface InquiryFilters {
   search: string;
   page: number;
 }
-
-export const DEFAULT_FILTERS: InquiryFilters = {
-  statuses: ["new"],
-  sources: [],
-  checkInFrom: null,
-  checkInTo: null,
-  createdFrom: null,
-  createdTo: null,
-  search: "",
-  page: 1,
-};
 
 export const PAGE_SIZE = 25;

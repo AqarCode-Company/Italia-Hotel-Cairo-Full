@@ -157,7 +157,9 @@ export function BookingSection({
         checkOut,
         guests,
         language: locale,
-        roomId: roomId === "any" ? null : roomId,
+        // The database accepts exact rooms only, so a room type goes in the label.
+        roomId: selectedUnit?.id ?? null,
+        roomLabel: selectedCategory ? selectedRoomName : undefined,
         nationalityGroup: nationalityGroup === "any" ? null : nationalityGroup,
         arrivalTime,
         notes,
@@ -384,6 +386,9 @@ export function BookingSection({
               ariaLabelledBy="room-type-label"
               options={[
                 { value: "any", label: t("anyRoom") },
+                ...(selectedCategory && selectedRoomName
+                  ? [{ value: selectedCategory.id, label: selectedRoomName }]
+                  : []),
                 ...roomCategories.flatMap((cat) => [
                   ...roomUnits
                     .filter((u) => u.categoryId === cat.id)

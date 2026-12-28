@@ -54,8 +54,3 @@ export function categoryPageHead(categoryId: CategoryId, locale: Locale = defaul
   const seo = getPageSeo(categoryPath(categoryId), locale);
   return pageHead(seo.title, seo.description, seo.canonicalPath, seo.noindex);
 }
-
-/** @deprecated Returns null — old room slugs now redirect. */
-export function roomPageHead(_slug: string, _locale?: Locale): null {
-  return null;
-}

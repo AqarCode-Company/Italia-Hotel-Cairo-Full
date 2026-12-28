@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { gallery } from "@/data/gallery";
 import { getDirection } from "@/i18n/config";
+import { sectionSpacing } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 import { useReveal } from "../components/use-reveal";
-import { SectionDivider } from "../components/section-divider";
 import { SkeletonImage } from "../components/skeleton-image";
 import { useGalleryMarquee } from "./gallery/use-gallery-marquee";
 
@@ -48,23 +48,9 @@ export function GallerySection() {
       id="gallery"
       aria-label={tGallery("title")}
       {...reveal}
-      className="relative scroll-mt-24 bg-background py-4 md:py-6"
+      className="relative scroll-mt-24 bg-background"
     >
-      <SectionDivider className="pointer-events-none absolute inset-x-0 bottom-full z-20 mb-[-2px] text-background" />
-      <div dir="ltr" className="relative overflow-hidden py-2">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 text-background sm:h-12"
-        >
-          <svg
-            viewBox="0 0 1440 100"
-            preserveAspectRatio="none"
-            className="block size-full fill-current"
-          >
-            <path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z" />
-          </svg>
-        </div>
-
+      <div dir="ltr" className="relative overflow-hidden">
         <div
           ref={trackRef}
           dir="ltr"
@@ -73,7 +59,8 @@ export function GallerySection() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           className={cn(
-            "flex w-max touch-pan-y select-none gap-3 py-8 will-change-transform sm:gap-4 sm:py-12",
+            "flex w-max touch-pan-y select-none gap-3 will-change-transform sm:gap-4",
+            sectionSpacing,
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -115,19 +102,6 @@ export function GallerySection() {
               </button>
             );
           })}
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 text-background sm:h-12"
-        >
-          <svg
-            viewBox="0 0 1440 100"
-            preserveAspectRatio="none"
-            className="block size-full fill-current"
-          >
-            <path d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z" />
-          </svg>
         </div>
       </div>
 

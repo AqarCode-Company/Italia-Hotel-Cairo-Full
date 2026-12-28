@@ -29,6 +29,7 @@ Resend SMTP settings:
      - `https://italia-hotel.vercel.app/auth/callback`
      - `http://localhost:3000/auth/callback`
      - `http://localhost:5173/auth/callback` (Vite's default dev port)
+     - `https://italia-hotel-dashboard.vercel.app/accept-invite` (staff invitations)
      - any preview domain or other local port you use
 
 The callback route only honours same-origin paths, but Supabase still refuses a redirect that is not on this allow list.

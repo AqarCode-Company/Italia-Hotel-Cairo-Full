@@ -1,3 +1,5 @@
+import { guestPhotos } from "./guest-photos";
+
 /** What the photo shows. Room photos carry the category they belong to. */
 export type GalleryKind =
   "single" | "double" | "triple" | "details" | "common" | "food" | "exterior" | "city";
@@ -147,6 +149,9 @@ const IMAGE_SIZES = {
 
 export type ImageUsage = keyof typeof IMAGE_SIZES;
 
+/** Below this the 1080 px copy would be the photo itself; optimize-images.mjs agrees. */
+const MIN_WIDTH_FOR_1080 = 1100;
+
 function stripExtension(url: string): string {
   return url.replace(/\.(webp|jpe?g|png)$/i, "");
 }
@@ -155,23 +160,24 @@ export function photoThumbUrl(url: string): string {
   return `${stripExtension(url)}-thumb.webp`;
 }
 
-export function photoSrcSet(url: string): string {
+/** The photo itself is the largest size, so no file is stored twice. */
+function photoSrcSet(url: string): string {
   const stem = stripExtension(url);
-  const maxWidth = gallery.find((item) => item.url === url)?.maxWidth ?? 1920;
-  const candidates = [`${stem}-640.webp 640w`];
-  if (maxWidth >= 1080) {
-    candidates.push(`${stem}-1080.webp 1080w`);
-    if (maxWidth > 1082) candidates.push(`${stem}-1920.webp ${maxWidth}w`);
-  } else if (maxWidth > 640) {
-    candidates.push(`${stem}-1920.webp ${maxWidth}w`);
-  }
-  return candidates.join(", ");
+  const width =
+    gallery.find((item) => item.url === url)?.maxWidth ??
+    guestPhotos.find((item) => item.src === url)?.width;
+  if (!width) return "";
+  return [
+    `${stem}-640.webp 640w`,
+    ...(width > MIN_WIDTH_FOR_1080 ? [`${stem}-1080.webp 1080w`] : []),
+    `${url} ${width}w`,
+  ].join(", ");
 }
 
 export function responsiveImageProps(url: string, usage: ImageUsage) {
   return {
     src: url,
-    srcSet: photoSrcSet(url),
+    srcSet: photoSrcSet(url) || undefined,
     sizes: IMAGE_SIZES[usage],
   };
 }

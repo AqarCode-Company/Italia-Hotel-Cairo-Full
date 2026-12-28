@@ -6,7 +6,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { sanitizeSearch } from "./search";
 import {
   ALL_STATUSES,
-  MANUAL_SOURCES,
   PAGE_SIZE,
   type InquiryFilters,
   type InquiryRow,
@@ -228,5 +227,3 @@ export async function fetchOverviewCounts(supabase: SupabaseClient) {
     last7Days: last7Res.count ?? 0,
   };
 }
-
-export { MANUAL_SOURCES };

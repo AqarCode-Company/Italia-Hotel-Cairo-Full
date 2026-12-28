@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { pageSpacing } from "@/lib/surfaces";
 import { Container } from "@/features/hotel-site/components/container";
 import { useSiteCopy } from "@/features/hotel-site/site-context-hooks";
 import { authPageHead } from "@/features/auth/auth-head";
@@ -16,6 +17,7 @@ import { NotificationsPanel } from "@/features/account/notifications-panel";
 import { PersonalPanel } from "@/features/account/personal-panel";
 import { PrivacyPanel } from "@/features/account/privacy-panel";
 import { SecurityPanel } from "@/features/account/security-panel";
+import { StayWifiCard } from "@/features/account/stay-wifi-card";
 import { localeFromHeadContext } from "@/features/hotel-site/page-head";
 import { getDirection } from "@/i18n/config";
 import { loadAccount, claimGuestInquiries, type AccountHeaderData } from "@/lib/account-data";
@@ -47,7 +49,7 @@ export const Route = createFileRoute("/account")({
 function AccountPending() {
   const { t } = useSiteCopy("account");
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className={pageSpacing}>
       <div className="mx-auto w-full max-w-3xl">
         <Card className="rounded-3xl border-border bg-card shadow-soft">
           <CardContent className="grid gap-3 p-6 sm:p-8" aria-busy="true">
@@ -110,7 +112,7 @@ function AccountPage() {
 
   if (account.failed || !header) {
     return (
-      <Container className="py-16 sm:py-20">
+      <Container className={pageSpacing}>
         <div className="mx-auto grid w-full max-w-md gap-4 rounded-3xl border border-border bg-card p-6 text-center sm:p-8">
           <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
             {t("pageError.title")}
@@ -125,8 +127,8 @@ function AccountPage() {
   }
 
   return (
-    <Container className="py-16 sm:py-20">
-      <div className="mx-auto grid w-full max-w-3xl gap-8">
+    <Container className={pageSpacing}>
+      <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-8">
         <AccountHeader header={header} />
 
         <div>
@@ -140,11 +142,14 @@ function AccountPage() {
             className="mt-6 rounded-2xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             {selected === "bookings" ? (
-              <BookingsPanel
-                bookings={account.bookings}
-                failed={account.bookingsFailed}
-                onRetry={retry}
-              />
+              <div className="grid gap-3">
+                {account.wifi ? <StayWifiCard wifi={account.wifi} /> : null}
+                <BookingsPanel
+                  bookings={account.bookings}
+                  failed={account.bookingsFailed}
+                  onRetry={retry}
+                />
+              </div>
             ) : null}
             {selected === "personal" ? (
               <PersonalPanel

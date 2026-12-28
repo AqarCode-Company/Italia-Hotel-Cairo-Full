@@ -1,0 +1,29 @@
+# Changelog
+
+Notable changes to the website, the dashboard and the database, newest first. Merged pull requests hold the full detail.
+
+## Unreleased
+
+### Added
+
+- Wi-Fi card on a guest's account page, shown only during a confirmed stay, and a dashboard page where an admin enters the network. Needs the migration `20261228000100_guest_wifi.sql`.
+- Automatic labels on pull requests and on issues opened from a form.
+- Supabase MCP server settings in `.mcp.json`; each developer signs in with their own account.
+- Guides for design and spacing, images, and operations; a web app README, a support page, a code of conduct and a feature request form.
+
+### Changed
+
+- One spacing scale for every section and page, including the gap above the footer. See [Design](docs/design.md).
+
+### Fixed
+
+- Staff invitations open a dashboard page where the new person sets a password. Before, the link opened the hotel website and the account could never sign in.
+- The Wi-Fi QR code visible in a guest photo is covered.
+- Guest photos now tell the browser their real width.
+- A booking started from a room type page is saved again. The database refused it, so it reached WhatsApp only.
+- The guest limit in the booking form follows the chosen room: one for a single, two for a double.
+- Staff see the hotel's five rooms once; four duplicate room types are gone. Signed-in guests hold only the database permissions they need. Needs the migration `20261228000200_cleanup_rooms_and_grants.sql`.
+
+### Removed
+
+- Duplicate and unused images, unused dashboard fonts, and code, translations and packages that nothing used.
