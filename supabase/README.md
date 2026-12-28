@@ -10,6 +10,7 @@ Run in the Supabase SQL Editor, in this exact order (each file name is prefixed 
 2. `migrations/20261202000200_rls_policies.sql` — RLS, policies, grants.
 3. `migrations/20261202000300_submit_inquiry.sql` — the public submission RPC.
 4. `migrations/20261202000400_triggers_audit_realtime.sql` — history/audit triggers, Realtime.
+5. The remaining files in name order; [Supabase setup](../docs/supabase-setup.md) lists them all. The latest is `migrations/20261228000100_guest_wifi.sql`.
 
 Then optionally `seed.sql` (rooms and rate plans only; no guest data, no users).
 

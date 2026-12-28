@@ -56,6 +56,18 @@
       "createdAt": "Requested on"
     }
   },
+  "wifi": {
+    "title": "Hotel Wi-Fi",
+    "body": "Shown here from your check-in day to your check-out day.",
+    "network": "Network name",
+    "password": "Password",
+    "open": "This network is open, no password needed.",
+    "copy": "Copy password",
+    "copied": "Password copied.",
+    "copyError": "We could not copy it. Type it as shown.",
+    "qrLabel": "QR code to join {{ssid}}",
+    "qrHint": "Scan it with another phone to connect right away."
+  },
   "personal": {
     "heading": "Personal data",
     "displayName": "Display name",

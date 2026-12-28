@@ -57,6 +57,26 @@ export interface RatesDict {
   };
 }
 
+export interface WifiDict {
+  wifi: {
+    pageTitle: string;
+    intro: string;
+    loadError: string;
+    ssid: string;
+    ssidHint: string;
+    ssidInvalid: string;
+    password: string;
+    passwordHint: string;
+    passwordInvalid: string;
+    show: string;
+    hide: string;
+    open: string;
+    save: string;
+    saved: string;
+    saveError: string;
+  };
+}
+
 export interface UsersDict {
   users: {
     pageTitle: string;

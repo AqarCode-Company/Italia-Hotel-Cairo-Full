@@ -12,6 +12,7 @@ import {
   PieChart,
   Image as ImageIcon,
   ChevronRight,
+  Wifi,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "./sidebar-provider";
@@ -36,6 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: "reports", href: "/reports", icon: PieChart, adminOnly: false },
   { key: "rooms", href: "/rooms", icon: BedDouble, adminOnly: true },
   { key: "rates", href: "/rates", icon: DollarSign, adminOnly: true },
+  { key: "wifi", href: "/wifi", icon: Wifi, adminOnly: true },
   { key: "media", href: "/media", icon: ImageIcon, adminOnly: true },
   { key: "users", href: "/users", icon: Users, adminOnly: true },
   { key: "audit", href: "/audit", icon: ClipboardList, adminOnly: true },

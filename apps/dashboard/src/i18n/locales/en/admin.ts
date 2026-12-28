@@ -1,4 +1,4 @@
-import type { RoomsDict, RatesDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
+import type { RoomsDict, RatesDict, WifiDict, UsersDict, AuditDict, ReportsDict, RealtimeDict, MediaDict } from "@/i18n/types/admin";
 
 export const rooms: RoomsDict = {
   rooms: {
@@ -56,6 +56,26 @@ export const rates: RatesDict = {
     saveError: "Failed to save.",
     validationPositive: "Price must be a positive number.",
     validationDecimals: "Price cannot have more than two decimal places.",
+  },
+};
+
+export const wifi: WifiDict = {
+  wifi: {
+    pageTitle: "Guest Wi-Fi",
+    intro: "The network name, password and QR code appear in the guest's account on the website, from check-in day to check-out day of a confirmed booking only. Saving here updates the website right away.",
+    loadError: "The Wi-Fi details could not be loaded. Check that the latest database file has been applied, then reload the page.",
+    ssid: "Network name",
+    ssidHint: "Type it exactly as phones show it, with the same capital letters.",
+    ssidInvalid: "Enter the network name, up to 32 English or 16 Arabic letters.",
+    password: "Password",
+    passwordHint: "When you change it on the router, change it here too.",
+    passwordInvalid: "The password must be 8 to 63 English letters, numbers or symbols.",
+    show: "Show",
+    hide: "Hide",
+    open: "Open network, no password",
+    save: "Save",
+    saved: "Saved.",
+    saveError: "Could not save.",
   },
 };
 

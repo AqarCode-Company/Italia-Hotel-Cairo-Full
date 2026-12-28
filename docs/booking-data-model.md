@@ -14,6 +14,7 @@ Schema lives in `supabase/migrations/` — see [supabase-setup.md](supabase-setu
 | `inquiries` | The core record: guest name, phone and email, dates, guests, room, language, nationality group, arrival time, notes, consent, reference code, status, source, quote. `user_id` is the owning guest account (null for anonymous bookings); `created_by` is the staff member who entered a row. |
 | `inquiry_notes` | Staff notes on an inquiry (author is the signed-in staff member). |
 | `inquiry_status_history` | One row per status change, written by trigger. |
+| `hotel_wifi` | One row with the hotel Wi-Fi name and password (null means open). Admins only; guests read it through `get_my_stay_wifi()`. Changes are audited without the password. |
 | `audit_log` | Row-level audit of staff mutations on inquiries, rooms, rate_plans, profiles. Contains personal data (retention decision A13 pending). |
 | `inquiry_rate_limits` | Rate-limit counters for `submit_inquiry`; no policies, touched only by the SECURITY DEFINER function. |
 
@@ -36,6 +37,7 @@ Schema lives in `supabase/migrations/` — see [supabase-setup.md](supabase-setu
 | Add inquiry notes | yes | yes |
 | Read rooms / rate plans | yes | yes |
 | Insert / update rooms, rate plans | no | yes |
+| Read / change the Wi-Fi details | no | yes |
 | Insert / update profiles (staff) | no | yes |
 | Read audit log | no | yes |
 | Delete anything | no | no (A6 — manual SQL Editor only) |
@@ -63,6 +65,12 @@ Enforced by RLS policies using `is_staff()` / `is_admin()` (SECURITY DEFINER hel
 The booking notification triggers only observe `public.inquiries` (after insert, after a claim sets `user_id`, after a status change). They change nothing in `submit_inquiry` or `claim_inquiries`, which keep their Stage 2 behavior and return values. See [Notifications](notifications.md).
 
 Consent: the form has a mandatory privacy checkbox (A8); `consent_at` and the consent text version (≤ 20 chars identifier) are stored with each inquiry.
+
+## Wi-Fi during a stay
+
+`get_my_stay_wifi()` returns the network name and password to a signed-in guest who owns a confirmed booking, from the check-in day to the check-out day in Cairo time. Otherwise it returns no row. `/account` shows the details with a copy button and a QR code built in the page, so there is no QR image to store or leak.
+
+An admin sets the details in the dashboard, Wi-Fi page. Never put the network password in the repository, a public page or a photo. If the migration is not applied yet, the website shows no card and the dashboard page shows a load error.
 
 ## Web integration (Stage 2)
 

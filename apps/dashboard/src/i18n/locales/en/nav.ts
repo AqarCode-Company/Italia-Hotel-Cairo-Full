@@ -7,6 +7,7 @@ export const nav: NavDict = {
     reports: "Reports",
     rooms: "Rooms",
     rates: "Rates",
+    wifi: "Wi-Fi",
     media: "Media",
     users: "Staff",
     audit: "Audit log",

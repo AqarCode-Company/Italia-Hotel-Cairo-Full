@@ -16,6 +16,7 @@ import { NotificationsPanel } from "@/features/account/notifications-panel";
 import { PersonalPanel } from "@/features/account/personal-panel";
 import { PrivacyPanel } from "@/features/account/privacy-panel";
 import { SecurityPanel } from "@/features/account/security-panel";
+import { StayWifiCard } from "@/features/account/stay-wifi-card";
 import { localeFromHeadContext } from "@/features/hotel-site/page-head";
 import { getDirection } from "@/i18n/config";
 import { loadAccount, claimGuestInquiries, type AccountHeaderData } from "@/lib/account-data";
@@ -126,7 +127,7 @@ function AccountPage() {
 
   return (
     <Container className="py-16 sm:py-20">
-      <div className="mx-auto grid w-full max-w-3xl gap-8">
+      <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-8">
         <AccountHeader header={header} />
 
         <div>
@@ -140,11 +141,14 @@ function AccountPage() {
             className="mt-6 rounded-2xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             {selected === "bookings" ? (
-              <BookingsPanel
-                bookings={account.bookings}
-                failed={account.bookingsFailed}
-                onRetry={retry}
-              />
+              <div className="grid gap-3">
+                {account.wifi ? <StayWifiCard wifi={account.wifi} /> : null}
+                <BookingsPanel
+                  bookings={account.bookings}
+                  failed={account.bookingsFailed}
+                  onRetry={retry}
+                />
+              </div>
             ) : null}
             {selected === "personal" ? (
               <PersonalPanel
