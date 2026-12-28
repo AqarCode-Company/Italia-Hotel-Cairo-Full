@@ -10,11 +10,11 @@ Rate categories and their owner-provided amounts live independently in `apps/web
 
 ## Photos
 
-The roadmap records that usage rights for the current preview photos and logo are unconfirmed. New WhatsApp photos selected for room and reception contexts are named by their visible subject in `apps/web/public/images/`; visual selection does not itself confirm usage rights. Before describing any photo or logo as cleared for publication, confirm its source and permission.
+The owner confirmed on 2026-12-28 that the hotel may publish the photos on the site, so `gallery.ts` and `room-photos.ts` record `rights: "owner"`. The logo was not part of that answer and stays `unconfirmed`. Confirm the source and permission of any photo added later.
 
 Each photo's `kind` says what it shows, and a room may only use photos of its own kind (`room-categories.test.ts` checks this). The home page gallery is in `gallery.ts`, the extra photos of each room in `room-photos.ts`, and the order per room in `room-categories.ts`.
 
-The hotel's WhatsApp photos show four different rooms. They were matched on 2026-12-28 by what is visible in them:
+The hotel's photos show four different rooms. They were matched on 2026-12-28 by what is visible in them:
 
 | Room | What identifies it | Beds in the photos |
 | --- | --- | --- |
@@ -23,10 +23,18 @@ The hotel's WhatsApp photos show four different rooms. They were matched on 2026
 | `single-1` | Buddha painting with bamboo leaves, decorative fireplace. The bathroom photo also shows the painting | One wide bed |
 | `triple-1` | Red flower painting in three panels, also in Expedia's photo of the triple room | One wide bed and two single beds |
 
+The hotel's own Booking.com, Trip.com and Expedia listings were compared photo by photo on 2026-12-28. They file photos under up to seven room types, but show the same four rooms:
+
+- The fireplace room is filed as a single: "Economy Single Room" on Booking.com and "Deluxe Single Room" on Trip.com. Booking.com also sells it as a "Deluxe King Room" for two.
+- `double-1` is Booking.com's "Deluxe Double Room with Balcony". Its rug and bedspread changed by December 2026; `double-balcony-overview` and `balcony` show it as it is now.
+- `double-2` is Booking.com's "Double Room". `two-beds-bathroom` is filed under that type only.
+- `single-overview`, `single-evening`, `balcony` and `two-beds-bathroom` come from Booking.com, `double-balcony-overview` from Expedia.
+- Not used: a white room with two beds, a dark floor and a wavy mirror, and white bathrooms with a water heater. They do not match the hotel's other rooms.
+
 Still **for the owner to confirm**:
 
-- `single-2` has no photos. It borrows those of `single-1`, and the site says so. Add its own keys in `room-categories.ts` when they arrive.
-- That the room with the fireplace is sold as a single, and which double is number 1.
+- `single-2` has no photos, on the listings either. It borrows those of `single-1`, and the site says so. Add its own keys in `room-categories.ts` when they arrive.
+- Which double is number 1. The listings do not number their rooms; the site gives 1 to the balcony room.
 - `room-vanity`: its room is not identified, so no room uses it.
 - `breakfast`: that it was taken at the hotel; guests report breakfast served in the room.
 - `building`: that it is number 45; some guest reviews dispute the photo.

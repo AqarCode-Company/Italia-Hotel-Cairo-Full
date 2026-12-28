@@ -69,9 +69,11 @@ export const roomUnits: readonly RoomUnit[] = [
     categoryId: "single",
     photoKeys: [
       "room-single",
+      "single-overview",
       "single-window",
       "single-fireplace",
       "single-desk",
+      "single-evening",
       "single-bathroom",
     ],
     beds: { value: "wide", status: "verified" },
@@ -89,6 +91,7 @@ export const roomUnits: readonly RoomUnit[] = [
     categoryId: "double",
     photoKeys: [
       "double-balcony",
+      "double-balcony-overview",
       "double-balcony-wide",
       "double-balcony-outside",
       "double-balcony-desk",
@@ -102,7 +105,13 @@ export const roomUnits: readonly RoomUnit[] = [
   {
     id: "double-2",
     categoryId: "double",
-    photoKeys: ["two-beds-close", "two-beds-desk", "two-beds-headboards", "double-two-beds"],
+    photoKeys: [
+      "two-beds-close",
+      "two-beds-desk",
+      "two-beds-headboards",
+      "double-two-beds",
+      "two-beds-bathroom",
+    ],
     beds: { value: "twoSeparate", status: "verified" },
     extras: ["desk"],
   },

@@ -12,7 +12,8 @@ The first numbered version.
 - Automatic labels on pull requests and on issues opened from a form.
 - Supabase MCP server settings in `.mcp.json`; each developer signs in with their own account.
 - Guides for design and spacing, images, and operations; a web app README, a support page, a code of conduct and a feature request form.
-- Each room shows its own photos, 4 to 7 per room: swipe through them on the card, or open them full size on the room page.
+- Each room shows its own photos, 5 to 8 per room: swipe through them on the card, or open them full screen on the room page.
+- A full-screen photo view: the photo spans the phone's width with no empty bars, with swipe and thumbnails.
 
 ### Changed
 

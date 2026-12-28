@@ -1,7 +1,6 @@
 {
   "title": "Gallery",
   "openImage": "Open image {{number}}",
-  "imageNumber": "Image {{number}}",
   "previous": "Previous image",
   "next": "Next image",
   "categories": {
@@ -122,6 +121,18 @@
     },
     "guest-07": {
       "alt": "Group selfie with guests in the reception lounge"
+    },
+    "single-overview": {
+      "alt": "The whole single room: bed, fireplace, wardrobe and door"
+    },
+    "single-evening": {
+      "alt": "The single room in the evening with soft light under the bed"
+    },
+    "double-balcony-overview": {
+      "alt": "The balcony room today, with its wide bed and the balcony door open"
+    },
+    "two-beds-bathroom": {
+      "alt": "Shower, sink and lit mirror in the two-bed room's bathroom"
     }
   },
   "guestGallery": {

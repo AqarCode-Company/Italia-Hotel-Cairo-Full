@@ -16,20 +16,23 @@ function photosOf(
     ...photo,
     kind,
     url: `/images/rooms/${folder}/${file}.webp`,
-    rights: "unconfirmed",
+    rights: "owner",
   }));
 }
 
 export const roomPhotos: readonly GalleryImage[] = [
   ...photosOf("single", "single", [
+    { key: "single-overview", file: "overview", maxWidth: 1920 },
+    { key: "single-evening", file: "evening", maxWidth: 1200 },
     { key: "single-window", file: "bed-and-tall-window", maxWidth: 1200 },
     { key: "single-fireplace", file: "fireplace-and-tv", maxWidth: 900 },
     { key: "single-desk", file: "desk-and-fridge", maxWidth: 900 },
     { key: "single-bathroom", file: "bathroom", maxWidth: 770 },
   ]),
   ...photosOf("double", "double-balcony", [
+    { key: "double-balcony-overview", file: "overview", maxWidth: 1920 },
     { key: "double-balcony-wide", file: "room-and-bathroom", maxWidth: 1600 },
-    { key: "double-balcony-outside", file: "balcony", maxWidth: 540 },
+    { key: "double-balcony-outside", file: "balcony", maxWidth: 1200 },
     { key: "double-balcony-evening", file: "evening", maxWidth: 900 },
     { key: "double-balcony-shower", file: "shower-and-sink", maxWidth: 1200 },
   ]),
@@ -37,6 +40,7 @@ export const roomPhotos: readonly GalleryImage[] = [
     { key: "two-beds-close", file: "beds", maxWidth: 1200 },
     { key: "two-beds-headboards", file: "headboards", maxWidth: 1010 },
     { key: "two-beds-desk", file: "desk-and-tv", maxWidth: 930 },
+    { key: "two-beds-bathroom", file: "bathroom", maxWidth: 1200 },
   ]),
   ...photosOf("triple", "triple", [
     { key: "triple-wide-bed", file: "wide-bed", maxWidth: 1040 },

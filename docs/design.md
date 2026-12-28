@@ -30,7 +30,7 @@ Cards, photos and small labels come from `surfaces.ts` (`surface`, `surfaceHover
 | Button | Pill, from `<Button size>` | `default` 44 px, `lg` 48 px for a page's main action, `sm` 36 px for secondary rows. Do not set height, radius or side padding on the call |
 | Card, photo | `rounded-2xl` | `surface` or `photoSurface` |
 | Room card | `UnitCard` | One card for the home page, the rooms page and "Other rooms" |
-| Set of photos | `PhotoCarousel`, `PhotoLightbox` | Swipe or arrows; full size on click |
+| Set of photos | `PhotoCarousel`, `PhotoLightbox` | Swipe or arrows. The full-screen view spans the width on phones and takes the photo's shape on wider screens, so it never shows empty bars |
 | Large photo on the home page | `lg:rounded-4xl` | Nowhere else |
 | Box inside a card, popover | `rounded-xl` | |
 | Chosen tab, filter or type | `selectedPill` | Gold stays for actions |
