@@ -1,14 +1,11 @@
 {
   "size": "{{size}} م²",
   "sleeps": "تسع {{count}}",
-  "priceOnRequest": "اسأل عن سعر النهاردة",
   "ask": "اسأل عن الغرفة دي",
-  "bedDetails": "تفاصيل الأسرّة",
+  "priceOnRequest": "اسأل عن سعر النهاردة",
   "roomDetails": "تفاصيل الغرفة",
   "backToRooms": "ارجع لكل الغرف",
   "features": "مزايا الغرفة",
-  "detailsTitle": "مكان للراحة في قلب وسط البلد",
-  "sizeShort": "م²",
   "items": {
     "economy-single": {
       "name": "غرفة إيكونومي مفردة",

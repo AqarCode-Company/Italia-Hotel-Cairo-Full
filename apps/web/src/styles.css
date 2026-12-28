@@ -5,6 +5,7 @@
 @import "./scrollbar.css";
 
 @custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
+@custom-variant tall (@media (min-height: 54rem));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

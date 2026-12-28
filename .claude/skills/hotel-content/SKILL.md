@@ -8,24 +8,24 @@ description: Use when adding, correcting, or publishing Italia Hotel facts or co
 Every public claim needs a source. Never raise a status to make something
 appear on the site.
 
-| Status | Use when |
-| --- | --- |
-| `verified` | a source you can name supports it |
-| `owner` | the hotel owner confirmed it |
-| `unconfirmed` | anything else; it stays hidden |
+| Status        | Use when                          |
+| ------------- | --------------------------------- |
+| `verified`    | a source you can name supports it |
+| `owner`       | the hotel owner confirmed it      |
+| `unconfirmed` | anything else; it stays hidden    |
 
 If the user gives a new fact without saying who confirmed it, ask. Record owner
 statements and open questions in `docs/owner-decisions.md`, with the date.
 
 ## Where a change goes
 
-| Change | Edit |
-| --- | --- |
-| Address, phones, times, distances | `apps/web/src/data/hotel.ts` |
-| Prices | `apps/web/src/data/rates.ts` **and** the database (below) |
-| Rooms | `rooms.ts` (specifications), `room-categories.ts` (the five units) |
-| FAQ, policies, team, photos | the matching file in `apps/web/src/data/` |
-| Any wording | the same key in `apps/web/src/i18n/ar/` and `en/` |
+| Change                            | Edit                                                               |
+| --------------------------------- | ------------------------------------------------------------------ |
+| Address, phones, times, distances | `apps/web/src/data/hotel.ts`                                       |
+| Prices                            | `apps/web/src/data/rates.ts` **and** the database (below)          |
+| Rooms                             | `rooms.ts` (specifications), `room-categories.ts` (the five units) |
+| FAQ, policies, team, photos       | the matching file in `apps/web/src/data/`                          |
+| Any wording                       | the same key in `apps/web/src/i18n/ar/` and `en/`                  |
 
 Facts are often repeated in wording. Search both languages for the old value,
 including Arabic digits and spelled-out forms:
@@ -50,9 +50,10 @@ price change, tell the user to change it in the dashboard too. The migrations us
 
 Finish with `pnpm run test`, then the `bilingual-ui-check` skill on the pages affected.
 
-## Going live
+## Policy pages
 
-`policyMode` in `data/policies.ts` is `"demo"`: draft banners and `noindex` on
-policy pages. Switch to `"live"` only when the owner asks and has approved the
-policies. Before that, list what is still open in `docs/owner-decisions.md`,
-including photo rights and staff names.
+They show confirmed items only. A `draft(...)` item in `data/policies.ts` is a
+question the hotel has not answered: it stays hidden, with no placeholder. To
+publish it, add its `value` in both languages, change it to `confirmed(...)`, and
+move the question in `docs/owner-decisions.md` to the recorded statements.
+Staff names stay hidden (`showTeam`) until the hotel allows them to be published.

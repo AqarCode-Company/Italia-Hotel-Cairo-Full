@@ -4,10 +4,9 @@ import { Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import { Card, CardContent } from "@/components/ui/card";
-
 import { featuredReviews, ratings } from "@/data/reviews";
 
+import { surface } from "@/lib/surfaces";
 import { cn } from "@/lib/utils";
 
 import { useSiteCopy } from "../site-context-hooks";
@@ -15,108 +14,93 @@ import { getDateLocale } from "@/i18n/date-locale";
 import { format, parseISO } from "date-fns";
 
 import { LtrValue } from "../components/ltr-value";
-import { RevealItem } from "../components/reveal";
-import { Section } from "../components/section";
 
 import { SectionHeading } from "../components/section-heading";
 
-export function ReviewsSection({ standalone = false }: { standalone?: boolean }) {
+export function ReviewsSection() {
   const { t: tReviews, locale } = useSiteCopy("reviews");
   const [filter, setFilter] = useState("all");
   const verifiedRatings = ratings.filter((rating) => rating.status === "verified");
-  const shownRatings = standalone
-    ? verifiedRatings
-    : verifiedRatings.filter((rating) => ["Google", "Booking.com"].includes(rating.platform));
   const reviews = featuredReviews.filter((review) => review.rating.status === "verified");
   const platforms = [...new Set(reviews.map((review) => review.platform))];
   const filtered =
     filter === "all" ? reviews : reviews.filter((review) => review.platform === filter);
   return (
-    <Section id="reviews" standalone={standalone}>
+    <>
       <SectionHeading
-        level={standalone ? 1 : 2}
+        level={1}
         title={tReviews("title")}
         subtitle={tReviews("subtitle")}
         eyebrow={tReviews("eyebrow")}
       />
-      <div className="mb-8 grid gap-4 sm:grid-cols-2">
-        {shownRatings.map((rating, index) => (
-          <RevealItem
-            key={rating.platform}
-            index={index}
-            className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
-          >
+      <ul className={cn(surface, "divide-y divide-border px-5 md:px-8")}>
+        {verifiedRatings.map((rating) => (
+          <li key={rating.platform} className="flex items-center justify-between gap-4 py-4">
             <div>
-              <p className="text-sm font-semibold">{rating.platform}</p>
+              <p className="font-semibold">{rating.platform}</p>
               {rating.reviewCount !== null && (
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {tReviews("reviewCount", { count: rating.reviewCount })}
                 </p>
               )}
             </div>
-            <div className="flex items-baseline gap-1 text-brand-gold">
+            <LtrValue className="flex items-baseline gap-1.5 text-brand-gold">
               <Star className="size-4 fill-current" aria-hidden="true" />
-              <LtrValue className="font-display text-3xl font-semibold">
-                {rating.score.toFixed(1)}
-              </LtrValue>
+              <span className="font-display text-3xl font-semibold">{rating.score.toFixed(1)}</span>
               <span className="text-sm text-muted-foreground">/{rating.outOf}</span>
-            </div>
-          </RevealItem>
+            </LtrValue>
+          </li>
+        ))}
+      </ul>
+      <div className="mb-4 mt-10 flex flex-wrap gap-2">
+        {["all", ...platforms].map((value) => (
+          <Button
+            key={value}
+            type="button"
+            variant={filter === value ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+          >
+            {value === "all" ? tReviews("filterAll") : value}
+          </Button>
         ))}
       </div>
-      {standalone && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          {["all", ...platforms].map((value) => (
-            <Button
-              key={value}
-              type="button"
-              variant={filter === value ? "default" : "outline"}
-              size="sm"
-              className="rounded-full"
-              onClick={() => setFilter(value)}
+      <div className="grid gap-4">
+        {filtered.map((review) => (
+          <figure key={review.id} className={cn(surface, "p-5 md:p-8")}>
+            <div
+              role="img"
+              className="flex gap-1 text-brand-gold"
+              aria-label={tReviews("stars", { count: review.rating.value })}
             >
-              {value === "all" ? tReviews("filterAll") : value}
-            </Button>
-          ))}
-        </div>
-      )}
-      <div className="grid gap-5 md:grid-cols-3">
-        {filtered.map((review, index) => (
-          <RevealItem key={review.id} index={index} className="h-full">
-            <Card className="h-full border-border/80 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-              <CardContent className="p-6">
-                <div
-                  className="mb-4 flex gap-1 text-brand-gold"
-                  aria-label={tReviews("stars", { count: review.rating.value })}
-                >
-                  {Array.from({ length: review.outOf }, (_, index) => (
-                    <Star
-                      key={index}
-                      className={cn(
-                        "size-4",
-                        index < Math.floor(review.rating.value) && "fill-current",
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <blockquote className="min-h-28 text-sm leading-7 text-foreground">
-                  “{tReviews(`items.${review.id}.quote`)}”
-                </blockquote>
-                <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-                  {tReviews("source", {
-                    platform: review.platform,
-                    date: format(parseISO(review.date), "MMM yyyy", {
-                      locale: getDateLocale(locale),
-                    }),
-                  })}
-                  {review.language !== locale && ` · ${tReviews("translated")}`}
-                </p>
-              </CardContent>
-            </Card>
-          </RevealItem>
+              {Array.from({ length: review.outOf }, (_, index) => (
+                <Star
+                  key={index}
+                  className={cn(
+                    "size-4",
+                    index < Math.floor(review.rating.value) && "fill-current",
+                  )}
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+            <blockquote className="mt-3 text-pretty leading-8">
+              “{tReviews(`items.${review.id}.quote`)}”
+            </blockquote>
+            <figcaption className="mt-3 text-xs text-muted-foreground">
+              {tReviews("source", {
+                platform: review.platform,
+                date: format(parseISO(review.date), "MMM yyyy", {
+                  locale: getDateLocale(locale),
+                }),
+              })}
+              {review.language !== locale && ` · ${tReviews("translated")}`}
+            </figcaption>
+          </figure>
         ))}
       </div>
-    </Section>
+    </>
   );
 }

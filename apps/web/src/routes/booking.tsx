@@ -47,7 +47,6 @@ function BookingPage() {
   const { room, checkIn, checkOut, guests } = Route.useSearch();
   return (
     <BookingSection
-      standalone
       {...(room !== undefined ? { initialRoom: room } : {})}
       {...(checkIn !== undefined ? { initialCheckIn: checkIn } : {})}
       {...(checkOut !== undefined ? { initialCheckOut: checkOut } : {})}

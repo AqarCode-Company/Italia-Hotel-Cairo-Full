@@ -11,7 +11,7 @@ export const Route = createFileRoute("/reviews")({
 function ReviewsPage() {
   return (
     <SecondaryLayout pageKey="reviews">
-      <ReviewsSection standalone />
+      <ReviewsSection />
     </SecondaryLayout>
   );
 }

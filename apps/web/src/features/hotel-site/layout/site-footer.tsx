@@ -4,7 +4,6 @@ import { Cookie, Mail, Phone } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
-import { policyMode } from "@/data/policies";
 import { publicFact, publicValue } from "@/data/types";
 import { isVisiblePagePath } from "@/lib/published";
 import { cn } from "@/lib/utils";
@@ -157,13 +156,11 @@ export function SiteFooter() {
   const renderedColumns = footerLinkColumns
     .map((column) => ({
       ...column,
-      visibleItems: column.items.filter((item) => isVisiblePagePath(item.to, policyMode)),
+      visibleItems: column.items.filter((item) => isVisiblePagePath(item.to)),
     }))
     .filter((column) => column.visibleItems.length > 0);
 
-  const visibleLegalItems = footerLegalItems.filter((item) =>
-    isVisiblePagePath(item.to, policyMode),
-  );
+  const visibleLegalItems = footerLegalItems.filter((item) => isVisiblePagePath(item.to));
 
   const columnsGridClass =
     renderedColumns.length === 3

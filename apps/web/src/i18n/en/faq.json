@@ -11,7 +11,7 @@
     },
     "airport": {
       "q": "How far is the airport?",
-      "a": "Cairo International Airport is about 16–17 km away. Paid airport transfers can be arranged on request."
+      "a": "Cairo International Airport is about 17 km away. Paid airport transfers can be arranged on request."
     },
     "breakfast": {
       "q": "Is breakfast included?",
@@ -43,7 +43,7 @@
     },
     "payment": {
       "q": "Which payment methods does the hotel accept?",
-      "a": "The hotel accepts cash, InstaPay or electronic payment through Paymop. This website does not accept payments; arrange payment directly with the hotel."
+      "a": "The hotel accepts cash, InstaPay or electronic payment through Paymob. This website does not accept payments; arrange payment directly with the hotel."
     },
     "smoking": {
       "q": "Is smoking allowed?",

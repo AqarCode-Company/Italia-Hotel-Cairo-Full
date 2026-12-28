@@ -1,6 +1,6 @@
 # Owner decisions and open questions
 
-Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded with `status: "owner"`; unresolved details remain drafts.
+Updated 2026-12-28 from owner-provided information. Confirmed facts are recorded with `status: "owner"`; unresolved details remain drafts and are not shown on the site.
 
 ## Recorded owner statements
 
@@ -11,7 +11,8 @@ Updated 2026-12-01 from owner-provided information. Confirmed facts are recorded
 - Children, stated 2026-12-28: “الأطفال ممنوع”. Published in the FAQ and hotel policies. Trip.com agrees; Booking.com, Agoda and Expedia welcome children and need correcting.
 - Parking, 2026-12-28: the hotel has no documentation for it, so every mention was removed from the site. Do not add it back from the listings; Booking.com and Agoda say free, Expedia says paid.
 - Breakfast, stated 2026-12-28: “الفطار داخل في السعر”. Published in the FAQ, policies and amenities. Expedia and Trip.com list it as paid and need correcting.
-- English transliterations for team names are provisional and need owner confirmation. Team display is disabled in live mode until permission to publish names is confirmed.
+- Draft marks, requested 2026-12-28: “نشيل حتت مسودة أو تجريبي… تكون معلومات كمؤكدة”. The demo mode, its banner and its “to be set by the hotel” fields were removed. The policy pages now show confirmed items only and search engines may index them. The hotel has not approved the legal wording itself; the open questions below still apply.
+- English transliterations for team names are provisional and need owner confirmation. The team is hidden (`showTeam` in `data/policies.ts`) until permission to publish names is confirmed.
 
 ## Listing data checked on 2026-12-28
 
@@ -68,7 +69,7 @@ Needs the owner's action:
 - Dedicated privacy email.
 - Breakfast end time; airport transfer price.
 - Owner permission to publish staff names and confirmation of English spelling.
-- For “online” payment, is there a payment link or actual Paymop integration? The website does not accept payments.
+- For “online” payment, is there a payment link or actual Paymob integration? The website does not accept payments.
 - Is `0103 090 9222` still an active contact phone number after the WhatsApp number changed? Trip.com and the Facebook page still show it.
 - Final official Facebook page URL.
 
@@ -77,4 +78,4 @@ Needs the owner's action:
 - “Per night” is an unconfirmed display assumption for the owner-provided rate table; it is isolated in the `rooms.rates.unit` translation key for easy revision.
 - It is unknown whether the rates include tax or service. No such inclusion is claimed.
 - Rates are not mapped to room types. There are four listed room types, three rate categories, and no confirmed allocation of the five rooms.
-- Refund timing/method, no-show charges, deposit amount, date changes, and force majeure remain draft.
+- Refund timing/method, no-show charges, deposit amount, date changes, and force majeure remain draft and hidden.

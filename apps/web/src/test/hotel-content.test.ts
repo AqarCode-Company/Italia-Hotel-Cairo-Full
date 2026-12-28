@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { getT } from "@/i18n";
 import { excludedFakeClaims, getConfirmedAmenities } from "@/data/amenities";
 import { getPublishedFaq } from "@/data/faq";
 import { gallery, logo } from "@/data/gallery";
 import { hotel } from "@/data/hotel";
 import { rates } from "@/data/rates";
 import { team } from "@/data/team";
-import { policyPages, policyMode, showTeam } from "@/data/policies";
+import { policyPages, showTeam } from "@/data/policies";
+import { getPageSeo } from "@/features/hotel-site/seo";
+import { getT } from "@/i18n";
+import { getPolicyPage, getPublishedPolicies } from "@/lib/published";
 import { ratings } from "@/data/reviews";
 import { rooms } from "@/data/rooms";
 import { publicValue } from "@/data/types";
@@ -106,7 +108,7 @@ describe("public hotel content", () => {
       expect(getPublishedFaq().some((item) => item.id === id && item.status === "verified")).toBe(
         true,
       );
-    expect(showTeam).toEqual({ demo: true, live: false });
+    expect(showTeam).toBe(false);
     const cancellation = policyPages.find((page) => page.id === "cancellation");
     expect(cancellation?.status).toBe("confirmed");
     const statuses = Object.fromEntries(
@@ -126,7 +128,11 @@ describe("public hotel content", () => {
       "force-majeure-rule",
     ])
       expect(statuses[id]).toBe("draft");
-    expect(policyMode).toBe("demo");
+    expect(getPolicyPage("cancellation")?.sections.map((section) => section.id)).toEqual([
+      "free",
+      "late",
+      "deposit",
+    ]);
     expect(JSON.stringify([policyPages, hotel.policies])).not.toContain("parking");
     const hotelPolicies = policyPages.find((page) => page.id === "hotel-policies");
     expect(
@@ -180,5 +186,47 @@ describe("public hotel content", () => {
       "https://example.test/rooms/design-triple-city-view",
     ]);
     expect(items[2]?.name).toBe("Design Triple Room, City View");
+  });
+});
+
+describe("published policy pages", () => {
+  const pages = getPublishedPolicies();
+
+  it("never publishes a draft item or an empty section", () => {
+    for (const page of pages) {
+      expect(page.sections.length).toBeGreaterThan(0);
+      for (const section of page.sections) {
+        expect(section.hasBody || section.items.length > 0).toBe(true);
+        expect(section.items.every((item) => item.status === "confirmed")).toBe(true);
+      }
+    }
+  });
+
+  it("has a title and text, and no unfinished wording, for all it publishes", () => {
+    for (const locale of ["ar", "en"] as const) {
+      for (const page of pages) {
+        const t = getT(locale, page.namespace);
+        const base = `pages.${page.id}`;
+        const keys = [`${base}.title`, `${base}.description`, `${base}.intro`];
+        for (const section of page.sections) {
+          const key = `${base}.sections.${section.id}`;
+          if (section.hasBody) keys.push(`${key}.title`, `${key}.body`);
+          for (const item of section.items) {
+            keys.push(`${key}.items.${item.id}.label`);
+            if (item.value?.kind === "i18n") keys.push(`${key}.items.${item.id}.value`);
+          }
+        }
+        for (const key of keys) {
+          const text = t(key);
+          expect(text).not.toBe(key);
+          expect(text).not.toMatch(/\[|pending|awaiting|\u0645\u0633\u0648\u062f\u0629/i);
+        }
+      }
+    }
+  });
+
+  it("indexes every published policy page and keeps other pages' own titles", () => {
+    for (const page of pages) expect(getPageSeo(page.path, "en").noindex).toBe(false);
+    expect(getPageSeo("/rooms", "en").title).toContain("Rooms");
   });
 });

@@ -1,23 +1,21 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { policyMode } from "@/data/policies";
+import { SecondaryLayout } from "@/features/hotel-site/layout/secondary-layout";
 import { hotelPageHead, localeFromHeadContext } from "@/features/hotel-site/page-head";
-import { PolicyPage } from "@/features/hotel-site/sections/policy-page";
-import { WelcomeStorySection } from "@/features/hotel-site/sections/welcome-story";
+import { AboutSection } from "@/features/hotel-site/sections/about";
 import { getPolicyPage } from "@/lib/published";
 
 export const Route = createFileRoute("/about")({
   head: (ctx) => hotelPageHead("about", localeFromHeadContext(ctx)),
   beforeLoad: () => {
-    if (!getPolicyPage(policyMode, "about")) throw notFound();
+    if (!getPolicyPage("about")) throw notFound();
   },
   component: AboutPage,
 });
 
 function AboutPage() {
   return (
-    <>
-      <PolicyPage pageKey="about" />
-      <WelcomeStorySection muted />
-    </>
+    <SecondaryLayout pageKey="about">
+      <AboutSection />
+    </SecondaryLayout>
   );
 }

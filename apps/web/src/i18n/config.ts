@@ -134,7 +134,6 @@ export function getFontPreloadsForLocale(locale: Locale): string[] {
 export const dynamicKeyPrefixes = [
   "nav:",
   "nav:items.",
-  "rooms:beds.",
   "rooms:rates.",
   "rooms:units.",
   "room:items.",

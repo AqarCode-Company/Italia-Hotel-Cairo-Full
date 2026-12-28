@@ -1,10 +1,6 @@
 {
   "chrome": {
     "eyebrow": "Hotel information",
-    "updated": "Last updated",
-    "toc": "On this page",
-    "draftBanner": "Draft for discussion with the hotel. Not approved yet.",
-    "placeholder": "[To be set by the hotel]",
     "contactCta": "Contact the hotel"
   },
   "related": {
@@ -16,25 +12,29 @@
   "pages": {
     "privacy": {
       "title": "Privacy policy",
-      "description": "How the Italia Hotel Cairo website handles visitor data, local storage and the embedded Google map.",
-      "intro": "This page explains what data is handled when you use this website and how to contact us about it.",
+      "description": "How the Italia Hotel Cairo website handles your data: booking inquiries, accounts, browser storage and the Google map.",
+      "intro": "What the site saves, who sees it, and how to ask for a copy or have it deleted.",
       "sections": {
         "inquiry": {
-          "title": "Booking inquiry form",
-          "body": "When you send the booking inquiry form, the site saves your inquiry: your name, your phone number and/or email address, the check-in and check-out dates, the number of guests, your room preference, your guest category, your arrival time, your notes and your language. The inquiry is saved so hotel staff can review it and reply through the hotel's confirmed contact channels. The saved data is hosted by Supabase, the site's hosting provider for inquiry data, and can be seen by hotel staff only. The site also prepares a WhatsApp message that you send yourself. Retention period: [retention period: owner decision pending]. You can ask for your data to be deleted at any time by contacting the hotel through the contact details published on this site.",
+          "title": "Booking inquiries and messages",
+          "body": "When you send a booking inquiry or a message, the site saves what you enter in the form: your name, phone number, email address, your message or notes, and your language. A booking inquiry also includes the dates, number of guests, room, guest category and arrival time. The data is stored on Supabase and used by hotel staff to reply to you. It is not deleted automatically, and you can ask for its deletion at any time. The WhatsApp message is one you send yourself.",
           "items": {
             "retention": {
               "label": "Retention period for inquiry data"
             }
           }
         },
+        "account": {
+          "title": "Your account",
+          "body": "If you create an account, we save your email address, the name, phone number, country and photo you add, and the booking inquiries linked to your account. From the account page you can download a copy of your data or request account deletion."
+        },
         "local": {
-          "title": "Local storage",
-          "body": "The site stores your language choice (italia-locale) and appearance choice (italia-theme) in your browser only, so they persist on your next visit. We do not use local storage for tracking or advertising."
+          "title": "Browser storage",
+          "body": "The site keeps your language, appearance and cookie notice choices in your browser, so they are the same on your next visit. If you sign in, essential cookies keep you signed in."
         },
         "map": {
           "title": "Google map",
-          "body": "The location page includes an embedded Google map. Google may collect data about map usage under its own privacy policy."
+          "body": "The location, contact and booking pages include a Google map. Google may collect data about map usage under its own privacy policy."
         },
         "hosting": {
           "title": "Hosting",
@@ -42,11 +42,9 @@
         },
         "rights": {
           "title": "Your rights",
-          "body": "You can ask what data is associated with your message or request its deletion by contacting the hotel using the contact details published on this site."
+          "body": "You can ask what data is saved about you or request its deletion. Contact the hotel by phone or email using the details published on this site."
         },
         "missing": {
-          "title": "Details awaiting confirmation",
-          "body": "These details have not been confirmed by the hotel owner yet.",
           "items": {
             "controller": {
               "label": "Name of the data controller"
@@ -60,32 +58,30 @@
     },
     "terms": {
       "title": "Terms of use",
-      "description": "The terms that apply to using the Italia Hotel Cairo website, booking inquiries and site content.",
-      "intro": "These terms describe how this website works. They do not replace the confirmation you receive from the hotel.",
+      "description": "Terms for using the Italia Hotel Cairo website: rates, booking confirmation and site content.",
+      "intro": "How this website works, and when a booking becomes confirmed.",
       "sections": {
         "purpose": {
-          "title": "What this site is",
-          "body": "The site introduces the hotel, rooms, amenities and location, and provides contact details and a booking inquiry form."
+          "title": "What this site offers",
+          "body": "The site introduces the hotel, its rooms, amenities and location, and provides contact details and a booking inquiry form."
         },
         "rates": {
           "title": "Rates and availability",
-          "body": "Rates and availability are confirmed with the hotel directly. The site does not display a final rate and does not guarantee a room before the hotel confirms it."
+          "body": "The rates shown are the ones given by the hotel. The final rate and room availability are confirmed with the hotel directly."
         },
         "booking": {
           "title": "Booking confirmation",
-          "body": "Sending an inquiry from this site is not a confirmed booking. A booking is confirmed when the hotel replies and confirms availability. The site does not receive any payment."
+          "body": "Sending an inquiry from this site is not a confirmed booking. A booking is confirmed when the hotel replies and confirms availability. The site does not take any payment."
         },
         "content": {
           "title": "Content and images",
-          "body": "The content and images are shown to introduce the hotel. We do not claim ownership of images from external sources, and site content may not be reused without permission."
+          "body": "The content and images are shown to introduce the hotel and the area. We do not claim ownership of images from external sources, and site content may not be reused without permission."
         },
         "external": {
           "title": "External links",
-          "body": "The site may link to external services such as Google Maps and WhatsApp. Using them is subject to those services' own terms and policies."
+          "body": "The site links to other services such as Google Maps and WhatsApp. Using them is subject to those services' own terms."
         },
         "missing": {
-          "title": "Legal details awaiting confirmation",
-          "body": "These details have not been confirmed by the hotel owner yet.",
           "items": {
             "governing-law": {
               "label": "Governing law and jurisdiction"
@@ -99,11 +95,10 @@
     },
     "cancellation": {
       "title": "Cancellation and refunds",
-      "description": "Cancellation and refund details confirmed by the hotel, with remaining terms still awaiting confirmation.",
-      "intro": "Bookings are made by contacting the hotel directly, and the site does not receive payment. The confirmed cancellation window appears below; other terms remain open.",
+      "description": "Cancellation deadlines, refunds and payment methods at Italia Hotel Cairo.",
+      "intro": "The cut-off is 48 hours before arrival. To cancel a booking, contact the hotel directly.",
       "sections": {
         "free": {
-          "title": "Free cancellation",
           "items": {
             "free-window": {
               "label": "Free cancellation deadline",
@@ -112,7 +107,6 @@
           }
         },
         "late": {
-          "title": "Late cancellation",
           "items": {
             "late-window": {
               "label": "Period treated as late cancellation",
@@ -124,7 +118,6 @@
           }
         },
         "no-show": {
-          "title": "No-show",
           "items": {
             "no-show-charge": {
               "label": "No-show charge"
@@ -132,7 +125,6 @@
           }
         },
         "changes": {
-          "title": "Changing dates",
           "items": {
             "change-window": {
               "label": "Date change rules"
@@ -140,19 +132,17 @@
           }
         },
         "deposit": {
-          "title": "Advance payment and deposit",
           "items": {
             "deposit-amount": {
               "label": "Advance payment or deposit amount"
             },
             "payment-methods": {
               "label": "Accepted payment methods",
-              "value": "Payment methods accepted by the hotel: cash, InstaPay or electronic payment through Paymop. This website does not accept payments; payment arrangements are made directly with the hotel."
+              "value": "Cash, InstaPay or electronic payment through Paymob. You pay the hotel directly, not on this website."
             }
           }
         },
         "refund": {
-          "title": "Refunds",
           "items": {
             "refund-method": {
               "label": "Refund method"
@@ -163,7 +153,6 @@
           }
         },
         "force-majeure": {
-          "title": "Force majeure",
           "items": {
             "force-majeure-rule": {
               "label": "Cancellation rules for force majeure"
@@ -174,11 +163,10 @@
     },
     "hotel-policies": {
       "title": "Hotel policies",
-      "description": "Confirmed hotel policies for Italia Hotel Cairo, with owner decisions still marked as pending.",
-      "intro": "The confirmed hotel facts appear below. Any item that still needs the owner's decision is shown as an open field.",
+      "description": "Check-in and check-out times, breakfast, children, pets and smoking at Italia Hotel Cairo.",
+      "intro": "The times and house rules to know before you arrive.",
       "sections": {
         "arrival": {
-          "title": "Arrival",
           "items": {
             "check-in": {
               "label": "Check-in from"
@@ -192,7 +180,6 @@
           }
         },
         "departure": {
-          "title": "Departure",
           "items": {
             "check-out": {
               "label": "Check-out time"
@@ -200,7 +187,6 @@
           }
         },
         "guests": {
-          "title": "Guests",
           "items": {
             "children": {
               "label": "Children policy",
@@ -215,7 +201,6 @@
           }
         },
         "pets": {
-          "title": "Pets",
           "items": {
             "pets": {
               "label": "Pets",
@@ -224,7 +209,6 @@
           }
         },
         "breakfast": {
-          "title": "Breakfast",
           "items": {
             "breakfast": {
               "label": "Breakfast",
@@ -233,7 +217,6 @@
           }
         },
         "transfer": {
-          "title": "Airport transfer",
           "items": {
             "transfer": {
               "label": "Airport transfer",
@@ -242,7 +225,6 @@
           }
         },
         "smoking": {
-          "title": "Smoking",
           "items": {
             "smoking-policy": {
               "label": "Smoking policy",
@@ -251,7 +233,6 @@
           }
         },
         "id": {
-          "title": "ID at check-in",
           "items": {
             "id-egyptian": {
               "label": "ID required from Egyptian guests"
@@ -262,7 +243,6 @@
           }
         },
         "damage": {
-          "title": "Damages",
           "items": {
             "damage-charge": {
               "label": "Damage policy"
@@ -273,70 +253,68 @@
     },
     "cookies": {
       "title": "Cookies and local storage",
-      "description": "How Italia Hotel Cairo uses local storage for language and appearance, and how the embedded map works.",
-      "intro": "The site does not use tracking or advertising cookies. Local storage is used only for your choices.",
+      "description": "The cookies and local storage used by the Italia Hotel Cairo website, and the embedded map.",
+      "intro": "The site does not use tracking or advertising cookies. We only keep your choices and your sign-in.",
       "sections": {
         "tracking": {
           "title": "No tracking",
           "body": "There is no visitor analytics, advertising or tracking pixel on this site."
         },
         "storage": {
-          "title": "Local storage",
-          "body": "We store your language choice (italia-locale) and appearance choice (italia-theme) in your browser only."
+          "title": "What we keep in your browser",
+          "body": "Your language choice (italia-locale), appearance choice (italia-theme) and cookie notice choice (italia-cookie-consent). If you sign in to your account, essential cookies keep you signed in."
         },
         "map": {
           "title": "Google map",
           "body": "The embedded map may set its own data under Google's privacy policy."
         },
         "changes": {
-          "title": "If settings change",
-          "body": "If an analytics service is added in the future, this page will be updated before it is enabled."
+          "title": "If this changes",
+          "body": "If we add an analytics service later, we will update this page before turning it on."
         }
       }
     },
     "accessibility": {
       "title": "Accessibility",
-      "description": "How the Italia Hotel Cairo website supports accessibility and how to report a problem.",
-      "intro": "We work on making the site usable for all visitors. This statement describes what is in place today.",
+      "description": "What the Italia Hotel Cairo website provides for accessibility, and how to report a problem.",
+      "intro": "We want the site to be easy for every visitor. This is what it provides today.",
       "sections": {
         "commitment": {
           "title": "Our commitment",
           "body": "We keep improving how the site works for visitors with different needs."
         },
         "present": {
-          "title": "What is in place",
-          "body": "The site uses structured headings, clear navigation landmarks, visible focus states, full Arabic RTL support and a light or dark appearance choice."
+          "title": "What the site provides",
+          "body": "Structured headings, clear navigation landmarks, visible keyboard focus, full right-to-left Arabic support, and a light or dark appearance."
         },
         "limits": {
-          "title": "Statement limits",
-          "body": "A formal WCAG audit has not been carried out, and this page does not claim a level of conformance that has not been measured."
+          "title": "Measurement",
+          "body": "The site has not had a formal WCAG audit, so we do not state a conformance level."
         },
         "report": {
           "title": "Report a problem",
-          "body": "If you have trouble using the site, contact the hotel by phone or email using the details published on the contact page."
+          "body": "If you have trouble using the site, contact the hotel by phone or email using the details on the contact page."
         }
       }
     },
     "about": {
       "title": "About the hotel",
       "description": "Italia Hotel Cairo is a budget boutique stay on the 6th floor in Downtown Cairo, near the metro and 15 minutes on foot from Tahrir Square.",
-      "intro": "A budget boutique stay on the 6th floor at 45 Champollion Road in Downtown Cairo, a short walk from Gamal Abdel Nasser metro station. Air-conditioned rooms, free Wi-Fi, 24-hour front desk and made-to-order Egyptian breakfast. Walk to Tahrir Square, the Egyptian Museum and Downtown's restaurants.",
+      "intro": "A small, good-value hotel in the heart of Downtown Cairo, a short walk from Gamal Abdel Nasser metro station.",
       "sections": {
         "location": {
           "title": "The location",
-          "body": "The hotel is on the 6th floor at 45 Champollion Road, Downtown Cairo, a short walk from Gamal Abdel Nasser metro station."
+          "body": "The 6th floor of 45 Champollion Road, Downtown Cairo. An elevator takes you up."
         },
         "around": {
           "title": "Around us",
-          "body": "The Egyptian Museum is 0.8 km away, Tahrir Square is 0.9 km away, and Gamal Abdel Nasser metro is 190 m away."
+          "body": "Gamal Abdel Nasser metro is 190 m away, the Egyptian Museum 0.8 km and Tahrir Square 0.9 km."
         },
         "stay": {
           "title": "The stay",
-          "body": "Air-conditioned rooms, free Wi-Fi, a 24-hour front desk and made-to-order Egyptian breakfast.",
-          "roomCount": "{{count}} rooms"
+          "body": "Five air-conditioned rooms: single, double and triple. Free Wi-Fi, a 24-hour front desk, and an Egyptian breakfast made to order and included in the rate."
         },
         "story": {
-          "title": "The hotel story",
           "items": {
             "owner-story": {
               "label": "A short story from the owner"
@@ -363,20 +341,20 @@
     },
     "how-to-book": {
       "title": "How to book",
-      "description": "How to send a booking inquiry to Italia Hotel Cairo by WhatsApp, phone or email.",
-      "intro": "Booking is done by contacting the hotel directly. The site prepares the inquiry and does not take payment.",
+      "description": "How to book at Italia Hotel Cairo: from the website and WhatsApp, or by phone or email.",
+      "intro": "You send your inquiry from the site, and the hotel confirms it with you directly.",
       "sections": {
         "choose": {
           "title": "Choose your room and dates",
-          "body": "From the rooms page, choose the room that suits you, then set the check-in and check-out dates and the number of guests."
+          "body": "Pick the room that suits you from the rooms page, then set your check-in and check-out dates and the number of guests."
         },
         "send": {
           "title": "Send the inquiry",
-          "body": "Fill in the inquiry form on the contact page, then choose Send via WhatsApp. The site prepares the message and opens WhatsApp for you to send it. You can also contact the hotel by phone or email."
+          "body": "Fill in the form on the booking page and choose “Send via WhatsApp”. The site prepares the message and you send it. You can also call or email us."
         },
         "confirm": {
-          "title": "Hotel confirmation",
-          "body": "The hotel replies to confirm availability and today's rate. A booking is not confirmed before the hotel replies.",
+          "title": "Wait for the hotel to confirm",
+          "body": "The hotel replies with availability and today's rate. The booking is confirmed once the hotel replies.",
           "items": {
             "confirmation-time": {
               "label": "When the booking becomes confirmed"
@@ -384,12 +362,12 @@
           }
         },
         "pay": {
-          "title": "Payment",
-          "body": "The site does not receive any payment. Any payment arrangement is made with the hotel directly.",
+          "title": "Pay the hotel",
+          "body": "The site does not take any payment. You agree with the hotel on the method that suits you.",
           "items": {
             "payment-methods": {
               "label": "Accepted payment methods",
-              "value": "Payment methods accepted by the hotel: cash, InstaPay or electronic payment through Paymop. This website does not accept payments; payment arrangements are made directly with the hotel."
+              "value": "Cash, InstaPay or electronic payment through Paymob. You pay the hotel directly, not on this website."
             }
           }
         }

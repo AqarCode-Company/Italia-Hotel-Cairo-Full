@@ -8,5 +8,5 @@ export const Route = createFileRoute("/location")({
 });
 
 function LocationPage() {
-  return <LocationSection standalone />;
+  return <LocationSection />;
 }

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/faq")({
 function FaqPage() {
   return (
     <SecondaryLayout pageKey="faq">
-      <FaqSection standalone />
+      <FaqSection />
     </SecondaryLayout>
   );
 }

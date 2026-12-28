@@ -19,6 +19,8 @@ import {
 
 import { getConfirmedAmenities } from "@/data/amenities";
 
+import { photoSurface, surface } from "@/lib/surfaces";
+import { cn } from "@/lib/utils";
 import { useSiteCopy } from "../site-context-hooks";
 
 import { EditorialPhoto } from "../components/editorial-photo";
@@ -46,7 +48,7 @@ const iconByName = {
   Sparkles,
 } as const;
 
-export function AmenitiesSection({ standalone = false }: { standalone?: boolean }) {
+export function AmenitiesSection() {
   const { t: tAmenities } = useSiteCopy("amenities");
   const publishedAmenities = getConfirmedAmenities();
   const groups = [
@@ -78,21 +80,17 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
     .filter((group) => group.items.length > 0);
 
   return (
-    <Section id="amenities" tone="muted" standalone={standalone}>
+    <Section id="amenities" standalone>
       <SectionHeading
-        level={standalone ? 1 : 2}
+        level={1}
         title={tAmenities("title")}
         subtitle={tAmenities("subtitle")}
         eyebrow={tAmenities("eyebrow")}
       />
       <div className="grid gap-6 lg:grid-cols-3">
         {groups.map((group, index) => (
-          <RevealItem
-            key={group.title}
-            index={index}
-            className="rounded-xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
-          >
-            <h3 className="font-display text-2xl font-semibold">{group.title}</h3>
+          <RevealItem key={group.title} index={index} className={cn(surface, "p-6 md:p-8")}>
+            <h2 className="font-display text-2xl font-semibold">{group.title}</h2>
             <ul className="mt-5 space-y-4">
               {group.items.map((amenity) => {
                 const Icon = iconByName[amenity.icon as keyof typeof iconByName] ?? Check;
@@ -109,15 +107,15 @@ export function AmenitiesSection({ standalone = false }: { standalone?: boolean 
           </RevealItem>
         ))}
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         <EditorialPhoto
           imageKey="lounge"
-          className="overflow-hidden rounded-xl bg-card shadow-soft"
+          className={photoSurface}
           imgClassName="aspect-[16/9] w-full object-cover"
         />
         <EditorialPhoto
           imageKey="breakfast"
-          className="overflow-hidden rounded-xl bg-card shadow-soft"
+          className={photoSurface}
           imgClassName="aspect-[16/9] w-full object-cover"
         />
       </div>

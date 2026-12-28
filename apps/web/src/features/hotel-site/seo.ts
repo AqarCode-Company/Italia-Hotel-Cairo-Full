@@ -1,8 +1,7 @@
 import { getT } from "@/i18n";
 import { hotel } from "@/data/hotel";
-import { policyMode, type PolicyMode } from "@/data/policies";
 import type { Locale, Namespace } from "@/i18n/config";
-import { getPolicyPage, getPublishedRooms } from "@/lib/published";
+import { getPolicyPage, getPublishedRooms, isVisiblePagePath } from "@/lib/published";
 import { hotelPaths, siteRouteForPath, siteRoutes, type HotelPageKey } from "./site-routes";
 import { ALL_CATEGORY_IDS } from "@/data/room-categories";
 
@@ -30,11 +29,7 @@ function isPrivateAuthPath(path: string): boolean {
 }
 
 /** Resolve server-head page keys and client pathname metadata from one source. */
-export function getPageSeo(
-  pageOrPath: string,
-  locale: Locale,
-  mode: PolicyMode = policyMode,
-): PageSeo {
+export function getPageSeo(pageOrPath: string, locale: Locale): PageSeo {
   const meta = getT(locale, "meta");
   if (isPrivateAuthPath(pageOrPath)) {
     const authT = getT(locale, "auth");
@@ -49,23 +44,22 @@ export function getPageSeo(
   const pageKey = (serverKey ?? siteRouteForPath(pageOrPath))?.id;
 
   if (pageKey) {
-    const policy = getPolicyPage(mode, pageKey);
+    const policy = getPolicyPage(pageKey);
     if (policy) {
       const pt = getT(locale, policy.namespace);
       return {
         title: `${pt(`pages.${policy.id}.title`)} | ${hotel.name}`,
         description: pt(`pages.${policy.id}.description`),
         canonicalPath: policy.path,
-        noindex: !policy.indexable,
+        noindex: false,
       };
     }
 
-    if (mode === "live" && !policy && pageKey !== "home") {
-      const fallback = siteRouteForPath(pageOrPath) ?? serverKey;
+    if (!isVisiblePagePath(hotelPaths[pageKey])) {
       return {
         title: `${getT(locale, "notfound")("title")} | ${hotel.name}`,
         description: getT(locale, "notfound")("body"),
-        canonicalPath: fallback?.path ?? "/",
+        canonicalPath: hotelPaths[pageKey],
         noindex: true,
       };
     }

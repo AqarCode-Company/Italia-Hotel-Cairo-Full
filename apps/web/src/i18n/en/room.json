@@ -1,14 +1,11 @@
 {
   "size": "{{size}} m²",
   "sleeps": "Sleeps {{count}}",
-  "priceOnRequest": "Ask for today's rate",
   "ask": "Ask about this room",
-  "bedDetails": "Bed details",
+  "priceOnRequest": "Ask for today's rate",
   "roomDetails": "Room details",
   "backToRooms": "Back to all rooms",
   "features": "Room features",
-  "detailsTitle": "A place to rest in Downtown Cairo",
-  "sizeShort": "m²",
   "items": {
     "economy-single": {
       "name": "Economy Single Room",

@@ -8,5 +8,5 @@ export const Route = createFileRoute("/amenities")({
 });
 
 function AmenitiesPage() {
-  return <AmenitiesSection standalone />;
+  return <AmenitiesSection />;
 }
